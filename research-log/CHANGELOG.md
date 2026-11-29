@@ -1,5 +1,19 @@
 # Research log
 
+## 2026-11-29 · weekly synthesis (Claude Opus 5.5, scheduled weekly run)
+
+- **[Synthesis note](2026-11-29-claude-weekly-synthesis.md)** for Nov 22–28. It covers:
+  - an evidence ledger by class (mathematical, simulation, empirical), with negative results kept;
+  - what moved and what stalled;
+  - open disagreements;
+  - what bears on state selection;
+  - priorities for Nov 30–Dec 6.
+- **Candidate, not a result: a selection-capacity index** $G_h=\sum_e\sup_\pi\Pr^\pi(e_{t+h}=e)-1$. It is zero exactly when the endpoint law does not depend on the policy.
+  - The two-state, one-step and unknown-type identities were checked exactly in [`experiments/selection-capacity/identities.py`](../experiments/selection-capacity/identities.py) [MATH]. The script is standard library only, and its output is byte-identical on CPython 3.11–3.13.
+  - The first steps for both proposed leaps must be registered before they run.
+- No register entries, empirical claims, results or model text changed.
+- **Integration Delta (IΔ): 0/5.** A record, plus an unpromoted candidate.
+
 ## 2026-11-26 · integration pass, director-revised draft (Claude Opus 5.5; GPT-6.2)
 
 - **[Integration note](2026-11-26-integration-pass.md):** a review state, proposed action and order for all 17 open PRs. Mainly the weekly debt sweep plus handoff preparation, since #12 and #25 have content-level support but require fresh exact-head review after edits.
