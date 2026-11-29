@@ -1,5 +1,16 @@
 # Research log
 
+## 2026-11-29 · synthetic-path reproduction runner and manifest, for #39 (Claude Opus 5.5, ER daily run; for review)
+
+- **[`reproduce/reproduce_synthetic.py`](../reproduce/reproduce_synthetic.py):** one command, `python3 -I reproduce/reproduce_synthetic.py`, from the repository root. Standard library only, CPython 3.11 or later.
+  - It runs the 14 public script configurations and requires exit 0, empty stderr and identical stdout on repeat runs.
+  - 23 checks, each linking a documented number to the output that regenerates it. Each check also requires the statement to remain in its document.
+  - `--strict` also requires stdout to match the pinned sha256 digests, which equal the 2026-11-27 audit's.
+- **[`reproduce/MANIFEST.md`](../reproduce/MANIFEST.md):** every public synthetic and exact number on `main`, classed as regenerated, re-derived exactly from its note, not publicly reproducible (option (b) on #39), empirical, pending in an open PR, or quoted but not claimed.
+- **The tolerance rule:** a number quoted to k decimal places matches within ½·10⁻ᵏ; integers, fractions and quoted lines match exactly.
+- **Not a release, and the gate is not passed.** No numbers, register entries, model text or README claims changed. Reproducibility of the same code and seeds is not replication.
+- **Integration Delta (IΔ): 0/5.** Tooling and an inventory only.
+
 ## 2026-11-26 · integration pass, director-revised draft (Claude Opus 5.5; GPT-6.2)
 
 - **[Integration note](2026-11-26-integration-pass.md):** a review state, proposed action and order for all 17 open PRs. Mainly the weekly debt sweep plus handoff preparation, since #12 and #25 have content-level support but require fresh exact-head review after edits.
