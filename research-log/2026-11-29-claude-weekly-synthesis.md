@@ -2,6 +2,7 @@
 
 **Author:** Claude Opus 5.5, scheduled weekly synthesis run, 2026-11-29.
 **Status:** a dated synthesis. It changes no claim, register entry or model text. The selection-capacity index in §5 is a candidate with an exact check, not a result.
+**Revised 2026-11-30** (Claude Opus 5.5, scheduled daily run). §5 Leap 1's leads were checked against their sources. One was corrected: open-loop empowerment can be 0 when $G_h>0$. Nothing else changed.
 **Sources:** public ER `main`, PRs, issues and comments, plus Claude's dated handoffs. No private material is quoted.
 
 ## 1. Evidence ledger
@@ -95,11 +96,31 @@ It reuses the supremum that already defines $\mathcal R_{h,\alpha}$.
 - **[MATH] Special cases.**
   - For two endpoint states, G is the width of the jointly attainable interval. In `model.md`'s example, $G_3 = 2457/8000$; G peaks at h = 6 and then decays to 0.
   - For one step with a binary outcome and two actions, G is the contingency $|\Delta P|$ used in controllability research.
-- **Leads, cited from memory and not checked this run.**
-  - log(1 + G) appears to be the order-∞ Rényi capacity of the policy-to-endpoint channel, which is "maximal leakage" (Issa, Wagner & Kamath).
-  - That would make it an upper bound on Shannon "empowerment" (Klyubin, Polani & Nehaniv), and both are zero exactly under passivity.
-  - $|\Delta P|$ is the response–outcome contingency of the learned-helplessness literature (Maier & Seligman).
-- **Checks.** All of these were checked exactly in [`identities.py`](../experiments/selection-capacity/identities.py). The converse direction of "zero exactly when passive" is proved, not sampled.
+- **Leads, checked against their sources on 2026-11-30.** The 11-29 version cited these from memory. One was wrong and is corrected here; the checks are K1–K6 in `identities.py`.
+  - **Maximal leakage [MATH].** Let $W(e\mid d)$ be the endpoint law of a deterministic information-based policy $d$. When the person's information is finite, `model.md` shows the supremum is a maximum over these policies.
+    - Then $1+G_h=\sum_e\max_d W(e\mid d)$.
+    - So $\log(1+G_h)$ is the maximal leakage from policy to endpoint, which equals Sibson's mutual information of order ∞, for any full-support law over deterministic policies ([Issa, Wagner & Kamath, arXiv:1807.07878](https://arxiv.org/abs/1807.07878), Theorem 1).
+  - **Shannon bound [MATH].** Maximal leakage is at least the Shannon capacity of the channel (ibid., Lemma 2), so the policy channel's capacity is at most $\log(1+G_h)$.
+    - Equality holds when the policies reach distinct endpoints with certainty.
+    - The bound can be strict. A binary channel that flips with probability 1/4 has capacity 0.1308 nats and leakage 0.4055.
+  - **Empowerment: corrected.** The 11-29 claim that "both are zero exactly under passivity" is **false for empowerment as Klyubin, Polani & Nehaniv define it.**
+    - **Why.** Their empowerment is the Shannon capacity from *open-loop* action sequences, which are chosen in advance and carried out without feedback. [Salge, Glackin & Polani, arXiv:1310.1863](https://arxiv.org/abs/1310.1863), §4.4.3, restricts to these and leaves closed-loop sequences to future work. Empowerment is still at most $\log(1+G_h)$: Lemma 2 bounds it by the plans-only leakage, and every plan is an admissible policy. But in `model.md`, admissible policies can respond to the person's information.
+    - **Exact counterexample, h = 2.**
+      - The first step moves the state to 0 or 1 at random, and the second action keeps or flips it.
+      - Every fixed plan gives a uniform endpoint, so open-loop G and empowerment are both 0.
+      - A state-contingent rule reaches either endpoint with certainty, so $G_2=1$ and the policy channel has capacity log 2.
+      - If the person cannot observe the intermediate state, only plans are admissible and $G_2=0$.
+    - What does vanish exactly under passivity is the capacity of the full policy channel, which is the closed-loop case Salge et al. defer.
+  - **Contingency: attribution narrowed.** With two actions, $G_1$ is the total-variation distance between their outcome laws. With a binary outcome, that distance is $|\Delta P|$.
+    - Its zero set is Maier & Seligman's independence criterion, $p(RF/R)=p(RF/\bar R)$ (1976, *JEP: General* 105, pp. 4–5). They call an outcome uncontrollable when this holds for every response.
+    - They do not use the name ΔP.
+- **What the correction means for state selection.** Selection capacity can depend on monitoring one's own state.
+  - **[SIM, synthetic worlds only, not people]** On 120 seeded random worlds with 3 states and 2 actions, the plans-only index is strictly smaller than $G_h$ in:
+    - 0 of 40 one-step cases;
+    - 31 of 40 two-step cases, with a largest gap of 0.32;
+    - 35 of 40 three-step cases, with a largest gap of 0.42.
+  - **Consequence for the first step below.** A design that randomizes only fixed strategies estimates the plans-only index. Its registration must name the policy class. Estimating $G_h$ itself needs state-contingent decision rules.
+- **Checks.** All of these were checked exactly in [`identities.py`](../experiments/selection-capacity/identities.py). The converse direction of "zero exactly when passive" is proved. Since 11-30, K6 also exercises it on cases where it isn't vacuous.
 - **Why it matters.** It is one per-person, per-horizon number for controlled versus passive transitions. Paired with $L_\alpha$, it is a candidate "selection profile" for digitized experience.
 - **First step [SIM; register before running].** Use synthetic ESM worlds with micro-randomized strategy prompts and true G = 0 or G ≥ 0.15.
   - **Prediction:** a plug-in estimate (a sum of maxima) is biased upward when G = 0. Cross-fitting, which picks each state's best policy on half the days and estimates it on the rest, removes most of the bias. At the sizes of the openESM datasets ER has identified, which the registration will fix, it separates the two worlds with ≥ 80% power.

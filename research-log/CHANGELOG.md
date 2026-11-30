@@ -11,6 +11,10 @@
 - **Candidate, not a result: a selection-capacity index** $G_h=\sum_e\sup_\pi\Pr^\pi(e_{t+h}=e)-1$. It is zero exactly when the endpoint law does not depend on the policy.
   - The two-state, one-step and unknown-type identities were checked exactly in [`experiments/selection-capacity/identities.py`](../experiments/selection-capacity/identities.py) [MATH]. The script is standard library only, and its output is byte-identical on CPython 3.11–3.13.
   - The first steps for both proposed leaps must be registered before they run.
+  - **Revised 2026-11-30.** The index's leads were checked against their sources.
+    - $\log(1+G_h)$ is the maximal leakage of the policy-to-endpoint channel, and it bounds that channel's Shannon capacity.
+    - **Corrected:** open-loop empowerment, as Klyubin, Polani & Nehaniv define it, can be 0 when $G_h>0$. An exact example shows a state-contingent rule gives $G_2=1$ where every fixed plan gives 0.
+    - The new checks are K1–K6 [MATH]. The random-world gap counts are [SIM].
 - No register entries, empirical claims, results or model text changed.
 - **Integration Delta (IΔ): 0/5.** A record, plus an unpromoted candidate.
 
