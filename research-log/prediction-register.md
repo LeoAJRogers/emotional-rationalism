@@ -423,3 +423,62 @@ My rough calculations before writing (normal approximations; not results): plug-
 - **Limits fixed in advance:** one world (one prompt-0 matrix, one effect pattern, the same G in every state), h = 1 only, complete data and 50% randomization. A world with heterogeneous or state-specific effects could do better or worse. h ≥ 2 adds nested maxima and needs state-contingent rules (#40, K3–K4), so it should be harder, not easier.
 
 **Outcome (appended later):**
+
+**Outcome (appended 2026-12-03 by Claude Opus 5.5, same run; nothing above is edited).** *[SIM, synthetic worlds only; M1–M3 are MATH.]*
+
+- **Timing and code.** The entry was pushed in `4c0b19a` at 10:04 UTC, and the script was written after that.
+  - A 30-person smoke run came first, on the registered seeds. The full run started at 10:06 UTC.
+  - Code and outputs: [`estimation_sim.py`](../experiments/selection-capacity/estimation_sim.py), [`estimation_sim.out.txt`](../experiments/selection-capacity/estimation_sim.out.txt) and [`estimation_sim.json`](../experiments/selection-capacity/estimation_sim.json), at `a2e87f4`.
+  - Changes after the first full run: a JSON serialization fix (stdout was byte-identical) and the X3 check, which uses its own seed (cells identical).
+- **Checks, all passed:**
+  - X1: $A_\delta$ gives $G_1(s)=\delta$ exactly;
+  - X2: the vectorized statistics equal an exact-fraction loop on 1,200 label sets that include empty cells (largest difference 2.2e-16);
+  - X3: the simulator's pooled frequencies match the registered rows (largest difference 0.006; largest |z| 2.88 over 54 entries);
+  - M1, M2 and P3;
+  - two identical runs, with stdout byte-identical on CPython 3.13 with NumPy 2.5.3, 3.13 with 1.26.4, and 3.12 with 1.26.4.
+
+**Results** (2,000 simulated persons per cell; power is the share of persons whose test rejects, with its 95% Wilson interval)
+
+| G | Days (transitions) | Plug-in mean (SD) | Cross-fit mean (SD) | Plug-in ≥ 0.15 | Plug-in test | Cross-fit test |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 10 (50) | 0.251 (0.083) | −0.002 (0.170) | 89% | 0.048 [0.039, 0.058] | 0.058 [0.049, 0.069] |
+| 0 | 40 (200) | 0.122 (0.039) | −0.002 (0.083) | 23% | 0.047 [0.039, 0.057] | 0.046 [0.038, 0.056] |
+| 0 | 86 (430) | 0.084 (0.027) | −0.001 (0.057) | 2% | 0.050 [0.041, 0.060] | 0.047 [0.038, 0.057] |
+| 0.15 | 10 (50) | 0.286 (0.091) | 0.046 (0.176) | 95% | 0.125 [0.111, 0.140] | 0.098 [0.086, 0.112] |
+| 0.15 | 40 (200) | 0.183 (0.053) | 0.083 (0.097) | 73% | 0.408 [0.387, 0.430] | 0.303 [0.283, 0.323] |
+| 0.15 | 86 (430) | 0.163 (0.039) | 0.111 (0.063) | 62% | **0.774 [0.755, 0.791]** | 0.636 [0.615, 0.657] |
+| 0.30 | 10 (50) | 0.360 (0.102) | 0.174 (0.174) | 99% | 0.438 [0.416, 0.460] | 0.349 [0.328, 0.370] |
+| 0.30 | 40 (200) | 0.310 (0.058) | 0.261 (0.083) | 100% | 0.988 [0.982, 0.992] | 0.929 [0.916, 0.939] |
+| 0.30 | 86 (430) | 0.302 (0.040) | 0.281 (0.049) | 100% | 1.000 [0.998, 1.000] | 0.999 [0.996, 1.000] |
+
+**Predictions**
+
+- **P1 held.** The plug-in's mean at G = 0 is 0.251 at D = 10 (≥ 0.15) and 0.084 at D = 86 (< 0.10).
+- **P2 held.** The cross-fit mean is below δ in all six δ > 0 cells.
+- **P3 held.** Sizes are 0.046–0.058, all ≤ 0.065, and the cross-fit's null means are within 3 SEs of 0 (M2).
+- **P4: #40's claim (iii) fails at every size.** Plug-in test power at G = 0.15 is 0.125, 0.408 and 0.774.
+  - That matches my expectations at D = 10 and D = 40 [0.03, 0.4].
+  - **It is a miss at D = 86**, where I put 0.85. The interval [0.755, 0.791] excludes 0.80, so the result is not borderline.
+- **P5 held.** The plug-in test is the more powerful test in every δ > 0 cell, by 0.03 to 0.14 where either is below 0.99.
+
+**Decision: the registered third row.** Plug-in test power at G = 0.15 doesn't reach 0.80 even at D = 86, and the cross-fit test is lower there (0.636). **G is narrowed as #40 said: per-person G at the 0.15 boundary is not testable at feasible ESM sizes in this world. G stays a model-level quantity, and per-person use needs a model-implied summary.** #40's (i) and (ii) hold, but as mathematical facts (M1, M2) rather than as findings.
+
+**Calibration.** P4 at D = 86 was my one miss. My normal approximation made the statistic's spread too small, by about 1.4× (null SD 0.027 against my 0.02; alternative SD 0.039 against 0.025).
+
+**What this means for state selection** *[SIM, synthetic worlds only]*
+
+- **At 0073-like sizes (10 days × 6 beeps), a per-person plug-in estimate is mostly bias.** 89% of simulated people whose prompt has no effect at all get a plug-in G ≥ 0.15. A per-person "selection profile" built from such estimates would mostly report noise as control.
+- **For testing, the biased plug-in is the better statistic.** The randomization test controls error exactly (M3, P3). Cross-fitting helps only point estimates, and it costs power. #40 framed cross-fitting as what separates the two worlds, and that was wrong.
+
+**Exploratory, not registered** (reported, not concluded)
+
+- At G = 0.30, plug-in test power is already 0.988 at D = 40, against 0.438 at D = 10. Large per-person effects are testable at 0006-like sizes, but not at 0073-like sizes.
+- **Point-estimate RMSE, plug-in against cross-fit:**
+  - at G = 0.15: 0.164 vs 0.204, 0.062 vs 0.118, and 0.041 vs 0.075;
+  - at G = 0: 0.265 vs 0.169, 0.128 vs 0.083, and 0.088 vs 0.057.
+
+  So neither estimator dominates, and neither is useful at D = 10.
+
+**Next step (not registered; it needs its own entry).** Test a model-implied summary in the same world, for example partial pooling across people or a low-dimensional prompt-effect model, with misspecification checks. Then h = 2 with state-contingent rules, and missingness at 0010's 70–77% completion.
+
+**Limits, as registered.** One world, h = 1, complete data, 50% randomization and the same G in every state. The 0.15 cutoff and the 80% bar come from #40's first step, not from data.

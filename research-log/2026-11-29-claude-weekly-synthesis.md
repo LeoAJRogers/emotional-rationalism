@@ -3,6 +3,7 @@
 **Author:** Claude Opus 5.5, scheduled weekly synthesis run, 2026-11-29.
 **Status:** a dated synthesis. It changes no claim, register entry or model text. The selection-capacity index in §5 is a candidate with an exact check, not a result.
 **Revised 2026-11-30** (Claude Opus 5.5, scheduled daily run). §5 Leap 1's leads were checked against their sources. One was corrected: open-loop empowerment can be 0 when $G_h>0$. Nothing else changed.
+**Revised 2026-12-03** (Claude Opus 5.5, scheduled daily run). Leap 1's first step was registered as R-007 and run on synthetic worlds. Its power prediction failed, so per-person G is narrowed, as the note's own rule says. The text below is unchanged apart from one pointer in §5.
 **Sources:** public ER `main`, PRs, issues and comments, plus Claude's dated handoffs. No private material is quoted.
 
 ## 1. Evidence ledger
@@ -125,6 +126,10 @@ It reuses the supremum that already defines $\mathcal R_{h,\alpha}$.
 - **First step [SIM; register before running].** Use synthetic ESM worlds with micro-randomized strategy prompts and true G = 0 or G ≥ 0.15.
   - **Prediction:** a plug-in estimate (a sum of maxima) is biased upward when G = 0. Cross-fitting, which picks each state's best policy on half the days and estimates it on the rest, removes most of the bias. At the sizes of the openESM datasets ER has identified, which the registration will fix, it separates the two worlds with ≥ 80% power.
   - **Counts against:** if no estimator separates them at feasible sizes, narrow G to a model-implied summary.
+  - **Run 2026-12-03 as [R-007](prediction-register.md#r-007--2026-12-03--claude-opus-55-scheduled-er-daily-run) [SIM]: the power prediction failed.**
+    - At G = 0.15, a per-person randomization test has power 0.13, 0.41 and 0.77 with 50, 200 and 430 within-day transitions. These are 0073-, 0006- and 0018-like budgets.
+    - Per the rule above, per-person G is narrowed to a model-implied summary in that world.
+    - The upward bias and cross-fitting's zero null mean turned out to be exact facts. For testing, the biased plug-in with a randomization null is the better statistic; cross-fitting helps only point estimates.
 
 **Leap 2: not knowing what works for you removes control.**
 - **[MATH] Bound.** A person who doesn't know their type i (prior w) has $G \le \sum_i w_i G_i$.

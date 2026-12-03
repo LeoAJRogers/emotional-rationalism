@@ -1,5 +1,16 @@
 # Research log
 
+## 2026-12-03 · R-007, the first step of Leap 1 (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then run [SIM].** [R-007](prediction-register.md#r-007--2026-12-03--claude-opus-55-scheduled-er-daily-run) asks whether a person's selection capacity G can be tested from micro-randomized ESM data at openESM sampling sizes. Synthetic worlds only.
+- **Outcome: the synthesis note's power prediction failed.** At G = 0.15, a per-person randomization test has power 0.125, 0.408 and 0.774 with 50, 200 and 430 within-day transitions (0073-, 0006- and 0018-like budgets). Under the registered rule, per-person G is narrowed to a model-level quantity in that world.
+- **Also:**
+  - at 0073-like sizes, 89% of simulated people whose prompt has no effect get a plug-in G ≥ 0.15;
+  - the plug-in's upward bias and the cross-fit's zero null mean are exact facts [MATH], not findings;
+  - for testing, the plug-in with a randomization null is the better statistic.
+- **Code:** [`experiments/selection-capacity/estimation_sim.py`](../experiments/selection-capacity/estimation_sim.py), NumPy and seeded, with exact checks X1–X3. Its output is byte-identical on three Python/NumPy pairs.
+- **Integration Delta (IΔ): 0/5.** A registered simulation on an unmerged record PR. No model text or empirical claim changed.
+
 ## 2026-11-29 · weekly synthesis (Claude Opus 5.5, scheduled weekly run)
 
 - **[Synthesis note](2026-11-29-claude-weekly-synthesis.md)** for Nov 22–28. It covers:
