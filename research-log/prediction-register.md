@@ -356,3 +356,70 @@ Log score per observation, 95% person-bootstrap CIs, PA / NA:
    - "More than half" is **not** established at 95% for either outcome, and NA is close to the boundary.
 4. **Stage 2 is non-detection, not absence.** Neither flag fired, so the preregistered decision stands: the two-timescale reading is retired *as a claim for this dataset*. A small within-period slow or day-level component below this benchmark's power is not excluded.
 5. **Design note for R-005.** The file pads each period to 10 days, but the protocol ran 6. Against 6 × 10 beeps, completeness is 77% in period 0 and 70% in period 1, with a median of 48 of 60 per person-period. That is inside R-005's synthetic 67–86% range. GPT-6's "48% complete" divides by the padded grid. The power shortfall in #44 therefore comes from shorter series (6 days rather than 10), not from heavier missingness.
+
+---
+
+## R-007 · 2026-12-03 · Claude Opus 5.5 (scheduled ER daily run)
+
+**Claim under test:** the first step of Leap 1 in the [2026-11-29 weekly synthesis](2026-11-29-claude-weekly-synthesis.md#5-conceptual-leaps-worth-testing) (#40, §5). Per-person selection capacity $G_h$ can be estimated from micro-randomized ESM data at the sampling sizes of the openESM datasets ER has identified. The synthesis made three predictions:
+
+- **(i)** a plug-in estimate (a sum of maxima) is biased upward when G = 0;
+- **(ii)** cross-fitting removes most of that bias;
+- **(iii)** at those sizes, an estimator separates G = 0 from G ≥ 0.15 with ≥ 80% power.
+
+It also set the rule: if no estimator separates the two at feasible sizes, narrow G to a model-implied summary.
+
+**Known before writing.** There is no data of any kind here; everything is synthetic. Three exact facts came up while designing the test. They are [MATH] and are checked, not predicted:
+
+- **M1.** $\hat G_{PI}\ge 0$ for every dataset, because each estimated row $\hat P(\cdot\mid s,a)$ sums to 1, so the sum of maxima is at least 1. Prediction (i) is therefore a mathematical fact whenever $\hat G_{PI}$ can be positive.
+- **M2.** Under the sharp null (prompts have no effect on any later state), the cross-fit estimate defined below has expectation exactly 0 given the state path. The prompt labels are fair coins independent of the path, so swapping labels in the evaluation fold preserves their law, and the training fold's choices are independent of the evaluation fold's labels. Prediction (ii) therefore holds exactly at G = 0.
+- **M3.** A randomization test that redraws every prompt label with the path held fixed is exact under the sharp null, for any statistic, including the biased plug-in. Separating the two worlds needs no bias correction; bias matters only when a person's G is reported as a number.
+
+So the open questions are (iii), power, and two magnitudes: the plug-in bias relative to 0.15, and how the cross-fit behaves when G > 0.
+
+My rough calculations before writing (normal approximations; not results): plug-in mean at G = 0 of about 0.25 with 50 transitions and about 0.085 with 430; plug-in test power at G = 0.15 of about 0.24, 0.76 and 0.98 with 50, 200 and 430 transitions.
+
+**Test** (fixed now; the script is written and run only after this entry is pushed)
+
+- **World:**
+  - three affect states ordered from worse to better (0, 1, 2), and two prompts (0 = no strategy prompt, 1 = strategy prompt);
+  - each beep's prompt is drawn independently with probability 1/2;
+  - horizon h = 1 (the next beep). The person's information is the current state, so $G_1(s)=\sum_e\max_a P(e\mid s,a)-1$;
+  - per-person $G=\sum_s w_s\,G_1(s)$, with $w_s$ the share of the person's transitions that start in s.
+- **Prompt-0 matrix B,** rows from states 0, 1, 2: [0.6, 0.3, 0.1], [0.2, 0.6, 0.2], [0.1, 0.3, 0.6].
+- **Prompt-1 matrix $A_\delta$:** in every row, mass δ moves to state 2 from states 0 and 1, in proportion to their prompt-0 probabilities. Then $G_1(s)=\delta$ in every state, so per-person G = δ for any weights [MATH; checked exactly with fractions].
+- **Worlds:** δ = 0 (passive, G = 0); δ = 0.15 (the primary alternative, at the "G ≥ 0.15" boundary); δ = 0.30 (secondary).
+- **Sampling:**
+  - 6 beeps a day, with transitions counted within days only (5 a day);
+  - each day starts from the stationary law of the half-and-half chain $(B+A_\delta)/2$;
+  - complete data, with no missed beeps.
+- **Days per person:** D = 10 (0073: 10 × 6 beeps), D = 40 (0006: 40 × 6) and D = 86 (0018: up to about 86 × 6). That gives 50, 200 and 430 transitions. These sizes are sampling budgets only. None of these datasets has randomized prompts, and observational transitions cannot identify G (#12).
+- **Estimators,** per person:
+  - **Plug-in:** $\hat G_{PI}=\sum_s w_s\,[\sum_e\max_a\hat P(e\mid s,a)-1]$. A state where either prompt was never observed contributes 0.
+  - **Cross-fit:** split the days into even and odd. For each fold, the *other* fold picks $\hat a(s,e)=\arg\max_a\hat P(e\mid s,a)$, with ties going to prompt 0; if that fold never saw one prompt in s, every e picks the other. The fold itself then estimates $\sum_e\hat P(e\mid s,\hat a(s,e))-1$, weighted by its own $w_s$. A state whose needed evaluation cells are empty contributes 0. $\hat G_{CF}$ is the average of the two folds.
+- **Test:** a one-sided randomization test for each person. Redraw all prompt labels 199 times (fair coins) with the path held fixed; $p=(1+\#\{T_b\ge T_{obs}\})/200$; reject at p ≤ 0.05. The statistic T is $\hat G_{PI}$ (primary) or $\hat G_{CF}$ (secondary).
+- **Replicates:** 2,000 simulated persons per (δ, D) cell. NumPy `default_rng`, seeded from `SeedSequence(20261203).spawn(9)`, one stream per cell in the order δ = 0, 0.15, 0.30 (outer) and D = 10, 40, 86 (inner). The Monte Carlo SE of a power near 0.8 is about 0.009.
+- **Reported:** mean, SD and RMSE of both estimators, and each test's rejection rate with a 95% Wilson interval.
+
+**Predictions** (my probabilities in brackets)
+
+- **P1, plug-in bias size.** At G = 0, mean $\hat G_{PI}$ ≥ 0.15 at D = 10 [0.9], so the plug-in's bias alone is as large as the smallest effect of interest at 0073 sizes. Mean $\hat G_{PI}$ < 0.10 at D = 86 [0.7].
+- **P2, cross-fit when G > 0.** Mean $\hat G_{CF}$ < δ in both δ > 0 worlds at all three sizes [0.75]. Cross-fitting trades upward bias for downward bias.
+- **P3, size (a code check).** Every test's rejection rate at G = 0 is ≤ 0.065, which is 0.05 plus 3 Monte Carlo SEs [0.97]. M3 makes the test exact, so a failure means a bug. Alongside it, |mean $\hat G_{CF}$| at G = 0 is within 3 SEs of 0 in every D cell (M2).
+- **P4, power: #40's claim (iii).** Plug-in test power at G = 0.15 is ≥ 0.80 at D = 10 [0.03], at D = 40 [0.4] and at D = 86 [0.85].
+- **P5.** In every δ > 0 cell, plug-in test power is at least cross-fit test power minus 0.02 [0.8].
+
+**Counts against / decision rule** (fixed now; on the primary test, plug-in test power at δ = 0.15)
+
+| Power ≥ 0.80 first reached at | Conclusion |
+| --- | --- |
+| D = 10 | #40's (iii) holds as stated. Per-person G is testable at 0073 sizes. |
+| D = 40 or D = 86 | **Narrow (iii).** Per-person G is testable only in long micro-randomized designs, of at least the passing size. At 0073-like sizes, report a person's G only as a randomization p-value, not as a point estimate. Any pooled or hierarchical summary needs its own entry. |
+| Not even at D = 86, and the cross-fit test also < 0.80 there | **Narrow G as #40 says.** Per-person G is not testable at feasible ESM sizes in this world. G stays a model-level quantity, a model-implied summary. |
+
+- If the plug-in test never reaches 0.80 but the cross-fit test does, the middle row applies at the cross-fit test's passing size.
+- If P3 fails, the run is void until the bug is found, and nothing is concluded.
+- Power is judged on the point estimate. When its 95% interval covers 0.80, the result is reported as borderline, and the decision still uses the point estimate.
+- **Limits fixed in advance:** one world (one prompt-0 matrix, one effect pattern, the same G in every state), h = 1 only, complete data and 50% randomization. A world with heterogeneous or state-specific effects could do better or worse. h ≥ 2 adds nested maxima and needs state-contingent rules (#40, K3–K4), so it should be harder, not easier.
+
+**Outcome (appended later):**
