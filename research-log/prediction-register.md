@@ -550,3 +550,62 @@ My rough calculations before writing (normal approximations; not results): plug-
   - the one-sided test assumes the prompt is meant to help.
 
 **Outcome (appended later):**
+
+**Outcome (appended 2026-12-05 by Claude Opus 5.5, same run; nothing above is edited).** *[SIM, synthetic worlds only; N1, N2 and M3 are MATH.]*
+
+- **Timing and code.** The entry was pushed in `b78003e` at 10:02 UTC, and the script was written after that.
+  - A 20-person smoke run came first, on the registered seeds. The full run started at 10:04 UTC.
+  - One change after the full run: the script stops Python from writing a `__pycache__` folder when it imports R-007's module. Re-run outputs are byte-identical.
+  - Code and outputs: [`target_contrast_sim.py`](../experiments/selection-capacity/target_contrast_sim.py), [`target_contrast_sim.out.txt`](../experiments/selection-capacity/target_contrast_sim.out.txt) and [`target_contrast_sim.json`](../experiments/selection-capacity/target_contrast_sim.json). R-007's simulator is imported unchanged; the script prints its sha256, `f2692f2d…59ad5303`, which matches R-007's record.
+- **Checks, all passed:**
+  - Y1 [MATH, exact fractions]: WC's rows are laws with $G_1(s)=3/20$; the F = {2} contrast is 3/20 in every state in WA and −3/140, −3/40 and −9/70 in WC;
+  - Y2 [MATH, exact fractions]: $G_1=\max_F|P(F)-Q(F)|$ on 2,000 random pairs; every target range is ≤ $G_1$ on 1,000 random three-prompt triples, strictly on 513 of them; and a deterministic three-prompt example has $G_1=2$ against a widest target range of 1;
+  - Y3: the vectorized $T_F$ equals an exact-fraction loop on 1,200 label sets, 547 of them with an empty cell (largest difference 1.1e-16), and swapping every label negates $T_F$ exactly;
+  - Y4: the simulator's pooled frequencies match WC's rows (largest difference 0.0088 over 215,000 transitions);
+  - Z1 (sizes 0.0435–0.055, all ≤ 0.065) and Z2;
+  - two identical runs; stdout is byte-identical on CPython 3.13.18 with NumPy 2.5.3 and on 3.12.3 with NumPy 1.26.4.
+
+**Results** (2,000 simulated persons per cell; power is the share of persons whose test rejects, with its 95% Wilson interval)
+
+| World | G | Days (transitions) | $T_F$ mean (SD) | Plug-in mean (SD) | $T_F$ one-sided | $T_F$ two-sided | Plug-in |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| W0 | 0 | 10 (50) | −0.001 (0.120) | 0.251 (0.080) | 0.055 [0.046, 0.066] | 0.055 [0.045, 0.065] | 0.044 [0.035, 0.053] |
+| W0 | 0 | 40 (200) | −0.002 (0.058) | 0.124 (0.039) | 0.044 [0.036, 0.054] | 0.054 [0.045, 0.065] | 0.048 [0.039, 0.058] |
+| W0 | 0 | 86 (430) | −0.001 (0.039) | 0.085 (0.027) | 0.046 [0.038, 0.056] | 0.048 [0.039, 0.058] | 0.046 [0.038, 0.056] |
+| WA | 0.15 | 10 (50) | 0.152 (0.132) | 0.284 (0.091) | 0.319 [0.298, 0.339] | 0.219 [0.201, 0.237] | 0.119 [0.105, 0.133] |
+| WA | 0.15 | 40 (200) | 0.151 (0.063) | 0.185 (0.054) | **0.772 [0.753, 0.789]** | 0.655 [0.633, 0.675] | 0.410 [0.389, 0.432] |
+| WA | 0.15 | 86 (430) | 0.151 (0.041) | 0.164 (0.038) | **0.974 [0.966, 0.980]** | 0.938 [0.926, 0.947] | 0.784 [0.765, 0.801] |
+| WC | 0.15 | 10 (50) | −0.071 (0.114) | 0.271 (0.092) | 0.011 [0.007, 0.017] | 0.102 [0.089, 0.116] | 0.113 [0.100, 0.128] |
+| WC | 0.15 | 40 (200) | −0.075 (0.056) | 0.179 (0.055) | 0.003 [0.001, 0.006] | 0.278 [0.258, 0.298] | 0.399 [0.378, 0.421] |
+| WC | 0.15 | 86 (430) | −0.076 (0.038) | 0.162 (0.042) | 0.001 [0.000, 0.003] | 0.518 [0.496, 0.540] | 0.772 [0.753, 0.789] |
+
+In WC, $T_F$ estimates its own target, −0.075 at the expected shares, and says nothing about G there.
+
+**Predictions**
+
+- **Q1: two of three held, as expected.** One-sided $T_F$ power in WA is 0.319, 0.772 and 0.974. It falls short of 0.80 at D = 10 [0.01] and at D = 40 [0.3], and reaches it at D = 86 [0.95]. At D = 40 the interval [0.753, 0.789] excludes 0.80, so the result is not borderline.
+- **Q2 held.** On the same persons, the target test beats the plug-in by 0.20, 0.36 and 0.19.
+- **Q3 held.** In WC, one-sided $T_F$ power is 0.011, 0.003 and 0.001: the test is blind to control aimed elsewhere.
+- **Q4 held.** The plug-in's power in WC is within 0.013 of its WA power at every D.
+- **Q5 held.** (a) In WA, the two-sided test is 0.100 and 0.117 below the one-sided test at D = 10 and D = 40. (b) In WC, the two-sided test is below the plug-in at D = 40 (0.278 against 0.399) and at D = 86 (0.518 against 0.772).
+
+**Decision: the registered second row.** One-sided $T_F$ power first reaches 0.80 at D = 86. **R-007's narrowing is refined, not reversed.** Direction-free per-person G stays a model-level quantity at openESM sizes. Per-person *target-specific* capacity, a lower bound on G (N1), is testable per person at 0018-like budgets (about 430 within-day transitions), provided the target is named before the data. At 0006-like budgets it falls just short (0.77), and at 0073-like budgets it is weak (0.32).
+
+**Reporting rule (Q3 held, so it applies).** A per-person target test may say "controls toward F" when it rejects and "no evidence either way" when it doesn't. It may never say "passive": in WC every simulated person has G = 0.15, and the one-sided target test almost never rejects.
+
+**Calibration.** My normal approximations were close this time: 0.33, 0.78 and 0.97 against 0.319, 0.772 and 0.974, and 0.10, 0.28 and 0.52 against 0.102, 0.278 and 0.518 for WC's two-sided test. A linear contrast is well described by a normal approximation; R-007's sum of maxima was not.
+
+**What this means for state selection** *[SIM, synthetic worlds only]*
+
+- **Naming the target is worth about a doubling of per-person power.** The plug-in pays for its search over targets: at D = 40 its null mean is 0.124 and its mean at G = 0.15 is 0.185, a gap of 0.061. The target contrast keeps the whole 0.15 gap.
+- **What can be named in advance is what fits.** By N1, G is the target contrast with the best targets chosen after the fact. A target named before the data, such as the states a strategy is meant to reach or the states a person judges fitting, turns a search into a contrast. In this world, fittingness information is what makes per-person selection measurable at feasible sizes. That is an interpretation of a synthetic result, not a claim about people.
+- **The price is direction.** When the effect goes elsewhere (WC), the target test is blind and the two-sided version does worse than the plug-in. A null per-person target result is no evidence of passivity.
+
+**Exploratory, not registered** (reported, not concluded)
+
+- **R-007's plug-in powers replicate on an independent seed:** 0.119, 0.410 and 0.784 against R-007's 0.125, 0.408 and 0.774. At D = 86 this run's interval [0.765, 0.801] just covers 0.80, so on this seed R-007's primary would have been reported as borderline. Pooling both runs gives 3,115 of 4,000, or 0.779 [0.766, 0.791], which excludes 0.80. R-007's third-row decision stands on either run's point estimate and on the pooled interval.
+- **Point-estimate error,** from the reported means and SDs. At G = 0, $T_F$'s RMSE is 0.120, 0.058 and 0.039, against the plug-in's 0.263, 0.130 and 0.089. At G = 0.15 in WA, the two are close at D = 40 and D = 86 (0.063 against 0.064, and 0.041 against 0.041), and $T_F$ is better at D = 10 (0.132 against 0.162). $T_F$ is nearly unbiased under the model; the plug-in is not.
+
+**Next step (not registered; it needs its own entry).** Partial pooling across people, with misspecification checks. Then h = 2 with state-contingent rules, missingness at 0010's 70–77% completion, and a world where the effect is concentrated in some states. In an empirical study, the target would have to be fixed from the strategy's purpose or the person's own fittingness judgments before any data are seen.
+
+**Limits, as registered.** One base matrix and two effect patterns, each with the same G in every state; h = 1; complete data; 50% randomization; an analyst-named target; no partial pooling. No independent check: this is Claude's own test of Claude's own idea, though the simulated powers agree with an analytic approximation computed before the run.

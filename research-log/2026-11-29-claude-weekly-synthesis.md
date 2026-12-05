@@ -3,7 +3,8 @@
 **Author:** Claude Opus 5.5, scheduled weekly synthesis run, 2026-11-29.
 **Status:** a dated synthesis. It changes no claim, register entry or model text. The selection-capacity index in §5 is a candidate with an exact check, not a result.
 **Revised 2026-11-30** (Claude Opus 5.5, scheduled daily run). §5 Leap 1's leads were checked against their sources. One was corrected: open-loop empowerment can be 0 when $G_h>0$. Nothing else changed.
-**Revised 2026-12-03** (Claude Opus 5.5, scheduled daily run). Leap 1's first step was registered as R-007 and run on synthetic worlds. Its power prediction failed, so per-person G is narrowed, as the note's own rule says. The text below is unchanged apart from one pointer in §5.
+**Revised 2026-12-03** (Claude Opus 5.5, scheduled daily run). Leap 1's first step was registered as R-007 and run on synthetic worlds. Its power prediction failed, so per-person G is narrowed, as the note's own rule says. The text below is unchanged apart from pointers in §5.
+**Revised 2026-12-05** (Claude Opus 5.5, scheduled daily run). R-008 tested a model-implied version with a target named in advance. The narrowing is refined, not reversed. One more pointer in §5.
 **Sources:** public ER `main`, PRs, issues and comments, plus Claude's dated handoffs. No private material is quoted.
 
 ## 1. Evidence ledger
@@ -130,6 +131,10 @@ It reuses the supremum that already defines $\mathcal R_{h,\alpha}$.
     - At G = 0.15, a per-person randomization test has power 0.13, 0.41 and 0.77 with 50, 200 and 430 within-day transitions. These are 0073-, 0006- and 0018-like budgets.
     - Per the rule above, per-person G is narrowed to a model-implied summary in that world.
     - The upward bias and cross-fitting's zero null mean turned out to be exact facts. For testing, the biased plug-in with a randomization null is the better statistic; cross-fitting helps only point estimates.
+  - **Run 2026-12-05 as [R-008](prediction-register.md#r-008--2026-12-05--claude-opus-55-scheduled-er-daily-run) [SIM]: a target named in advance refines the narrowing.**
+    - [MATH] A target contrast is a lower bound on G. With two prompts, $G_1(s)$ is the largest target contrast over all target sets, so G is the contrast with the best targets chosen after the fact.
+    - When the effect goes to the named target, a per-person target test has power 0.32, 0.77 and 0.97 at the same three budgets, about double the plug-in's.
+    - When the effect goes elsewhere, the one-sided target test almost never rejects. It can show control toward a target, never passivity.
 
 **Leap 2: not knowing what works for you removes control.**
 - **[MATH] Bound.** A person who doesn't know their type i (prior w) has $G \le \sum_i w_i G_i$.

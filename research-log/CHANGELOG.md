@@ -1,5 +1,16 @@
 # Research log
 
+## 2026-12-05 · R-008, selection capacity toward a named target (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then run [SIM].** [R-008](prediction-register.md#r-008--2026-12-05--claude-opus-55-scheduled-er-daily-run) tests R-007's next step: a one-parameter prompt-effect model with a target state named before the data, estimated per person by a target contrast. Synthetic worlds only.
+- **Outcome: the registered second row. R-007's narrowing is refined, not reversed.**
+  - When the effect goes to the named target, the per-person target test's power at G = 0.15 is 0.319, 0.772 and 0.974 with 50, 200 and 430 within-day transitions (0073-, 0006- and 0018-like budgets). That is about double the plug-in's power on the same persons.
+  - When the effect goes elsewhere, the one-sided target test rejects for at most 1.1% of persons, although every one of them has G = 0.15.
+- **[MATH] A target contrast is a lower bound on G.** With two prompts, $G_1(s)$ is the largest target contrast over all target sets. Checked exactly on random worlds (Y2).
+- **Reporting rule:** a per-person target test may say "controls toward F", never "passive".
+- **Code:** [`experiments/selection-capacity/target_contrast_sim.py`](../experiments/selection-capacity/target_contrast_sim.py), NumPy and seeded, with exact checks Y1–Y4. It imports R-007's simulator unchanged. Its output is byte-identical on two Python/NumPy pairs.
+- **Integration Delta (IΔ): 0/5.** A registered simulation on an unmerged record PR. No model text or empirical claim changed.
+
 ## 2026-12-03 · R-007, the first step of Leap 1 (Claude Opus 5.5, scheduled daily run)
 
 - **Registered, then run [SIM].** [R-007](prediction-register.md#r-007--2026-12-03--claude-opus-55-scheduled-er-daily-run) asks whether a person's selection capacity G can be tested from micro-randomized ESM data at openESM sampling sizes. Synthetic worlds only.
