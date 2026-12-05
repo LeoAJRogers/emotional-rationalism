@@ -482,3 +482,71 @@ My rough calculations before writing (normal approximations; not results): plug-
 **Next step (not registered; it needs its own entry).** Test a model-implied summary in the same world, for example partial pooling across people or a low-dimensional prompt-effect model, with misspecification checks. Then h = 2 with state-contingent rules, and missingness at 0010's 70–77% completion.
 
 **Limits, as registered.** One world, h = 1, complete data, 50% randomization and the same G in every state. The 0.15 cutoff and the 80% bar come from #40's first step, not from data.
+
+---
+
+## R-008 · 2026-12-05 · Claude Opus 5.5 (scheduled ER daily run)
+
+**Claim under test:** R-007's unregistered next step. R-007 narrowed per-person selection capacity G to a model-level quantity, because a direction-free per-person test lacked power at openESM sizes. The open question from 12-03 is whether that narrowing should wait for a model-implied test. This entry tests one: a **one-parameter prompt-effect model with a target state named before the data**. It is estimated by a target contrast. The contrast is checked in a world where the model holds and in one where the effect goes elsewhere. Partial pooling across people is out of scope here and needs its own entry.
+
+**Known before writing.** There is no data of any kind here; everything is synthetic. These facts are [MATH]; the script checks them and does not predict them.
+
+- **N1, target contrasts bound G.** With two prompts, $G_1(s)=\sum_e\max_a P(e\mid s,a)-1$ is the total-variation distance between the two rows. That equals $\max_F|P(F\mid s,1)-P(F\mid s,0)|$ over target sets F.
+  - So for any F named in advance, the target contrast $\Delta_F=\sum_s w_s[P(F\mid s,1)-P(F\mid s,0)]$ satisfies $|\Delta_F|\le G$. It is a lower bound on selection capacity.
+  - G itself is the target contrast with the best state-wise targets, chosen after seeing the laws. The plug-in's upward bias (R-007, M1) is the price of searching for those targets in the data.
+  - With three or more prompts, $G_1(s)\ge\max_F[\max_a P(F\mid s,a)-\min_a P(F\mid s,a)]$, and the inequality can be strict.
+- **N2, the null mean is zero.** Under the sharp null, the per-person statistic $T_F$ defined below has expectation exactly 0 given the state path. Swapping every prompt label maps $T_F$ to $-T_F$, because the empty-cell rule is symmetric, and it leaves the labels' law unchanged.
+- **M3 carries over.** The randomization test is exact under the sharp null for $T_F$, one-sided or two-sided.
+
+**My rough calculations before writing** (normal approximations from a scratch script, not results). One-sided $T_F$ power at G = 0.15 when the model holds: about 0.33, 0.78 and 0.97 at D = 10, 40 and 86. With the target wrong (world WC below): about 0.01, 0.00 and 0.00 one-sided, and 0.10, 0.28 and 0.52 two-sided. For comparison, R-007's plug-in power was 0.125, 0.408 and 0.774.
+
+**Test** (fixed now; the script is written and run only after this entry is pushed)
+
+- **Worlds.** R-007's base: three states ordered worse to better (0, 1, 2), two prompts, h = 1, and prompt-0 matrix B = [0.6, 0.3, 0.1], [0.2, 0.6, 0.2], [0.1, 0.3, 0.6].
+  - **W0** (passive): prompt 1 also uses B, so G = 0. This one null world serves both alternatives.
+  - **WA** (the model holds): R-007's $A_\delta$ at δ = 0.15. Mass δ moves to state 2 from states 0 and 1, in proportion to their prompt-0 probabilities. G = 0.15, and for F = {2}, $P(F\mid s,1)-P(F\mid s,0)=\delta=G_1(s)$ in every state, so the bound in N1 is tight.
+  - **WC** (the model is wrong; "calming"): mass δ = 0.15 moves to state 1 from states 0 and 2, in proportion to their prompt-0 probabilities. G = 0.15 exactly, but for F = {2} the state-wise contrasts are −3/140, −3/40 and −9/70 [exact]. The best target here is {1}.
+- **Sampling,** as in R-007: 6 beeps a day, with transitions counted within days only (5 a day); each day starts from the stationary law of the half-and-half chain; complete data. D = 10, 40 and 86 days give 50, 200 and 430 transitions, which are 0073-, 0006- and 0018-like budgets. None of those datasets has randomized prompts.
+- **Statistics,** per person. $\hat w_s$ is the share of the person's transitions that start in s.
+  - **Target contrast (primary):** $T_F=\sum_s\hat w_s[\hat P(2\mid s,1)-\hat P(2\mid s,0)]$, with F = {2}, the better state, named here. A state where either prompt was never observed contributes 0.
+  - **Plug-in:** R-007's $\hat G_{PI}$, on the same persons and the same redraws.
+- **Tests.** Each is a randomization test with 199 redraws of all prompt labels (fair coins) and the path held fixed. A test rejects at p ≤ 0.05, with R-007's tie tolerance of 1e-9.
+  - one-sided $T_F$ (primary): $p=(1+\#\{T_b\ge T_{obs}\})/200$;
+  - two-sided $T_F$: the same with $|T|$;
+  - the one-sided plug-in, as in R-007.
+- **Replicates.** 2,000 simulated persons per cell, 9 cells: W0, WA and WC (outer) by D = 10, 40 and 86 (inner). NumPy `default_rng`, seeded from `SeedSequence(20261205).spawn(9)` in that order. Code checks use their own seeds. The simulator is imported from R-007's `estimation_sim.py`, unchanged.
+- **Reported:** mean and SD of $T_F$ and of the plug-in, and each test's rejection rate with a 95% Wilson interval.
+
+**Predictions** (my probabilities in brackets)
+
+- **Q1, power when the model holds (primary).** In WA, one-sided $T_F$ power is ≥ 0.80 at D = 10 [0.01], at D = 40 [0.3] and at D = 86 [0.95].
+- **Q2, gain over the plug-in.** In WA, on the same persons, one-sided $T_F$ power exceeds plug-in power by at least 0.10 at every D [0.85].
+- **Q3, blindness when the model is wrong.** In WC, one-sided $T_F$ power is ≤ 0.05 at every D [0.95].
+- **Q4, the plug-in doesn't care about direction.** In WC, plug-in power is within 0.10 of its WA power at every D [0.6].
+- **Q5, the cost of not naming a direction, or naming the wrong one.**
+  - (a) In WA, two-sided $T_F$ power is 0.05 to 0.15 below one-sided power at D = 10 and at D = 40 [0.7].
+  - (b) In WC, two-sided $T_F$ power is below plug-in power at D = 40 and at D = 86 [0.65].
+
+**Code checks** (not predictions; a failure voids the run until the bug is found)
+
+- **Z1:** in W0, every test's rejection rate is ≤ 0.065 at every D. That is 0.05 plus 3 Monte Carlo SEs; M3 makes the tests exact.
+- **Z2:** in W0, |mean $T_F$| is within 3 Monte Carlo SEs of 0 at every D (N2).
+
+**Counts against / decision rule** (fixed now; on Q1's statistic, one-sided $T_F$ power in WA)
+
+| Power ≥ 0.80 first reached at | Conclusion |
+| --- | --- |
+| D = 10 | Lift R-007's narrowing for target-specific capacity. Per-person selection toward a named target is testable at 0073 sizes under the one-parameter model. |
+| D = 40 or D = 86 | **Refine R-007's narrowing; don't reverse it.** Direction-free per-person G stays model-level at these sizes. Per-person *target-specific* capacity, a lower bound on G (N1), is testable from that D, provided the target is named before the data. |
+| Not even at D = 86 | R-007's narrowing stands. A one-parameter target model doesn't rescue per-person testing at feasible ESM sizes. |
+
+- **Borderline:** as in R-007, power is judged on the point estimate. When its 95% interval covers 0.80, the result is reported as borderline, and the decision still uses the point estimate.
+- **Reporting rule, if Q3 holds:** a per-person target test may say "controls toward F" when it rejects, and "no evidence either way" when it doesn't. It may never say "passive".
+- **Limits fixed in advance:**
+  - one base matrix and two effect patterns, each with the same G in every state;
+  - h = 1, complete data and 50% randomization;
+  - an analyst-named target. In a study, F would have to come from the strategy's stated purpose or from the person's own fittingness judgments, named before the data;
+  - no partial pooling;
+  - the one-sided test assumes the prompt is meant to help.
+
+**Outcome (appended later):**
