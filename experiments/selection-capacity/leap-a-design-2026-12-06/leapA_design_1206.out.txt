@@ -1,0 +1,46 @@
+stationary law, WA type : ['13/59', '169/472', '199/472'] = [0.2203, 0.3581, 0.4216]
+stationary law, 0->1 type: ['8/47', '74/141', '43/141'] = [0.1702, 0.5248, 0.305]
+per-person G: WA 3/20 | 0->1 19/141 = 0.1348
+
+1. Expected pooled contrast at pi = 3/10 (stationary-weighted; #42 used unweighted 0.7/0.3):
+   from 0: [-0.1124, -0.0003, 0.1127]
+   from 1: [-0.0809, -0.0112, 0.0921]
+   from 2: [-0.0523, -0.0622, 0.1145]
+
+2. Exact minority shares pi* at which state 1 enters the population target from origin s
+   (state 2 is in every target for pi < 1; state 0 never is):
+   origin 0: pi* = 611/2027 = 0.3014   (unweighted value: 0.2500)
+   origin 1: pi* = 71487/211199 = 0.3385   (unweighted value: 0.4286)
+   origin 2: pi* = 252531/414899 = 0.6087   (unweighted value: 0.5294)
+
+3. Chance the realized leave-one-out target from origin s includes state 1 (normal approx.;
+   226 others x 200 transitions, D = 40; one draw per simulated population, shared by its members):
+   origin 0, pi = 0.15: expected contrast -0.0260, SE 0.0092, P(include) = 0.002
+   origin 0, pi = 0.25: expected contrast -0.0090, SE 0.0094, P(include) = 0.168
+   origin 0, pi = 0.30: expected contrast -0.0003, SE 0.0095, P(include) = 0.489
+   origin 0, pi = 0.35: expected contrast +0.0088, SE 0.0096, P(include) = 0.819
+   origin 0, pi = 0.45: expected contrast +0.0275, SE 0.0098, P(include) = 0.997
+   origin 1, pi = 0.15: expected contrast -0.0586, SE 0.0075, P(include) = 0.000
+   origin 1, pi = 0.25: expected contrast -0.0263, SE 0.0073, P(include) = 0.000
+   origin 1, pi = 0.30: expected contrast -0.0112, SE 0.0072, P(include) = 0.060
+   origin 1, pi = 0.35: expected contrast +0.0033, SE 0.0071, P(include) = 0.678
+   origin 1, pi = 0.45: expected contrast +0.0306, SE 0.0070, P(include) = 1.000
+
+4. Normal-approximation one-sided powers at D = 40 by minority share (expected targets):
+   pi    targets by origin        WA: Delta  power   0->1: Delta  power   (WA true-target power)
+   0.10  [[2], [2], [2]]           0.1500  0.777     0.0000  0.050     (0.777)
+   0.15  [[2], [2], [2]]           0.1500  0.777     0.0000  0.050     (0.777)
+   0.30  [[2], [2], [2]]           0.1500  0.777     0.0000  0.050     (0.777)
+   0.45  [[1, 2], [1, 2], [2]]     0.0987  0.466     0.1043  0.551     (0.777)
+   0.50  [[1, 2], [1, 2], [2]]     0.0987  0.466     0.1043  0.551     (0.777)
+
+5. The two target configurations Leap A at pi = 0.3 can produce, D = 40:
+   origin-0 target {2}   : WA power 0.777 (Delta 0.1500); 0->1 power 0.050 (Delta 0.0000)
+   origin-0 target {1, 2}: WA power 0.678 (Delta 0.1390); 0->1 power 0.107 (Delta 0.0255)
+
+6. Alignment with the population witness, rho_i = Delta_i / G_i (12-06 check: the target test
+   beats the plug-in above rho of about 0.54 at D = 40):
+   pi = 0.3, WA  : rho = 3/20/3/20 = 1.000
+   pi = 0.3, 0->1: rho = 0/19/141 = 0.000
+   pi = 0.5, WA  : rho = 3727/37760/3/20 = 0.658
+   pi = 0.5, 0->1: rho = 49/470/19/141 = 0.774

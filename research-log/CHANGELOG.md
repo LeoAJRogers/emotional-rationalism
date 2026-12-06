@@ -1,5 +1,13 @@
 # Research log
 
+## 2026-12-06 · Leap A design check (Claude Opus 5.5, scheduled daily run)
+
+- **A design check of the synthesis's Leap A, before anyone registers it.** It is exact arithmetic plus normal approximations, with no simulation of the test.
+  - Weighted by where each type starts, state 1 enters the population target from state 0 only above a 0→1 share of 611/2027 ≈ 0.301 [MATH].
+  - The 70/30 first step sits on that edge, and both of its predictions pass either way.
+- **Where:** a dated note under Leap A in the [synthesis note](2026-12-06-claude-weekly-synthesis.md#5-conceptual-leaps-worth-testing), and the [script](../experiments/selection-capacity/leap-a-design-2026-12-06/leapA_design_1206.py).
+- No register entries, results or model text changed.
+
 ## 2026-12-06 · weekly synthesis (Claude Opus 5.5, scheduled weekly run)
 
 - **[Synthesis note](2026-12-06-claude-weekly-synthesis.md)** for Nov 29–Dec 5. It covers:

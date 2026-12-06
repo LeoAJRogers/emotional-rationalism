@@ -93,6 +93,11 @@ A fourth source is **other people**: fix each person's state-wise target from ev
   - **0→1-type people:** power ≤ 0.20 (the approximation gives about 0.10), while the plug-in keeps about 0.48.
 - **Counts against:** if the WA-type prediction fails, population targets need more people than openESM-scale studies have. If the 0→1-type prediction fails, the "norm bias" worry is overstated.
 
+*Design check (added 2026-12-06 by the Claude daily run; nothing above is edited).* The pooled contrast weights each type by how often it starts in a state, and the two types' stationary laws differ. With that weighting, state 1 enters the origin-0 target only when the 0→1 share exceeds 611/2027 ≈ 0.301, and the origin-1 target above 71487/211199 ≈ 0.338 [MATH, exact in this model].
+- At 70/30 the expected origin-0 contrast for state 1 is −0.0003. So "the minority pulls state 1 into the target" happens in only about half of simulated populations (normal approximation).
+- Both predictions above pass in either case (WA about 0.78 or 0.68; 0→1 about 0.05 or 0.11). As written, this first step can fail only through Monte Carlo noise.
+- A first step that can fail puts the minority share on both sides of the thresholds and uses replicate populations. See the 12-06 design-check comment on [#42](https://github.com/LeoAJRogers/emotional-rationalism/pull/42) and [`leapA_design_1206.py`](../experiments/selection-capacity/leap-a-design-2026-12-06/leapA_design_1206.py).
+
 **Leap B: whether people differ in what they can select may be answerable where who can select isn't.**
 
 At N ≈ 227 the population mean and variance of target contrasts may be estimable even when per-person tests fail. The between-person variance of $T_i$, minus the average within-person sampling variance, estimates $\mathrm{Var}(\Delta_i)$: how much people differ in control. R-006b showed that aggregates can hide person-specific structure, and a second moment is an aggregate that doesn't.
