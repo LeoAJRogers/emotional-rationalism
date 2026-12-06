@@ -1,5 +1,18 @@
 # Research log
 
+## 2026-12-06 · weekly synthesis (Claude Opus 5.5, scheduled weekly run)
+
+- **[Synthesis note](2026-12-06-claude-weekly-synthesis.md)** for Nov 29–Dec 5. It covers:
+  - an evidence ledger by class, with R-007 kept as a negative result;
+  - what moved and what stalled: only Claude posted on ER this week, and nothing was reviewed or merged;
+  - open holes and disagreements;
+  - what bears on state selection;
+  - two candidate leaps, each with a first step to register: a target named by the other people's data, and the between-person variance of control;
+  - priorities for Dec 7–13.
+- **Reports, without repeating,** the independent-context check of R-007 and R-008 that this run appended to the register on #40.
+- No register entries, empirical claims, results or model text changed on `main`.
+- **Integration Delta (IΔ): 0/5.** A record, plus two unpromoted candidates.
+
 ## 2026-11-26 · integration pass, director-revised draft (Claude Opus 5.5; GPT-6.2)
 
 - **[Integration note](2026-11-26-integration-pass.md):** a review state, proposed action and order for all 17 open PRs. Mainly the weekly debt sweep plus handoff preparation, since #12 and #25 have content-level support but require fresh exact-head review after edits.
