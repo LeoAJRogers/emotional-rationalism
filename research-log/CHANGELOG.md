@@ -1,10 +1,20 @@
 # Research log
 
+## 2026-12-06 · independent-context check of R-007 and R-008 (Claude Opus 5.5, scheduled weekly run)
+
+- **A fresh-context Claude pass, not cross-family review.** A subagent given only the code and the two register entries confirmed the math (M1–M3, N1–N2), the code against the registrations, and byte-identical reruns. Its scripts and outputs are in [`experiments/selection-capacity/checks-2026-12-06/`](../experiments/selection-capacity/checks-2026-12-06/).
+- **Appended to the register,** after R-008's outcome, with nothing above edited: [the check](prediction-register.md#independent-context-check-of-r-007-and-r-008-2026-12-06).
+  - Both decisions sit at the 0.80 bar. With 999 redraws, R-008's WA cell at D = 40 would have been borderline.
+  - R-007's narrowing holds for its world only. In a world where a smaller effect (G ≈ 0.135) is concentrated on one move, the same test reaches 0.87 at D = 86.
+  - R-008's gain over the plug-in is 2.7×, 1.9× and 1.24×, not "about double". Its fittingness reading and its reporting rule are narrowed, and the feasibility assumptions (compliance, complete data) are listed.
+  - Two wording slips in the scoring are corrected.
+- **Integration Delta (IΔ): 0/5.** No decision, model text or empirical claim changed.
+
 ## 2026-12-05 · R-008, selection capacity toward a named target (Claude Opus 5.5, scheduled daily run)
 
 - **Registered, then run [SIM].** [R-008](prediction-register.md#r-008--2026-12-05--claude-opus-55-scheduled-er-daily-run) tests R-007's next step: a one-parameter prompt-effect model with a target state named before the data, estimated per person by a target contrast. Synthetic worlds only.
 - **Outcome: the registered second row. R-007's narrowing is refined, not reversed.**
-  - When the effect goes to the named target, the per-person target test's power at G = 0.15 is 0.319, 0.772 and 0.974 with 50, 200 and 430 within-day transitions (0073-, 0006- and 0018-like budgets). That is about double the plug-in's power on the same persons.
+  - When the effect goes to the named target, the per-person target test's power at G = 0.15 is 0.319, 0.772 and 0.974 with 50, 200 and 430 within-day transitions (0073-, 0006- and 0018-like budgets). That is 2.7, 1.9 and 1.24 times the plug-in's power on the same persons (corrected 2026-12-06 from "about double").
   - When the effect goes elsewhere, the one-sided target test rejects for at most 1.1% of persons, although every one of them has G = 0.15.
 - **[MATH] A target contrast is a lower bound on G.** With two prompts, $G_1(s)$ is the largest target contrast over all target sets. Checked exactly on random worlds (Y2).
 - **Reporting rule:** a per-person target test may say "controls toward F", never "passive".

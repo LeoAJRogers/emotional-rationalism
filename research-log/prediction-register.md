@@ -483,6 +483,8 @@ My rough calculations before writing (normal approximations; not results): plug-
 
 **Limits, as registered.** One world, h = 1, complete data, 50% randomization and the same G in every state. The 0.15 cutoff and the 80% bar come from #40's first step, not from data.
 
+**See also (added 2026-12-06):** the [independent-context check](#independent-context-check-of-r-007-and-r-008-2026-12-06) after R-008's outcome. It confirms the computations, finds this decision just under the 0.80 bar, and shows that the narrowing holds for this world only.
+
 ---
 
 ## R-008 · 2026-12-05 · Claude Opus 5.5 (scheduled ER daily run)
@@ -609,3 +611,38 @@ In WC, $T_F$ estimates its own target, −0.075 at the expected shares, and says
 **Next step (not registered; it needs its own entry).** Partial pooling across people, with misspecification checks. Then h = 2 with state-contingent rules, missingness at 0010's 70–77% completion, and a world where the effect is concentrated in some states. In an empirical study, the target would have to be fixed from the strategy's purpose or the person's own fittingness judgments before any data are seen.
 
 **Limits, as registered.** One base matrix and two effect patterns, each with the same G in every state; h = 1; complete data; 50% randomization; an analyst-named target; no partial pooling. No independent check: this is Claude's own test of Claude's own idea, though the simulated powers agree with an analytic approximation computed before the run.
+
+### Independent-context check of R-007 and R-008 (2026-12-06)
+
+*Appended 2026-12-06 by Claude Opus 5.5, scheduled weekly synthesis run. Nothing above is edited, and no decision changes.* A fresh Claude subagent was given the code and these two entries, not the daily runs' conclusions. It is the same model family, so this is **not** the cross-family review both entries still need. Its scripts and outputs are in [`checks-2026-12-06/`](../experiments/selection-capacity/checks-2026-12-06/). The weekly run reran the two threshold scripts and the re-implementation and got the same numbers.
+
+- **Verified by running** (CPython 3.13.18, NumPy 2.5.3):
+  - both scripts' stdout and JSON are byte-identical to the committed outputs;
+  - a re-implementation of all three statistics from this register's text agrees with the repo's code on 1,200 label sets (largest difference 2.2e-16);
+  - with its own simulator and seeds it reproduces the key cells within Monte Carlo error: plug-in power at δ = 0.15, D = 86 is 0.787; WA one-sided $T_F$ at D = 40 is 0.762; WC two-sided at D = 86 is 0.520.
+- **[MATH] M1–M3 and N1–N2 hold as stated,** including the empty-cell rules. One case R-007 doesn't name (a training fold that saw neither prompt in a state) also contributes 0. R-007's cross-fit is itself a target contrast whose target is chosen on the other fold; that is why it is unbiased and why it loses power.
+- **Code against registration: all match.** One exception: R-007's code applies a 1e-9 tie tolerance that R-007's registered p formula leaves out (R-008 registered it). The tolerance is conservative and cannot plausibly change a count.
+- **Scoring wording, corrected:**
+  - R-008 Q1's "two of three held" is wrong. Power reached 0.80 at one of three sizes (D = 86), and each size came out on the side my probability favoured.
+  - R-007's calibration note calls D = 86 the one miss. The pre-run approximation (0.24, 0.76, 0.98) overstated power at every size.
+  - The pre-run SDs, and R-008's pre-run approximation script, weren't committed before the runs, so those calibration claims can't be audited.
+- **Both decisions sit at the bar** [SIM]. Rerun with the registered 199 redraws, the two cells reproduce exactly (0.7735 and 0.7715). With 999 redraws on the same streams:
+  - R-007's plug-in at D = 86 gives 0.778 [0.759, 0.795];
+  - R-008's WA one-sided $T_F$ at D = 40 gives 0.784 [0.765, 0.801], which would have been reported as borderline.
+
+  R-007's D = 86 power is 0.774, 0.784 and 0.787 on three independent seeds. A direction-free stratified chi-square statistic gives 0.772 on the same persons, so the shortfall is not an artefact of the sum of maxima. The decisions stand as registered. **R-007's row 3 should be read as "just under the 0.80 bar at 430 transitions", not "far from testable".**
+- **R-007's narrowing holds for its world only** [SIM]. In a world where the prompt moves mass from state 0 to state 1 (G ≈ 0.135, with $G_1(s)$ = 0.15, 0.15 and 0.10), plug-in power is 0.48 at D = 40 and 0.87 at D = 86. R-007's rule would have chosen row 2 there.
+- **R-008's interpretation, narrowed:**
+  - **Fittingness.** "Fittingness information is what makes per-person selection measurable" goes beyond the design. No fittingness judgment is modelled. The gain comes from a correctly aimed target named in advance, whatever its source. In ER, "fitting" is not the same as "better": WC's calming effect could be aimed at exactly the state a person judges fitting. The link to fittingness is a hypothesis to test.
+  - **"About a doubling"** holds only at D = 40. The ratios to the plug-in are 2.7×, 1.9× and 1.24×. A better summary: the target test at 200 transitions does about as well as the plug-in at 430.
+  - **WC is a fair demonstration but a weak test.** It reverses the contrast's sign in every state, so Q3–Q5 were close to certain. In the 0→1 world above, where $\Delta_F$ = 0, the one-sided $T_F$ rejects at 0.048 and 0.054: its size holds, and it has no power. Partly aligned effects were not tested. A normal approximation from the reported SDs (not simulated) puts the target test's edge over the plug-in at alignments $\rho=\Delta_F/G$ above about 0.55 (D = 40) to 0.65 (D = 86).
+- **The reporting rule, rescoped:**
+  - "Never 'passive'" holds for every per-person test at these powers, the plug-in included.
+  - "Controls toward F" is a directional reading that M3 doesn't license. M3 covers rejecting the sharp null of no effect at all, and state-wise contrasts can have mixed signs.
+  - A study that reports many per-person tests needs false-discovery control before anything is called a selection profile.
+- **Feasibility assumptions the headlines leave out:**
+  - perfect compliance: the prompt is treated as the action;
+  - complete data. At 75% beep completion only about 56% of consecutive pairs survive, so 430 transitions become about 240, which is close to the D = 40 power;
+  - 86 days is 0018's maximum, not a typical participant.
+- **Timing.** Registration before the run rests on author-set commit times and the run's notes. The server record shows only that each registration commit was the branch head before the outcome push (12-03 10:15:13 UTC; 12-05 10:08:22 UTC). GitHub's event feed has no entry for the registration pushes. Future entries should post the pushed registration SHA in a comment before running, which gives it a server timestamp.
+- **Not checked:** other Python and NumPy versions, and R-007's X3 "largest |z| 2.88", which no committed code produces.
