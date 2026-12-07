@@ -1,0 +1,4 @@
+pop 0 n arms origin0 [4868 4661] contrast origin0 [-0.1121 -0.0216  0.1337] origin1 [-0.067  -0.0597  0.1267]
+   LOO configs Counter({'{2},{2},{2}': 227})
+pop 1 n arms origin0 [4785 4906] contrast origin0 [-0.1264 -0.0005  0.1269] origin1 [-0.0647 -0.063   0.1276]
+   LOO configs Counter({'{2},{2},{2}': 184, '{1,2},{2},{2}': 43})

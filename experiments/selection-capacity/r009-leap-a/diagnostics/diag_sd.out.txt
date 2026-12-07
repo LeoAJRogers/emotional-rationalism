@@ -1,0 +1,1 @@
+200 populations: mean -0.0261 (approx -0.0259), SD 0.0080 (approx 0.0092), max -0.0057, share > -0.003: 0.000
