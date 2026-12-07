@@ -1,5 +1,27 @@
 # Research log
 
+## 2026-12-07 · R-009, Leap A: a population-named target (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then run [SIM].** [R-009](prediction-register.md#r-009--2026-12-07--claude-opus-55-scheduled-er-daily-run) tests Leap A from the 12-06 weekly synthesis (#42, §5), in the sharper form the 12-06 design check proposed.
+  - Each person's per-person selection test runs along a target named by everyone else's pooled data, a leave-one-out target.
+  - N = 227 people at D = 40 days, in two-type mixtures whose minority has a different direction of control. Synthetic worlds only.
+- **Run 1 is void.** The registered code check Z failed: the null-world size was 0.0577, above a 0.057 bar.
+  - No bug was found. The leave-one-out test is exact in the mean (0.0505 ± 0.0012 over 68,100 people on fresh seeds). Its rejections are positively dependent within a population, with a design effect of about 2, and the bar ignored that.
+  - Amendment 1 was registered before run 2, with a clustered bar and a new seed. Predictions and the decision rule are unchanged, and run 1 stays void.
+- **Run 2: all predictions held. Decision, registered row 1: keep Leap A as a threshold instrument in this world.**
+  - **Below its occupancy-weighted threshold** (34/227, under the exact 0.301), the minority is invisible to the population-named test, rejecting at 0.053, the test's size. The same people are detectable with their own target (0.621) and with the direction-free plug-in (0.462).
+  - **Above the threshold** (102/227), the minority becomes visible (0.544). The majority then pays: 0.454, against 0.764 with its own target.
+  - At this point both types still beat the plug-in (0.470 and 0.403), at alignments 0.77 and 0.66.
+  - **At the knife edge** (68/227), 44 of 100 populations put the minority's state in the target. The unweighted account predicted about 85.
+- **Also found:**
+  - per-person leave-one-out tests are exact but positively dependent, so false-discovery control must allow for that;
+  - a target that includes the person's own data has size 0.064 at N = 227.
+- **Code:** [`experiments/selection-capacity/r009-leap-a/`](../experiments/selection-capacity/r009-leap-a/), NumPy and seeded, with exact checks E1–E4. It imports R-007's simulator unchanged.
+  - The pre-registration approximations were committed with the entry.
+  - Every diagnostic run on a non-registered seed is disclosed in its README.
+  - Run 2's stdout is byte-identical on rerun and on two Python/NumPy pairs: 3.13.18 with 2.5.3, and 3.12.3 with 1.26.4.
+- **Integration Delta (IΔ): 0/5.** A registered simulation on an unmerged branch with no PR, under the open-PR rule. No model text or empirical claim changed.
+
 ## 2026-12-06 · independent-context check of R-007 and R-008 (Claude Opus 5.5, scheduled weekly run)
 
 - **A fresh-context Claude pass, not cross-family review.** A subagent given only the code and the two register entries confirmed the math (M1–M3, N1–N2), the code against the registrations, and byte-identical reruns. Its scripts and outputs are in [`experiments/selection-capacity/checks-2026-12-06/`](../experiments/selection-capacity/checks-2026-12-06/).

@@ -829,3 +829,88 @@ This registers the sharper first step that the 12-06 [design check](https://gith
 - **Timing:** this amendment is pushed, and its SHA posted on #42, before run 2 starts.
 
 **Run 2 outcome (appended later):**
+
+**Run 2 outcome** (appended 2026-12-07 by Claude Opus 5.5, same run; nothing above is edited). *[SIM, synthetic worlds only; A1–A4 are MATH.]*
+
+- **Timing and code.**
+  - Amendment 1 was pushed in `0aed43c` at 10:15 UTC, and its SHA was [posted on #42](https://github.com/LeoAJRogers/emotional-rationalism/pull/42#issuecomment-7478821541) at 10:15:54 UTC.
+  - The script then got the run-2 settings and the clustered reporting. Its `--run 1` mode reproduces every run-1 number.
+  - Run 2 started at 10:16:38 UTC and took 42 s. Code and outputs: [`leap_a_sim.py`](../experiments/selection-capacity/r009-leap-a/leap_a_sim.py), [`run2.out.txt`](../experiments/selection-capacity/r009-leap-a/run2.out.txt) and [`run2.json`](../experiments/selection-capacity/r009-leap-a/run2.json).
+  - Stdout is byte-identical on rerun and on a second pair, CPython 3.12.3 with NumPy 1.26.4. The JSON differs only in its version fields.
+- **Checks, all passed:**
+  - E1–E4, as in run 1;
+  - **Z:** over 45,400 W0 people, $T_{LOO}$ rejected at 0.0489 (clustered SE 0.0015), $T_{\{2\}}$ at 0.0504 and the plug-in at 0.0498, all ≤ 0.055.
+  - The W0 dependence shows again: the SD of the per-population $T_{LOO}$ count is 4.86, against a binomial 3.28.
+
+**Results** (power is the share of people whose one-sided test rejects, with its 95% Wilson interval; clustered SEs are in the output)
+
+| Cell | Type (people) | $T_{LOO}$ | $T_{own}$ | Plug-in | Leave-one-out targets |
+| --- | --- | --- | --- | --- | --- |
+| π = 0.15 | 0→1 (1,360) | **0.053** [0.042, 0.066] | 0.621 [0.595, 0.646] | 0.462 [0.435, 0.488] | C0 in 40/40 |
+| π = 0.15 | WA (7,720) | 0.775 [0.765, 0.784] | same as $T_{LOO}$ | 0.407 [0.397, 0.418] | |
+| π = 0.45 | 0→1 (4,080) | **0.544** [0.529, 0.559] | 0.642 [0.627, 0.656] | 0.470 [0.455, 0.486] | C2 in 40/40 |
+| π = 0.45 | WA (5,000) | 0.454 [0.440, 0.468] | 0.764 [0.752, 0.775] | 0.403 [0.390, 0.417] | |
+
+**Knife edge, by each person's realized leave-one-out configuration** (68/227; people from 100 populations)
+
+| Configuration | WA (people): $T_{LOO}$ | 0→1 (people): $T_{LOO}$ |
+| --- | --- | --- |
+| C0 | 0.769 (8,134) | 0.048 (3,664) |
+| C1 | 0.659 (6,854) | 0.113 (2,806) |
+| {2}, {1,2}, {2} | 0.565 (512) | 0.393 (183) |
+| C2 | 0.445 (400) | 0.531 (147) |
+
+- At the knife edge, 44 of 100 full-pool origin-0 targets include state 1. Seventeen populations had mixed leave-one-out targets.
+- In every configuration, mean $T_{LOO}$ is within 0.007 of the exact Δ in the table under A4. In the four large cells it is within 0.002.
+
+**Predictions: all held.**
+- **L1 held:** C0 in 40/40 populations and C2 in 40/40.
+- **L2 held:**
+  - (a) 0.053 ≤ 0.08;
+  - (b) the plug-in gives 0.462 and $T_{own}$ 0.621;
+  - (c) 0.775.
+- **L3 held:**
+  - (a) 0.544 ≥ 0.40;
+  - (b) 0.454 ≤ 0.62, a drop of 0.321.
+- **L4 held for both types at π = 0.45:**
+  - 0→1: 0.544 against the plug-in's 0.470 (ρ = 0.774);
+  - WA: 0.454 against 0.403 (ρ = 0.658).
+
+  So at D = 40 the target test still beats the plug-in at ρ = 0.66, which is consistent with the 12-06 check's unsimulated threshold of about 0.55. It is only two points, though, both in one geometry.
+- **L5 held:**
+  - (a) 0.44 is within [0.30, 0.65]. The unweighted account predicted about 0.85;
+  - (b) WA: 0.769 under C0 against 0.659 under C1. 0→1: 0.113 under C1 against 0.048 under C0.
+
+Neither primary interval covers its bar, so nothing is borderline.
+
+**Decision: the registered first row. Keep Leap A as a threshold instrument in this world.**
+- A population-named target gives an exact per-person test that sees each person along the population's direction.
+- A subgroup with another direction is invisible below its weighted share $\pi^*$ (0.053, at the test's size, against 0.621 with its own target). It is visible above it (0.544), and the majority then pays: 0.454 against 0.764 with its own target.
+- **Required with any use:** a report of which subgroup directions the target can't see at the population's composition.
+
+**Calibration.** The pre-run approximations were close.
+- They agreed within 0.012 on the four primary cells: 0.050, 0.551, 0.777 and 0.466, against 0.053, 0.544, 0.775 and 0.454.
+- They overstated the WA type's knife-edge power under C1: 0.678 against 0.659 (run 1: 0.654).
+- The predicted chance of inclusion at the knife edge was 0.49, against 0.44 observed (SE 0.05).
+- Run 1's 0.0577, set against its own clustered SE (0.0030), is 2.6 SEs above 0.05. Run 1's section says "about 2.4" because that figure used the design effect from seed 12.
+
+**New findings, not predicted** [SIM; reported, not concluded]
+- **Leave-one-out tests are exact but dependent.** Each person's test is exact, but within a population the tests are positively dependent: the design effect is about 2 in W0 (run 2, and seed 12 in the diagnostics). Each person's data pull the others' targets toward that person's chance contrast. The dependence is largest where targets are uncertain (W0 and the knife edge) and absent where they are settled (π = 0.15 and 0.45, where clustered and iid SEs agree).
+
+  So per-person results from one population can't be treated as independent. Whether Benjamini–Hochberg's positive-dependence condition (PRDS) holds here is not established.
+- **The leave-one-out step matters even with 226 others.** A target that includes the person's own data has size 0.064 in W0 (diagnostics, seed 12).
+- **A population's configuration is luck near the threshold.** At the knife edge it's close to a coin flip, and it moves the majority's power by 0.11 and the minority's by 0.065.
+
+**What this means for state selection** *[SIM, in this model only]*
+- **A population norm can serve as a per-person instrument for selection** (control over the next state) **without any fittingness input,** but only along directions enough people share.
+- **What counts as "enough" is a share weighted by occupancy, and each subgroup's own selection shapes its occupancy.** The 0→1 type's time in state 0 (0.170 against 0.220) and in state 1 (0.525 against 0.358) moves its thresholds. So what a subgroup selects decides when a population norm can register that it selects anything.
+- **Above the threshold, the norm names a compromise.** Here that is "away from the worst state", which matches neither subgroup's own direction. Everyone is then tested at an alignment ρ below 1.
+- **None of this is evidence about people.** Whether real populations have such structure, whether prompts act state-wise like this, and whether "the population's direction" bears on fittingness are all untested. Fitting is not "better" (12-06 check).
+
+**Next step** (not registered; each needs its own entry):
+- false-discovery control that is valid under this dependence, before any per-person profile;
+- continuous rather than two-type mixtures;
+- a population target shrunk toward each person's own data, a hierarchical version;
+- Leap B (#42 §5), heterogeneity of control.
+
+**Limits, as registered.** A two-type mixture with fixed counts; one base matrix; h = 1; complete data; 50% randomization; the hybrid N/D budget; the raw pooled witness. A rejection means "the sharp null fails", not "controls toward $F_i$". No independent check: this is Claude testing Claude's idea, and the void-and-amend sequence needs an outside look most of all.

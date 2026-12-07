@@ -5,8 +5,14 @@ Preregistered as R-009 in research-log/prediction-register.md, commit 018feca (p
 only; no human data, no fitted parameters, no intervention claims. NumPy plus the standard library;
 seeded and deterministic. Run from the repository root:
 
-    python3 -I experiments/selection-capacity/r009-leap-a/leap_a_sim.py \
-        --json experiments/selection-capacity/r009-leap-a/leap_a_sim.json
+    python3 -I experiments/selection-capacity/r009-leap-a/leap_a_sim.py --run 2 \
+        --json experiments/selection-capacity/r009-leap-a/run2.json
+
+Run 1 (registered seed 20261207; W0 40 populations; Z bar 0.057) was VOID: Z failed. Its outputs,
+run1_void.*, come from this script as committed in b49b60a. Run 2 follows R-009 amendment 1 (commit
+0aed43c, posted on ER #42 at 10:15:54 UTC): seed 2026120702, W0 200 populations, Z bar 0.055 (3
+clustered SEs), plus clustered-SE reporting. `--run 1` reproduces run 1's numbers (with the extra
+clustered-SE lines added after run 1).
 
 R-007's world and simulator are imported from ../estimation_sim.py, unchanged (its sha256 is printed).
 
@@ -62,8 +68,14 @@ SEED = 20261207
 ALPHA = 0.05
 TIE_TOL = r7.TIE_TOL
 REDRAWS = 199
-CELLS = [('W0', None, 40), ('pi=0.15', 34, 40), ('knife edge', 68, 100), ('pi=0.45', 102, 40)]
-Z_BAR = 0.057
+RUNS = {1: {'seed': SEED, 'w0_pops': 40, 'z_bar': 0.057},               # registered; void (Z failed)
+        2: {'seed': 2026120702, 'w0_pops': 200, 'z_bar': 0.055}}       # amendment 1
+
+
+def cells_for(run):
+    return [('W0', None, RUNS[run]['w0_pops']), ('pi=0.15', 34, 40), ('knife edge', 68, 100), ('pi=0.45', 102, 40)]
+
+
 CONFIGS = {'C0': ((2,), (2,), (2,)), 'C1': ((1, 2), (2,), (2,)), 'C2': ((1, 2), (1, 2), (2,))}
 
 
@@ -309,11 +321,27 @@ def summarize(rows):
             **{f'reject_{k}': rate(rows, k) for k in keys}}
 
 
+def clustered(pop_counts, key):
+    """Rate and population-clustered SE (ratio estimator) from per-population (n_p, k_p)."""
+    n = np.array([x[0] for x in pop_counts], dtype=float)
+    k = np.array([x[1][key] for x in pop_counts], dtype=float)
+    r_ = k.sum() / n.sum()
+    P = n.size
+    se = math.sqrt(P / (P - 1) * np.sum((k - r_ * n) ** 2)) / n.sum() if P > 1 else float('nan')
+    return {'rate': round(float(r_), 4), 'clustered_se': round(se, 5),
+            'iid_se': round(math.sqrt(r_ * (1 - r_) / n.sum()), 5),
+            'sd_per_population_count': round(float(k.std(ddof=1)), 3) if P > 1 else None}
+
+
 def run_cell(rng, name, n_d, pops):
     full_cfgs, pop_uniform, per_type, by_cfg, mixed, incl0 = [], [], {}, {}, 0, 0
+    pop_counts = {}
     min_pi = np.inf
     for _ in range(pops):
         full, rows = run_population(rng, n_d)
+        for t in sorted({r['type'] for r in rows}):
+            rt = [r for r in rows if r['type'] == t]
+            pop_counts.setdefault(t, []).append((len(rt), {k: sum(r['rej'][k] for r in rt) for k in rt[0]['rej']}))
         full_cfgs.append(mask_name(full))
         incl0 += bool(full[0, 1])
         loo_set = {r['loo_cfg'] for r in rows}
@@ -331,16 +359,18 @@ def run_cell(rng, name, n_d, pops):
         'populations_uniform_loo_config': count(pop_uniform), 'populations_mixed_loo': mixed,
         'by_type': {t: summarize(v) for t, v in sorted(per_type.items())},
         'by_type_and_loo_config': {f'{t} {c}': summarize(v) for (t, c), v in sorted(by_cfg.items())},
+        'clustered_by_type': {t: {k: clustered(v, k) for k in v[0][1]} for t, v in sorted(pop_counts.items())},
+        'per_population_counts': {t: [[n_p, k_p] for n_p, k_p in v] for t, v in sorted(pop_counts.items())},
         'min_plug_in_over_all_label_sets': float(min_pi),
     }
 
 
-def evaluate(cells):
+def evaluate(cells, z_bar):
     c = {x['cell']: x for x in cells}
     r = lambda cell, t, k: c[cell]['by_type'][t][f'reject_{k}']['rate']
     out = {}
-    out['Z_W0_all_tests_le_0.057'] = all(c['W0']['by_type']['P'][f'reject_{k}']['rate'] <= Z_BAR
-                                         for k in ('loo', 'f2', 'pi'))
+    out[f'Z_W0_all_tests_le_{z_bar}'] = all(c['W0']['by_type']['P'][f'reject_{k}']['rate'] <= z_bar
+                                            for k in ('loo', 'f2', 'pi'))
     out['M1_plug_in_nonnegative'] = all(x['min_plug_in_over_all_label_sets'] >= -1e-12 for x in cells)
     u15 = c['pi=0.15']['populations_uniform_loo_config'].get('{2},{2},{2}', 0)
     u45 = c['pi=0.45']['populations_uniform_loo_config'].get('{1,2},{1,2},{2}', 0)
@@ -366,7 +396,7 @@ def evaluate(cells):
     else:
         out['L5b_crossover_by_config'] = 'not scored: a configuration has fewer than 300 people of a type'
     out = {k: (bool(v) if not isinstance(v, str) else v) for k, v in out.items()}
-    if not out['Z_W0_all_tests_le_0.057']:                  # M1 is reported, not part of the rule
+    if not out[f'Z_W0_all_tests_le_{z_bar}']:               # M1 is reported, not part of the rule
         decision = 'void: Z failed; find the bug before concluding anything'
     elif not out['L2a_01_loo_le_0.08_at_0.15']:
         decision = 'row 3: void for the threshold claim until the excess rejection is explained'
@@ -392,23 +422,29 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--json', default=None)
     ap.add_argument('--pops-scale', type=float, default=1.0, help='smoke tests only; registered run uses 1')
-    ap.add_argument('--seed', type=int, default=SEED, help='smoke tests only; registered run uses 20261207')
+    ap.add_argument('--run', type=int, choices=(1, 2), default=1, help='1: registered run (void); 2: amendment 1')
+    ap.add_argument('--seed', type=int, default=None, help='smoke tests only; defaults to the run\'s seed')
     args = ap.parse_args()
+    run = RUNS[args.run]
+    seed = run['seed'] if args.seed is None else args.seed
+    CELLS = cells_for(args.run)
     t0 = time.time()
     sha = hashlib.sha256(open(os.path.join(PARENT, 'estimation_sim.py'), 'rb').read()).hexdigest()
     e1 = check_e1()
     e2_sets, e2_empty, e2_worst = check_e2()
     e3 = check_e3()
     e4_n, e4_worst = check_e4()
-    streams = np.random.SeedSequence(args.seed).spawn(len(CELLS))
+    streams = np.random.SeedSequence(seed).spawn(len(CELLS))
     cells = []
     for (name, n_d, pops), st in zip(CELLS, streams):
         pops = max(1, int(round(pops * args.pops_scale)))
         cells.append(run_cell(np.random.default_rng(st), name, n_d, pops))
         print(f'  cell {name} done at {time.time() - t0:.1f} s', file=sys.stderr)
-    ev = evaluate(cells) if args.pops_scale == 1.0 else {'note': 'smoke run; not evaluated'}
-    registered = args.pops_scale == 1.0 and args.seed == SEED
-    print('R-009 Leap A simulation (synthetic only).' + ('' if registered else ' SMOKE RUN, NOT REGISTERED.'))
+    ev = evaluate(cells, run['z_bar']) if args.pops_scale == 1.0 else {'note': 'smoke run; not evaluated'}
+    registered = args.pops_scale == 1.0 and seed == run['seed']
+    print(f'R-009 Leap A simulation (synthetic only), run {args.run}'
+          + (' (registered; VOID: Z failed)' if registered and args.run == 1 else
+             ' (registered by amendment 1)' if registered else ' SMOKE RUN, NOT REGISTERED.'))
     print(f'R-007 estimation_sim.py sha256 {sha}')
     print(f"E1 exact: 0->1 rows are laws, G_1 = 3/20, 3/20, 1/10, zero contrast for state 2; pi* = "
           f"{', '.join(e1['pistar'])}; Delta and rho for C0-C2 as registered.")
@@ -418,7 +454,8 @@ def main():
           f'unchanged when own labels are redrawn).')
     print(f'E4: pooled 0->1 simulator frequencies match the rows; {e4_n} transitions, largest '
           f'absolute difference {e4_worst:.4f}.')
-    print(f'N = {N}, D = {DAYS}, redraws = {REDRAWS}, seed = {args.seed}')
+    print(f"N = {N}, D = {DAYS}, redraws = {REDRAWS}, seed = {seed}, W0 populations = {run['w0_pops']}, "
+          f"Z bar = {run['z_bar']}")
     print('\nRejection rates by cell and type [95% Wilson]; T_LOO is primary.')
     hdr = (f"{'cell':>10} {'type':>4} {'n':>6} | {'mean T_LOO':>10} | {'T_LOO':>21} | {'T_{2}':>21} | "
            f"{'T_own':>21} | {'plug-in':>21}")
@@ -430,6 +467,12 @@ def main():
             print(f"{x['cell']:>10} {t:>4} {s['persons']:>6} | {s['mean_t_loo']:>10.4f} | "
                   f"{fmt_rate(s['reject_loo']):>21} | {fmt_rate(s['reject_f2']):>21} | {own:>21} | "
                   f"{fmt_rate(s['reject_pi']):>21}")
+    print('\nPopulation-clustered SEs (ratio estimator) against iid SEs; SD of per-population counts:')
+    for x in cells:
+        for t, d in x['clustered_by_type'].items():
+            print(f"  {x['cell']:>10} {t}: " + '; '.join(
+                f"{k} {v['rate']:.4f} cl.SE {v['clustered_se']:.4f} iid SE {v['iid_se']:.4f} sd {v['sd_per_population_count']}"
+                for k, v in d.items()))
     print('\nTarget configurations (origins 0, 1, 2):')
     for x in cells:
         print(f"  {x['cell']}: full-pool per population {x['full_pool_configs']}; populations with one "
@@ -450,7 +493,9 @@ def main():
     if args.json:
         with open(args.json, 'w') as fh:
             json.dump({'entry': 'R-009', 'registration_commit': '018feca160c144ff80cfd0c0d9f5d9c15499afaf',
-                       'seed': args.seed, 'registered_run': registered, 'python': sys.version.split()[0],
+                       'amendment_commit': '0aed43c8da7adfb4b40f23f996baebbece091245', 'run': args.run,
+                       'seed': seed, 'w0_populations': run['w0_pops'], 'z_bar': run['z_bar'],
+                       'registered_run': registered, 'python': sys.version.split()[0],
                        'numpy': np.__version__, 'estimation_sim_sha256': sha, 'exact': e1,
                        'checks': {'E2_label_sets': e2_sets, 'E2_empty_cell_sets': e2_empty,
                                   'E2_worst': e2_worst, 'E3_persons': e3, 'E4_transitions': e4_n,
