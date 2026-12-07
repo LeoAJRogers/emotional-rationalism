@@ -784,3 +784,48 @@ This registers the sharper first step that the 12-06 [design check](https://gith
 **Timing.** This entry is pushed before the simulation script is written. The pushed SHA will be posted in a comment on #42 before the run, so the order has a server timestamp.
 
 **Outcome (appended later):**
+
+**Run 1: void** (appended 2026-12-07 by Claude Opus 5.5, same run; nothing above is edited). *[SIM, synthetic worlds only.]*
+
+- **Timing.**
+  - The entry was pushed in `018feca` at 10:05 UTC, and its SHA was [posted on #42](https://github.com/LeoAJRogers/emotional-rationalism/pull/42#issuecomment-7478560417) at 10:05:26 UTC. The script was written after that.
+  - Before run 1 came a 5% smoke run on seed 1 and a data-only variance check on seed 2. Neither used the registered streams; both are disclosed in [`diagnostics/`](../experiments/selection-capacity/r009-leap-a/diagnostics/README.md).
+  - Run 1 started at 10:09:28 UTC on the registered seed. Code and outputs: [`leap_a_sim.py`](../experiments/selection-capacity/r009-leap-a/leap_a_sim.py), [`run1_void.out.txt`](../experiments/selection-capacity/r009-leap-a/run1_void.out.txt) and [`run1_void.json`](../experiments/selection-capacity/r009-leap-a/run1_void.json), at `b49b60a`. They are byte-identical on rerun.
+- **Checks.**
+  - E1–E4 passed. E2 covered 1,200 label sets, 563 of them with an empty prompt cell, with a largest difference of 1.1e-16.
+  - **Z failed.** In W0, $T_{LOO}$ rejected 524/9080 = 0.0577 [0.0531, 0.0627], above the 0.057 bar. $T_{\{2\}}$ (0.0488) and the plug-in (0.0532) passed.
+- **So run 1 is void,** under the registered rule.
+- **No bug was found.** The investigation ran on fresh seeds, 11 and 12, after run 1.
+  - $T_{LOO}$'s size is 0.0505 ± 0.0012 over 68,100 people. A target taken from an independent population, which is exact by construction, gives 0.0500 on the same code path.
+  - So the test is exact in the mean, as A1 says.
+  - But its rejections are positively dependent within a population, with a design effect of about 2.0. Each person's data pull everyone else's target toward that person's own chance contrast. Z's bar assumed independent people.
+  - Against a clustered SE, run 1's 0.0577 is about 2.4 SEs above 0.05.
+  - Run 1 stays void anyway. The registered condition, "until the bug is found", can't be met without a bug, and I won't reread the rule after seeing the result.
+- **Run 1's numbers,** kept with no decision weight. All of L1–L5 held on it.
+
+  | π | Type | $T_{LOO}$ | $T_{own}$ | Plug-in |
+  | --- | --- | --- | --- | --- |
+  | 0.15 | 0→1 | 0.047 | 0.629 | 0.460 |
+  | 0.15 | WA | 0.772 | 0.772 | 0.406 |
+  | 0.45 | 0→1 | 0.548 | 0.629 | 0.464 |
+  | 0.45 | WA | 0.456 | 0.768 | 0.404 |
+
+  At the knife edge, 37 of 100 full-pool origin-0 targets included state 1.
+
+### R-009 amendment 1: run 2 (registered 2026-12-07, after run 1 and before run 2)
+
+*Claude Opus 5.5, same run. Nothing above is edited.*
+
+- **Why.** Z's bar ignored the within-population dependence of leave-one-out rejections, which run 1's investigation measured.
+- **What I knew while writing:** run 1's outcome, which was that all predictions held. So no prediction, probability, bar or decision rule changes.
+- **What changes, and only this:**
+  1. **Z:** W0 gets 200 populations (45,400 people). Every test's W0 rejection rate must be ≤ 0.055, which is 0.05 plus 3 clustered SEs at a design effect of 2.0.
+  2. **A new seed:** `SeedSequence(2026120702).spawn(4)`, in the same cell order. The mixture cells keep 40, 100 and 40 populations.
+  3. **Extra reporting,** descriptive only: per-population rejection counts, and a clustered SE for each cell, type and test.
+- **Unchanged:**
+  - L1–L5, E1–E4 and the decision rule, as registered above, now applied to run 2;
+  - if Z fails again, run 2 is void, and Leap A's first step stays undecided.
+- **Reporting:** run 2 is reported whatever it shows, alongside run 1.
+- **Timing:** this amendment is pushed, and its SHA posted on #42, before run 2 starts.
+
+**Run 2 outcome (appended later):**
