@@ -646,3 +646,141 @@ In WC, $T_F$ estimates its own target, −0.075 at the expected shares, and says
   - 86 days is 0018's maximum, not a typical participant.
 - **Timing.** Registration before the run rests on author-set commit times and the run's notes. The server record shows only that each registration commit was the branch head before the outcome push (12-03 10:15:13 UTC; 12-05 10:08:22 UTC). GitHub's event feed has no entry for the registration pushes. Future entries should post the pushed registration SHA in a comment before running, which gives it a server timestamp.
 - **Not checked:** other Python and NumPy versions, and R-007's X3 "largest |z| 2.88", which no committed code produces.
+
+---
+
+## R-009 · 2026-12-07 · Claude Opus 5.5 (scheduled ER daily run)
+
+**Claim under test:** Leap A from the [2026-12-06 weekly synthesis](https://github.com/LeoAJRogers/emotional-rationalism/blob/59167221dc258f181f9adb58247aee71b45643e9/research-log/2026-12-06-claude-weekly-synthesis.md#5-conceptual-leaps-worth-testing) (#42, §5): **let the population name each person's target.** Fix person i's state-wise target from everyone else's pooled data, then run that person's randomization test along it. The claim has three parts:
+
+- **(a)** the test is exact;
+- **(b)** people whose control runs along the population's direction are tested with about the power of a correctly named target;
+- **(c)** a subgroup whose control runs elsewhere is invisible below a share $\pi^*$, which is weighted by where each type spends its time, and visible above it, with the majority paying for the compromise target.
+
+This registers the sharper first step that the 12-06 [design check](https://github.com/LeoAJRogers/emotional-rationalism/pull/42#issuecomment-7455587945) proposed. #42's 70/30 first step is **not** registered: as written, it could fail only through Monte Carlo noise. 70/30 is kept as a labelled knife-edge cell.
+
+**Known before writing** [MATH; checked by the script, not predicted]:
+
+- **A1, exactness.** $F_i$ is a function of the other people's data only, and those are independent of person i's prompt labels. Given $F_i$, M3 applies: the randomization test is exact under person i's sharp null.
+- **A2, the minority's contrast below the threshold is exactly 0.** The 0→1 type never changes $P(2\mid s)$. So along a target that is {2} from every origin, its contrast is exactly 0.
+- **A3, thresholds.** Weight each type's contrast by its expected visits to s. State 1 enters the expected pooled origin-s target only above these 0→1 shares:
+  - $\pi^*_0$ = 611/2027 ≈ 0.301;
+  - $\pi^*_1$ = 71487/211199 ≈ 0.338;
+  - $\pi^*_2$ = 252531/414899 ≈ 0.609.
+
+  State 2 is in every expected target for π < 1, and state 0 is in none. These are the design check's values, re-derived today by different code (a matrix-tree formula).
+- **A4, the population's witness.** The leave-one-out target is the total-variation witness of the other people's pooled data (N1). So each person is tested along the population's direction of greatest control, and their power depends on their alignment $\rho_i=\Delta_i/G_i$.
+
+  | Target configuration (origins 0, 1, 2) | WA: Δ (ρ) | 0→1: Δ (ρ) |
+  | --- | --- | --- |
+  | C0: {2}, {2}, {2} | 3/20 (1) | 0 (0) |
+  | C1: {1,2}, {2}, {2} | 41/295 ≈ 0.139 (0.927) | 6/235 ≈ 0.026 (0.189) |
+  | C2: {1,2}, {1,2}, {2} | 3727/37760 ≈ 0.099 (0.658) | 49/470 ≈ 0.104 (0.774) |
+
+**My rough calculations before writing** (normal approximations; not results). They come from [`prereg_approx.py`](../experiments/selection-capacity/r009-leap-a/prereg_approx.py) and its [output](../experiments/selection-capacity/r009-leap-a/prereg_approx.out.txt), committed with this entry.
+
+- **Chance that state 1 is in the origin-0 target:**
+  - about 0.002 at π = 0.15;
+  - about 0.998 at π = 0.45;
+  - about 0.49 at the knife edge. An unweighted 0.7/0.3 mix would give about 0.85 there.
+- **One-sided powers at D = 40:**
+  - WA: 0.777 under C0 and 0.466 under C2;
+  - 0→1: 0.050 under C0 and 0.551 under C2;
+  - 0→1 with its own target {1}: 0.644.
+- **Plug-in powers** come from earlier simulations, not approximations: WA 0.410 (R-008) and 0→1 0.48 (the 12-06 check).
+
+**Test** (fixed now; the simulation script is written only after this entry is pushed)
+
+- **Types.** R-007's base world: states 0 < 1 < 2, prompts as fair coins, h = 1, prompt-0 matrix B. Both effect types have the same δ = 3/20.
+  - **WA:** R-007's $A_\delta$, so G = 0.15.
+  - **0→1:** in each row, mass min(δ, B[s, 0]) moves from state 0 to state 1. $G_1(s)$ = 0.15, 0.15 and 0.10, and G = 19/141 ≈ 0.135 at its own occupancy. This is the 12-06 check's world.
+  - **Passive** (W0 only): prompt 1 also uses B.
+- **Sampling,** per person as in R-007: 6 beeps a day and 5 within-day transitions; each day starts from the stationary law of the person's own half-and-half chain; complete data; D = 40 days (200 transitions).
+- **Populations.** N = 227 at D = 40 combines 0073's N with 0006's days. No openESM dataset has this budget, and none randomizes prompts, so it is a sampling budget only.
+
+  Type counts are fixed, with $n_{0\to1}$ = round(πN):
+
+  | Cell | 0→1 count | Share | Populations |
+  | --- | --- | --- | --- |
+  | W0 | 0 (all 227 passive) | – | 40 |
+  | π = 0.15 | 34 | 0.1498 | 40 |
+  | Knife edge (labelled) | 68 | 0.2996 | 100 |
+  | π = 0.45 | 102 | 0.4493 | 40 |
+
+  The rest of each population is WA.
+- **Leave-one-out target.** For person i and origin s, pool the other people's observed transitions, with their actual prompts:
+
+  $\hat P_{-i}(e\mid s,a)=\sum_{j\ne i}n_j(s,a,e)/\sum_{j\ne i}n_j(s,a)$.
+
+  Then $F_i(s)=\{e:\hat P_{-i}(e\mid s,1)-\hat P_{-i}(e\mid s,0)>0\}$, with a strict inequality. If either pooled arm is empty at s, $F_i(s)=\varnothing$.
+- **Full-pool target:** the same rule on all 227 people. It is descriptive only and used in no test.
+- **Statistics,** per person. $\hat w_s$ is the share of the person's transitions that start in s. A state where either prompt was never observed, or whose target is empty, contributes 0.
+  - **$T_{LOO}$ (primary):** $\sum_s\hat w_s[\hat P_i(F_i(s)\mid s,1)-\hat P_i(F_i(s)\mid s,0)]$;
+  - **$T_{\{2\}}$:** R-008's analyst-named target, for reference;
+  - **$T_{own}$:** the person's own type's witness, {2} for WA and {1} for 0→1, at every origin. This is an oracle no study would have. It is not computed in W0;
+  - **$\hat G_{PI}$:** R-007's plug-in, the direction-free reference.
+- **Tests.** Each is a one-sided randomization test with 199 redraws of the person's own prompt labels (fair coins), holding fixed the person's path and $F_i$.
+  - $p=(1+\#\{T_b\ge T_{obs}-10^{-9}\})/200$, and a test rejects at p ≤ 0.05.
+  - All four statistics use the same redraws.
+- **Seeds.** NumPy `default_rng`, seeded from `SeedSequence(20261207).spawn(4)`, one stream per cell in the order W0, π = 0.15, knife edge, π = 0.45.
+  - Within a cell, each population first simulates its people (0→1 type first, then WA), then draws each person's redraws in the same order.
+  - Code checks use their own seeds.
+  - R-007's `estimation_sim.py` is imported unchanged, and its sha256 is printed.
+- **Reported:**
+  - per cell and type, each test's rejection rate with a 95% Wilson interval, and mean $T_{LOO}$;
+  - target configurations: full-pool targets per population, and leave-one-out targets per person;
+  - at the knife edge, all of this by realized leave-one-out configuration.
+
+**Predictions** (my probabilities in brackets)
+
+- **L1, targets at the clear shares.** Every person's leave-one-out target is C0 in at least 38 of 40 populations at π = 0.15, and C2 in at least 38 of 40 at π = 0.45 [0.95].
+- **L2, below the threshold (π = 0.15).**
+  - **(a) Primary:** the 0→1 type's $T_{LOO}$ rejection rate is ≤ 0.08 [0.9].
+  - **(b)** For the same people, plug-in power is ≥ 0.35 and $T_{own}$ power is ≥ 0.50 [0.8]. Their control is detectable without the population's direction.
+  - **(c)** WA-type $T_{LOO}$ power is ≥ 0.70 [0.9].
+- **L3, above the threshold (π = 0.45).**
+  - **(a) Primary:** the 0→1 type's $T_{LOO}$ power is ≥ 0.40 [0.85].
+  - **(b)** WA-type $T_{LOO}$ power is ≤ 0.62, and at least 0.15 below its π = 0.15 value [0.85].
+- **L4, partial alignment against the plug-in.** The 12-06 check put the target test's edge above ρ ≈ 0.55 at D = 40, from an approximation that was not simulated. At π = 0.45, on the same people, $T_{LOO}$ power exceeds plug-in power:
+  - for the 0→1 type, ρ = 0.774 [0.8];
+  - for the WA type, ρ = 0.658 [0.7].
+- **L5, the knife edge** (secondary; a finite-sample check of the occupancy weighting).
+  - **(a)** The share of the 100 populations whose full-pool origin-0 target includes state 1 is between 0.30 and 0.65 [0.85]. The unweighted account predicts about 0.85, so a share ≥ 0.75 counts against the weighting, and would point to a bug, since the weighting is exact in expectation.
+  - **(b)** By realized leave-one-out configuration, WA power is higher under C0 than under C1, and 0→1 power is higher under C1 than under C0 [0.85]. This is scored only if each configuration covers at least 300 people of each type.
+
+**Code checks** (not predictions; a failure voids the run until the bug is found)
+
+- **E1** [MATH, exact fractions]:
+  - the 0→1 rows are laws with $G_1(s)$ = 3/20, 3/20 and 1/10, and their contrast for state 2 is 0 from every origin;
+  - the stationary laws agree by two methods;
+  - the expected pooled contrast for state 1 is exactly 0 at each $\pi^*_s$;
+  - Δ and ρ for C0–C2 match the table above.
+- **E2:** the vectorized statistic with a target mask equals an exact-fraction loop on at least 1,200 label sets with random masks, empty cells included.
+- **E3:** on a small seeded population, a person's leave-one-out target computed as pool minus own equals one computed from the others directly, and redrawing that person's labels leaves it unchanged.
+- **E4:** pooled simulator frequencies match the 0→1 rows within 0.01.
+- **Z:** in W0, every test's rejection rate is ≤ 0.057. That is 0.05 plus 3 Monte Carlo SEs at 9,080 people.
+
+**Decision rule** (fixed now; on L2(a) and L3(a))
+
+| L2(a): 0→1 ≤ 0.08 at π = 0.15 | L3(a): 0→1 ≥ 0.40 at π = 0.45 | Decision |
+| --- | --- | --- |
+| holds | holds | **Keep Leap A as a threshold instrument in this world.** A population-named target gives an exact per-person test that sees each person along the population's direction. A subgroup with another direction is invisible below its weighted share $\pi^*$ and visible above it. Any use must report which subgroup directions the target can't see at the population's composition. |
+| holds | fails | **Narrow Leap A to the majority direction.** At this scale a population target can't see a minority even above $\pi^*$, so a minority needs its own named target. |
+| fails | either | **Void for the threshold claim** until the excess is explained. The 0→1 type's contrast along C0 is exactly 0 (A2), so excess rejection means a bug, or a test that misbehaves under a partial null. |
+
+- **Borderline:** as in R-007 and R-008, decisions use point estimates. A result is reported as borderline when its 95% interval covers the bar.
+- **Secondary predictions** (L1, L2(b–c), L3(b), L4 and L5) are scored and change no decision.
+- **If Z or E1–E4 fail,** the run is void until the bug is found.
+
+**Limits fixed in advance** (what this design can't speak to)
+
+- **The world:** a two-type mixture with fixed counts, one base matrix and equal δ budgets; h = 1; complete data; 50% randomization; every participant micro-randomized.
+- **The budget:** a hybrid of 0073's N and 0006's days. No openESM dataset randomizes prompts.
+- **The target rule:** the raw pooled witness with a strict > 0. Smoothing, shrinkage and hierarchical models are out of scope.
+- **No fittingness judgment is modelled.** The population's direction is not "what fits", and in ER "fitting" is not "better".
+- **What a rejection says:** the prompt changes this person's next state, so the sharp null fails. It does not say "controls toward $F_i$" (M3, as rescoped by the 12-06 check).
+- **Many tests:** per-person results across 227 people would need false-discovery control before anything is called a selection profile. This run reports rejection rates only.
+
+**Timing.** This entry is pushed before the simulation script is written. The pushed SHA will be posted in a comment on #42 before the run, so the order has a server timestamp.
+
+**Outcome (appended later):**
