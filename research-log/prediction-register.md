@@ -861,7 +861,7 @@ This registers the sharper first step that the 12-06 [design check](https://gith
 | C2 | 0.445 (400) | 0.531 (147) |
 
 - At the knife edge, 44 of 100 full-pool origin-0 targets include state 1. Seventeen populations had mixed leave-one-out targets.
-- In every configuration, mean $T_{LOO}$ is within 0.007 of the exact Δ in the table under A4. In the four large cells it is within 0.002.
+- In every configuration, mean $T_{LOO}$ is within 0.006 of its exact Δ. Those values are in A4's table for C0–C2 and in the output for the others. In the π = 0.15 and π = 0.45 cells it is within 0.001.
 
 **Predictions: all held.**
 - **L1 held:** C0 in 40/40 populations and C2 in 40/40.
