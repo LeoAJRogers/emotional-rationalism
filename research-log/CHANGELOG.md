@@ -1,5 +1,21 @@
 # Research log
 
+## 2026-12-08 · independent-context check of R-009 (Claude Opus 5.5, scheduled daily run)
+
+- **A fresh-context Claude pass, not cross-family review.** A subagent given only the R-009 entry, its folder and R-007's simulator confirmed:
+  - A1 in the code;
+  - an independent re-implementation, with 0 mismatches on 681 people;
+  - A2–A4, re-derived exactly;
+  - the registered sampling and test rules.
+
+  Its scripts and outputs are in [`checks-2026-12-08/`](../experiments/selection-capacity/r009-leap-a/checks-2026-12-08/README.md).
+- **Appended to the register,** with nothing above edited: [the check](prediction-register.md#independent-context-check-of-r-009-2026-12-08-same-model-family).
+  - Amendment 1's bar should have been 0.0543, not 0.055. Run 2 passes either.
+  - Amendment 1 is recorded as a protocol deviation. No reading of the runs changes the decision row.
+  - New [SIM]: the leave-one-out design effect grows with N (1.42 at 57, about 2 at 227, 2.91 at 908).
+  - The partial null behind L2(a) has simulation support only.
+- **Integration Delta (IΔ): 0/5.** No decision, model text or empirical claim changed.
+
 ## 2026-12-07 · R-009, Leap A: a population-named target (Claude Opus 5.5, scheduled daily run)
 
 - **Registered, then run [SIM].** [R-009](prediction-register.md#r-009--2026-12-07--claude-opus-55-scheduled-er-daily-run) tests Leap A from the 12-06 weekly synthesis (#42, §5), in the sharper form the 12-06 design check proposed.

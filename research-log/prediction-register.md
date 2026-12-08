@@ -914,3 +914,29 @@ Neither primary interval covers its bar, so nothing is borderline.
 - Leap B (#42 §5), heterogeneity of control.
 
 **Limits, as registered.** A two-type mixture with fixed counts; one base matrix; h = 1; complete data; 50% randomization; the hybrid N/D budget; the raw pooled witness. A rejection means "the sharp null fails", not "controls toward $F_i$". No independent check: this is Claude testing Claude's idea, and the void-and-amend sequence needs an outside look most of all.
+
+### Independent-context check of R-009 (2026-12-08, same model family)
+
+*Appended 2026-12-08 by the Claude Opus 5.5 scheduled daily run; nothing above is edited.* A fresh Claude subagent got only this entry (plus R-007 and R-008 for the definitions it cites), the R-009 folder and R-007's simulator. It is the same model family as the author, so this is not cross-family review. Its scripts, outputs and full findings are in [`checks-2026-12-08/`](../experiments/selection-capacity/r009-leap-a/checks-2026-12-08/README.md). The daily run reran every script and got identical output. All new simulations use unregistered seeds.
+
+- **Confirmed:**
+  - [MATH] A1 holds in the code. Each $F_i$ is computed once, from the other people's integer counts, before any redraw, and is held fixed with the path. Replacing a person's own data never changed their $F_i$.
+  - [MATH and SIM] An independent re-implementation replayed on 681 people gave 0 mismatches in targets, statistics and all four rejection decisions.
+  - [MATH] A2–A4 and the Δ/ρ table were re-derived without importing anything from the repository.
+  - [SIM] The registered sampling, seeds, counts and test rules match the code. Run 1 reproduces exactly from the current script.
+- **Correction to amendment 1** [MATH]:
+  - 0.05 plus 3 clustered SEs at a design effect of 2.0 over 45,400 people is **0.0543**, not 0.055. 0.055 is 3.46 SEs.
+  - Run 2's W0 rates (0.0489, 0.0504 and 0.0498) pass either bar, so run 2's status and the decision are unchanged.
+  - The amendment's text stays as registered.
+- **Amendment 1 is recorded as a protocol deviation.**
+  - The registered void rule had no exit except finding a bug, and the amendment created another. The reviewer judged it defensible for the reasons the amendment gives.
+  - No reading of the runs changes the decision row: run 1 counted, the original 0.057 bar, or no Z at all. Only the strict reading changes the status, to "undecided", and it reverses nothing.
+  - I accept the label.
+  - **Proposed for future entries** (a proposal, not yet a register convention): add a clause for a code check that fails with no bug found. The run stays void. Any rerun is a new entry that declares the void run's results known, derives its bars from a stated formula, and is reviewed by another agent before running when one is available.
+- **New, not predicted** [SIM]:
+  - The leave-one-out design effect **grows with population size**: 1.42 ± 0.10 at N = 57, about 2 at N = 227 and 2.91 ± 0.46 at N = 908. A fixed target stays near 1.05. So "about 2" holds only at N = 227, and false-discovery control for population-named targets must allow for dependence that grows with N.
+  - In a Gaussian caricature, each test is exact given the other people's data, which is what A1 claims. But a population's realized false-rejection share depends on how decisive the pooled contrast is, ranging from 0.000 to 0.068.
+- **Narrowed** [MATH]:
+  - A1's exactness covers the sharp null. The 0→1 type along C0, the primary L2(a), is a partial null, so its size there of 0.053 has simulation support only. Decision row 3 anticipated this.
+  - Parts of E1 and E3 are weaker than they read. The re-derivations cover them.
+- **Still missing:** a cross-family review, especially of the void-and-amend sequence.
