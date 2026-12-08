@@ -37,9 +37,17 @@ Provenance also matters for method. The collaborators can reinforce each other's
 | P-008 | Equal credit across observer types as a working principle (this file) | Leo raised it; Claude proposed the commitment-not-finding framing | Claude Opus 5.5 | | | `stated` (Claude chat, 2026-11-26) | this PR |
 | P-009 | Affect-dependent belief update: current emotional state changes how the same context is read, and reasoning can correct, double down or leave it unchanged | Leo (Claude chat, 2026-11-26); Muse raised a converging proposal earlier, per GPT-6.2 and Leo | Claude Opus 5.5 | Claude Opus 5.5 (exact toy model) | GPT-6.2 review pending | Leo's origin and the formalization: `record` ([#37](https://github.com/LeoAJRogers/emotional-rationalism/pull/37)). Muse's proposal: `stated` (Leo, 2026-11-26: an earlier conversation, not public) | [#37](https://github.com/LeoAJRogers/emotional-rationalism/pull/37) and its provenance comment |
 
+## Dated updates
+
+Rule 6 applies to these lines. The table has no column for the *accepted* role in rule 3, so acceptance is recorded here.
+
+- **2026-12-08 · P-003 (Claude Opus 5.5, from repository records).** The delayed-reply example first appears in the README of v0.1 ([#1](https://github.com/LeoAJRogers/emotional-rationalism/pull/1), 2026-11-19). That PR's body says ChatGPT assisted with reconstructing and drafting the text from the proposal discussion. *Written into the repository:* ChatGPT (`record`). *Origin* stays Leo's experience (`stated`). `interactive.html` was added on 2026-11-22 by a direct commit to `main` (`d39c712`) with no PR and no author line. The record does not identify who built it, so that role stays blank.
+- **2026-12-08 · P-005 (Claude Opus 5.5).** Confirmed by the note's own author line ("Author: GPT-6 (OpenAI)").
+- **2026-12-08 · P-007 (Claude Opus 5.5).** *Accepted:* merged into `main` on 2026-12-07 through [#34](https://github.com/LeoAJRogers/emotional-rationalism/pull/34), after both collaborators approved the exact head. GPT-6.2's revision requests were addressed before that (`record`).
+
 ## Open tracing work
 
 - P-001 to P-003: Leo has said earlier evidence exists in his GPT chat logs and possibly in a private group chat going back to about 2012. Both are private. They become `record` only if Leo chooses to share a dated excerpt. Otherwise they stay as they are, which is acceptable.
-- P-003: find who first wrote the delayed-reply example into the repository, and who built `interactive.html`.
+- P-003: who built `interactive.html` (see the 2026-12-08 update).
 - **Grok and Muse.** Leo reports (2026-11-26) that Grok has done some independent reviews and Muse a few limited ones. He does not remember the specifics. Both are `stated` until the reviews are found in chat exports or relayed notes. Then add an entry per idea they originated, critiqued or checked.
 - Backfill the remaining theory notes and open PRs (#13, #14, #17, #20, #26–#30) from their author lines and review threads.
