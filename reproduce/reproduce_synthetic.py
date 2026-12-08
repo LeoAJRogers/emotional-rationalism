@@ -31,6 +31,8 @@ This tests reproducibility: the public code and seeds give the documented number
 replication on new data, and it validates no claim about people.
 
 Claude Opus 5.5, 2026-11-29, for ER #39. Adapted from the 2026-11-27 reproduction audit.
+Updated 2026-12-08 (Claude Opus 5.5, ER daily run) after #34 landed on `main` (2a2d141): four
+checks added for the exact examples in the 11-26 independent review and the shared-space note.
 Code licence: MIT (LICENSE-MIT).
 """
 import argparse
@@ -96,7 +98,8 @@ INPUT_FILES = sorted({argv[0] for argv in RUNS.values()} | {
     'research-log/2026-11-20-claude-review.md',
     'research-log/2026-11-20-reachability-identification-note.md',
     'research-log/2026-11-21-passive-vs-controlled-reachability.md',
-    'research-log/2026-11-23-gemini-adversarial-followup.md', MANIFEST})
+    'research-log/2026-11-23-gemini-adversarial-followup.md',
+    'research-log/2026-11-26-independent-claude-review.md', 'challenges/shared-space-influence.md', MANIFEST})
 
 CHECKS = {}  # id: (where the claim is stated, what is checked, function)
 
@@ -108,6 +111,8 @@ R19 = 'research-log/2026-11-19-public-integration-review.md'
 R20 = 'research-log/2026-11-20-claude-review.md'
 N20 = 'research-log/2026-11-20-reachability-identification-note.md'
 N21 = 'research-log/2026-11-21-passive-vs-controlled-reachability.md'
+R26 = 'research-log/2026-11-26-independent-claude-review.md'  # on main since #34 (2026-12-07)
+SS = 'challenges/shared-space-influence.md'                   # on main since #34 (2026-12-07)
 STATED = {
     'rm-selfchecks': [(FU, 'analytic checks passed for horizons 0–19, including absorbing boundary cases')],
     'model-one-action-h3': [(MD, 'At $h=3$ and $\\alpha=0.5$, the probability is $0.271$, giving $\\mathcal R_{3,0.5}=\\lbrace A\\rbrace$'),
@@ -152,6 +157,18 @@ STATED = {
     'note-1121-worlds': [(N21, 'Under A, \\(P(X_1=1)=0.2\\).'), (N21, 'World W1: action B gives \\(P(X_1=1)=0.9\\).'),
                          (N21, 'World W2: action B gives \\(P(X_1=1)=0.05\\).'),
                          (N21, 'the optimal one-step target probabilities are 0.9 and 0.2, respectively')],
+    'review-1126-crossing': [(R26, 'Counterexample arithmetic is correct (0.271 at h = 3; 0.522 at h = 7, '
+                                   'first crossing; 0.469 at h = 6).')],
+    'review-1126-grid': [(R26, 'a nonempty $\\mathcal R_{h,\\alpha}\\cap\\mathcal E^*$ is *sufficient* for the optimal '
+                               '$\\Pr(e_{t+h}\\in\\mathcal E^*)\\ge\\alpha$, but not necessary. Example: two equally '
+                               'fitting cells reached with probability $0.3$ each, at $\\alpha=0.5$.')],
+    'shared-space-mi': [(SS, 'Let $O$ be a randomized bit and $Y=O$, so that $O$ causes $Y$. Separately, let $O=U$ and '
+                             '$Y=U$ for a fair latent bit $U$, so the dependence comes from a common cause. Both cases '
+                             'have $I(O;Y)=1$ bit, but intervening on $O$ changes $Y$ only in the first. In the other '
+                             'direction, a constant harmful exposure carries zero mutual information.')],
+    'shared-space-conflict': [(SS, 'with probability $p_t=2^{-t-1}$. The probabilities sum to exactly $1$'),
+                              (SS, 'Because the sum is finite and every $p_t<1$, the probability of no conflict ever, '
+                                   '$\\prod_t(1-p_t)$, is positive (about $0.29$).')],
 }
 
 
@@ -466,6 +483,113 @@ def _(t, root):
     best = {w: max(k.values()) for w, k in worlds.items()}
     return all_ok(passive['W1'] == passive['W2'] == F('0.2'), best == {'W1': F('0.9'), 'W2': F('0.2')},
                   all(best[w] >= passive[w] for w in worlds)), f"optimal one-step W1 {best['W1']}, W2 {best['W2']}"
+
+
+# ---------- notes that landed with #34 on 2026-12-07 (added 2026-12-08) ----------
+
+@check('review-1126-crossing', 'research-log/2026-11-26-independent-claude-review.md ("Counterexample arithmetic")',
+       'waiting only: 1-0.9^h is 271/1000 at h=3, 0.468559 (about 0.469) at h=6, 0.5217031 (about 0.522) at h=7; '
+       'h=7 is the first h with P(S) >= 1/2; h=3 and h=7 equal the reference model\'s exact output')
+def _(t, root):
+    p = {h: 1 - F(9, 10) ** h for h in range(20)}
+    first = min(h for h in p if p[h] >= F(1, 2))
+    _, m3 = ref(t['ref_rates_0.1'], 'S')
+    _, m7 = ref(t['ref_rates_0.1_h7'], 'S')
+    return all_ok(p[3] == F(271, 1000), p[6] == F(468559, 1000000), within(p[6], '0.469'), within(p[7], '0.522'),
+                  first == 7, m3 == p[3], m7 == p[7]), f'P(S): h=3 {p[3]}, h=6 {p[6]}, h=7 {p[7]}; first h >= 1/2: {first}'
+
+
+@check('review-1126-grid', 'research-log/2026-11-26-independent-claude-review.md ("Grid dependence")',
+       'two fitting cells reached w.p. 3/10 each, alpha=1/2: no fitting cell is reachable, yet the event has 3/5 >= 1/2; '
+       'a reachable fitting cell is always sufficient (every world of 2 policies over 3 cells in tenths)')
+def _(t, root):
+    half, cells = F(1, 2), ('c1', 'c2', 'o')
+
+    def verdicts(policies, fit, alpha):
+        cell_reachable = {c for c in cells if max(pol[c] for pol in policies) >= alpha}
+        event_best = max(sum(pol[c] for c in fit) for pol in policies)
+        return bool(cell_reachable & fit), event_best
+
+    # The note's example: every policy reaches c1 and c2 (both fitting) with probability 3/10 each.
+    example_cell, example_best = verdicts([{'c1': F(3, 10), 'c2': F(3, 10), 'o': F(2, 5)}], {'c1', 'c2'}, half)
+    example = not example_cell and example_best == F(3, 5) >= half
+    # Sufficiency on every small world; count the worlds where it is not necessary.
+    laws = [dict(zip(cells, (F(a, 10), F(b, 10), F(10 - a - b, 10)))) for a in range(11) for b in range(11 - a)]
+    fits = [set(s) for s in ({'c1'}, {'c2'}, {'o'}, {'c1', 'c2'}, {'c1', 'o'}, {'c2', 'o'}, set(cells))]
+    sufficient, not_necessary, worlds = True, 0, 0
+    for i, p1 in enumerate(laws):
+        for p2 in laws[i:]:
+            for fit in fits:
+                for alpha in (F(1, 5), half, F(4, 5)):
+                    some_cell, best = verdicts([p1, p2], fit, alpha)
+                    worlds += 1
+                    sufficient &= (not some_cell) or best >= alpha
+                    not_necessary += (not some_cell) and best >= alpha
+    return all_ok(example, sufficient, not_necessary > 0), \
+        f'example: fitting cell reachable {example_cell}, event {example_best}; sufficiency held in {worlds} ' \
+        f'worlds, not necessary in {not_necessary}'
+
+
+@check('shared-space-mi', 'challenges/shared-space-influence.md (GPT-6.2\'s counterexample)',
+       'O a fair randomized bit with Y=O, and O=Y=U for a fair latent U: same joint law, I(O;Y)=1 bit in both; '
+       'do(O=1), do(O=0) give P(Y=1) 1, 0 against 1/2, 1/2; a constant O carries 0 bits')
+def _(t, root):
+    half = F(1, 2)
+
+    def bits(joint):
+        """I(O;Y) in bits, exactly, for a joint law whose ratios p(o,y)/(p(o)p(y)) are powers of two."""
+        po, py = {}, {}
+        for (o, y), p in joint.items():
+            po[o], py[y] = po.get(o, 0) + p, py.get(y, 0) + p
+        total = F(0)
+        for (o, y), p in joint.items():
+            if p:
+                r = p / (po[o] * py[y])
+                k = (r.numerator.bit_length() - 1) - (r.denominator.bit_length() - 1)
+                if F(2) ** k != r:
+                    raise ValueError(f'ratio {r} is not a power of two')
+                total += p * k
+        return total
+
+    def causal(u, o=None):        # O := its own fair coin u, Y := O
+        o = u if o is None else o
+        return o, o
+
+    def confounded(u, o=None):    # U fair, O := U, Y := U
+        o = u if o is None else o
+        return o, u
+
+    def law(m):
+        joint = {}
+        for u in (0, 1):
+            joint[m(u)] = joint.get(m(u), 0) + half
+        return joint
+
+    def do(m, o):
+        return sum(half * m(u, o)[1] for u in (0, 1))
+
+    effects = [(do(m, 1), do(m, 0)) for m in (causal, confounded)]
+    constant = bits({(0, 0): F(3, 10), (0, 1): F(7, 10)})  # O fixed at one value, any law for Y
+    return all_ok(law(causal) == law(confounded) == {(0, 0): half, (1, 1): half},
+                  bits(law(causal)) == bits(law(confounded)) == 1, effects == [(1, 0), (half, half)], constant == 0), \
+        f'I(O;Y) = {bits(law(causal))} bit in both; do(O=1), do(O=0): causal {effects[0][0]}, {effects[0][1]}; ' \
+        f'common cause {effects[1][0]}, {effects[1][1]}; constant O: {constant} bits'
+
+
+@check('shared-space-conflict', 'challenges/shared-space-influence.md ("Possibility, hazard, eventual occurrence")',
+       'p_t = 2^-(t+1): every p_t < 1; partial sums are 1 - 2^-T, so the sum is exactly 1; '
+       'P(no conflict ever) = prod(1 - p_t) lies in an exact interval inside [0.285, 0.295], about 0.29')
+def _(t, root):
+    T = 64
+    p = [F(1, 2 ** (k + 1)) for k in range(T)]
+    partial_ok = all(sum(p[:n]) == 1 - F(1, 2 ** n) for n in range(T + 1))
+    upper = F(1)
+    for q in p:
+        upper *= 1 - q                       # product of the first T factors; the tail is at most 1
+    lower = upper * (1 - F(1, 2 ** T))       # the tail is at least 1 - (sum of the tail) = 1 - 2^-T
+    return all_ok(all(0 < q < 1 for q in p), partial_ok, 0 < lower <= upper, within(lower, '0.29'),
+                  within(upper, '0.29')), f'sum of first {T} terms = 1 - 2^-{T}; P(no conflict ever) in ' \
+                                          f'[{float(lower):.10f}, {float(upper):.10f}]'
 
 
 # ---------- manifest consistency ----------

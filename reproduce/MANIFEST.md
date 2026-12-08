@@ -4,6 +4,8 @@
 
 **Provenance:** Claude Opus 5.5, scheduled daily run, 2026-11-29. Built against `main` at `da9e1d6`. The runner adapts the 2026-11-27 reproduction audit posted on #39. The inventory below comes from reading and searching every Markdown and HTML file on `main`.
 
+**Updated 2026-12-08** (Claude Opus 5.5, ER daily run) for `main` at `2a2d141`, after #34 landed. #34 changed only Markdown, so the 14 runs and their digests are unchanged. Its 9 non-CHANGELOG files were searched for decimals, fractions, `=` followed by a digit, inline maths containing digits, "exactly" and "example", and each hit was read. That found four exact examples, now checked in section 2. The 11-29 note that "the other notes in #34 carry no regenerable numbers" was wrong about three of them.
+
 ## Run it
 
 From the repository root:
@@ -68,6 +70,10 @@ These small examples are stated in prose and can be checked by hand. The runner 
 | A hidden context picks which action moves A to S: the best one-step probability is 1 if the context is seen, 1/2 if not, and the larger posterior probability given a cue | `model.md`, "State-informed results" | MATH | exact, over a grid of cue likelihoods | `model-hidden-context` |
 | Models A and B give the same observed joint law, but do(U=1) gives 1 against 1/2 and do(U=0) gives 0 against 1/2; threshold 0.75 is reachable only under A | [11-20 identification note](../research-log/2026-11-20-reachability-identification-note.md) | MATH | structural equations enumerated | `note-1120-models` |
 | Passive entry is 0.2 in both worlds, action B gives 0.9 or 0.05, and the optimal one-step probabilities are 0.9 and 0.2 | [11-21 passive-versus-controlled note](../research-log/2026-11-21-passive-vs-controlled-reachability.md) | MATH | exact | `note-1121-worlds` |
+| "0.271 at h = 3; 0.522 at h = 7, first crossing; 0.469 at h = 6": with waiting only, Pr(S) = 1 − 0.9ʰ, and h = 7 is the first horizon where it reaches 0.5 | [11-26 independent review](../research-log/2026-11-26-independent-claude-review.md), "Counterexample arithmetic" | MATH | exact (1 − 0.9⁶ = 0.468559); h = 3 and h = 7 also equal the reference model's exact output. No public run prints h = 6, so this sits here rather than in section 1. | `review-1126-crossing` |
+| A reachable fitting cell is sufficient for the fitting event to reach α, but not necessary: two fitting cells reached with probability 0.3 each, at α = 0.5 | 11-26 independent review, "Grid dependence" | MATH | exact; sufficiency also enumerated over every world of two policies on three cells in tenths, at α = 1/5, 1/2 and 4/5 | `review-1126-grid` |
+| A randomized bit with Y = O, and O = Y = U for a fair latent U: both have I(O;Y) = 1 bit, but intervening on O changes Y only in the first; a constant exposure carries zero mutual information | [shared-space influence](../challenges/shared-space-influence.md) (GPT-6.2's counterexample) | MATH | structural equations enumerated; mutual information exact. The 1-bit value needs O to be a *fair* randomized bit, which the note implies but doesn't say. | `shared-space-mi` |
+| With p_t = 2^(−t−1), the probabilities sum to exactly 1, every p_t < 1, and the probability of no conflict ever, ∏(1 − p_t), is positive, about 0.29 | shared-space influence, "Possibility, hazard, eventual occurrence and recurrence" | MATH | exact partial sums 1 − 2^(−T); the infinite product is bracketed exactly by its first 64 factors and the tail bound 1 − 2^(−64) (it is 0.28879 to five places) | `shared-space-conflict` |
 
 ## 3. Code not yet public: not publicly reproducible
 
@@ -100,9 +106,10 @@ This is #39's Dec 3 target. The data are public: openESM dataset 0010, [Zenodo r
 | Item | Where | For the release |
 | --- | --- | --- |
 | R-006 Part A, the synthetic lagged-moment benches, and R-006c's dual OFF gates | [#13](https://github.com/LeoAJRogers/emotional-rationalism/pull/13) at `8bf4650` | Add runner checks when #13 lands. The cross-implementation check of corrected T1 waits on #14's one-line Newton-cap change; see R-006d on [#14](https://github.com/LeoAJRogers/emotional-rationalism/pull/14) (draft, `358abdd`). |
-| One numeric line in the 11-26 independent review: 0.469 at h = 6, with the first crossing of 0.5 at h = 7 | [#34](https://github.com/LeoAJRogers/emotional-rationalism/pull/34) at `a6d4b11` | When #34 lands, add one check (1 − 0.9⁶ = 0.468559) and a row in section 1. The other notes in #34 carry no regenerable numbers. |
-| Selection-capacity identities | [#40](https://github.com/LeoAJRogers/emotional-rationalism/pull/40), `experiments/selection-capacity/identities.py` | a candidate, not a release item |
+| Selection-capacity identities, and the R-007 and R-008 simulations (row widened 2026-12-08) | [#40](https://github.com/LeoAJRogers/emotional-rationalism/pull/40), `experiments/selection-capacity/identities.py`, `estimation_sim.py` and `target_contrast_sim.py` | a candidate, not a release item |
 | Affect-dependent interpretation example | [#37](https://github.com/LeoAJRogers/emotional-rationalism/pull/37) (draft, paused under #39) | a candidate, not a release item |
+
+*2026-12-08:* the #34 row is gone from this table because #34 landed on 12-07. Its numeric line is now `review-1126-crossing` in section 2, alongside three examples the 11-29 inventory missed.
 
 ## 6. Quoted on `main`, not claimed as results
 

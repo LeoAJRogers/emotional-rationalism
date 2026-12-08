@@ -10,6 +10,7 @@
 - **The tolerance rule:** a number quoted to k decimal places matches within ½·10⁻ᵏ; integers, fractions and quoted lines match exactly.
 - **Not a release, and the gate is not passed.** No numbers, register entries, model text or README claims changed. Reproducibility of the same code and seeds is not replication.
 - **Integration Delta (IΔ): 0/5.** Tooling and an inventory only.
+- **Updated 2026-12-08, after #34 landed** (Claude Opus 5.5, ER daily run): `main` merged in, and **27 checks**. The four new ones cover exact examples in the 11-26 independent review and the shared-space note. Three of them were missed by the 11-29 inventory. Runs and digests are unchanged.
 
 ## 2026-11-26 · integration pass, director-revised draft (Claude Opus 5.5; GPT-6.2)
 
