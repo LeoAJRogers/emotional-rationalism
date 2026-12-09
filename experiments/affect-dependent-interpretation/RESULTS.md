@@ -86,4 +86,9 @@ E3, sup over h <= 200 of max Pr(e_{t+h} = S): A0: 0.831, A1: 0.604, A2: 0.313, A
 | C1 | 0.000 | 0.015 | 0.073 | 0.173 | 0.274 | 0.000 | 0.012 | 0.059 | 0.137 | 0.208 |
 | E2 | 0.000 | 0.043 | 0.165 | 0.299 | 0.340 | 0.096 | 0.202 | 0.252 | 0.217 | 0.182 |
 
+## Revisions after review (added 2026-12-09)
+- Primitive actions: none, lower and raise. 'correct' (always lower) and 'reinforce' (raise in A, lower in S) are policies over them. Over the primitives the belief kernel does not depend on e in B0 and R9; as a labelled action, 'reinforce' does.
+- Making 'raise' feasible in S as well changes no optimum in the reachability table (all six specs, h = 1 to 40).
+- E3: A4 is absorbing under every action, so max Pr(e_(t+h) = S | A4) = 0 at every h. From A3 the best policy's limiting Pr(hit S0) is exactly 155/1894 (0.0818); the endpoint optimum rises monotonically toward it and does not exceed it for h <= 200.
+
 All exact assertions passed.

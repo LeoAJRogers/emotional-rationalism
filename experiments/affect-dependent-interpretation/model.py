@@ -21,6 +21,11 @@ B is split into the parts that the note keeps apart:
   - selection: which action the person's *usual* policy pi0 picks in state e.
     Selection is a property of a policy, not of B.
 
+Revised 2026-12-09 after Muse's review of #37: the primitive actions are none, lower
+and raise, each defined without reference to e. 'correct' and 'reinforce' are policies
+over them ('reinforce' raises in A and lowers in S), so the nesting claim is checked
+over the primitives (Spec.PRIMITIVES). The labels are kept so the 11-27 output is unchanged.
+
 The original model is the nested baseline in which up, down and omega do not
 depend on e. The fitting response is stipulated as S (q on the benign reading,
 J(A) = 1, J(S) = 0), as in theory/model.md's worked example.
@@ -79,9 +84,32 @@ class Spec:
         return out
 
     def step(self, state, u, cue='ambiguous'):
+        return self._affect_step(state, self.belief_kernel(state[0], state[1], cue, u))
+
+    # Added 2026-12-09 after Muse's review of #37. The primitive reasoning actions are
+    # defined without reference to e: 'lower' moves k down one step with probability
+    # omega[e] (the same move as 'correct'); 'raise' moves it up one step with probability
+    # omega[e]. 'correct' and 'reinforce' are policies over these primitives: 'correct'
+    # always lowers; 'reinforce' raises in A and lowers in S.
+    PRIMITIVES = ('none', 'lower', 'raise')
+
+    def belief_kernel_prim(self, e, k, cue, u):
+        if u in ('none', 'lower'):
+            return self.belief_kernel(e, k, cue, 'none' if u == 'none' else 'correct')
+        out = {}
+        for k1, p1 in self.belief_kernel(e, k, cue, 'none').items():   # the cue's effect
+            for kk, p in ((self.clip(k1 + 1), self.omega[e]), (k1, 1 - self.omega[e])):
+                if p:
+                    out[kk] = out.get(kk, 0) + p1 * p
+        return out
+
+    def step_prim(self, state, u, cue='ambiguous'):
+        return self._affect_step(state, self.belief_kernel_prim(state[0], state[1], cue, u))
+
+    def _affect_step(self, state, kernel):
         e, k = state
         out = {}
-        for k2, pb in self.belief_kernel(e, k, cue, u).items():
+        for k2, pb in kernel.items():
             pa = self.rho * (e == A) + (1 - self.rho) * F(k2, self.N)
             for e2, pe in ((A, pa), (S, 1 - pa)):
                 if pe:
@@ -254,20 +282,24 @@ def run(check_only=False):
     say = out.append
 
     # 1. Nesting: with e-independent parameters B does not depend on e.
+    #    Revised 2026-12-09 after Muse's review of #37. The 11-27 check looped only over
+    #    'none' and 'correct'. As a labelled action, 'reinforce' depends on e even in B0, so
+    #    the check now runs over the primitives {none, lower, raise}, and in every spec
+    #    'correct' and 'reinforce' are checked to be policies over those primitives.
     for s in SPECS:
-        indep = all(s.up[S] == s.up[A] and s.down[S] == s.down[A] and s.omega[S] == s.omega[A]
-                    for _ in [0])
-        for k, cue, u in product(range(s.N + 1), ('ambiguous', 'threat'), ('none', 'correct')):
+        indep = s.up[S] == s.up[A] and s.down[S] == s.down[A] and s.omega[S] == s.omega[A]
+        for k, cue in product(range(s.N + 1), ('ambiguous', 'threat')):
+            for e in (S, A):
+                assert s.belief_kernel(e, k, cue, 'none') == s.belief_kernel_prim(e, k, cue, 'none')
+                assert s.belief_kernel(e, k, cue, 'correct') == s.belief_kernel_prim(e, k, cue, 'lower')
+            assert s.belief_kernel(S, k, cue, 'reinforce') == s.belief_kernel_prim(S, k, cue, 'lower')
+            assert s.belief_kernel(A, k, cue, 'reinforce') == s.belief_kernel_prim(A, k, cue, 'raise')
             if indep:
-                assert s.belief_kernel(S, k, cue, u) == s.belief_kernel(A, k, cue, u)
-        if indep:
-            # 'reinforce' = an e-indexed choice between two e-independent actions:
-            # 'raise' (k+1 w.p. omega) in A and 'lower' (k-1 w.p. omega, same as 'correct') in S.
-            # So in the baseline, reinforcing is selection, and B stays e-independent.
-            for k, cue in product(range(s.N + 1), ('ambiguous', 'threat')):
-                lower = s.belief_kernel(S, k, cue, 'correct')
-                assert s.belief_kernel(S, k, cue, 'reinforce') == lower
-                assert s.belief_kernel(A, k, cue, 'correct') == lower
+                for u in Spec.PRIMITIVES:
+                    assert s.belief_kernel_prim(S, k, cue, u) == s.belief_kernel_prim(A, k, cue, u)
+    # Muse's example: the labelled action 'reinforce' is e-dependent in B0 (k = 2, ambiguous cue).
+    assert B0.belief_kernel(S, 2, 'ambiguous', 'reinforce') == {0: QUARTER, 1: HALF, 2: QUARTER}
+    assert B0.belief_kernel(A, 2, 'ambiguous', 'reinforce') == {1: QUARTER, 2: HALF, 3: QUARTER}
 
     # 2. Equilibria under the passive policy (no reasoning), identical ambiguous cues.
     say('## Closed classes under no reasoning, identical ambiguous cues')
@@ -437,6 +469,43 @@ def run(check_only=False):
     assert all(eff[C1.name][(A, k)] < eff[C1.name][(S, k)] for k in range(1, 5))
     # Interpretation only (equal capacity): the sign of the affect difference changes with k.
     assert eff[E1.name][(A, 0)] > eff[E1.name][(S, 0)] and eff[E1.name][(A, 4)] < eff[E1.name][(S, 4)]
+
+    # 11. Added 2026-12-09 after Muse's review of #37 (nothing above changed).
+    #     (a) Feasibility of 'raise'. The labelled actions make 'raise' available only in A
+    #         (option b). Making it available in every state (option a), so that U(s) does
+    #         not depend on e, changes no optimum in the reachability table.
+    def opt_prim(s, h, raise_everywhere):
+        V = {x: F(x[0] == S) for x in s.states()}
+        for _ in range(h):
+            V = {x: max(sum(p * V[y] for y, p in s.step_prim(x, u).items())
+                        for u in Spec.PRIMITIVES if raise_everywhere or x[0] == A or u != 'raise')
+                 for x in s.states()}
+        return V
+    for s in SPECS:
+        for h in hs:
+            Vb = opt_prim(s, h, False)
+            assert Vb == max_endpoint_S(s, h)
+            assert opt_prim(s, h, True) == Vb
+    #     (b) E3 exactly. A4 is absorbing under every action, so Pr(e_{t+h} = S | A4) = 0 at
+    #         every horizon. From A3 the endpoint optimum is nondecreasing in h and stays at
+    #         or below the exact limiting hitting probability (checked for h <= 200).
+    assert all(E3.step(NA, u) == {NA: F(1)} for u in ACTIONS)
+    assert H3[(A, 3)] == F(155, 1894)
+    Vs, seq = {x: F(x[0] == S) for x in E3.states()}, []
+    for hh in range(1, 201):
+        Vs = {x: max(sum(p * Vs[y] for y, p in E3.step(x, u).items()) for u in ACTIONS)
+              for x in E3.states()}
+        seq.append(Vs[(A, 3)])
+    assert all(a <= b for a, b in zip(seq, seq[1:])) and seq[-1] <= H3[(A, 3)]
+    say('\n## Revisions after review (added 2026-12-09)')
+    say("- Primitive actions: none, lower and raise. 'correct' (always lower) and 'reinforce' (raise in A, "
+        "lower in S) are policies over them. Over the primitives the belief kernel does not depend on e in B0 "
+        "and R9; as a labelled action, 'reinforce' does.")
+    say("- Making 'raise' feasible in S as well changes no optimum in the reachability table (all six specs, "
+        "h = 1 to 40).")
+    say(f"- E3: A4 is absorbing under every action, so max Pr(e_(t+h) = S | A4) = 0 at every h. From A3 the "
+        f"best policy's limiting Pr(hit S0) is exactly {H3[(A, 3)]} ({fmt(H3[(A, 3)], 4)}); the endpoint "
+        f"optimum rises monotonically toward it and does not exceed it for h <= 200.")
 
     text = '\n'.join(out)
     if not check_only:

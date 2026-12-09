@@ -9,7 +9,7 @@ python3 model.py           # prints every table in RESULTS.md, then runs the ass
 python3 model.py --check   # assertions only
 ```
 
-Standard library only (`fractions`). Runtime is about 2 s. Every probability is an exact rational, and the assertions check the claims the note relies on. [RESULTS.md](RESULTS.md) is the script's own output. Regenerate it rather than editing it by hand.
+Standard library only (`fractions`). Runtime is a few seconds. Every probability is an exact rational, and the assertions check the claims the note relies on. [RESULTS.md](RESULTS.md) is the script's own output. Regenerate it rather than editing it by hand.
 
 ## Model in one paragraph
 
@@ -24,8 +24,15 @@ The state is $(e,k)$, with affect $e\in\lbrace S,A\rbrace$ (low or high alarm) a
 | C1 (capacity only) | as B0 | 1/2, 1/4 | 1/2 |
 | R9 (slow-affect rival) | as B0 | 1/2, 1/2 | 9/10 |
 
-"Correct" moves $k$ toward the reference (benign) reading with probability $\omega(e)$. "Reinforce" moves it toward the affect-congruent reading. A threat cue raises $k$ by one in any state. In B0 the script checks exactly that "reinforce" is an $e$-indexed choice between two $e$-independent actions, so it is a selection effect there and B0 stays nested.
+"Correct" moves $k$ toward the reference (benign) reading with probability $\omega(e)$. "Reinforce" moves it toward the affect-congruent reading. A threat cue raises $k$ by one in any state.
+
+*Revised 2026-12-09 after Muse's review.* The primitive actions are none, lower and raise. Each is defined without reference to $e$ and is feasible in every state. "Correct" (always lower) and "reinforce" (raise in A, lower in S) are policies over them. The script checks exactly that:
+- over the primitives, B0's kernel doesn't depend on $e$;
+- as a labelled action, "reinforce" does depend on $e$, which is why the 11-27 check was too narrow;
+- making "raise" feasible in S changes no reported optimum.
+
+The labels are kept, so the 11-27 output is unchanged. The new checks are appended to RESULTS.md.
 
 ## Limitations
 
-The model is a toy with 10 states, one cue type, no action costs and hand-picked parameters. Full self-observation is declared, and partial observation can only shrink reachable sets. The two-equilibrium cases need an exact zero (down = 0 in A). The note treats that as a knife-edge, not a finding.
+The model is a toy with 10 states, one cue type, no action costs and hand-picked parameters. Full self-observation is declared, and partial observation can only shrink reachable sets, so the optimal values here are upper bounds for a person who can't observe their own $k$. The two-equilibrium cases need an exact zero (down = 0 in A). The note treats that as a knife-edge, not a finding.

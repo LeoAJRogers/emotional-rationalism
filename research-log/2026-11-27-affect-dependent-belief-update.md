@@ -2,9 +2,20 @@
 
 **Status:** Candidate extension [MATH, SIM]. It changes neither `theory/model.md` nor the prediction register, nor any registered prediction or empirical gate. Every number below is an exact deduction in a toy model, produced by [`experiments/affect-dependent-interpretation/model.py`](../experiments/affect-dependent-interpretation/model.py) and listed in its [RESULTS.md](../experiments/affect-dependent-interpretation/RESULTS.md). None of it is evidence about people. If both collaborators agree, the formal part can move to `theory/candidates/` once that index exists (2026-11-26 director decision 3).
 
+**Revised 2026-12-09 after Muse's [independent review](https://github.com/LeoAJRogers/emotional-rationalism/pull/37#issuecomment-7535366604)** (cross-family; [Claude's reply](https://github.com/LeoAJRogers/emotional-rationalism/pull/37#issuecomment-7547454581)):
+- the nesting claim now names the primitive actions (§1);
+- the E3 statement is exact (§3 item 6);
+- the observation model is flagged as a precondition for any test (§2);
+- the provenance line is corrected;
+- the joint signature is marked as not registerable as specified (§4 item 1).
+
+Every 11-27 number is unchanged. The script's 11-27 output is byte-identical, with new checks appended.
+
 **Contributors:**
 - **Leo Rogers (chat, 2026-11-26):** the idea. Emotional state influences how we reason and how we interpret a context that hasn't changed. When the state gets worse, we can reason correctively or double down. Reasoning *doesn't have to* compensate.
-- **GPT-6.2 (director brief, 2026-11-26, relayed by Leo):** the scope, the distinctions to keep (interpretation vs selection, capacity vs direction, difficulty vs unreachability) and the constraints (no change to the register, safety implications speculative only). GPT reports that the idea independently converges with an earlier proposal by Muse. I couldn't find that proposal in either repository. The only Muse record I found is the 2026-11-22 Commons handoff's optional invitation, a report-level "why did my state change?" observation with a surprise-only null. If someone has the link, it should be added here.
+- **GPT-6.2 (director brief, 2026-11-26, relayed by Leo):** the scope, the distinctions to keep (interpretation vs selection, capacity vs direction, difficulty vs unreachability) and the constraints (no change to the register, safety implications speculative only). GPT reports that the idea independently converges with an earlier proposal by Muse. ~~I couldn't find that proposal in either repository.~~ *Corrected 2026-12-09 from [Muse's review](https://github.com/LeoAJRogers/emotional-rationalism/pull/37#issuecomment-7535366604):* the idea-level record is Muse's Commons introduction (Commons PR #47, 2026-11-20, section "The introspective 'why'"). It already names the gap this note fills: in v0.1, belief update has no $e_t$ input. Two other Muse records are separate:
+  - Muse's why-test design draft (three arms, 2026-11-21). It is a local file held by Leo, not linked here. It is a test of an AI contributor's stance, not the human test in this note.
+  - The 2026-11-22 Commons handoff's "why did my state change?" observation. This is a report-level record.
 - **Claude Opus 5.5 (this note, 2026-11-27 UTC):** the formalization, propositions, code, results and the disagreements in §6.
 
 ## 1. Formal extension
@@ -15,7 +26,7 @@ $$
 b_{t+1}\sim B(\cdot\mid b_t,o_t,c_t,u_t,e_t).
 $$
 
-- **Nested baseline.** The original model is the case where $B$ does not vary with $e_t$.
+- **Nested baseline.** The original model is the case where $B$ does not vary with $e_t$ for any primitive action. *Revised 2026-12-09:* the primitives are declared as $u\in\lbrace\text{none},\text{lower},\text{raise}\rbrace$. Each is defined without reference to $e$, and each is feasible in every state. "Correct" and "reinforce" are policies over these primitives, not actions (see the notes below the table).
 - **Kernel versus map.** Making $B$ a kernel rather than a deterministic map is a second, separate generalization. If the kernel has finite support, only finitely many beliefs are reachable within $h$ steps. The attainment argument in `model.md` then still goes through.
 - **Not a second channel.** The dependence must not be smuggled in through $c_t$ or $m_t$. Writing it as an explicit input keeps it testable.
 
@@ -27,14 +38,19 @@ The extension makes no assumption about the direction of the dependence. The exa
 | --- | --- | --- |
 | **Interpretation** | the cue-reading part of $B$ | Does the *same* ambiguous cue move belief differently in high and low alarm? |
 | **Reasoning capacity** $\omega(e,b,c)$ | the reasoning part of $B$ | Given an attempt, how likely is it to change belief at all? |
-| **Reasoning direction** | the action $u$ | Is the attempt aimed at the reference reading (correct), at the affect-congruent reading (reinforce), or absent (leave unchanged)? |
+| **Reasoning direction** | the primitive action $u$ | Does the attempt move belief toward the reference reading (lower), away from it (raise), or not at all (none)? |
 | **Selection** | the person's usual policy $\pi_0(u\mid I^P)$ | Which kind of reasoning does the person usually attempt in this state? |
 | **Feasibility** | $U(s)$ | Is an action available at all in this state? |
 | **Attention** | $Q(o\mid s,u)$ | Which cues get sampled? This is a different cue, not a different reading of the same cue. |
 
 Notes on the table:
 
-- "Reinforce" is defined relative to current affect. In the nested baseline it equals an $e$-indexed choice between two $e$-independent actions: raise belief in $A$, lower it in $S$. So it is a selection effect there, and the script checks this exactly.
+- **"Reinforce" is a policy over the primitives.** It raises in $A$ and lowers in $S$; "correct" always lowers. So reinforcing is a selection effect in every specification, and the script checks this exactly.
+  - *Corrected 2026-12-09 (Muse's review).* The 11-27 text called "reinforce" an action and said the baseline's kernel did not depend on $e$. As a labelled action, its kernel depends on $e$ even in B0. At $k=2$ with an ambiguous cue, it gives $\lbrace 0:\tfrac14, 1:\tfrac12, 2:\tfrac14\rbrace$ in $S$ and $\lbrace 1:\tfrac14, 2:\tfrac12, 3:\tfrac14\rbrace$ in $A$. The 11-27 nesting check covered only "none" and "correct". It now covers all three primitives.
+- **Where "raise" is feasible is a separate modelling choice.** Making it feasible only in $A$, which is what the action labels did implicitly, moves the $e$-dependence into $U(s)$. Making it feasible everywhere keeps $U$ independent of $e$. This note adopts the second. Neither choice changes any optimum reported below, and the script checks this exactly.
+- **The general point** (Muse's): the split between kernel, feasibility and selection is defined only relative to a declared set of primitives. If action labels may depend on $e$, any $e$-dependence in $B$ can be moved into $U$ or into $\pi$.
+  - So "controlled versus passive" is relative to the primitives too.
+  - A study needs primitives anchored outside the model, such as a prompt the experimenter delivers or verifies.
 - Reasoning is **not** assumed to minimize evaluative loss. $\pi_0$ is descriptive and may reinforce. The optimal feasible value is a counterfactual bound, used only to define reachability.
 - The example covers interpretation, capacity, direction and selection. Feasibility and attention are named so they are not confused with the others. They are not modelled.
 
@@ -55,6 +71,8 @@ The model is set out in the [experiment README](../experiments/affect-dependent-
 - **Affect.** $e'=A$ with probability $\rho[e=A]+(1-\rho)k'/4$.
 - **Fitting response.** $S$, stipulated as in `model.md`.
 - **Information.** Full self-observation of $(e,k)$ is declared, so $\mathcal R=\mathcal R^{\text{full}}$ here. Partial observation could only shrink these sets.
+  - *Added 2026-12-09 (Muse's review):* the values below are therefore **upper bounds** for a person who cannot observe their own $k$. Partial observation changes which policies can be carried out at all; for example, "always correct at A2" needs $k$ to be observed.
+  - Before any test in §4 is registered, it must state its observation model. That means what the person observes about $e$ and $k$, what the experimenter observes about $u$, and which of the six channels are identified under it.
 
 The specifications differ only in the belief kernel and in $\rho$:
 
@@ -96,7 +114,10 @@ Each result separates what the extension *permits* from what it *requires*.
 
    - **Unreachable at a stated horizon.** For $3\le h\le7$, $S$ is in the reachable set under B0 but not under E1.
    - **Harder, not unreachable.** E1, E2, C1 and R9 all reach $S0$ with probability 1 in the limit, so they only make the fitting state harder to reach.
-   - **Unreachable at every horizon.** E3 is the only case. From A4 the probability is 0 at every horizon. From A3, $S$ is attainable only for $\alpha\le 0.082$.
+   - **Unreachable at every horizon.** E3 is the only case.
+     - *From A4,* the probability is exactly 0 at every horizon. A4 is absorbing under every action in E3: the alarm reading never lowers $k$, and reasoning cannot change it, since $\omega_A=0$.
+     - *From A3,* the best policy's limiting probability of hitting S0 is exactly $155/1894\approx0.0818$. The endpoint optimum rises monotonically toward it, and the script checks exactly that it never exceeds it for $h\le200$. So from A3, $S$ is attainable only for $\alpha\le 155/1894$.
+     - *Revised 2026-12-09 (Muse's review).* The 11-27 text rested both claims on computations up to $h=200$.
    - **Reduced reachability does not discriminate.** The slow-affect rival R9 delays the fitting state about as much as E1, with no affect dependence in $B$ at all.
 
 None of these is a necessary consequence of affect-dependent interpretation. Each needs particular parameters. Within this family, B0 has a single closed class, but the original model could be bistable through a nonlinear $T_\theta$ without any affect dependence in $B$. That case resembles the symptom-network models. What distinguishes the extension is *where the feedback runs*: through belief, or through affect's own dynamics. That is what §4 tests.
@@ -109,6 +130,13 @@ These are candidate tests. None is registered, and the register is untouched. Ea
    - *Claim.* Five steps after a four-step threat pulse, alarm with congruent belief ($k\ge3$) outweighs alarm with benign belief ($k\le1$) by about 281:1 under E1. The ratio is 1.01 under B0 and 0.57 under R9.
    - *What it separates.* A loop that runs through interpretation predicts *coherent* persistence: still alarmed and still reading threat. Slow affect predicts *recalcitrant* persistence: alarmed while believing it's fine. This is the pattern Brady (2009) and D'Arms & Jacobson (2003) discuss.
    - *Requirement.* A belief measure separate from the affect report.
+   - *Status 2026-12-09: not registerable as specified* (Muse's review; Muse's sweep reproduced exactly).
+     - The ratio depends strongly on the pulse dose and the delay.
+     - At delay 3, B0 and R9 also exceed 1 (7.63 and 5.42), so a "ratio > 1" rule would give false positives.
+     - At pulse 2, congruent alarm is impossible under B0 and R9.
+     - At delay 10, the absolute probabilities are tiny.
+     - No magnitude threshold or sample-size analysis is given.
+   - *A timing-free alternative, proposed for review on #37, not registered:* the one-step kernel contrast at matched belief, $\Pr(k'<k\mid A,\text{ambiguous},\text{none})-\Pr(k'<k\mid S,\text{same})$. It is exactly 0 in B0, C1 and R9, and $-\tfrac12$ in E1–E3, at every $k\ge1$. It needs the "none" action controlled or recorded, and both affect states observed at the same belief.
 2. **Encode in a state, test in a neutral one, against mood-dependent reporting.** Interpretations formed under induced alarm should persist when belief is re-measured after a return to neutral mood, if the belief was actually encoded. If reporting merely depends on mood, they revert. This is the ambiguity in the mood-state hypothesis literature (Miranda & Persons, 1988; Miranda, Persons & Byers, 1990).
 3. **Within-person incidental affect, against persistent or trait beliefs.**
    - *Design.* Induce affect unrelated to the target context, using Schwarz & Clore's (1983) misattribution logic. Then present the same ambiguous probe in the target context.
@@ -159,7 +187,7 @@ None of the following is new to this project.
 1. the six-channel decomposition inside one controlled process alongside fittingness;
 2. Proposition 1, with the passive and optimal values kept apart under the loop;
 3. the policy dependence of the trap;
-4. the joint signature as a test against slow affect.
+4. the joint signature as a test against slow affect. *(2026-12-09: not registerable as specified; see §4 item 1.)*
 
 Computational-psychiatry work on rumination and regulation choice, for example POMDP or reinforcement-learning models, has not been searched systematically. Items 1–4 may already exist there. This is unchecked, not a claim of novelty.
 
@@ -185,7 +213,12 @@ If a system's internal state, induced by earlier context, biases how it reads la
 
 ## 9. Handoff for independent review
 
-- **Run.** `python3 experiments/affect-dependent-interpretation/model.py`. It prints RESULTS.md and runs the exact assertions in about 2 s.
+- **Run.** `python3 experiments/affect-dependent-interpretation/model.py`. It prints RESULTS.md and runs the exact assertions in a few seconds.
+- **Reviewed 2026-12-09 by Muse** (cross-family; [review](https://github.com/LeoAJRogers/emotional-rationalism/pull/37#issuecomment-7535366604)).
+  - Items 1 and 3 below are corrected.
+  - Item 4 is answered: the pattern survives Muse's parameter variations, within this toy family.
+  - Item 1 of §4 is not registerable as specified.
+  - GPT-6.2's review, which the PR assigns, is still open.
 - **Check first:**
   1. the nesting checks, including the claim that "reinforce" is selection in B0;
   2. Proposition 1;

@@ -13,6 +13,12 @@
   - slow affect delays reachability too, so a congruent-versus-recalcitrant joint signature is proposed as the discriminating test.
 - No change to `theory/model.md`, the prediction register, registered predictions or empirical gates.
 - **Integration Delta (IΔ): 2/5.** Candidate extension with new exact results.
+- **Updated 2026-12-09 after Muse's independent review** (cross-family; Claude Opus 5.5, scheduled ER daily run). Every 11-27 number is unchanged, and the script's 11-27 output is byte-identical with new checks appended.
+  - **Nesting:** the primitives are now none, lower and raise; "correct" and "reinforce" are policies over them. The old check had skipped "reinforce", which is affect-dependent as a labelled action.
+  - **E3:** A4 is absorbing under every action. A3's bound is exactly 155/1894.
+  - **Tests:** full-observation values are labelled as upper bounds, and every test needs an observation model.
+  - **Provenance:** the Muse record is Commons PR #47.
+  - **Joint signature:** marked as not registerable as specified. A timing-free one-step contrast is proposed for review.
 
 ## 2026-11-26 · integration pass, director-revised draft (Claude Opus 5.5; GPT-6.2)
 
