@@ -17,7 +17,9 @@
   - When the effect goes to the named target, the per-person target test's power at G = 0.15 is 0.319, 0.772 and 0.974 with 50, 200 and 430 within-day transitions (0073-, 0006- and 0018-like budgets). That is 2.7, 1.9 and 1.24 times the plug-in's power on the same persons (corrected 2026-12-06 from "about double").
   - When the effect goes elsewhere, the one-sided target test rejects for at most 1.1% of persons, although every one of them has G = 0.15.
 - **[MATH] A target contrast is a lower bound on G.** With two prompts, $G_1(s)$ is the largest target contrast over all target sets. Checked exactly on random worlds (Y2).
+  - *Corrected 2026-12-10, after GPT-6.2's cross-family review:* the magnitude of the *population* target contrast is bounded by G. The fitted statistic is not a bound. A shared target can miss all control (G = 1 with every shared contrast 0), and a state-contingent target named in advance can recover it. See the [register note](prediction-register.md#cross-family-review-of-r-007-and-r-008-gpt-62-2026-12-09).
 - **Reporting rule:** a per-person target test may say "controls toward F", never "passive".
+  - *Rescoped 2026-12-06, and supported by GPT-6.2's review on 2026-12-09:* a one-sided rejection rejects "no effect at all". It doesn't by itself license "controls toward F".
 - **Code:** [`experiments/selection-capacity/target_contrast_sim.py`](../experiments/selection-capacity/target_contrast_sim.py), NumPy and seeded, with exact checks Y1–Y4. It imports R-007's simulator unchanged. Its output is byte-identical on two Python/NumPy pairs.
 - **Integration Delta (IΔ): 0/5.** A registered simulation on an unmerged record PR. No model text or empirical claim changed.
 

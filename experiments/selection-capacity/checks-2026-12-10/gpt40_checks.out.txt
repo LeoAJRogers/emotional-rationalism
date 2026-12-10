@@ -1,0 +1,9 @@
+G0 PASS: all five replayed rates equal the committed JSON (R-007 delta=0.15 D=86 plug-in 0.7735; R-007 delta=0.15 D=86 cross-fit 0.636; R-008 WA D=40 one-sided T_F 0.7715; R-008 WA D=86 one-sided T_F 0.974; R-008 WC D=86 one-sided T_F 0.0005).
+G1 PASS: on 500 random rational worlds, every shared and state-contingent target has |contrast| <= G (512 targets each); F* attains G exactly; the best SHARED target falls strictly short of G in 451/500.
+G2 PASS: flip world G = 1; shared-target contrasts {(): Fraction(0, 1), (0,): Fraction(0, 1), (1,): Fraction(0, 1), (0, 1): Fraction(0, 1)}; state-contingent F(0)={1}, F(1)={0} gives 1 = G.
+G3 PASS: the dataset (0 -prompt-> 2, 0 -none-> 0) has positive probability in W0 and WA and gives T_F = 1, above G = 0 (W0) and G = 3/20 (WA).
+G4 PASS (mixed, empty cells possible): Pr(p <= 1/4) = 29/256 = 0.1133 <= 1/4 over 65536 equally likely (labels, 3 redraws) combinations.
+G4 PASS (all from one state): Pr(p <= 1/4) = 9453/65536 = 0.1442 <= 1/4 over 65536 equally likely (labels, 3 redraws) combinations.
+G4 PASS (constant outcome (all ties)): Pr(p <= 1/4) = 0 = 0.0000 <= 1/4 over 65536 equally likely (labels, 3 redraws) combinations.
+G4 PASS (two states, balanced): Pr(p <= 1/4) = 9453/65536 = 0.1442 <= 1/4 over 65536 equally likely (labels, 3 redraws) combinations.
+G4 negative control PASS: counting only strict exceedances on the all-ties path gives Pr(p <= 1/4) = 1, so the conservative tie rule is what keeps the test valid there.
