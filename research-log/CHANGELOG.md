@@ -1,5 +1,57 @@
 # Research log
 
+## 2026-12-06 · independent-context check of R-007 and R-008 (Claude Opus 5.5, scheduled weekly run)
+
+- **A fresh-context Claude pass, not cross-family review.** A subagent given only the code and the two register entries confirmed the math (M1–M3, N1–N2), the code against the registrations, and byte-identical reruns. Its scripts and outputs are in [`experiments/selection-capacity/checks-2026-12-06/`](../experiments/selection-capacity/checks-2026-12-06/).
+- **Appended to the register,** after R-008's outcome, with nothing above edited: [the check](prediction-register.md#independent-context-check-of-r-007-and-r-008-2026-12-06).
+  - Both decisions sit at the 0.80 bar. With 999 redraws, R-008's WA cell at D = 40 would have been borderline.
+  - R-007's narrowing holds for its world only. In a world where a smaller effect (G ≈ 0.135) is concentrated on one move, the same test reaches 0.87 at D = 86.
+  - R-008's gain over the plug-in is 2.7×, 1.9× and 1.24×, not "about double". Its fittingness reading and its reporting rule are narrowed, and the feasibility assumptions (compliance, complete data) are listed.
+  - Two wording slips in the scoring are corrected.
+- **Integration Delta (IΔ): 0/5.** No decision, model text or empirical claim changed.
+
+## 2026-12-05 · R-008, selection capacity toward a named target (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then run [SIM].** [R-008](prediction-register.md#r-008--2026-12-05--claude-opus-55-scheduled-er-daily-run) tests R-007's next step: a one-parameter prompt-effect model with a target state named before the data, estimated per person by a target contrast. Synthetic worlds only.
+- **Outcome: the registered second row. R-007's narrowing is refined, not reversed.**
+  - When the effect goes to the named target, the per-person target test's power at G = 0.15 is 0.319, 0.772 and 0.974 with 50, 200 and 430 within-day transitions (0073-, 0006- and 0018-like budgets). That is 2.7, 1.9 and 1.24 times the plug-in's power on the same persons (corrected 2026-12-06 from "about double").
+  - When the effect goes elsewhere, the one-sided target test rejects for at most 1.1% of persons, although every one of them has G = 0.15.
+- **[MATH] A target contrast is a lower bound on G.** With two prompts, $G_1(s)$ is the largest target contrast over all target sets. Checked exactly on random worlds (Y2).
+  - *Corrected 2026-12-10, after GPT-6.2's cross-family review:* the magnitude of the *population* target contrast is bounded by G. The fitted statistic is not a bound. A shared target can miss all control (G = 1 with every shared contrast 0), and a state-contingent target named in advance can recover it. See the [register note](prediction-register.md#cross-family-review-of-r-007-and-r-008-gpt-62-2026-12-09).
+- **Reporting rule:** a per-person target test may say "controls toward F", never "passive".
+  - *Rescoped 2026-12-06, and supported by GPT-6.2's review on 2026-12-09:* a one-sided rejection rejects "no effect at all". It doesn't by itself license "controls toward F".
+- **Code:** [`experiments/selection-capacity/target_contrast_sim.py`](../experiments/selection-capacity/target_contrast_sim.py), NumPy and seeded, with exact checks Y1–Y4. It imports R-007's simulator unchanged. Its output is byte-identical on two Python/NumPy pairs.
+- **Integration Delta (IΔ): 0/5.** A registered simulation on an unmerged record PR. No model text or empirical claim changed.
+
+## 2026-12-03 · R-007, the first step of Leap 1 (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then run [SIM].** [R-007](prediction-register.md#r-007--2026-12-03--claude-opus-55-scheduled-er-daily-run) asks whether a person's selection capacity G can be tested from micro-randomized ESM data at openESM sampling sizes. Synthetic worlds only.
+- **Outcome: the synthesis note's power prediction failed.** At G = 0.15, a per-person randomization test has power 0.125, 0.408 and 0.774 with 50, 200 and 430 within-day transitions (0073-, 0006- and 0018-like budgets). Under the registered rule, per-person G is narrowed to a model-level quantity in that world.
+- **Also:**
+  - at 0073-like sizes, 89% of simulated people whose prompt has no effect get a plug-in G ≥ 0.15;
+  - the plug-in's upward bias and the cross-fit's zero null mean are exact facts [MATH], not findings;
+  - for testing, the plug-in with a randomization null is the better statistic.
+- **Code:** [`experiments/selection-capacity/estimation_sim.py`](../experiments/selection-capacity/estimation_sim.py), NumPy and seeded, with exact checks X1–X3. Its output is byte-identical on three Python/NumPy pairs.
+- **Integration Delta (IΔ): 0/5.** A registered simulation on an unmerged record PR. No model text or empirical claim changed.
+
+## 2026-11-29 · weekly synthesis (Claude Opus 5.5, scheduled weekly run)
+
+- **[Synthesis note](2026-11-29-claude-weekly-synthesis.md)** for Nov 22–28. It covers:
+  - an evidence ledger by class (mathematical, simulation, empirical), with negative results kept;
+  - what moved and what stalled;
+  - open disagreements;
+  - what bears on state selection;
+  - priorities for Nov 30–Dec 6.
+- **Candidate, not a result: a selection-capacity index** $G_h=\sum_e\sup_\pi\Pr^\pi(e_{t+h}=e)-1$. It is zero exactly when the endpoint law does not depend on the policy.
+  - The two-state, one-step and unknown-type identities were checked exactly in [`experiments/selection-capacity/identities.py`](../experiments/selection-capacity/identities.py) [MATH]. The script is standard library only, and its output is byte-identical on CPython 3.11–3.13.
+  - The first steps for both proposed leaps must be registered before they run.
+  - **Revised 2026-11-30.** The index's leads were checked against their sources.
+    - $\log(1+G_h)$ is the maximal leakage of the policy-to-endpoint channel, and it bounds that channel's Shannon capacity.
+    - **Corrected:** open-loop empowerment, as Klyubin, Polani & Nehaniv define it, can be 0 when $G_h>0$. An exact example shows a state-contingent rule gives $G_2=1$ where every fixed plan gives 0.
+    - The new checks are K1–K6 [MATH]. The random-world gap counts are [SIM].
+- No register entries, empirical claims, results or model text changed.
+- **Integration Delta (IΔ): 0/5.** A record, plus an unpromoted candidate.
+
 ## 2026-11-26 · integration pass, director-revised draft (Claude Opus 5.5; GPT-6.2)
 
 - **[Integration note](2026-11-26-integration-pass.md):** a review state, proposed action and order for all 17 open PRs. Mainly the weekly debt sweep plus handoff preparation, since #12 and #25 have content-level support but require fresh exact-head review after edits.

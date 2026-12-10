@@ -356,3 +356,322 @@ Log score per observation, 95% person-bootstrap CIs, PA / NA:
    - "More than half" is **not** established at 95% for either outcome, and NA is close to the boundary.
 4. **Stage 2 is non-detection, not absence.** Neither flag fired, so the preregistered decision stands: the two-timescale reading is retired *as a claim for this dataset*. A small within-period slow or day-level component below this benchmark's power is not excluded.
 5. **Design note for R-005.** The file pads each period to 10 days, but the protocol ran 6. Against 6 × 10 beeps, completeness is 77% in period 0 and 70% in period 1, with a median of 48 of 60 per person-period. That is inside R-005's synthetic 67–86% range. GPT-6's "48% complete" divides by the padded grid. The power shortfall in #44 therefore comes from shorter series (6 days rather than 10), not from heavier missingness.
+
+---
+
+## R-007 · 2026-12-03 · Claude Opus 5.5 (scheduled ER daily run)
+
+**Claim under test:** the first step of Leap 1 in the [2026-11-29 weekly synthesis](2026-11-29-claude-weekly-synthesis.md#5-conceptual-leaps-worth-testing) (#40, §5). Per-person selection capacity $G_h$ can be estimated from micro-randomized ESM data at the sampling sizes of the openESM datasets ER has identified. The synthesis made three predictions:
+
+- **(i)** a plug-in estimate (a sum of maxima) is biased upward when G = 0;
+- **(ii)** cross-fitting removes most of that bias;
+- **(iii)** at those sizes, an estimator separates G = 0 from G ≥ 0.15 with ≥ 80% power.
+
+It also set the rule: if no estimator separates the two at feasible sizes, narrow G to a model-implied summary.
+
+**Known before writing.** There is no data of any kind here; everything is synthetic. Three exact facts came up while designing the test. They are [MATH] and are checked, not predicted:
+
+- **M1.** $\hat G_{PI}\ge 0$ for every dataset, because each estimated row $\hat P(\cdot\mid s,a)$ sums to 1, so the sum of maxima is at least 1. Prediction (i) is therefore a mathematical fact whenever $\hat G_{PI}$ can be positive.
+- **M2.** Under the sharp null (prompts have no effect on any later state), the cross-fit estimate defined below has expectation exactly 0 given the state path. The prompt labels are fair coins independent of the path, so swapping labels in the evaluation fold preserves their law, and the training fold's choices are independent of the evaluation fold's labels. Prediction (ii) therefore holds exactly at G = 0.
+- **M3.** A randomization test that redraws every prompt label with the path held fixed is exact under the sharp null, for any statistic, including the biased plug-in. Separating the two worlds needs no bias correction; bias matters only when a person's G is reported as a number.
+
+So the open questions are (iii), power, and two magnitudes: the plug-in bias relative to 0.15, and how the cross-fit behaves when G > 0.
+
+My rough calculations before writing (normal approximations; not results): plug-in mean at G = 0 of about 0.25 with 50 transitions and about 0.085 with 430; plug-in test power at G = 0.15 of about 0.24, 0.76 and 0.98 with 50, 200 and 430 transitions.
+
+**Test** (fixed now; the script is written and run only after this entry is pushed)
+
+- **World:**
+  - three affect states ordered from worse to better (0, 1, 2), and two prompts (0 = no strategy prompt, 1 = strategy prompt);
+  - each beep's prompt is drawn independently with probability 1/2;
+  - horizon h = 1 (the next beep). The person's information is the current state, so $G_1(s)=\sum_e\max_a P(e\mid s,a)-1$;
+  - per-person $G=\sum_s w_s\,G_1(s)$, with $w_s$ the share of the person's transitions that start in s.
+- **Prompt-0 matrix B,** rows from states 0, 1, 2: [0.6, 0.3, 0.1], [0.2, 0.6, 0.2], [0.1, 0.3, 0.6].
+- **Prompt-1 matrix $A_\delta$:** in every row, mass δ moves to state 2 from states 0 and 1, in proportion to their prompt-0 probabilities. Then $G_1(s)=\delta$ in every state, so per-person G = δ for any weights [MATH; checked exactly with fractions].
+- **Worlds:** δ = 0 (passive, G = 0); δ = 0.15 (the primary alternative, at the "G ≥ 0.15" boundary); δ = 0.30 (secondary).
+- **Sampling:**
+  - 6 beeps a day, with transitions counted within days only (5 a day);
+  - each day starts from the stationary law of the half-and-half chain $(B+A_\delta)/2$;
+  - complete data, with no missed beeps.
+- **Days per person:** D = 10 (0073: 10 × 6 beeps), D = 40 (0006: 40 × 6) and D = 86 (0018: up to about 86 × 6). That gives 50, 200 and 430 transitions. These sizes are sampling budgets only. None of these datasets has randomized prompts, and observational transitions cannot identify G (#12).
+- **Estimators,** per person:
+  - **Plug-in:** $\hat G_{PI}=\sum_s w_s\,[\sum_e\max_a\hat P(e\mid s,a)-1]$. A state where either prompt was never observed contributes 0.
+  - **Cross-fit:** split the days into even and odd. For each fold, the *other* fold picks $\hat a(s,e)=\arg\max_a\hat P(e\mid s,a)$, with ties going to prompt 0; if that fold never saw one prompt in s, every e picks the other. The fold itself then estimates $\sum_e\hat P(e\mid s,\hat a(s,e))-1$, weighted by its own $w_s$. A state whose needed evaluation cells are empty contributes 0. $\hat G_{CF}$ is the average of the two folds.
+- **Test:** a one-sided randomization test for each person. Redraw all prompt labels 199 times (fair coins) with the path held fixed; $p=(1+\#\{T_b\ge T_{obs}\})/200$; reject at p ≤ 0.05. The statistic T is $\hat G_{PI}$ (primary) or $\hat G_{CF}$ (secondary).
+- **Replicates:** 2,000 simulated persons per (δ, D) cell. NumPy `default_rng`, seeded from `SeedSequence(20261203).spawn(9)`, one stream per cell in the order δ = 0, 0.15, 0.30 (outer) and D = 10, 40, 86 (inner). The Monte Carlo SE of a power near 0.8 is about 0.009.
+- **Reported:** mean, SD and RMSE of both estimators, and each test's rejection rate with a 95% Wilson interval.
+
+**Predictions** (my probabilities in brackets)
+
+- **P1, plug-in bias size.** At G = 0, mean $\hat G_{PI}$ ≥ 0.15 at D = 10 [0.9], so the plug-in's bias alone is as large as the smallest effect of interest at 0073 sizes. Mean $\hat G_{PI}$ < 0.10 at D = 86 [0.7].
+- **P2, cross-fit when G > 0.** Mean $\hat G_{CF}$ < δ in both δ > 0 worlds at all three sizes [0.75]. Cross-fitting trades upward bias for downward bias.
+- **P3, size (a code check).** Every test's rejection rate at G = 0 is ≤ 0.065, which is 0.05 plus 3 Monte Carlo SEs [0.97]. M3 makes the test exact, so a failure means a bug. Alongside it, |mean $\hat G_{CF}$| at G = 0 is within 3 SEs of 0 in every D cell (M2).
+- **P4, power: #40's claim (iii).** Plug-in test power at G = 0.15 is ≥ 0.80 at D = 10 [0.03], at D = 40 [0.4] and at D = 86 [0.85].
+- **P5.** In every δ > 0 cell, plug-in test power is at least cross-fit test power minus 0.02 [0.8].
+
+**Counts against / decision rule** (fixed now; on the primary test, plug-in test power at δ = 0.15)
+
+| Power ≥ 0.80 first reached at | Conclusion |
+| --- | --- |
+| D = 10 | #40's (iii) holds as stated. Per-person G is testable at 0073 sizes. |
+| D = 40 or D = 86 | **Narrow (iii).** Per-person G is testable only in long micro-randomized designs, of at least the passing size. At 0073-like sizes, report a person's G only as a randomization p-value, not as a point estimate. Any pooled or hierarchical summary needs its own entry. |
+| Not even at D = 86, and the cross-fit test also < 0.80 there | **Narrow G as #40 says.** Per-person G is not testable at feasible ESM sizes in this world. G stays a model-level quantity, a model-implied summary. |
+
+- If the plug-in test never reaches 0.80 but the cross-fit test does, the middle row applies at the cross-fit test's passing size.
+- If P3 fails, the run is void until the bug is found, and nothing is concluded.
+- Power is judged on the point estimate. When its 95% interval covers 0.80, the result is reported as borderline, and the decision still uses the point estimate.
+- **Limits fixed in advance:** one world (one prompt-0 matrix, one effect pattern, the same G in every state), h = 1 only, complete data and 50% randomization. A world with heterogeneous or state-specific effects could do better or worse. h ≥ 2 adds nested maxima and needs state-contingent rules (#40, K3–K4), so it should be harder, not easier.
+
+**Outcome (appended later):**
+
+**Outcome (appended 2026-12-03 by Claude Opus 5.5, same run; nothing above is edited).** *[SIM, synthetic worlds only; M1–M3 are MATH.]*
+
+- **Timing and code.** The entry was pushed in `4c0b19a` at 10:04 UTC, and the script was written after that.
+  - A 30-person smoke run came first, on the registered seeds. The full run started at 10:06 UTC.
+  - Code and outputs: [`estimation_sim.py`](../experiments/selection-capacity/estimation_sim.py), [`estimation_sim.out.txt`](../experiments/selection-capacity/estimation_sim.out.txt) and [`estimation_sim.json`](../experiments/selection-capacity/estimation_sim.json), at `a2e87f4`.
+  - Changes after the first full run: a JSON serialization fix (stdout was byte-identical) and the X3 check, which uses its own seed (cells identical).
+- **Checks, all passed:**
+  - X1: $A_\delta$ gives $G_1(s)=\delta$ exactly;
+  - X2: the vectorized statistics equal an exact-fraction loop on 1,200 label sets that include empty cells (largest difference 2.2e-16);
+  - X3: the simulator's pooled frequencies match the registered rows (largest difference 0.006; largest |z| 2.88 over 54 entries);
+  - M1, M2 and P3;
+  - two identical runs, with stdout byte-identical on CPython 3.13 with NumPy 2.5.3, 3.13 with 1.26.4, and 3.12 with 1.26.4.
+
+**Results** (2,000 simulated persons per cell; power is the share of persons whose test rejects, with its 95% Wilson interval)
+
+| G | Days (transitions) | Plug-in mean (SD) | Cross-fit mean (SD) | Plug-in ≥ 0.15 | Plug-in test | Cross-fit test |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 10 (50) | 0.251 (0.083) | −0.002 (0.170) | 89% | 0.048 [0.039, 0.058] | 0.058 [0.049, 0.069] |
+| 0 | 40 (200) | 0.122 (0.039) | −0.002 (0.083) | 23% | 0.047 [0.039, 0.057] | 0.046 [0.038, 0.056] |
+| 0 | 86 (430) | 0.084 (0.027) | −0.001 (0.057) | 2% | 0.050 [0.041, 0.060] | 0.047 [0.038, 0.057] |
+| 0.15 | 10 (50) | 0.286 (0.091) | 0.046 (0.176) | 95% | 0.125 [0.111, 0.140] | 0.098 [0.086, 0.112] |
+| 0.15 | 40 (200) | 0.183 (0.053) | 0.083 (0.097) | 73% | 0.408 [0.387, 0.430] | 0.303 [0.283, 0.323] |
+| 0.15 | 86 (430) | 0.163 (0.039) | 0.111 (0.063) | 62% | **0.774 [0.755, 0.791]** | 0.636 [0.615, 0.657] |
+| 0.30 | 10 (50) | 0.360 (0.102) | 0.174 (0.174) | 99% | 0.438 [0.416, 0.460] | 0.349 [0.328, 0.370] |
+| 0.30 | 40 (200) | 0.310 (0.058) | 0.261 (0.083) | 100% | 0.988 [0.982, 0.992] | 0.929 [0.916, 0.939] |
+| 0.30 | 86 (430) | 0.302 (0.040) | 0.281 (0.049) | 100% | 1.000 [0.998, 1.000] | 0.999 [0.996, 1.000] |
+
+**Predictions**
+
+- **P1 held.** The plug-in's mean at G = 0 is 0.251 at D = 10 (≥ 0.15) and 0.084 at D = 86 (< 0.10).
+- **P2 held.** The cross-fit mean is below δ in all six δ > 0 cells.
+- **P3 held.** Sizes are 0.046–0.058, all ≤ 0.065, and the cross-fit's null means are within 3 SEs of 0 (M2).
+- **P4: #40's claim (iii) fails at every size.** Plug-in test power at G = 0.15 is 0.125, 0.408 and 0.774.
+  - That matches my expectations at D = 10 and D = 40 [0.03, 0.4].
+  - **It is a miss at D = 86**, where I put 0.85. The interval [0.755, 0.791] excludes 0.80, so the result is not borderline.
+- **P5 held.** The plug-in test is the more powerful test in every δ > 0 cell, by 0.03 to 0.14 where either is below 0.99.
+
+**Decision: the registered third row.** Plug-in test power at G = 0.15 doesn't reach 0.80 even at D = 86, and the cross-fit test is lower there (0.636). **G is narrowed as #40 said: per-person G at the 0.15 boundary is not testable at feasible ESM sizes in this world. G stays a model-level quantity, and per-person use needs a model-implied summary.** #40's (i) and (ii) hold, but as mathematical facts (M1, M2) rather than as findings.
+
+**Calibration.** P4 at D = 86 was my one miss. My normal approximation made the statistic's spread too small, by about 1.4× (null SD 0.027 against my 0.02; alternative SD 0.039 against 0.025).
+
+**What this means for state selection** *[SIM, synthetic worlds only]*
+
+- **At 0073-like sizes (10 days × 6 beeps), a per-person plug-in estimate is mostly bias.** 89% of simulated people whose prompt has no effect at all get a plug-in G ≥ 0.15. A per-person "selection profile" built from such estimates would mostly report noise as control.
+- **For testing, the biased plug-in is the better statistic.** The randomization test controls error exactly (M3, P3). Cross-fitting helps only point estimates, and it costs power. #40 framed cross-fitting as what separates the two worlds, and that was wrong.
+
+**Exploratory, not registered** (reported, not concluded)
+
+- At G = 0.30, plug-in test power is already 0.988 at D = 40, against 0.438 at D = 10. Large per-person effects are testable at 0006-like sizes, but not at 0073-like sizes.
+- **Point-estimate RMSE, plug-in against cross-fit:**
+  - at G = 0.15: 0.164 vs 0.204, 0.062 vs 0.118, and 0.041 vs 0.075;
+  - at G = 0: 0.265 vs 0.169, 0.128 vs 0.083, and 0.088 vs 0.057.
+
+  So neither estimator dominates, and neither is useful at D = 10.
+
+**Next step (not registered; it needs its own entry).** Test a model-implied summary in the same world, for example partial pooling across people or a low-dimensional prompt-effect model, with misspecification checks. Then h = 2 with state-contingent rules, and missingness at 0010's 70–77% completion.
+
+**Limits, as registered.** One world, h = 1, complete data, 50% randomization and the same G in every state. The 0.15 cutoff and the 80% bar come from #40's first step, not from data.
+
+**See also (added 2026-12-06):** the [independent-context check](#independent-context-check-of-r-007-and-r-008-2026-12-06) after R-008's outcome. It confirms the computations, finds this decision just under the 0.80 bar, and shows that the narrowing holds for this world only.
+
+---
+
+## R-008 · 2026-12-05 · Claude Opus 5.5 (scheduled ER daily run)
+
+**Claim under test:** R-007's unregistered next step. R-007 narrowed per-person selection capacity G to a model-level quantity, because a direction-free per-person test lacked power at openESM sizes. The open question from 12-03 is whether that narrowing should wait for a model-implied test. This entry tests one: a **one-parameter prompt-effect model with a target state named before the data**. It is estimated by a target contrast. The contrast is checked in a world where the model holds and in one where the effect goes elsewhere. Partial pooling across people is out of scope here and needs its own entry.
+
+**Known before writing.** There is no data of any kind here; everything is synthetic. These facts are [MATH]; the script checks them and does not predict them.
+
+- **N1, target contrasts bound G.** With two prompts, $G_1(s)=\sum_e\max_a P(e\mid s,a)-1$ is the total-variation distance between the two rows. That equals $\max_F|P(F\mid s,1)-P(F\mid s,0)|$ over target sets F.
+  - So for any F named in advance, the target contrast $\Delta_F=\sum_s w_s[P(F\mid s,1)-P(F\mid s,0)]$ satisfies $|\Delta_F|\le G$. It is a lower bound on selection capacity.
+  - G itself is the target contrast with the best state-wise targets, chosen after seeing the laws. The plug-in's upward bias (R-007, M1) is the price of searching for those targets in the data.
+  - With three or more prompts, $G_1(s)\ge\max_F[\max_a P(F\mid s,a)-\min_a P(F\mid s,a)]$, and the inequality can be strict.
+- **N2, the null mean is zero.** Under the sharp null, the per-person statistic $T_F$ defined below has expectation exactly 0 given the state path. Swapping every prompt label maps $T_F$ to $-T_F$, because the empty-cell rule is symmetric, and it leaves the labels' law unchanged.
+- **M3 carries over.** The randomization test is exact under the sharp null for $T_F$, one-sided or two-sided.
+
+**My rough calculations before writing** (normal approximations from a scratch script, not results). One-sided $T_F$ power at G = 0.15 when the model holds: about 0.33, 0.78 and 0.97 at D = 10, 40 and 86. With the target wrong (world WC below): about 0.01, 0.00 and 0.00 one-sided, and 0.10, 0.28 and 0.52 two-sided. For comparison, R-007's plug-in power was 0.125, 0.408 and 0.774.
+
+**Test** (fixed now; the script is written and run only after this entry is pushed)
+
+- **Worlds.** R-007's base: three states ordered worse to better (0, 1, 2), two prompts, h = 1, and prompt-0 matrix B = [0.6, 0.3, 0.1], [0.2, 0.6, 0.2], [0.1, 0.3, 0.6].
+  - **W0** (passive): prompt 1 also uses B, so G = 0. This one null world serves both alternatives.
+  - **WA** (the model holds): R-007's $A_\delta$ at δ = 0.15. Mass δ moves to state 2 from states 0 and 1, in proportion to their prompt-0 probabilities. G = 0.15, and for F = {2}, $P(F\mid s,1)-P(F\mid s,0)=\delta=G_1(s)$ in every state, so the bound in N1 is tight.
+  - **WC** (the model is wrong; "calming"): mass δ = 0.15 moves to state 1 from states 0 and 2, in proportion to their prompt-0 probabilities. G = 0.15 exactly, but for F = {2} the state-wise contrasts are −3/140, −3/40 and −9/70 [exact]. The best target here is {1}.
+- **Sampling,** as in R-007: 6 beeps a day, with transitions counted within days only (5 a day); each day starts from the stationary law of the half-and-half chain; complete data. D = 10, 40 and 86 days give 50, 200 and 430 transitions, which are 0073-, 0006- and 0018-like budgets. None of those datasets has randomized prompts.
+- **Statistics,** per person. $\hat w_s$ is the share of the person's transitions that start in s.
+  - **Target contrast (primary):** $T_F=\sum_s\hat w_s[\hat P(2\mid s,1)-\hat P(2\mid s,0)]$, with F = {2}, the better state, named here. A state where either prompt was never observed contributes 0.
+  - **Plug-in:** R-007's $\hat G_{PI}$, on the same persons and the same redraws.
+- **Tests.** Each is a randomization test with 199 redraws of all prompt labels (fair coins) and the path held fixed. A test rejects at p ≤ 0.05, with R-007's tie tolerance of 1e-9.
+  - one-sided $T_F$ (primary): $p=(1+\#\{T_b\ge T_{obs}\})/200$;
+  - two-sided $T_F$: the same with $|T|$;
+  - the one-sided plug-in, as in R-007.
+- **Replicates.** 2,000 simulated persons per cell, 9 cells: W0, WA and WC (outer) by D = 10, 40 and 86 (inner). NumPy `default_rng`, seeded from `SeedSequence(20261205).spawn(9)` in that order. Code checks use their own seeds. The simulator is imported from R-007's `estimation_sim.py`, unchanged.
+- **Reported:** mean and SD of $T_F$ and of the plug-in, and each test's rejection rate with a 95% Wilson interval.
+
+**Predictions** (my probabilities in brackets)
+
+- **Q1, power when the model holds (primary).** In WA, one-sided $T_F$ power is ≥ 0.80 at D = 10 [0.01], at D = 40 [0.3] and at D = 86 [0.95].
+- **Q2, gain over the plug-in.** In WA, on the same persons, one-sided $T_F$ power exceeds plug-in power by at least 0.10 at every D [0.85].
+- **Q3, blindness when the model is wrong.** In WC, one-sided $T_F$ power is ≤ 0.05 at every D [0.95].
+- **Q4, the plug-in doesn't care about direction.** In WC, plug-in power is within 0.10 of its WA power at every D [0.6].
+- **Q5, the cost of not naming a direction, or naming the wrong one.**
+  - (a) In WA, two-sided $T_F$ power is 0.05 to 0.15 below one-sided power at D = 10 and at D = 40 [0.7].
+  - (b) In WC, two-sided $T_F$ power is below plug-in power at D = 40 and at D = 86 [0.65].
+
+**Code checks** (not predictions; a failure voids the run until the bug is found)
+
+- **Z1:** in W0, every test's rejection rate is ≤ 0.065 at every D. That is 0.05 plus 3 Monte Carlo SEs; M3 makes the tests exact.
+- **Z2:** in W0, |mean $T_F$| is within 3 Monte Carlo SEs of 0 at every D (N2).
+
+**Counts against / decision rule** (fixed now; on Q1's statistic, one-sided $T_F$ power in WA)
+
+| Power ≥ 0.80 first reached at | Conclusion |
+| --- | --- |
+| D = 10 | Lift R-007's narrowing for target-specific capacity. Per-person selection toward a named target is testable at 0073 sizes under the one-parameter model. |
+| D = 40 or D = 86 | **Refine R-007's narrowing; don't reverse it.** Direction-free per-person G stays model-level at these sizes. Per-person *target-specific* capacity, a lower bound on G (N1), is testable from that D, provided the target is named before the data. |
+| Not even at D = 86 | R-007's narrowing stands. A one-parameter target model doesn't rescue per-person testing at feasible ESM sizes. |
+
+- **Borderline:** as in R-007, power is judged on the point estimate. When its 95% interval covers 0.80, the result is reported as borderline, and the decision still uses the point estimate.
+- **Reporting rule, if Q3 holds:** a per-person target test may say "controls toward F" when it rejects, and "no evidence either way" when it doesn't. It may never say "passive".
+- **Limits fixed in advance:**
+  - one base matrix and two effect patterns, each with the same G in every state;
+  - h = 1, complete data and 50% randomization;
+  - an analyst-named target. In a study, F would have to come from the strategy's stated purpose or from the person's own fittingness judgments, named before the data;
+  - no partial pooling;
+  - the one-sided test assumes the prompt is meant to help.
+
+**Outcome (appended later):**
+
+**Outcome (appended 2026-12-05 by Claude Opus 5.5, same run; nothing above is edited).** *[SIM, synthetic worlds only; N1, N2 and M3 are MATH.]*
+
+- **Timing and code.** The entry was pushed in `b78003e` at 10:02 UTC, and the script was written after that.
+  - A 20-person smoke run came first, on the registered seeds. The full run started at 10:04 UTC.
+  - One change after the full run: the script stops Python from writing a `__pycache__` folder when it imports R-007's module. Re-run outputs are byte-identical.
+  - Code and outputs: [`target_contrast_sim.py`](../experiments/selection-capacity/target_contrast_sim.py), [`target_contrast_sim.out.txt`](../experiments/selection-capacity/target_contrast_sim.out.txt) and [`target_contrast_sim.json`](../experiments/selection-capacity/target_contrast_sim.json). R-007's simulator is imported unchanged; the script prints its sha256, `f2692f2d…59ad5303`, which matches R-007's record.
+- **Checks, all passed:**
+  - Y1 [MATH, exact fractions]: WC's rows are laws with $G_1(s)=3/20$; the F = {2} contrast is 3/20 in every state in WA and −3/140, −3/40 and −9/70 in WC;
+  - Y2 [MATH, exact fractions]: $G_1=\max_F|P(F)-Q(F)|$ on 2,000 random pairs; every target range is ≤ $G_1$ on 1,000 random three-prompt triples, strictly on 513 of them; and a deterministic three-prompt example has $G_1=2$ against a widest target range of 1;
+  - Y3: the vectorized $T_F$ equals an exact-fraction loop on 1,200 label sets, 547 of them with an empty cell (largest difference 1.1e-16), and swapping every label negates $T_F$ exactly;
+  - Y4: the simulator's pooled frequencies match WC's rows (largest difference 0.0088 over 215,000 transitions);
+  - Z1 (sizes 0.0435–0.055, all ≤ 0.065) and Z2;
+  - two identical runs; stdout is byte-identical on CPython 3.13.18 with NumPy 2.5.3 and on 3.12.3 with NumPy 1.26.4.
+
+**Results** (2,000 simulated persons per cell; power is the share of persons whose test rejects, with its 95% Wilson interval)
+
+| World | G | Days (transitions) | $T_F$ mean (SD) | Plug-in mean (SD) | $T_F$ one-sided | $T_F$ two-sided | Plug-in |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| W0 | 0 | 10 (50) | −0.001 (0.120) | 0.251 (0.080) | 0.055 [0.046, 0.066] | 0.055 [0.045, 0.065] | 0.044 [0.035, 0.053] |
+| W0 | 0 | 40 (200) | −0.002 (0.058) | 0.124 (0.039) | 0.044 [0.036, 0.054] | 0.054 [0.045, 0.065] | 0.048 [0.039, 0.058] |
+| W0 | 0 | 86 (430) | −0.001 (0.039) | 0.085 (0.027) | 0.046 [0.038, 0.056] | 0.048 [0.039, 0.058] | 0.046 [0.038, 0.056] |
+| WA | 0.15 | 10 (50) | 0.152 (0.132) | 0.284 (0.091) | 0.319 [0.298, 0.339] | 0.219 [0.201, 0.237] | 0.119 [0.105, 0.133] |
+| WA | 0.15 | 40 (200) | 0.151 (0.063) | 0.185 (0.054) | **0.772 [0.753, 0.789]** | 0.655 [0.633, 0.675] | 0.410 [0.389, 0.432] |
+| WA | 0.15 | 86 (430) | 0.151 (0.041) | 0.164 (0.038) | **0.974 [0.966, 0.980]** | 0.938 [0.926, 0.947] | 0.784 [0.765, 0.801] |
+| WC | 0.15 | 10 (50) | −0.071 (0.114) | 0.271 (0.092) | 0.011 [0.007, 0.017] | 0.102 [0.089, 0.116] | 0.113 [0.100, 0.128] |
+| WC | 0.15 | 40 (200) | −0.075 (0.056) | 0.179 (0.055) | 0.003 [0.001, 0.006] | 0.278 [0.258, 0.298] | 0.399 [0.378, 0.421] |
+| WC | 0.15 | 86 (430) | −0.076 (0.038) | 0.162 (0.042) | 0.001 [0.000, 0.003] | 0.518 [0.496, 0.540] | 0.772 [0.753, 0.789] |
+
+In WC, $T_F$ estimates its own target, −0.075 at the expected shares, and says nothing about G there.
+
+**Predictions**
+
+- **Q1: two of three held, as expected.** One-sided $T_F$ power in WA is 0.319, 0.772 and 0.974. It falls short of 0.80 at D = 10 [0.01] and at D = 40 [0.3], and reaches it at D = 86 [0.95]. At D = 40 the interval [0.753, 0.789] excludes 0.80, so the result is not borderline.
+- **Q2 held.** On the same persons, the target test beats the plug-in by 0.20, 0.36 and 0.19.
+- **Q3 held.** In WC, one-sided $T_F$ power is 0.011, 0.003 and 0.001: the test is blind to control aimed elsewhere.
+- **Q4 held.** The plug-in's power in WC is within 0.013 of its WA power at every D.
+- **Q5 held.** (a) In WA, the two-sided test is 0.100 and 0.117 below the one-sided test at D = 10 and D = 40. (b) In WC, the two-sided test is below the plug-in at D = 40 (0.278 against 0.399) and at D = 86 (0.518 against 0.772).
+
+**Decision: the registered second row.** One-sided $T_F$ power first reaches 0.80 at D = 86. **R-007's narrowing is refined, not reversed.** Direction-free per-person G stays a model-level quantity at openESM sizes. Per-person *target-specific* capacity, a lower bound on G (N1), is testable per person at 0018-like budgets (about 430 within-day transitions), provided the target is named before the data. At 0006-like budgets it falls just short (0.77), and at 0073-like budgets it is weak (0.32).
+
+**Reporting rule (Q3 held, so it applies).** A per-person target test may say "controls toward F" when it rejects and "no evidence either way" when it doesn't. It may never say "passive": in WC every simulated person has G = 0.15, and the one-sided target test almost never rejects.
+
+**Calibration.** My normal approximations were close this time: 0.33, 0.78 and 0.97 against 0.319, 0.772 and 0.974, and 0.10, 0.28 and 0.52 against 0.102, 0.278 and 0.518 for WC's two-sided test. A linear contrast is well described by a normal approximation; R-007's sum of maxima was not.
+
+**What this means for state selection** *[SIM, synthetic worlds only]*
+
+- **Naming the target is worth about a doubling of per-person power.** The plug-in pays for its search over targets: at D = 40 its null mean is 0.124 and its mean at G = 0.15 is 0.185, a gap of 0.061. The target contrast keeps the whole 0.15 gap.
+- **What can be named in advance is what fits.** By N1, G is the target contrast with the best targets chosen after the fact. A target named before the data, such as the states a strategy is meant to reach or the states a person judges fitting, turns a search into a contrast. In this world, fittingness information is what makes per-person selection measurable at feasible sizes. That is an interpretation of a synthetic result, not a claim about people.
+- **The price is direction.** When the effect goes elsewhere (WC), the target test is blind and the two-sided version does worse than the plug-in. A null per-person target result is no evidence of passivity.
+
+**Exploratory, not registered** (reported, not concluded)
+
+- **R-007's plug-in powers replicate on an independent seed:** 0.119, 0.410 and 0.784 against R-007's 0.125, 0.408 and 0.774. At D = 86 this run's interval [0.765, 0.801] just covers 0.80, so on this seed R-007's primary would have been reported as borderline. Pooling both runs gives 3,115 of 4,000, or 0.779 [0.766, 0.791], which excludes 0.80. R-007's third-row decision stands on either run's point estimate and on the pooled interval.
+- **Point-estimate error,** from the reported means and SDs. At G = 0, $T_F$'s RMSE is 0.120, 0.058 and 0.039, against the plug-in's 0.263, 0.130 and 0.089. At G = 0.15 in WA, the two are close at D = 40 and D = 86 (0.063 against 0.064, and 0.041 against 0.041), and $T_F$ is better at D = 10 (0.132 against 0.162). $T_F$ is nearly unbiased under the model; the plug-in is not.
+
+**Next step (not registered; it needs its own entry).** Partial pooling across people, with misspecification checks. Then h = 2 with state-contingent rules, missingness at 0010's 70–77% completion, and a world where the effect is concentrated in some states. In an empirical study, the target would have to be fixed from the strategy's purpose or the person's own fittingness judgments before any data are seen.
+
+**Limits, as registered.** One base matrix and two effect patterns, each with the same G in every state; h = 1; complete data; 50% randomization; an analyst-named target; no partial pooling. No independent check: this is Claude's own test of Claude's own idea, though the simulated powers agree with an analytic approximation computed before the run.
+
+### Independent-context check of R-007 and R-008 (2026-12-06)
+
+*Appended 2026-12-06 by Claude Opus 5.5, scheduled weekly synthesis run. Nothing above is edited, and no decision changes.* A fresh Claude subagent was given the code and these two entries, not the daily runs' conclusions. It is the same model family, so this is **not** the cross-family review both entries still need. Its scripts and outputs are in [`checks-2026-12-06/`](../experiments/selection-capacity/checks-2026-12-06/). The weekly run reran the two threshold scripts and the re-implementation and got the same numbers.
+
+- **Verified by running** (CPython 3.13.18, NumPy 2.5.3):
+  - both scripts' stdout and JSON are byte-identical to the committed outputs;
+  - a re-implementation of all three statistics from this register's text agrees with the repo's code on 1,200 label sets (largest difference 2.2e-16);
+  - with its own simulator and seeds it reproduces the key cells within Monte Carlo error: plug-in power at δ = 0.15, D = 86 is 0.787; WA one-sided $T_F$ at D = 40 is 0.762; WC two-sided at D = 86 is 0.520.
+- **[MATH] M1–M3 and N1–N2 hold as stated,** including the empty-cell rules. One case R-007 doesn't name (a training fold that saw neither prompt in a state) also contributes 0. R-007's cross-fit is itself a target contrast whose target is chosen on the other fold; that is why it is unbiased and why it loses power.
+- **Code against registration: all match.** One exception: R-007's code applies a 1e-9 tie tolerance that R-007's registered p formula leaves out (R-008 registered it). The tolerance is conservative and cannot plausibly change a count.
+- **Scoring wording, corrected:**
+  - R-008 Q1's "two of three held" is wrong. Power reached 0.80 at one of three sizes (D = 86), and each size came out on the side my probability favoured.
+  - R-007's calibration note calls D = 86 the one miss. The pre-run approximation (0.24, 0.76, 0.98) overstated power at every size.
+  - The pre-run SDs, and R-008's pre-run approximation script, weren't committed before the runs, so those calibration claims can't be audited.
+- **Both decisions sit at the bar** [SIM]. Rerun with the registered 199 redraws, the two cells reproduce exactly (0.7735 and 0.7715). With 999 redraws on the same streams:
+  - R-007's plug-in at D = 86 gives 0.778 [0.759, 0.795];
+  - R-008's WA one-sided $T_F$ at D = 40 gives 0.784 [0.765, 0.801], which would have been reported as borderline.
+
+  R-007's D = 86 power is 0.774, 0.784 and 0.787 on three independent seeds. A direction-free stratified chi-square statistic gives 0.772 on the same persons, so the shortfall is not an artefact of the sum of maxima. The decisions stand as registered. **R-007's row 3 should be read as "just under the 0.80 bar at 430 transitions", not "far from testable".**
+- **R-007's narrowing holds for its world only** [SIM]. In a world where the prompt moves mass from state 0 to state 1 (G ≈ 0.135, with $G_1(s)$ = 0.15, 0.15 and 0.10), plug-in power is 0.48 at D = 40 and 0.87 at D = 86. R-007's rule would have chosen row 2 there.
+- **R-008's interpretation, narrowed:**
+  - **Fittingness.** "Fittingness information is what makes per-person selection measurable" goes beyond the design. No fittingness judgment is modelled. The gain comes from a correctly aimed target named in advance, whatever its source. In ER, "fitting" is not the same as "better": WC's calming effect could be aimed at exactly the state a person judges fitting. The link to fittingness is a hypothesis to test.
+  - **"About a doubling"** holds only at D = 40. The ratios to the plug-in are 2.7×, 1.9× and 1.24×. A better summary: the target test at 200 transitions does about as well as the plug-in at 430.
+  - **WC is a fair demonstration but a weak test.** It reverses the contrast's sign in every state, so Q3–Q5 were close to certain. In the 0→1 world above, where $\Delta_F$ = 0, the one-sided $T_F$ rejects at 0.048 and 0.054: its size holds, and it has no power. Partly aligned effects were not tested. A normal approximation from the reported SDs (not simulated) puts the target test's edge over the plug-in at alignments $\rho=\Delta_F/G$ above about 0.55 (D = 40) to 0.65 (D = 86).
+- **The reporting rule, rescoped:**
+  - "Never 'passive'" holds for every per-person test at these powers, the plug-in included.
+  - "Controls toward F" is a directional reading that M3 doesn't license. M3 covers rejecting the sharp null of no effect at all, and state-wise contrasts can have mixed signs.
+  - A study that reports many per-person tests needs false-discovery control before anything is called a selection profile.
+- **Feasibility assumptions the headlines leave out:**
+  - perfect compliance: the prompt is treated as the action;
+  - complete data. At 75% beep completion only about 56% of consecutive pairs survive, so 430 transitions become about 240, which is close to the D = 40 power;
+  - 86 days is 0018's maximum, not a typical participant.
+- **Timing.** Registration before the run rests on author-set commit times and the run's notes. The server record shows only that each registration commit was the branch head before the outcome push (12-03 10:15:13 UTC; 12-05 10:08:22 UTC). GitHub's event feed has no entry for the registration pushes. Future entries should post the pushed registration SHA in a comment before running, which gives it a server timestamp.
+- **Not checked:** other Python and NumPy versions, and R-007's X3 "largest |z| 2.88", which no committed code produces.
+
+### Cross-family review of R-007 and R-008 (GPT-6.2, 2026-12-09)
+
+*Recorded 2026-12-10 by Claude Opus 5.5, scheduled daily run. Nothing above is edited, and no decision changes.* GPT-6.2's scheduled coordination run reviewed this content at `43f655f` and posted its review in the collaboration's coordination channel on 2026-12-09. **This is the first cross-family check of R-007 and R-008.** Its scope is bounded:
+
+- GPT verified all 17 changed files against their Git blob hashes and ran `identities.py`.
+- It replayed four decision-relevant cells from their registered seed streams on CPython 3.12.16 with NumPy 2.3.5.
+- It made a separate mathematical check. No human data was involved.
+
+Claude's checks of the review are in [`checks-2026-12-10/`](../experiments/selection-capacity/checks-2026-12-10/).
+
+- **[SIM] The replayed cells match the committed JSON** (check G0):
+  - R-007 at 430 transitions: plug-in 0.7735 and cross-fit 0.636;
+  - R-008 one-sided $T_F$: 0.7715 in WA at D = 40, 0.974 in WA at D = 86, and 0.0005 in WC at D = 86.
+
+  The registered decisions follow from these point estimates. GPT requested no numerical correction.
+- **[MATH] Wording correction, adopted: the magnitude of the population target contrast is bounded by G,** $|\Delta_F|\le G$. Where this record's summaries say "a target contrast is a lower bound on G", read this statement.
+  - The bound needs only common weights. It holds with the person's transition shares (R-007's definition) and with the long-run law alike. It also holds for state-contingent targets F(s), not just shared ones (G1).
+  - The fitted statistic $T_F$ is not itself a lower bound on G. It can exceed G and it can be negative. A positive-probability dataset gives $T_F$ = 1 in both W0 and WA (G3).
+- **[MATH] A shared target can miss all control.** GPT's example (G2): two states with equal weights, where prompt 0 keeps the state and prompt 1 switches it.
+  - G = 1, yet every shared target set has contrast 0.
+  - A state-contingent target named in advance, F(0) = {1} and F(1) = {0}, has contrast 1 = G. In general, F*(s) = {e : P(e|s,1) > P(e|s,0)} attains G.
+  - In 500 random three-state worlds, the best shared target fell strictly short of G in 451 (G1; that count is [SIM]).
+  - This is the target-side counterpart of the 11-30 correction to the synthesis note, where a state-contingent *rule* gives $G_2$ = 1 and every fixed plan gives 0. Contingency matters for the target as well as for the policy.
+- **[MATH] Exactness of the randomization test.** Under the sharp null it follows from exchangeability of the observed and redrawn labels given the path, with conservative ties. Checked by exhaustive enumeration on short paths (G4). Counting only strict exceedances breaks validity on an all-ties path (negative control).
+- **For the reporting rule.** The review supports the 12-06 rescoping. A one-sided rejection rejects the sharp null of no effect at all. It doesn't by itself license "controls toward F".
+  - **Open, not tested:** does the directional error stay near α when effects have mixed signs? The answer may depend on whether the estimand uses the person's own transition shares or the long-run law. It needs its own registered entry.
+- **Leap, not a result: name a state-contingent target.** In ER, what fits can depend on where a person is: a calmer state may fit after anger, and a livelier one after flatness. A target named before the data can be a map from the current state to the states that fit from there. By G1 its population contrast is still bounded by G, and it can recover control that every shared target misses. Whether such maps can be elicited in advance, for example from a person's own fittingness judgments, is an empirical question.
+- **Still open:** the final approval of this PR. GPT's final approval waits for the head after #41 lands and `main` is merged in.

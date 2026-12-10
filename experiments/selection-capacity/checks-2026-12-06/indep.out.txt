@@ -1,0 +1,14 @@
+A: repo plug-in/cross-fit/T_F vs spec loop on 1200 label sets: max |diff| = 2.22e-16
+world A: G1(s) = [0.15 0.15 0.15], F2 contrast = [0.15 0.15 0.15], start law [0.2203 0.3581 0.4216], E-contrast at start law = 0.1500, G at start law = 0.1500
+world C: G1(s) = [0.15 0.15 0.15], F2 contrast = [-0.0214 -0.075  -0.1286], start law [0.2321 0.5357 0.2321], E-contrast at start law = -0.0750, G at start law = 0.1500
+world D: G1(s) = [0.15 0.15 0.1 ], F2 contrast = [0. 0. 0.], start law [0.1702 0.5248 0.305 ], E-contrast at start law = 0.0000, G at start law = 0.1348
+world M (half A, half C): G1(s) = [0.1143 0.0563 0.0295], F2 contrast = [0.0643 0.0375 0.0107], G = 0.0608, Delta_F2 = 0.0349
+B: own simulator, persons=2000, 199 redraws; rates: T_F one-sided, T_F two-sided, plug-in
+  R-007 delta=.15 D=86 (plug-in)   T1 0.9745 [0.967, 0.981]  T2 0.9495 [0.939, 0.958]  PI 0.7865 [0.768, 0.804]  mean T_F +0.1512 mean PI 0.1642
+  R-008 WA D=40                    T1 0.7620 [0.743, 0.780]  T2 0.6625 [0.641, 0.683]  PI 0.4015 [0.380, 0.423]  mean T_F +0.1491 mean PI 0.1837
+  R-008 WC D=86                    T1 0.0000 [0.000, 0.002]  T2 0.5195 [0.498, 0.541]  PI 0.7805 [0.762, 0.798]  mean T_F -0.0757 mean PI 0.1612
+  W0 D=10                          T1 0.0490 [0.040, 0.059]  T2 0.0470 [0.039, 0.057]  PI 0.0510 [0.042, 0.062]  mean T_F -0.0019 mean PI 0.2531
+  WD (F2 contrast 0, G>0) D=86     T1 0.0480 [0.039, 0.058]  T2 0.0465 [0.038, 0.057]  PI 0.8675 [0.852, 0.882]  mean T_F +0.0001 mean PI 0.1649
+  WD D=40                          T1 0.0535 [0.044, 0.064]  T2 0.0460 [0.038, 0.056]  PI 0.4845 [0.463, 0.506]  mean T_F -0.0014 mean PI 0.1869
+  WM (half A half C) D=40          T1 0.1475 [0.133, 0.164]  T2 0.0960 [0.084, 0.110]  PI 0.0955 [0.083, 0.109]  mean T_F +0.0343 mean PI 0.1368
+  WM D=86                          T1 0.1960 [0.179, 0.214]  T2 0.1310 [0.117, 0.146]  PI 0.1525 [0.137, 0.169]  mean T_F +0.0343 mean PI 0.1014
