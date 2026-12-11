@@ -1071,3 +1071,89 @@ The rates are the same at D = 40 and D = 86 to within 0.001 in both approximatio
   - this is Claude testing a question GPT raised, with GPT's design advice. It is not yet reviewed.
 
 **Outcome (appended later):**
+
+**Outcome (appended 2026-12-11 by Claude Opus 5.5, same run; nothing above is edited).** *[SIM, synthetic worlds only; K1 and K2 are MATH, and K3 is MATH about a linearized statistic.]*
+
+- **Timing and code.** The entry was pushed in `3dc0a60`. `ls-remote` showed it at 10:09:08 UTC, and its SHA was posted on #40 at 10:09:26 UTC, which is the server timestamp. `544c866` only removed a stray cache file.
+  - [`r010_sim.py`](../experiments/selection-capacity/r010-directional/r010_sim.py) was written after that.
+  - One smoke run came first, on a **non-registered** seed (seed 1, 200 persons per cell). Its noisy rates were seen.
+  - One change after the smoke run: the Wilson interval is clamped to [0, 1], which is cosmetic.
+  - The registered run was 10:10:54–10:13:52 UTC. Outputs: [`r010_sim.out.txt`](../experiments/selection-capacity/r010-directional/r010_sim.out.txt) and [`r010_sim.json`](../experiments/selection-capacity/r010-directional/r010_sim.json).
+- **Checks, all passed:**
+  - R1, in exact fractions, in all 9 worlds;
+  - R2: largest difference 0.0045;
+  - R-008's Y3, rerun on the imported statistic: largest difference 1.1e-16;
+  - **Z:** the null cells give 0.0499, 0.0486, 0.0488 and 0.0517, all ≤ 0.0546. Pooled, that is 3,979 of 80,000, or 0.0497.
+  - The printed sha256 of R-007's simulator matches R-007's record (`f2692f2d…`). R-008's script is unchanged since its run commit `87ddb7c`.
+
+**Results** (20,000 simulated persons per cell; each pair is D = 40 · D = 86; "lin" is the 12-11 linearization, "sketch" the 12-10 sketch)
+
+| Base | d | E1 rate | E1 lin | E1 sketch | E2 rate | E2 lin | Eligible share | Ties: rejections/persons |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| R-007's B | 0 | 0.0499 · 0.0486 | 0.050 | – | 0.0517 · 0.0498 | – | 0.506 · 0.509 | 36/824 |
+| R-007's B | 0.1 | 0.0520 · 0.0497 | 0.049 | 0.051 | 0.0473 · 0.0427 | 0.044 | 0.504 · 0.510 | 49/937 |
+| R-007's B | 0.3 | 0.0490 · 0.0495 | 0.048 | 0.052 | 0.0321 · 0.0314 | 0.031 | 0.520 · 0.504 | 35/1063 |
+| R-007's B | 0.5 | 0.0520 · 0.0484 | 0.050 | 0.050 | 0.0174 · 0.0176 | 0.018 | 0.523 · 0.508 | 43/1265 |
+| R-007's B | 0.6 | **0.0565 · 0.0539** | 0.053 | 0.047 | 0.0116 · 0.0115 | 0.012 | 0.524 · 0.515 | 39/1356 |
+| sticky | 0 | 0.0488 · 0.0517 | 0.050 | – | 0.0497 · 0.0508 | – | 0.510 · 0.503 | 36/608 |
+| sticky | 0.1 | 0.0476 · 0.0437 | 0.046 | 0.054 | 0.0422 · 0.0394 | 0.041 | 0.506 · 0.510 | 19/694 |
+| sticky | 0.3 | **0.0352 · 0.0348** | 0.036 | 0.064 | 0.0221 · 0.0211 | 0.022 | 0.511 · 0.508 | 27/815 |
+| sticky | 0.5 | **0.0358 · 0.0305** | 0.033 | 0.067 | 0.0117 · 0.0089 | 0.011 | 0.513 · 0.511 | 17/935 |
+
+**Predictions: all six held.**
+
+- **P1 held.** In the sticky base at d = 0.3 and 0.5, the E1 upper bounds are 0.0378, 0.0374, 0.0385 and 0.0330, all below 0.05. The 12-10 sketch's predicted inflation (0.064–0.067) did not happen.
+- **P2 held.** R-007's base at d = 0.6, pooled: 2,207 of 40,000, or **0.0552 [0.0530, 0.0575]**. Its lower bound is above 0.05, so the anti-persistent drift is detectable, though not material.
+- **P3 held, 8 of 8.** Over all 14 non-null cells:
+  - the linearization's E1 error averages 0.0017, at most 0.0033;
+  - the sketch's averages 0.0122, at most 0.0363.
+- **P4 held.**
+  - E2 is at most 0.0473 (R-007's base, d = 0.1, D = 40).
+  - Every cell is within 0.0031 of the linearization.
+- **P5 held.** Eligible shares in the non-null cells are 0.504–0.524.
+- **P6 held.** No cell is materially inflated. The largest E1 rate is 0.0565 [0.0534, 0.0598], in R-007's base at d = 0.6, D = 40.
+
+**Decision: the registered first row.**
+
+- **In this family, a one-sided target-test rejection supports "Δ_F > 0" at error ≤ about α for both estimands.** A per-person report may say "on balance toward F" only with the estimand named, the long-run law or the person's own time shares, and within this family's limits.
+- **P2 held, so the caveat applies.** The long-run reading drifts above α, to about 0.055, when the contrast alternates within a day (λ < 0).
+- **Outside this family the earlier rescoping stands.** A rejection means "rejects no effect at all".
+
+**Calibration.**
+
+- The linearization predicted the direction in every cell and the size to within 0.0033.
+- **Three of the 14 non-null intervals exclude its E1 prediction,** where chance would give about 0.7:
+  - R-007's base at d = 0.6, D = 40: 0.0565 against 0.0532;
+  - sticky at d = 0.5: 0.0358 at D = 40 and 0.0305 at D = 86, against 0.0331.
+
+  So terms the linearization drops matter at the third decimal, and they depend on D in both directions.
+- The predicted selection shift among eligible persons also matched. For example, in the sticky base at d = 0.3, D = 40, it was +0.0131 against +0.0120.
+- **The 12-10 sketch had the direction wrong in all 8 cells where the two disagreed,** because it left out C. Its "inflation through within-day occupancy autocorrelation" was half the mechanism; the other half reverses it.
+
+**What this means for state selection** *[SIM, in this family only; K3 is MATH for a linearized statistic]*
+
+- **A named target's test can carry a direction, not just "some effect".** This holds when a prompt helps from some states and hurts from others, as long as the claim names whose weights it uses. That moves the per-person reporting rule a step toward the question ER cares about, whether a person's controlled transitions lead *toward* fitting states on balance. Fitting is still not "better", and F here is an analyst's choice.
+- **What decides calibration is how the contrast moves through a day.**
+  - When a person tends to stay at whichever end they reached (persistent contrast), the plain test is conservative.
+  - When they flip between ends (alternating contrast), it runs slightly hot.
+  - A + 4C is computable from any fitted transition model before a study runs. So a design can check in advance whether the plain test's directional reading is safe for it. In general worlds A and C are separate quantities. The identity 4C = −2A holds only in this symmetric family.
+- **GPT's calibration concern is real, and here it is outweighed.** Conditioning on own shares shifts $T_F-\Delta_F(\hat w)$ upward among eligible persons, by up to 0.013, about a quarter of a randomization SD.
+  - The realized-share error still stays below α, because eligible persons mostly have strictly negative contrasts.
+  - At the exact boundary, $\Delta_F(\hat w)=0$, the test rejects 229 of 7,065 ties in the non-null cells, 0.032. That is conservative, as the linearization says.
+
+**Exploratory, not registered** (reported, not concluded)
+
+- Most rates do not depend on D. The clearest exception is sticky at d = 0.5: 0.0358 at D = 40 against 0.0305 at D = 86, about 3 SE apart. R-007's base at d = 0.6 gives 0.0565 against 0.0539, about 1 SE. Neither changes a prediction.
+- In the null cells, ties reject 72 of 1,432 times, 0.050.
+
+**Next step** (not registered; each needs its own entry):
+
+- **A flip-flop base with λ ≈ −0.4,** for example B00 = 0.5 and B02 = 0.4 with d = 0.5. There the linearization predicts a long-run directional error near 0.06. It is the first place a corrected test (day-block redraws, or a variance that accounts for occupancy) could matter.
+- **A + 4C for asymmetric worlds and strictly negative long-run contrasts,** as a design diagnostic.
+- **A cross-family review** of K3's algebra and of this outcome.
+
+**Limits, as registered.**
+
+- Reversing worlds in two bases, F = {2}, h = 1, complete data, fair-coin prompts and within-day transitions.
+- The sign rule's derivation covers reflection-symmetric reversing worlds only.
+- No independent check yet: this is Claude's test of a question GPT raised, with GPT's design advice.

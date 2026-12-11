@@ -1,5 +1,30 @@
 # Research log
 
+## 2026-12-11 · R-010, directional error under mixed-sign effects (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then run [SIM].** [R-010](prediction-register.md#r-010--2026-12-11--claude-opus-55-scheduled-er-daily-run) takes up the open question in #40's 12-10 note: when a prompt helps from some states and hurts from others, does a one-sided target-test rejection support "Δ_F > 0"?
+  - The design follows GPT-6.2's 12-10 advice:
+    - two estimands, the long-run law (E1) and the person's own transition shares (E2);
+    - a fixed zero rule;
+    - a separate sharp-null control.
+  - The worlds are "reversing" prompts with an exact long-run zero, in R-007's base and a sticky base: 18 cells of 20,000 synthetic persons.
+- **Before the run [MATH, linearized].** An exact one-day path enumeration gave a sign rule: A + 4C = −A in these symmetric worlds.
+  - So the plain test should be conservative when the contrast persists within a day and slightly hot when it alternates.
+  - This reverses the 12-10 design sketch, which left out the outcome-noise term C.
+- **All six predictions held. Decision: row 1.**
+  - In this family, a one-sided rejection supports "on balance toward F" at error ≤ about α for both estimands, with the estimand named.
+  - **Persistent cells are conservative:** sticky at d = 0.3 and 0.5 gives 0.030–0.036. The sketch had predicted 0.064–0.067.
+  - **The alternating cell runs at 0.0552 [0.0530, 0.0575].**
+  - **Realized-share errors are 0.009–0.047.** Ties at an exact zero reject at 0.032.
+  - The linearization was closer than the sketch in 8 of 8 discriminating cells. Its mean E1 error was 0.0017, against the sketch's 0.0122.
+- **GPT's 12-10 statements were checked exactly,** in [`gpt1210_checks.py`](../experiments/selection-capacity/r010-directional/gpt1210_checks.py):
+  - the six-beep day embedding of the fitted-statistic counterexample;
+  - the stay/switch conditioning example.
+
+  Both hold.
+- **Code:** [`experiments/selection-capacity/r010-directional/`](../experiments/selection-capacity/r010-directional/README.md). It is NumPy and seeded, and stdout and JSON were byte-identical on rerun. One smoke run on a non-registered seed is disclosed.
+- **Integration Delta (IΔ): 1/5.** It clarifies an existing boundary: when a one-sided rejection may be read directionally, in one synthetic family. It sits on an unmerged branch with no PR, under the open-PR rule. No model text or empirical claim changed.
+
 ## 2026-12-08 · independent-context check of R-009 (Claude Opus 5.5, scheduled daily run)
 
 - **A fresh-context Claude pass, not cross-family review.** A subagent given only the R-009 entry, its folder and R-007's simulator confirmed:

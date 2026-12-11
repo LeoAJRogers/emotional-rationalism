@@ -1,0 +1,1111 @@
+{
+ "entry": "R-010",
+ "seed": 20261211,
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "sha256": {
+  "estimation_sim.py": "f2692f2d5f320ea3bfa4f73092fa2cb557c7ba1e6105c53268d6538259ad5303",
+  "target_contrast_sim.py": "94daa29ccf0a5e85ea2d57320a4105746fbc5953867edf45e0a6b250156f1c7d",
+  "prereg_approx.py": "8d1c421979a1719139d38f0cb433416ce053d5c4f5a956952ae5b5bd48db4c9b"
+ },
+ "checks": {
+  "R1": {
+   "R007 d=0": {
+    "pi": [
+     "2/7",
+     "3/7",
+     "2/7"
+    ],
+    "lambda": "1/2"
+   },
+   "R007 d=1/10": {
+    "pi": [
+     "2/7",
+     "3/7",
+     "2/7"
+    ],
+    "lambda": "2/5"
+   },
+   "R007 d=3/10": {
+    "pi": [
+     "2/7",
+     "3/7",
+     "2/7"
+    ],
+    "lambda": "1/5"
+   },
+   "R007 d=1/2": {
+    "pi": [
+     "2/7",
+     "3/7",
+     "2/7"
+    ],
+    "lambda": "0"
+   },
+   "R007 d=3/5": {
+    "pi": [
+     "2/7",
+     "3/7",
+     "2/7"
+    ],
+    "lambda": "-1/10"
+   },
+   "sticky d=0": {
+    "pi": [
+     "5/17",
+     "7/17",
+     "5/17"
+    ],
+    "lambda": "87/100"
+   },
+   "sticky d=1/10": {
+    "pi": [
+     "5/17",
+     "7/17",
+     "5/17"
+    ],
+    "lambda": "77/100"
+   },
+   "sticky d=3/10": {
+    "pi": [
+     "5/17",
+     "7/17",
+     "5/17"
+    ],
+    "lambda": "57/100"
+   },
+   "sticky d=1/2": {
+    "pi": [
+     "5/17",
+     "7/17",
+     "5/17"
+    ],
+    "lambda": "37/100"
+   }
+  },
+  "R2": {
+   "transitions_per_world": 215000,
+   "largest_difference": {
+    "R007 d=3/5": 0.004537465008788488,
+    "sticky d=1/2": 0.002247634563569134
+   }
+  },
+  "R008_Y3_rerun": {
+   "label_sets": 1200,
+   "largest_difference": 1.1102230246251565e-16,
+   "largest_swap_residual": 0.0,
+   "label_sets_with_an_empty_cell": 547
+  }
+ },
+ "cells": [
+  {
+   "base": "R007",
+   "d": "0",
+   "days": 40,
+   "transitions_per_person": 200,
+   "persons": 20000,
+   "redraws": 199,
+   "start_law": [
+    0.285714,
+    0.428571,
+    0.285714
+   ],
+   "E1": {
+    "rejections": 998,
+    "persons": 20000,
+    "rate": 0.0499,
+    "wilson95": [
+     0.04696784325392623,
+     0.05300502760650581
+    ]
+   },
+   "E2": {
+    "rejections": 523,
+    "persons": 10114,
+    "rate": 0.05171050029661855,
+    "wilson95": [
+     0.04756251447868268,
+     0.0561988918595991
+    ]
+   },
+   "ties": {
+    "rejections": 18,
+    "persons": 480,
+    "rate": 0.0375,
+    "wilson95": [
+     0.023850066454660968,
+     0.05849397031600892
+    ]
+   },
+   "eligible_share": 0.5057,
+   "tie_share": 0.024,
+   "persons_with_empty_cell_in_0_or_2": 0,
+   "mean_T_F": -0.00023425166843522258,
+   "sd_T_F": 0.057714569698204446,
+   "mean_Delta_w": 0.0,
+   "eligible_mean_T_minus_Delta_w": -0.00018633397401081407,
+   "eligible_se_T_minus_Delta_w": 0.0005895472564325568,
+   "approx": {
+    "lin_E1": 0.05000000000000007,
+    "sketch_E1": null,
+    "lin_E2": null,
+    "lin_p_elig": null,
+    "lin_shift": null
+   }
+  },
+  {
+   "base": "R007",
+   "d": "0",
+   "days": 86,
+   "transitions_per_person": 430,
+   "persons": 20000,
+   "redraws": 199,
+   "start_law": [
+    0.285714,
+    0.428571,
+    0.285714
+   ],
+   "E1": {
+    "rejections": 971,
+    "persons": 20000,
+    "rate": 0.04855,
+    "wilson95": [
+     0.04565706081494392,
+     0.051616328542847784
+    ]
+   },
+   "E2": {
+    "rejections": 507,
+    "persons": 10180,
+    "rate": 0.04980353634577603,
+    "wilson95": [
+     0.04574492105954189,
+     0.05420178991302922
+    ]
+   },
+   "ties": {
+    "rejections": 18,
+    "persons": 344,
+    "rate": 0.05232558139534884,
+    "wilson95": [
+     0.03335149690841706,
+     0.08118763540039797
+    ]
+   },
+   "eligible_share": 0.509,
+   "tie_share": 0.0172,
+   "persons_with_empty_cell_in_0_or_2": 0,
+   "mean_T_F": 7.498560583408014e-05,
+   "sd_T_F": 0.03877548181303161,
+   "mean_Delta_w": 0.0,
+   "eligible_mean_T_minus_Delta_w": 8.02952016921084e-05,
+   "eligible_se_T_minus_Delta_w": 0.0003925340163091182,
+   "approx": {
+    "lin_E1": 0.0500000000000001,
+    "sketch_E1": null,
+    "lin_E2": null,
+    "lin_p_elig": null,
+    "lin_shift": null
+   }
+  },
+  {
+   "base": "R007",
+   "d": "1/10",
+   "days": 40,
+   "transitions_per_person": 200,
+   "persons": 20000,
+   "redraws": 199,
+   "start_law": [
+    0.285714,
+    0.428571,
+    0.285714
+   ],
+   "E1": {
+    "rejections": 1039,
+    "persons": 20000,
+    "rate": 0.05195,
+    "wilson95": [
+     0.04895945126366587,
+     0.055112632248923724
+    ]
+   },
+   "E2": {
+    "rejections": 477,
+    "persons": 10078,
+    "rate": 0.047330819607064895,
+    "wilson95": [
+     0.043354743495870846,
+     0.051651854533650274
+    ]
+   },
+   "ties": {
+    "rejections": 25,
+    "persons": 541,
+    "rate": 0.04621072088724584,
+    "wilson95": [
+     0.03149390387210012,
+     0.06732651077080683
+    ]
+   },
+   "eligible_share": 0.5039,
+   "tie_share": 0.02705,
+   "persons_with_empty_cell_in_0_or_2": 0,
+   "mean_T_F": -0.00019997943881023774,
+   "sd_T_F": 0.059668591104072466,
+   "mean_Delta_w": 6.92e-05,
+   "eligible_mean_T_minus_Delta_w": 0.002755616895370715,
+   "eligible_se_T_minus_Delta_w": 0.0006058071914856096,
+   "approx": {
+    "lin_E1": 0.04939707712755214,
+    "sketch_E1": 0.05060059823051555,
+    "lin_E2": 0.0442362703639015,
+    "lin_p_elig": 0.5135573468008848,
+    "lin_shift": 0.002694485460125618
+   }
+  },
+  {
+   "base": "R007",
+   "d": "1/10",
+   "days": 86,
+   "transitions_per_person": 430,
+   "persons": 20000,
+   "redraws": 199,
+   "start_law": [
+    0.285714,
+    0.428571,
+    0.285714
+   ],
+   "E1": {
+    "rejections": 994,
+    "persons": 20000,
+    "rate": 0.0497,
+    "wilson95": [
+     0.046773614147002145,
+     0.052799333527853536
+    ]
+   },
+   "E2": {
+    "rejections": 436,
+    "persons": 10208,
+    "rate": 0.042711598746081506,
+    "wilson95": [
+     0.038958004717415645,
+     0.04680923544273899
+    ]
+   },
+   "ties": {
+    "rejections": 24,
+    "persons": 396,
+    "rate": 0.06060606060606061,
+    "wilson95": [
+     0.041061962815296366,
+     0.08859307352421081
+    ]
+   },
+   "eligible_share": 0.5104,
+   "tie_share": 0.0198,
+   "persons_with_empty_cell_in_0_or_2": 0,
+   "mean_T_F": -0.0002205561785110389,
+   "sd_T_F": 0.0406156498242398,
+   "mean_Delta_w": -4.9290697674418614e-05,
+   "eligible_mean_T_minus_Delta_w": 0.0018566655566935961,
+   "eligible_se_T_minus_Delta_w": 0.00040518894870593354,
+   "approx": {
+    "lin_E1": 0.04939707712755216,
+    "sketch_E1": 0.05060059823051555,
+    "lin_E2": 0.0441940034639871,
+    "lin_p_elig": 0.5092469859880548,
+    "lin_shift": 0.0018537504975258941
+   }
+  },
+  {
+   "base": "R007",
+   "d": "3/10",
+   "days": 40,
+   "transitions_per_person": 200,
+   "persons": 20000,
+   "redraws": 199,
+   "start_law": [
+    0.285714,
+    0.428571,
+    0.285714
+   ],
+   "E1": {
+    "rejections": 979,
+    "persons": 20000,
+    "rate": 0.04895,
+    "wilson95": [
+     0.04604537570315305,
+     0.052027860025791337
+    ]
+   },
+   "E2": {
+    "rejections": 334,
+    "persons": 10406,
+    "rate": 0.032096867192004615,
+    "wilson95": [
+     0.028879240285969707,
+     0.03565982705094016
+    ]
+   },
+   "ties": {
+    "rejections": 23,
+    "persons": 642,
+    "rate": 0.03582554517133956,
+    "wilson95": [
+     0.023989240571742513,
+     0.05318366029409789
+    ]
+   },
+   "eligible_share": 0.5203,
+   "tie_share": 0.0321,
+   "persons_with_empty_cell_in_0_or_2": 0,
+   "mean_T_F": -0.00048437179327706154,
+   "sd_T_F": 0.06208864046762574,
+   "mean_Delta_w": -9.405000000000001e-05,
+   "eligible_mean_T_minus_Delta_w": 0.0040339563139128,
+   "eligible_se_T_minus_Delta_w": 0.0006037869241590319,
+   "approx": {
+    "lin_E1": 0.0479222386488098,
+    "sketch_E1": 0.052101197328273896,
+    "lin_E2": 0.031062481348444478,
+    "lin_p_elig": 0.5159078428628342,
+    "lin_shift": 0.003962777064988719
+   }
+  },
+  {
+   "base": "R007",
+   "d": "3/10",
+   "days": 86,
+   "transitions_per_person": 430,
+   "persons": 20000,
+   "redraws": 199,
+   "start_law": [
+    0.285714,
+    0.428571,
+    0.285714
+   ],
+   "E1": {
+    "rejections": 989,
+    "persons": 20000,
+    "rate": 0.04945,
+    "wilson95": [
+     0.04653084673116873,
+     0.05254219696171652
+    ]
+   },
+   "E2": {
+    "rejections": 317,
+    "persons": 10084,
+    "rate": 0.031435938119793734,
+    "wilson95": [
+     0.02820462351389861,
+     0.03502411193770218
+    ]
+   },
+   "ties": {
+    "rejections": 12,
+    "persons": 421,
+    "rate": 0.028503562945368172,
+    "wilson95": [
+     0.01637902985147746,
+     0.04915473174186816
+    ]
+   },
+   "eligible_share": 0.5042,
+   "tie_share": 0.02105,
+   "persons_with_empty_cell_in_0_or_2": 0,
+   "mean_T_F": -1.838271459610441e-06,
+   "sd_T_F": 0.04196135880394704,
+   "mean_Delta_w": 0.000239860465116279,
+   "eligible_mean_T_minus_Delta_w": 0.0026473814814377754,
+   "eligible_se_T_minus_Delta_w": 0.00041165044112215015,
+   "approx": {
+    "lin_E1": 0.047922238648809845,
+    "sketch_E1": 0.052101197328273896,
+    "lin_E2": 0.030928595888609422,
+    "lin_p_elig": 0.5108505972811321,
+    "lin_shift": 0.002730507739212016
+   }
+  },
+  {
+   "base": "R007",
+   "d": "1/2",
+   "days": 40,
+   "transitions_per_person": 200,
+   "persons": 20000,
+   "redraws": 199,
+   "start_law": [
+    0.285714,
+    0.428571,
+    0.285714
+   ],
+   "E1": {
+    "rejections": 1041,
+    "persons": 20000,
+    "rate": 0.05205,
+    "wilson95": [
+     0.049056637518956024,
+     0.05521540758642173
+    ]
+   },
+   "E2": {
+    "rejections": 182,
+    "persons": 10459,
+    "rate": 0.01740128119323071,
+    "wilson95": [
+     0.01506666747918256,
+     0.020090269604008816
+    ]
+   },
+   "ties": {
+    "rejections": 28,
+    "persons": 763,
+    "rate": 0.03669724770642202,
+    "wilson95": [
+     0.025509862153153876,
+     0.052526423167928674
+    ]
+   },
+   "eligible_share": 0.52295,
+   "tie_share": 0.03815,
+   "persons_with_empty_cell_in_0_or_2": 0,
+   "mean_T_F": -9.79503266717423e-06,
+   "sd_T_F": 0.06366903553540461,
+   "mean_Delta_w": -0.0003331249999999999,
+   "eligible_mean_T_minus_Delta_w": 0.0004760541261004211,
+   "eligible_se_T_minus_Delta_w": 0.000568409038823696,
+   "approx": {
+    "lin_E1": 0.04999999999999998,
+    "sketch_E1": 0.04998490553912138,
+    "lin_E2": 0.01804063643931539,
+    "lin_p_elig": 0.5186520161674948,
+    "lin_shift": 1.0715268443840256e-16
+   }
+  },
+  {
+   "base": "R007",
+   "d": "1/2",
+   "days": 86,
+   "transitions_per_person": 430,
+   "persons": 20000,
+   "redraws": 199,
+   "start_law": [
+    0.285714,
+    0.428571,
+    0.285714
+   ],
+   "E1": {
+    "rejections": 968,
+    "persons": 20000,
+    "rate": 0.0484,
+    "wilson95": [
+     0.04551145707033266,
+     0.05146198989827677
+    ]
+   },
+   "E2": {
+    "rejections": 179,
+    "persons": 10160,
+    "rate": 0.017618110236220473,
+    "wilson95": [
+     0.015236300731144202,
+     0.0203645555341918
+    ]
+   },
+   "ties": {
+    "rejections": 15,
+    "persons": 502,
+    "rate": 0.029880478087649404,
+    "wilson95": [
+     0.01819012199047617,
+     0.04871119320843768
+    ]
+   },
+   "eligible_share": 0.508,
+   "tie_share": 0.0251,
+   "persons_with_empty_cell_in_0_or_2": 0,
+   "mean_T_F": -0.00030685648094461746,
+   "sd_T_F": 0.04297464466325506,
+   "mean_Delta_w": 3.930232558139538e-05,
+   "eligible_mean_T_minus_Delta_w": -8.0564302498594e-05,
+   "eligible_se_T_minus_Delta_w": 0.000390432349958298,
+   "approx": {
+    "lin_E1": 0.05,
+    "sketch_E1": 0.04998490553912138,
+    "lin_E2": 0.017828036290887084,
+    "lin_p_elig": 0.5127230497920554,
+    "lin_shift": 7.396582901314583e-17
+   }
+  },
+  {
+   "base": "R007",
+   "d": "3/5",
+   "days": 40,
+   "transitions_per_person": 200,
+   "persons": 20000,
+   "redraws": 199,
+   "start_law": [
+    0.285714,
+    0.428571,
+    0.285714
+   ],
+   "E1": {
+    "rejections": 1130,
+    "persons": 20000,
+    "rate": 0.0565,
+    "wilson95": [
+     0.05338450183997297,
+     0.05978583414447851
+    ]
+   },
+   "E2": {
+    "rejections": 121,
+    "persons": 10476,
+    "rate": 0.011550210003818251,
+    "wilson95": [
+     0.00967572952987443,
+     0.01378277982314198
+    ]
+   },
+   "ties": {
+    "rejections": 27,
+    "persons": 802,
+    "rate": 0.03366583541147132,
+    "wilson95": [
+     0.02323877812077466,
+     0.048538937264574256
+    ]
+   },
+   "eligible_share": 0.5238,
+   "tie_share": 0.0401,
+   "persons_with_empty_cell_in_0_or_2": 0,
+   "mean_T_F": -0.0003419020280960645,
+   "sd_T_F": 0.06467394994994087,
+   "mean_Delta_w": -0.00027165,
+   "eligible_mean_T_minus_Delta_w": -0.004188878916136574,
+   "eligible_se_T_minus_Delta_w": 0.0005359510394305859,
+   "approx": {
+    "lin_E1": 0.05320959049538646,
+    "sketch_E1": 0.04668537870978895,
+    "lin_E2": 0.011655128368307113,
+    "lin_p_elig": 0.5202149238691866,
+    "lin_shift": -0.003960469056014262
+   }
+  },
+  {
+   "base": "R007",
+   "d": "3/5",
+   "days": 86,
+   "transitions_per_person": 430,
+   "persons": 20000,
+   "redraws": 199,
+   "start_law": [
+    0.285714,
+    0.428571,
+    0.285714
+   ],
+   "E1": {
+    "rejections": 1077,
+    "persons": 20000,
+    "rate": 0.05385,
+    "wilson95": [
+     0.050806521757662614,
+     0.057064832017902266
+    ]
+   },
+   "E2": {
+    "rejections": 118,
+    "persons": 10297,
+    "rate": 0.011459648441293581,
+    "wilson95": [
+     0.009578387677500643,
+     0.013705288693860923
+    ]
+   },
+   "ties": {
+    "rejections": 12,
+    "persons": 554,
+    "rate": 0.021660649819494584,
+    "wilson95": [
+     0.012433414262252288,
+     0.037475853752946334
+    ]
+   },
+   "eligible_share": 0.51485,
+   "tie_share": 0.0277,
+   "persons_with_empty_cell_in_0_or_2": 0,
+   "mean_T_F": 4.6053313728831834e-05,
+   "sd_T_F": 0.04384613817815872,
+   "mean_Delta_w": -6.188372093023253e-05,
+   "eligible_mean_T_minus_Delta_w": -0.002605761144822857,
+   "eligible_se_T_minus_Delta_w": 0.00036565907178280003,
+   "approx": {
+    "lin_E1": 0.05320959049538643,
+    "sketch_E1": 0.04668537870978895,
+    "lin_E2": 0.011431186071069566,
+    "lin_p_elig": 0.5137896215472337,
+    "lin_shift": -0.002736675790768782
+   }
+  },
+  {
+   "base": "sticky",
+   "d": "0",
+   "days": 40,
+   "transitions_per_person": 200,
+   "persons": 20000,
+   "redraws": 199,
+   "start_law": [
+    0.294118,
+    0.411765,
+    0.294118
+   ],
+   "E1": {
+    "rejections": 975,
+    "persons": 20000,
+    "rate": 0.04875,
+    "wilson95": [
+     0.045851211330741645,
+     0.0518221012126264
+    ]
+   },
+   "E2": {
+    "rejections": 507,
+    "persons": 10205,
+    "rate": 0.049681528662420385,
+    "wilson95": [
+     0.045632627998704975,
+     0.05406932770125483
+    ]
+   },
+   "ties": {
+    "rejections": 21,
+    "persons": 359,
+    "rate": 0.0584958217270195,
+    "wilson95": [
+     0.038574842156176445,
+     0.08776534791646097
+    ]
+   },
+   "eligible_share": 0.51025,
+   "tie_share": 0.01795,
+   "persons_with_empty_cell_in_0_or_2": 0,
+   "mean_T_F": -0.00017162641829397148,
+   "sd_T_F": 0.03316493118576361,
+   "mean_Delta_w": 0.0,
+   "eligible_mean_T_minus_Delta_w": 2.958957605901197e-05,
+   "eligible_se_T_minus_Delta_w": 0.0003370832419110684,
+   "approx": {
+    "lin_E1": 0.04999999999999985,
+    "sketch_E1": null,
+    "lin_E2": null,
+    "lin_p_elig": null,
+    "lin_shift": null
+   }
+  },
+  {
+   "base": "sticky",
+   "d": "0",
+   "days": 86,
+   "transitions_per_person": 430,
+   "persons": 20000,
+   "redraws": 199,
+   "start_law": [
+    0.294118,
+    0.411765,
+    0.294118
+   ],
+   "E1": {
+    "rejections": 1035,
+    "persons": 20000,
+    "rate": 0.05175,
+    "wilson95": [
+     0.04876508825760757,
+     0.05490707206940566
+    ]
+   },
+   "E2": {
+    "rejections": 512,
+    "persons": 10070,
+    "rate": 0.05084409136047666,
+    "wilson95": [
+     0.04672212530776057,
+     0.05530861074031679
+    ]
+   },
+   "ties": {
+    "rejections": 15,
+    "persons": 249,
+    "rate": 0.060240963855421686,
+    "wilson95": [
+     0.0368431489556092,
+     0.09700143108687465
+    ]
+   },
+   "eligible_share": 0.5035,
+   "tie_share": 0.01245,
+   "persons_with_empty_cell_in_0_or_2": 0,
+   "mean_T_F": 0.00025662607288234386,
+   "sd_T_F": 0.02263503343869817,
+   "mean_Delta_w": 0.0,
+   "eligible_mean_T_minus_Delta_w": 0.00012354960397296876,
+   "eligible_se_T_minus_Delta_w": 0.00023049571968150904,
+   "approx": {
+    "lin_E1": 0.04999999999999985,
+    "sketch_E1": null,
+    "lin_E2": null,
+    "lin_p_elig": null,
+    "lin_shift": null
+   }
+  },
+  {
+   "base": "sticky",
+   "d": "1/10",
+   "days": 40,
+   "transitions_per_person": 200,
+   "persons": 20000,
+   "redraws": 199,
+   "start_law": [
+    0.294118,
+    0.411765,
+    0.294118
+   ],
+   "E1": {
+    "rejections": 951,
+    "persons": 20000,
+    "rate": 0.04755,
+    "wilson95": [
+     0.0446865189576669,
+     0.05058725447224306
+    ]
+   },
+   "E2": {
+    "rejections": 427,
+    "persons": 10124,
+    "rate": 0.04217700513630976,
+    "wilson95": [
+     0.038432361605926904,
+     0.04626895035320122
+    ]
+   },
+   "ties": {
+    "rejections": 11,
+    "persons": 401,
+    "rate": 0.02743142144638404,
+    "wilson95": [
+     0.015385003417770344,
+     0.04844605517169344
+    ]
+   },
+   "eligible_share": 0.5062,
+   "tie_share": 0.02005,
+   "persons_with_empty_cell_in_0_or_2": 0,
+   "mean_T_F": 0.00017313634785728524,
+   "sd_T_F": 0.03917499546543781,
+   "mean_Delta_w": 6.722500000000003e-05,
+   "eligible_mean_T_minus_Delta_w": 0.005952459441222645,
+   "eligible_se_T_minus_Delta_w": 0.0003999706218384906,
+   "approx": {
+    "lin_E1": 0.046192317676317096,
+    "sketch_E1": 0.05385156027893934,
+    "lin_E2": 0.040554103308809396,
+    "lin_p_elig": 0.5099009824290985,
+    "lin_shift": 0.005594091984888905
+   }
+  },
+  {
+   "base": "sticky",
+   "d": "1/10",
+   "days": 86,
+   "transitions_per_person": 430,
+   "persons": 20000,
+   "redraws": 199,
+   "start_law": [
+    0.294118,
+    0.411765,
+    0.294118
+   ],
+   "E1": {
+    "rejections": 873,
+    "persons": 20000,
+    "rate": 0.04365,
+    "wilson95": [
+     0.04090494023160668,
+     0.04657033107956453
+    ]
+   },
+   "E2": {
+    "rejections": 402,
+    "persons": 10199,
+    "rate": 0.03941562898323365,
+    "wilson95": [
+     0.03580943193345099,
+     0.043368654106305325
+    ]
+   },
+   "ties": {
+    "rejections": 8,
+    "persons": 293,
+    "rate": 0.027303754266211604,
+    "wilson95": [
+     0.013898834641783191,
+     0.05294310501203857
+    ]
+   },
+   "eligible_share": 0.50995,
+   "tie_share": 0.01465,
+   "persons_with_empty_cell_in_0_or_2": 0,
+   "mean_T_F": -0.00023048766126095285,
+   "sd_T_F": 0.02641601784979671,
+   "mean_Delta_w": -2.615116279069768e-05,
+   "eligible_mean_T_minus_Delta_w": 0.0037559363079882214,
+   "eligible_se_T_minus_Delta_w": 0.00026411423550377867,
+   "approx": {
+    "lin_E1": 0.046192317676317145,
+    "sketch_E1": 0.05385156027893934,
+    "lin_E2": 0.040520951957472906,
+    "lin_p_elig": 0.5067527848050415,
+    "lin_shift": 0.0038394731333175505
+   }
+  },
+  {
+   "base": "sticky",
+   "d": "3/10",
+   "days": 40,
+   "transitions_per_person": 200,
+   "persons": 20000,
+   "redraws": 199,
+   "start_law": [
+    0.294118,
+    0.411765,
+    0.294118
+   ],
+   "E1": {
+    "rejections": 704,
+    "persons": 20000,
+    "rate": 0.0352,
+    "wilson95": [
+     0.03273393137970664,
+     0.037844585340863914
+    ]
+   },
+   "E2": {
+    "rejections": 226,
+    "persons": 10214,
+    "rate": 0.022126493048756607,
+    "wilson95": [
+     0.01944839034790843,
+     0.025163914581238896
+    ]
+   },
+   "ties": {
+    "rejections": 15,
+    "persons": 466,
+    "rate": 0.032188841201716736,
+    "wilson95": [
+     0.01960222522359765,
+     0.05242517517200246
+    ]
+   },
+   "eligible_share": 0.5107,
+   "tie_share": 0.0233,
+   "persons_with_empty_cell_in_0_or_2": 0,
+   "mean_T_F": 0.0005115548752211975,
+   "sd_T_F": 0.04446003140304432,
+   "mean_Delta_w": -7.92000000000001e-05,
+   "eligible_mean_T_minus_Delta_w": 0.013134120490282872,
+   "eligible_se_T_minus_Delta_w": 0.0004418561405163482,
+   "approx": {
+    "lin_E1": 0.03604971161707261,
+    "sketch_E1": 0.06392697630472699,
+    "lin_E2": 0.022098691902141785,
+    "lin_p_elig": 0.5116474615591111,
+    "lin_shift": 0.011986251571128212
+   }
+  },
+  {
+   "base": "sticky",
+   "d": "3/10",
+   "days": 86,
+   "transitions_per_person": 430,
+   "persons": 20000,
+   "redraws": 199,
+   "start_law": [
+    0.294118,
+    0.411765,
+    0.294118
+   ],
+   "E1": {
+    "rejections": 695,
+    "persons": 20000,
+    "rate": 0.03475,
+    "wilson95": [
+     0.03229978969730539,
+     0.03737889985571839
+    ]
+   },
+   "E2": {
+    "rejections": 215,
+    "persons": 10167,
+    "rate": 0.02114684764433953,
+    "wilson95": [
+     0.018525773493959397,
+     0.02412964106886034
+    ]
+   },
+   "ties": {
+    "rejections": 12,
+    "persons": 349,
+    "rate": 0.034383954154727794,
+    "wilson95": [
+     0.01977654640995775,
+     0.059129880770025386
+    ]
+   },
+   "eligible_share": 0.50835,
+   "tie_share": 0.01745,
+   "persons_with_empty_cell_in_0_or_2": 0,
+   "mean_T_F": -0.00019703548624899693,
+   "sd_T_F": 0.030348600990109505,
+   "mean_Delta_w": 1.5348837209302911e-06,
+   "eligible_mean_T_minus_Delta_w": 0.0080597128036081,
+   "eligible_se_T_minus_Delta_w": 0.00030022208287963843,
+   "approx": {
+    "lin_E1": 0.03604971161707265,
+    "sketch_E1": 0.06392697630472699,
+    "lin_E2": 0.0220210911752669,
+    "lin_p_elig": 0.5079441066153617,
+    "lin_shift": 0.00823603321668089
+   }
+  },
+  {
+   "base": "sticky",
+   "d": "1/2",
+   "days": 40,
+   "transitions_per_person": 200,
+   "persons": 20000,
+   "redraws": 199,
+   "start_law": [
+    0.294118,
+    0.411765,
+    0.294118
+   ],
+   "E1": {
+    "rejections": 717,
+    "persons": 20000,
+    "rate": 0.03585,
+    "wilson95": [
+     0.033361221893031444,
+     0.03851704518066224
+    ]
+   },
+   "E2": {
+    "rejections": 120,
+    "persons": 10265,
+    "rate": 0.011690209449585971,
+    "wilson95": [
+     0.009785915858433593,
+     0.013959845516663192
+    ]
+   },
+   "ties": {
+    "rejections": 11,
+    "persons": 530,
+    "rate": 0.020754716981132074,
+    "wilson95": [
+     0.011627874246627248,
+     0.03677874245835605
+    ]
+   },
+   "eligible_share": 0.51325,
+   "tie_share": 0.0265,
+   "persons_with_empty_cell_in_0_or_2": 0,
+   "mean_T_F": 0.0003436076299028511,
+   "sd_T_F": 0.049053680255259455,
+   "mean_Delta_w": 0.000228875,
+   "eligible_mean_T_minus_Delta_w": 0.012386844602482792,
+   "eligible_se_T_minus_Delta_w": 0.0004548651921837734,
+   "approx": {
+    "lin_E1": 0.0330905420757608,
+    "sketch_E1": 0.06682191283820382,
+    "lin_E2": 0.010831109522435671,
+    "lin_p_elig": 0.5136883163101388,
+    "lin_shift": 0.01260226109446174
+   }
+  },
+  {
+   "base": "sticky",
+   "d": "1/2",
+   "days": 86,
+   "transitions_per_person": 430,
+   "persons": 20000,
+   "redraws": 199,
+   "start_law": [
+    0.294118,
+    0.411765,
+    0.294118
+   ],
+   "E1": {
+    "rejections": 610,
+    "persons": 20000,
+    "rate": 0.0305,
+    "wilson95": [
+     0.028205504297704784,
+     0.03297481756182163
+    ]
+   },
+   "E2": {
+    "rejections": 91,
+    "persons": 10211,
+    "rate": 0.00891195769268436,
+    "wilson95": [
+     0.007264775047447098,
+     0.010928503784082501
+    ]
+   },
+   "ties": {
+    "rejections": 6,
+    "persons": 405,
+    "rate": 0.014814814814814815,
+    "wilson95": [
+     0.006806985312895234,
+     0.031940207607907466
+    ]
+   },
+   "eligible_share": 0.51055,
+   "tie_share": 0.02025,
+   "persons_with_empty_cell_in_0_or_2": 0,
+   "mean_T_F": -0.00022261998152138768,
+   "sd_T_F": 0.0327758524745272,
+   "mean_Delta_w": -7.767441860465111e-05,
+   "eligible_mean_T_minus_Delta_w": 0.008764089288805399,
+   "eligible_se_T_minus_Delta_w": 0.0003036258428413672,
+   "approx": {
+    "lin_E1": 0.03309054207576074,
+    "sketch_E1": 0.06682191283820382,
+    "lin_E2": 0.010731211553931447,
+    "lin_p_elig": 0.5093363343218803,
+    "lin_shift": 0.00867083787133634
+   }
+  }
+ ],
+ "evaluation": {
+  "Z_null_rate_le_0.0546_all": true,
+  "P1_sticky_d0.3_d0.5_E1_upper_lt_0.05": true,
+  "P2_R007_d0.6_pooled_E1_gt_0.050": true,
+  "P2_pooled_rate": 0.05518,
+  "P2_pooled_wilson95": [
+   0.05298,
+   0.05746
+  ],
+  "P3_linearization_closer_in_ge_7_of_8": true,
+  "P3_closer_count": "8/8",
+  "P4a_E2_le_0.05_all": true,
+  "P4b_E2_within_0.01_of_linearization_all": true,
+  "P5_eligible_share_0.50_to_0.53_all": true,
+  "P6_no_material_inflation": true,
+  "materially_inflated_E1": [],
+  "materially_inflated_E2": [],
+  "decision": "row 1: in this family a one-sided rejection supports 'Delta_F > 0' at error <= about alpha for both estimands; say 'on balance toward F' only with the estimand named; the long-run reading drifts above alpha when the contrast alternates (lambda < 0)"
+ }
+}
