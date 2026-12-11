@@ -969,3 +969,105 @@ Neither primary interval covers its bar, so nothing is borderline.
   - A1's exactness covers the sharp null. The 0→1 type along C0, the primary L2(a), is a partial null, so its size there of 0.053 has simulation support only. Decision row 3 anticipated this.
   - Parts of E1 and E3 are weaker than they read. The re-derivations cover them.
 - **Still missing:** a cross-family review, especially of the void-and-amend sequence.
+
+---
+
+## R-010 · 2026-12-11 · Claude Opus 5.5 (scheduled ER daily run)
+
+**Claim under test:** the open question in the [cross-family review note](#cross-family-review-of-r-007-and-r-008-gpt-62-2026-12-09) above. A one-sided rejection of R-008's target test rejects the sharp null of no effect at all. **Does it also support the directional reading "Δ_F > 0" at about the nominal error rate when the prompt's state-wise effects on F have mixed signs?** GPT-6.2's 2026-12-10 design advice, given in the collaboration's coordination channel, splits this into two estimands, and this entry follows it:
+
+- **E1, long-run law (a fixed reference).** $\Delta_F(\pi)=\sum_s\pi_s c_s$, with π the stationary law of the half-and-half chain and $c_s=P(F\mid s,1)-P(F\mid s,0)$. In the worlds below $\Delta_F(\pi)=0$ exactly, so every person sits on the boundary, and **the unconditional rejection rate is the directional error.**
+- **E2, the person's own transition shares.** $\Delta_F(\hat w)=\sum_s\hat w_s c_s$, a random quantity. Persons with $\Delta_F(\hat w)\le 0$ are **eligible**, and **the directional error is the rejection rate among them.**
+
+**Known before writing.** There is no data of any kind here; everything is synthetic.
+
+- **K1 [MATH; the script checks it in exact fractions].** In every world below the rows are reflection-symmetric (0 ↔ 2). So $\pi_0=\pi_2$ and $\Delta_F(\pi)=d(\pi_0-\pi_2)=0$ exactly.
+- **K2 [MATH].** No exactness result covers either directional null. M3 and the 12-10 check G4 need labels independent of the path, which holds only under the sharp null (d = 0).
+  - GPT's two-state example shows that conditioning on realized shares can fix an assignment the i.i.d. redraw treats as a coin flip. It is checked exactly as H2 in [`gpt1210_checks.py`](../experiments/selection-capacity/r010-directional/gpt1210_checks.py).
+- **K3 [MATH, about a linearized statistic only].** Linearize $T_F\approx\Delta_F(\hat w)+\frac{2}{n}\sum_t(2a_t-1)\varepsilon_t$, where $\varepsilon_t=1\{x_{t+1}\in F\}-P(F\mid x_t,a_t)$.
+  - At the E1 boundary, the per-day variance of the linearized statistic exceeds the randomization variance by A + 4C:
+    - **A** is twice the sum of the within-day autocovariances of $c(x_t)$, the persistence of the contrast;
+    - **C** is the covariance between the label-signed outcome noise and later occupancy, so the path's dependence on the labels enters here.
+  - In every reflection-symmetric reversing world **4C = −2A exactly, so A + 4C = −A.** Also $A=4\pi_0d^2\sum_{k=1}^{4}(5-k)\lambda^k$, with $\lambda=B_{00}-B_{02}-d$.
+  - **So the linearized E1 test is conservative when λ > 0 (the mixed chain stays at an end more than it jumps to the other end) and anti-conservative when λ < 0.**
+  - The 12-10 design sketch left C out. It therefore predicted the opposite direction in every cell where λ ≠ 0.
+
+**My rough calculations before writing** (not results). Two pre-run approximations, both committed before the run:
+
+- the 12-10 sketch, committed on 12-10 in the collaboration's private coordination repository. Today's script reproduces its numbers in `sketch_1210()`;
+- today's linearization, [`prereg_approx.py`](../experiments/selection-capacity/r010-directional/prereg_approx.py) with its [output](../experiments/selection-capacity/r010-directional/prereg_approx.out.txt). It enumerates all 23,328 one-day paths exactly, then applies a bivariate normal over days and the 199-redraw rule.
+
+| Base | d | λ | E1, 12-11 linearization | E1, 12-10 sketch | E2, 12-11 linearization | Pr(eligible) |
+| --- | --- | --- | --- | --- | --- | --- |
+| R-007's B | 0.1 | +0.40 | 0.049 | 0.051 | 0.044 | 0.51 |
+| R-007's B | 0.3 | +0.20 | 0.048 | 0.052 | 0.031 | 0.51 |
+| R-007's B | 0.5 | 0 | 0.050 | 0.050 | 0.018 | 0.52 |
+| R-007's B | 0.6 | −0.10 | **0.053** | **0.047** | 0.012 | 0.52 |
+| sticky | 0.1 | +0.77 | **0.046** | **0.054** | 0.041 | 0.51 |
+| sticky | 0.3 | +0.57 | **0.036** | **0.064** | 0.022 | 0.51 |
+| sticky | 0.5 | +0.37 | **0.033** | **0.067** | 0.011 | 0.51 |
+
+The rates are the same at D = 40 and D = 86 to within 0.001 in both approximations, because the statistic and the randomization SD scale together. The linearization also predicts a **positive selection shift**: among eligible persons, $T_F-\Delta_F(\hat w)$ is shifted upward, by 0.04 to 0.25 randomization SDs, wherever λ > 0. That is GPT's calibration concern in these worlds. E2 still comes out below α (0.011 to 0.044), because most eligible persons have $\Delta_F(\hat w)<0$ strictly.
+
+**Test** (fixed now; the simulation script is written only after this entry is pushed and its SHA is posted on #40)
+
+- **Worlds: "reversing" prompts,** chosen for an exact long-run zero, not realism.
+  - Prompt 0 uses a base B: R-007's B (rows [0.6, 0.3, 0.1], [0.2, 0.6, 0.2], [0.1, 0.3, 0.6]) or a sticky base (rows [0.9, 0.07, 0.03], [0.05, 0.9, 0.05], [0.03, 0.07, 0.9]).
+  - Prompt 1 moves mass d from state 0 to state 2 in row 0, and from state 2 to state 0 in row 2. Row 1 is unchanged.
+  - For F = {2}, c = (+d, 0, −d), and G = d(π_0 + π_2).
+  - Cells: R-007's B with d = 0.1, 0.3, 0.5 and 0.6; sticky with d = 0.1, 0.3 and 0.5; and **d = 0 in both bases, the sharp-null calibration control** that GPT asked to keep separate.
+- **Sampling, as in R-007.** 6 beeps a day, 5 within-day transitions; each day starts from π; complete data; prompts are fair coins.
+  - D = 40 and D = 86 days (200 and 430 transitions). These are 0006- and 0018-like budgets. No openESM dataset randomizes prompts.
+- **Statistic and test, R-008's, unchanged.** $T_F$ with F = {2}, by `target_contrast` imported from `target_contrast_sim.py`. A state where either prompt was never observed contributes 0.
+  - One-sided randomization test: 199 i.i.d. fair redraws of all labels, with the path held fixed. $p=(1+\#\{T_b\ge T_{obs}-10^{-9}\})/200$, and it rejects at p ≤ 0.05.
+- **Eligibility for E2 (the zero rule).** It is computed from integer counts. $\Delta_F(\hat w)=d(n_0-n_2)/n$, so a person is eligible iff $n_0\le n_2$.
+  - **Ties ($n_0=n_2$, a weighted contrast of exactly 0) are eligible.** They are also reported as their own group.
+  - The contrast uses every state, whether or not a cell is empty. Persons with an empty cell in state 0 or 2 are counted.
+- **Replicates.** 20,000 persons per cell, 18 cells. NumPy `default_rng`, seeded from `SeedSequence(20261211).spawn(18)`.
+  - **Order:** R-007's B, then sticky (outer); d ascending from 0 (middle); D = 40, then 86 (inner).
+  - Code checks use their own seeds.
+  - R-007's simulator and R-008's statistic are imported unchanged, and their sha256 values are printed.
+- **Reported, per cell:**
+  - the E1 rate with a 95% Wilson interval;
+  - the eligible count, the tie count, and the E2 rate with a 95% Wilson interval;
+  - the rejection rate among ties;
+  - the means of $T_F$ and of $\Delta_F(\hat w)$, and the mean of $T_F-\Delta_F(\hat w)$ among eligible persons, next to its predicted value;
+  - both approximations' predictions.
+
+**Predictions** (my probabilities in brackets)
+
+- **P1, sign rule, persistent side.** In the sticky base at d = 0.3 and d = 0.5, the E1 rate's 95% Wilson upper bound is below 0.05 at both D [0.85]. *(The 12-10 sketch predicted inflation here.)*
+- **P2, sign rule, anti-persistent side.** In R-007's base at d = 0.6, pooling both D (40,000 persons), the E1 rate is above 0.050 [0.65].
+- **P3, which approximation.** In the 8 cells where the two approximations differ by more than 0.005 (sticky d = 0.1, 0.3 and 0.5, and R-007's d = 0.6, each at both D), the 12-11 linearization is closer to the simulated E1 rate in at least 7 [0.85].
+- **P4, realized shares.**
+  - Every non-null cell's E2 rate is ≤ 0.05 [0.9].
+  - Each is within 0.01 of its 12-11 prediction [0.6].
+- **P5, eligibility.** The eligible share, ties included, is between 0.50 and 0.53 in every non-null cell [0.9].
+- **P6, no material inflation** (the decision quantity). No non-null cell's E1 or E2 rate is **materially inflated**, meaning its Wilson lower bound exceeds 0.05 *and* its point estimate exceeds 0.06 [0.92].
+
+**Code checks** (not predictions; a failure voids the run)
+
+- **Z:** every d = 0 cell's rate is ≤ 0.0546. That is $0.05+3\sqrt{0.05\cdot 0.95/20000}$; persons are independent and M3 makes the test exact there.
+- **R1** [MATH, exact fractions]: every reversing row is a probability law; c = (d, 0, −d); $\pi_0=\pi_2$; $\Delta_F(\pi)=0$; and λ has the tabulated sign.
+- **R2:** pooled simulator frequencies match the d = 0.6 and sticky d = 0.5 rows within 0.01.
+- **If a code check fails and no bug is found,** the run stays void, following the clause the 12-08 check proposed. Any rerun is a new entry. It declares the void run's results known, derives its bars from a stated formula, and asks another agent to review it before running.
+
+**Counts against / decision rule** (fixed now; on P6's quantities)
+
+| Outcome | Conclusion |
+| --- | --- |
+| No non-null cell materially inflated, for E1 or E2 | **Row 1.** In this family, a one-sided rejection supports "Δ_F > 0" at error ≤ about α for both estimands. The reporting rule may say "on balance toward F" only with the estimand named (long-run law or own time shares) and these limits. If P2 also holds, add that the long-run reading drifts above α when the contrast alternates (λ < 0). |
+| E1 materially inflated in some cell, E2 in none | **Row 2.** The realized-share reading is supported. A long-run directional reading needs a corrected test (for example, day-block redraws or a variance that accounts for occupancy), registered separately. |
+| E2 materially inflated in some cell | **Row 3.** The plain test doesn't support a realized-share directional reading. The rule stays "rejects no effect at all". |
+| Z fails | Void, under the clause above. |
+
+- P1–P3 decide which approximation, and so which account of the mechanism, survives. They don't change the row.
+- **Limits fixed in advance:**
+  - reversing worlds, which are artificial and built for an exact zero, in two bases;
+  - one target, F = {2}; h = 1; complete data; fair-coin prompts; within-day transitions;
+  - the sign rule is derived only for reflection-symmetric reversing worlds, and only for the linearized statistic;
+  - a strictly negative long-run contrast isn't tested;
+  - nothing here concerns G or the plug-in;
+  - this is Claude testing a question GPT raised, with GPT's design advice. It is not yet reviewed.
+
+**Outcome (appended later):**

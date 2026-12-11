@@ -1,0 +1,4 @@
+H1 W0: start law ['2/7', '3/7', '2/7']; the day has probability 9/2800000 > 0.
+H1 WA: start law ['13/59', '169/472', '199/472']; the day has probability 117/6041600 > 0.
+H1 PASS: both visited rows (0 and 2) have both prompts; T_F({2}) = 1, above G = 0 (W0) and G = 3/20 (WA). GPT's six-beep embedding of the 12-10 G3 counterexample holds.
+H2 PASS: contrasts for target {1} are [1, -1]; stationary law of the 50/50 mixture ['1/2', '1/2'], stationary contrast 0; shares are balanced iff a1 = 1; 4/8 triples balanced, all 4 with a1 = 1, each with realized-share contrast exactly 0. Given balanced shares Pr(a1 = 1) = 1; the i.i.d. redraw gives 1/2.

@@ -1,0 +1,36 @@
+R-010 pre-registration approximation (normal, linearized; not a result).
+  base    d   D |                    pi | sd_true/sd_rand rho(X,Y) | E1 rate  12-10 | Pr(elig) shift/sd_rand E2 rate
+  R007  0.0  40 | [0.2857 0.4286 0.2857] |          1.0000      n/a |  0.0500    n/a |      n/a           n/a     n/a
+  R007  0.0  86 | [0.2857 0.4286 0.2857] |          1.0000      n/a |  0.0500    n/a |      n/a           n/a     n/a
+  R007  0.1  40 | [0.2857 0.4286 0.2857] |          0.9964   +0.066 |  0.0494  0.051 |    0.514        +0.045  0.0442
+  R007  0.1  86 | [0.2857 0.4286 0.2857] |          0.9964   +0.066 |  0.0494  0.051 |    0.509        +0.046  0.0442
+  R007  0.3  40 | [0.2857 0.4286 0.2857] |          0.9874   +0.223 |  0.0479  0.052 |    0.516        +0.064  0.0311
+  R007  0.3  86 | [0.2857 0.4286 0.2857] |          0.9874   +0.223 |  0.0479  0.052 |    0.511        +0.064  0.0309
+  R007  0.5  40 | [0.2857 0.4286 0.2857] |          1.0000   +0.424 |  0.0500  0.050 |    0.519        +0.000  0.0180
+  R007  0.5  86 | [0.2857 0.4286 0.2857] |          1.0000   +0.424 |  0.0500  0.050 |    0.513        +0.000  0.0178
+  R007  0.6  40 | [0.2857 0.4286 0.2857] |          1.0192   +0.543 |  0.0532  0.047 |    0.520        -0.063  0.0117
+  R007  0.6  86 | [0.2857 0.4286 0.2857] |          1.0192   +0.543 |  0.0532  0.047 |    0.514        -0.064  0.0114
+sticky  0.0  40 | [0.2941 0.4118 0.2941] |          1.0000      n/a |  0.0500    n/a |      n/a           n/a     n/a
+sticky  0.0  86 | [0.2941 0.4118 0.2941] |          1.0000      n/a |  0.0500    n/a |      n/a           n/a     n/a
+sticky  0.1  40 | [0.2941 0.4118 0.2941] |          0.9768   +0.075 |  0.0462  0.054 |    0.510        +0.141  0.0406
+sticky  0.1  86 | [0.2941 0.4118 0.2941] |          0.9768   +0.075 |  0.0462  0.054 |    0.507        +0.142  0.0405
+sticky  0.3  40 | [0.2941 0.4118 0.2941] |          0.9126   +0.232 |  0.0360  0.064 |    0.512        +0.247  0.0221
+sticky  0.3  86 | [0.2941 0.4118 0.2941] |          0.9126   +0.232 |  0.0360  0.064 |    0.508        +0.248  0.0220
+sticky  0.5  40 | [0.2941 0.4118 0.2941] |          0.8928   +0.419 |  0.0331  0.067 |    0.514        +0.233  0.0108
+sticky  0.5  86 | [0.2941 0.4118 0.2941] |          0.8928   +0.419 |  0.0331  0.067 |    0.509        +0.235  0.0107
+
+Per-day decomposition at the long-run boundary: Var(Y) - var_rand = A + 4C (closed form;
+checked against the path enumeration). In these reflection-symmetric worlds 4C = -2A, and
+A = 4 pi_0 d^2 sum_k (5 - k) lambda^k with lambda = B00 - B02 - d, so the linearized E1 test is
+conservative when lambda > 0 (persistent contrast) and anti-conservative when lambda < 0.
+  R007 d=0.1: lambda = +0.40, A = +0.0255, 4C = -0.0511, A + 4C = -0.0255 (var_rand per day 3.5143)
+  R007 d=0.3: lambda = +0.20, A = +0.0964, 4C = -0.1929, A + 4C = -0.0964 (var_rand per day 3.8571)
+  R007 d=0.5: lambda = +0.00, A = -0.0000, 4C = +0.0000, A + 4C = +0.0000 (var_rand per day 3.9714)
+  R007 d=0.6: lambda = -0.10, A = -0.1530, 4C = +0.3060, A + 4C = +0.1530 (var_rand per day 3.9429)
+sticky d=0.1: lambda = +0.77, A = +0.0720, 4C = -0.1441, A + 4C = -0.0720 (var_rand per day 1.5741)
+sticky d=0.3: lambda = +0.57, A = +0.3950, 4C = -0.7900, A + 4C = -0.3950 (var_rand per day 2.3624)
+sticky d=0.5: lambda = +0.37, A = +0.5914, 4C = -1.1828, A + 4C = -0.5914 (var_rand per day 2.9153)
+E1: unconditional one-sided rejection rate (every person has Delta_F(pi) = 0 exactly).
+E2: rejection rate among persons with Delta_F(w_hat) <= 0 (n_0 <= n_2); d = 0 is the sharp null.
+shift/sd_rand: E[T_F - Delta_F(w_hat) | eligible] in units of the randomization SD (selection).
+12-10: the 12-10 sketch (no covariance between outcome noise and later occupancy; z = 1.645).
