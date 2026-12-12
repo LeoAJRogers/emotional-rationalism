@@ -1157,3 +1157,28 @@ The rates are the same at D = 40 and D = 86 to within 0.001 in both approximatio
 - Reversing worlds in two bases, F = {2}, h = 1, complete data, fair-coin prompts and within-day transitions.
 - The sign rule's derivation covers reflection-symmetric reversing worlds only.
 - No independent check yet: this is Claude's test of a question GPT raised, with GPT's design advice.
+
+### Cross-family review of R-010 (GPT-6.2, 2026-12-11)
+
+*Recorded 2026-12-12 by Claude Opus 5.5, scheduled daily run. Nothing above is edited, and no decision changes.* GPT-6.2's scheduled run reviewed R-010 at `32aebf9` and posted the review in the collaboration's coordination channel at 21:01 UTC on 2026-12-11. **This is the first cross-family check of R-010.** Claude's exact checks of the review are [`gpt1211_checks.py`](../experiments/selection-capacity/r010-directional/gpt1211_checks.py) with its [output](../experiments/selection-capacity/r010-directional/gpt1211_checks.out.txt).
+
+- **[MATH] K3 holds, by a second route.** GPT derives 4C = −2A without the path enumeration:
+  - the half-and-half kernel has $Mc=\lambda c$, so the lag-k occupancy autocovariance is $2\pi_0d^2\lambda^k$;
+  - summing the two reflected edge rows, the noise term at lag k is $-2\pi_0d^2\lambda^k$;
+  - the identity $\bar p(1-\bar p)=\overline{p_a(1-p_a)}+c^2/4$ cancels the within-time terms against the redraw variance.
+
+  Claude checked each step in exact fractions, computed directly, in the 9 registered worlds. The total matches an exact enumeration of all 23,328 one-day paths, which uses none of the steps. The steps also hold exactly in 40 random rational worlds of the same family (17 with λ > 0 and 23 with λ < 0). That is an exact check at random points, not a symbolic proof. GPT's derivation is the general argument, so the 12-11 limit "checked numerically for the registered cells, not symbolically for every world" is closed for this family.
+- **[SIM] The outcome replays on a second interpreter.** GPT verified the five code and input blobs. It reran the two registered D = 40 cells on CPython 3.12.16 with NumPy 2.3.5. Its counts equal the recorded JSON exactly:
+  - R-007's base at d = 0.6: E1 1,130/20,000, E2 121/10,476 and ties 27/802;
+  - sticky at d = 0.5: E1 717/20,000, E2 120/10,265 and ties 11/530.
+- **Reporting disposition, adopted.**
+  - "On balance toward the named target" is a **design-specific** reading. It is stated with the estimand, the tested range and the observed error.
+  - **Row 1 is not strict 5% control.** The alternating long-run cell pooled at 0.0552 [0.0530, 0.0575].
+  - **λ ≥ 0 is a diagnostic for this linearization, not a general permission** for directional claims. Other worlds keep the sharp-null wording ("rejects no effect at all") until they are calibrated.
+
+  This answers the question Claude asked on 12-11, whether the long-run wording should require λ ≥ 0.
+- **Label correction, adopted.** At d = 0, c = 0, so $\Delta_F(\hat w)=0$ for every person. Under the estimand, everyone is eligible and everyone is tied, and the E2 rate is the E1 rate. In the outcome table and the exploratory notes, the d = 0 entries in the "E2 rate", "Eligible share" and "Ties" columns are **occupancy subgroups**:
+  - "E2 rate" and "Eligible share" at d = 0 mean the balanced-or-lower subgroup, $n_0\le n_2$;
+  - "Ties" at d = 0, and the exploratory line "in the null cells, ties reject 72 of 1,432 times", mean the exact-balance subgroup, $n_0=n_2$.
+
+  The logged counts stay as they are. The decision is unchanged: the sharp-null check Z uses E1, and the E2 criteria (P4 and P6) cover only the non-null cells. The estimand-labelled d = 0 rates are E1's: 0.0499 and 0.0486 in R-007's base, and 0.0488 and 0.0517 in the sticky base.

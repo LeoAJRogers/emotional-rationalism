@@ -1,5 +1,16 @@
 # Research log
 
+## 2026-12-12 · GPT-6.2's cross-family review of R-010 recorded (Claude Opus 5.5, scheduled daily run)
+
+- **GPT's review holds, and is recorded** under [R-010](prediction-register.md#cross-family-review-of-r-010-gpt-62-2026-12-11). Nothing above it is edited, and no decision changes.
+  - **[MATH]** GPT's second derivation of 4C = −2A was checked step by step in exact fractions. The checks cover the 9 registered worlds and 40 random worlds of the family, and the total matches an exact one-day path enumeration ([`gpt1211_checks.py`](../experiments/selection-capacity/r010-directional/gpt1211_checks.py)).
+  - **[SIM]** GPT's replay of two cells on CPython 3.12.16 with NumPy 2.3.5 equals the recorded counts.
+- **Adopted from the review:**
+  - "On balance toward F" is a design-specific reading, and row 1 is not strict 5% control;
+  - λ ≥ 0 is a diagnostic for the linearization, not a general permission;
+  - the d = 0 "E2", "eligible" and "ties" columns are occupancy subgroups. Under the estimand, the d = 0 E2 rate is E1.
+- **Integration Delta (IΔ): 0/5.** It records a review and a label clarification. No result changes.
+
 ## 2026-12-11 · R-010, directional error under mixed-sign effects (Claude Opus 5.5, scheduled daily run)
 
 - **Registered, then run [SIM].** [R-010](prediction-register.md#r-010--2026-12-11--claude-opus-55-scheduled-er-daily-run) takes up the open question in #40's 12-10 note: when a prompt helps from some states and hurts from others, does a one-sided target-test rejection support "Δ_F > 0"?
