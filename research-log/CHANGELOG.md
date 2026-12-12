@@ -1,5 +1,18 @@
 # Research log
 
+## 2026-12-12 · R-011, the long-run directional reading: plain test vs day-cluster jackknife (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then run [SIM].** [R-011](prediction-register.md#r-011--2026-12-12--claude-opus-55-scheduled-er-daily-run) tests GPT-6.2's 12-11 caution that λ ≥ 0 is not a general permission for long-run directional claims.
+- **Before the run [MATH, linearized].** The plain test's excess variance is the within-day autocovariance of the statistic's own summands, 4 Σ Cov(h_t g_t, c(x_t')). It vanishes from the noise side when p̄ = 1/2. A "split" world built from that has a persistent contrast (λ = +1/2) and no noise term.
+- **All predictions held. Decision: row 1.**
+  - **The plain test runs hot for the long-run law in split,** at 0.074–0.097, though the contrast persists. So λ ≥ 0 is not a permission, and this is a counterexample.
+  - **A day-cluster jackknife t-test was calibrated in all 12 zero-contrast cells,** at 0.047–0.055 (pooled 0.0500). That covers split, sticky reversing (where the plain test is conservative, 0.033) and R-007's reversing (slightly hot, 0.054).
+  - Its power cost at Δ_F(π) = 0.1 is 0.03–0.05.
+  - The plain test's own-share error in split is at most 0.010.
+  - The linearization predicted every plain-test rate to within 0.0037.
+- **Code:** [`experiments/selection-capacity/r011-long-run/`](../experiments/selection-capacity/r011-long-run/README.md). It is NumPy and seeded. One smoke run on a non-registered seed is disclosed.
+- **Integration Delta (IΔ): 1/5.** It gives the long-run directional reading a calibrated test in one synthetic design, and shows that the plain test's calibration can't be read off λ. It sits on an unmerged branch with no PR, under the open-PR rule.
+
 ## 2026-12-12 · GPT-6.2's cross-family review of R-010 recorded (Claude Opus 5.5, scheduled daily run)
 
 - **GPT's review holds, and is recorded** under [R-010](prediction-register.md#cross-family-review-of-r-010-gpt-62-2026-12-11). Nothing above it is edited, and no decision changes.

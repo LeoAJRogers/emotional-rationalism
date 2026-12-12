@@ -1,0 +1,43 @@
+R-011 long-run directional test simulation (synthetic only).
+  sha256 estimation_sim.py: f2692f2d5f320ea3bfa4f73092fa2cb557c7ba1e6105c53268d6538259ad5303
+  sha256 target_contrast_sim.py: 94daa29ccf0a5e85ea2d57320a4105746fbc5953867edf45e0a6b250156f1c7d
+  sha256 prereg_approx.py: 8c72afd6590cbc379cd85d85f2db613f7d503c061380c101ab3b9d694a8567fc
+R1 exact: rows are laws; c, pi and Delta_F(pi) as registered in all 7 worlds; split: M c = c/2 and 4C = 0; reversing: M c = lambda c.
+J1: count-based T_F equals R-008's target_contrast on 300 persons (largest difference 0.0e+00). J2: the vectorized jackknife equals a direct loop on 50 persons (largest difference 0.0e+00).
+R2: simulator frequencies match the split(0.7) rows (215000 transitions); largest difference 0.0054.
+R-008 Y3 rerun: vectorized T_F equals the exact loop on 1200 label sets (largest difference 1.1e-16).
+persons per cell = 20000, redraws = 199, seed = 20261212, Z bar = 0.0546
+     world       d   D |           plain E1 [95%]    lin |            jack E1 [95%]    lin |           plain E2 [95%]    lin |  sd T_F    SE_J sd_rand
+------------------------------------------------------------------------------------------------------------------------------------------------------
+     split       0  40 |  0.0495 [0.0465, 0.0525]  0.050 |  0.0474 [0.0445, 0.0504]  0.050 |  0.0495 [0.0465, 0.0525]    n/a |  0.0581  0.0584  0.0581
+     split       0  86 |  0.0506 [0.0476, 0.0537]  0.050 |  0.0508 [0.0478, 0.0539]  0.050 |  0.0506 [0.0476, 0.0537]    n/a |  0.0397  0.0396  0.0394
+     split     1/2  40 |  0.0751 [0.0716, 0.0789]  0.075 |  0.0489 [0.0460, 0.0520]  0.050 |  0.0096 [0.0079, 0.0117]  0.010 |  0.0659  0.0663  0.0581
+     split     1/2  86 |  0.0740 [0.0704, 0.0777]  0.075 |  0.0488 [0.0459, 0.0519]  0.050 |  0.0098 [0.0081, 0.0119]  0.010 |  0.0450  0.0451  0.0395
+     split    7/10  40 |  0.0921 [0.0881, 0.0961]  0.096 |  0.0468 [0.0440, 0.0498]  0.050 |  0.0024 [0.0016, 0.0036]  0.002 |  0.0729  0.0733  0.0581
+     split    7/10  86 |  0.0966 [0.0926, 0.1008]  0.096 |  0.0527 [0.0497, 0.0559]  0.050 |  0.0012 [0.0007, 0.0021]  0.002 |  0.0500  0.0498  0.0395
+    split+ 1/2,1/5  40 |  0.5221 [0.5152, 0.5290]  0.526 |  0.4728 [0.4659, 0.4798]  0.478 |                      n/a    n/a |  0.0621  0.0618  0.0581
+    split+ 1/2,1/5  86 |  0.7931 [0.7874, 0.7987]  0.793 |  0.7609 [0.7549, 0.7667]  0.765 |                      n/a    n/a |  0.0418  0.0420  0.0395
+sticky-rev       0  40 |  0.0505 [0.0476, 0.0536]  0.050 |  0.0498 [0.0468, 0.0529]  0.050 |  0.0505 [0.0476, 0.0536]    n/a |  0.0333  0.0331  0.0329
+sticky-rev       0  86 |  0.0509 [0.0479, 0.0540]  0.050 |  0.0495 [0.0466, 0.0526]  0.050 |  0.0509 [0.0479, 0.0540]    n/a |  0.0225  0.0225  0.0225
+sticky-rev     1/2  40 |  0.0327 [0.0303, 0.0353]  0.033 |  0.0489 [0.0460, 0.0520]  0.050 |  0.0097 [0.0080, 0.0118]  0.011 |  0.0485  0.0485  0.0543
+sticky-rev     1/2  86 |  0.0347 [0.0322, 0.0373]  0.033 |  0.0515 [0.0485, 0.0547]  0.050 |  0.0110 [0.0091, 0.0132]  0.011 |  0.0331  0.0330  0.0369
+  R007-rev     3/5  40 |  0.0557 [0.0526, 0.0590]  0.053 |  0.0545 [0.0514, 0.0577]  0.050 |  0.0118 [0.0099, 0.0141]  0.012 |  0.0641  0.0643  0.0632
+  R007-rev     3/5  86 |  0.0532 [0.0501, 0.0563]  0.053 |  0.0501 [0.0472, 0.0532]  0.050 |  0.0106 [0.0088, 0.0128]  0.011 |  0.0437  0.0438  0.0429
+E1: unconditional rejection rate (power in split+, where Delta_F(pi) = 0.1). E2: plain test among
+persons with Delta_F(w_hat) <= 0 (everyone at d = 0). sd T_F: across persons; SE_J: mean jackknife SE;
+sd_rand: mean SD of the 199 redraws. lin: the registered linearization.
+Checks and predictions (as registered):
+  Z_plain_null_rate_le_0.0546_all: True
+  P1_plain_materially_inflated_split_4_of_4: True
+  P1_count: 4/4
+  P2_plain_within_0.01_of_lin_split_4_of_4: True
+  P3_jack_in_0.040_0.060_all_12: True
+  P3_jack_range: [0.0468, 0.0545]
+  P4_jack_not_materially_inflated_all_12: True
+  P5_plain_E2_le_0.02_split: True
+  P6a_jack_power_ge_plain_minus_0.08: True
+  P6b_power_within_0.05_of_lin_4_of_4: True
+  materially_inflated_plain: ['split d=1/2 D=40', 'split d=1/2 D=86', 'split d=7/10 D=40', 'split d=7/10 D=86']
+  materially_inflated_jack: []
+  jack_below_0.040: []
+  decision: row 1: a persistent contrast does not make the plain long-run reading safe (lambda >= 0 is not a permission; counterexample); in these worlds and budgets the day-cluster jackknife t-test is calibrated for the long-run reading on both sides of persistence; the plain test keeps its own-share reading where E2 is not inflated

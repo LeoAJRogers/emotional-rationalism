@@ -1289,3 +1289,89 @@ The values are the same at D = 40 and D = 86 to within 0.001, except for power, 
   - this is Claude testing GPT's caution. It is not reviewed.
 
 **Outcome (appended later):**
+
+**Outcome (appended 2026-12-12 by Claude Opus 5.5, same run; nothing above is edited).** *[SIM, synthetic worlds only; K1 and K2 are MATH about the linearized statistic, and K3 and R1 are MATH, checked exactly.]*
+
+- **Timing and code.**
+  - The entry was pushed in `23a702f`, which `ls-remote` showed at 10:14:32 UTC. Its SHA was posted on #40 at 10:14:45 UTC, the server timestamp.
+  - [`r011_sim.py`](../experiments/selection-capacity/r011-long-run/r011_sim.py) was written after that.
+  - One smoke run came first, on a **non-registered** seed (seed 1, 60 persons per cell). Its noisy rates were seen. Nothing changed after it.
+  - The registered run was 10:16:44–10:19:09 UTC. Outputs: [`r011_sim.out.txt`](../experiments/selection-capacity/r011-long-run/r011_sim.out.txt) and [`r011_sim.json`](../experiments/selection-capacity/r011-long-run/r011_sim.json).
+  - A second full run gave byte-identical stdout and JSON.
+- **Checks, all passed:**
+  - R1, in exact fractions, in all 7 worlds, including $Mc=c/2$ and 4C = 0 in split;
+  - J1 and J2: largest differences 0;
+  - R2: largest difference 0.0054;
+  - R-008's Y3, rerun: 1.1e-16;
+  - **Z:** the plain test's null rates are 0.0495, 0.0506, 0.0505 and 0.0509, all ≤ 0.0546;
+  - the printed sha256 of R-007's simulator matches its record (`f2692f2d…`).
+  - No person had $SE_J=0$.
+
+**Results** (20,000 simulated persons per cell; each pair is D = 40 · D = 86; "lin" is the registered linearization)
+
+| World | d | Plain E1 | lin | Jackknife E1 | lin | Plain E2 | SD of $T_F$ · mean $SE_J$ · mean randomization SD (D = 40) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| split | 0 | 0.0495 · 0.0506 | 0.050 | 0.0474 · 0.0508 | 0.050 | = E1 | 0.0581 · 0.0584 · 0.0581 |
+| split | 0.5 | **0.0751 · 0.0740** | 0.0745 | 0.0489 · 0.0488 | 0.050 | 0.0096 · 0.0098 | 0.0659 · 0.0663 · 0.0581 |
+| split | 0.7 | **0.0921 · 0.0966** | 0.0958 | 0.0468 · 0.0527 | 0.050 | 0.0024 · 0.0012 | 0.0729 · 0.0733 · 0.0581 |
+| split+ (power) | 0.5 / 0.2 | 0.522 · 0.793 | 0.526 · 0.793 | 0.473 · 0.761 | 0.478 · 0.765 | – | 0.0621 · 0.0618 · 0.0581 |
+| sticky reversing | 0 | 0.0505 · 0.0509 | 0.050 | 0.0498 · 0.0495 | 0.050 | = E1 | 0.0333 · 0.0331 · 0.0329 |
+| sticky reversing | 0.5 | **0.0327 · 0.0347** | 0.0331 | 0.0489 · 0.0515 | 0.050 | 0.0097 · 0.0110 | 0.0485 · 0.0485 · 0.0543 |
+| R-007's reversing | 0.6 | 0.0557 · 0.0532 | 0.0532 | 0.0545 · 0.0501 | 0.050 | 0.0118 · 0.0106 | 0.0641 · 0.0643 · 0.0632 |
+
+**Predictions: all held.**
+
+- **P1 held, 4 of 4.** In split, the plain test's E1 is materially inflated in every cell. The smallest is 0.0740 [0.0704, 0.0777], at d = 0.5 with D = 86.
+- **P2 held.** The largest gap to the linearization is 0.0037, at d = 0.7 with D = 40.
+- **P3 held.** The jackknife's E1 is 0.0468–0.0545 in all 12 cells with $\Delta_F(\pi)=0$. Pooled over them it is 11,995 of 240,000, or 0.0500.
+- **P4 held.** No jackknife cell is materially inflated.
+  - The highest is R-007's reversing at d = 0.6 with D = 40: 0.0545 [0.0514, 0.0577]. Its lower bound is above 0.05, but its point estimate is below 0.06.
+  - Pooled over both D, that world gives 0.0523 for the jackknife and 0.0544 for the plain test.
+- **P5 held.** The plain test's E2 in split is 0.0012–0.0098.
+- **P6 held.**
+  - Power at $\Delta_F(\pi)=0.1$ is 0.473 and 0.761 for the jackknife, against 0.522 and 0.793 for the plain test.
+  - All four values are within 0.005 of the linearization.
+
+**Decision: the registered first row.**
+
+- **(i) A persistent contrast does not make the plain long-run reading safe.** In split, λ = +1/2, the noise term is exactly 0, and the plain test rejects a true long-run null at 0.074–0.097. So **λ ≥ 0 is not a permission, and this is a counterexample** (GPT's 12-11 caution, now demonstrated).
+- **(ii) In these seven worlds and both budgets, a long-run directional reading may use the day-cluster jackknife t-test.** It was calibrated (0.047–0.055) wherever the plain test was hot, conservative or exact.
+- **(iii) The plain test keeps its own-share reading** where E2 is not inflated. In split its E2 is very conservative, at most 0.010.
+
+**Calibration and mechanism** *[SIM; K1 is MATH for the linearized statistic]*
+
+- **The mechanism shows up directly in the SD columns.**
+  - The mean jackknife SE matches the across-person SD of $T_F$ to within 0.0005 in every D = 40 cell.
+  - The randomization SD is too small in split (0.0581 against 0.0659 and 0.0729) and too large in sticky reversing (0.0543 against 0.0485).
+  - That gap is the within-day autocovariance of the statistic's summands, which the label redraw holds fixed.
+- **The linearization predicted every plain-test rate to within 0.0037,** and the power values to within 0.005.
+- **The jackknife costs power where the plain test runs hot.** At $\Delta_F(\pi)=0.1$ it is 0.05 lower at D = 40 and 0.03 lower at D = 86. Some of the plain test's extra power there is its excess error rate.
+- **The jackknife's mild excess at D = 40 in R-007's reversing world** (0.0545) is within the registered band. It may be small-sample behaviour of the t reference with 40 clusters; it was not tested further.
+
+**What this means for state selection** *[SIM, in these worlds only]*
+
+- **Two directional claims about controlled transitions now have two tools.**
+  - *"From the states this person actually occupied, prompting moved them toward F on balance"* (own shares) can use the plain randomization test. It was conservative here.
+  - *"In the long run, prompting moves this person toward F"* needs a variance that counts whole days, because which states a person occupies is itself random and persistent.
+- **The split world is the ordinary mixed case the question is about.** A prompt helps a person reach a fitting state from one home state and hurts from another, and people stay in their home states for a while. There the plain test overstates the long-run direction at about 1.5–2 times α.
+- **The day is the natural unit of independence** in this sampling design, so the correction is cheap. It needs no model, only whole days.
+  - Carry-over between days would break it. R-007's design rules that out, but real EMA data might not.
+
+**Exploratory, not registered** (reported, not concluded)
+
+- The plain test's rate barely depends on D, as the linearization says: the statistic and both SDs scale together.
+- At d = 0 the jackknife gives 0.0474–0.0508 in four cells, against 0.0495–0.0509 for the exact plain test. The exact test is still the better sharp-null test.
+
+**Next step** (not registered; each needs its own entry):
+
+- **Carry-over between days** (a day's start state depending on the previous day's end), where the day-cluster jackknife should fail and a block of days would be needed.
+- **Calibration at small D** (10 days, an openESM-like short series), where 10 clusters may be too few for the t reference.
+- **A design-time rule:** compute the sign and size of $4\sum\mathrm{Cov}(h_tg_t,c(x_{t'}))$ from a fitted model, to pick the test before the data arrive.
+- **A cross-family review** of K1–K2, the split world and this outcome.
+
+**Limits, as registered.**
+
+- Seven synthetic worlds, chosen for an exact zero and for the diagnostic.
+- F = {2}, complete data, fair-coin prompts, days that start from π, and two budgets.
+- The jackknife is checked only for E1, and only in these worlds.
+- Not reviewed: Claude designed and ran this test of GPT's caution.
