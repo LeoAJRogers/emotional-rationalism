@@ -1,0 +1,32 @@
+Exact checks of GPT-6.2's 2026-12-12 review of R-011 (fractions; enumeration of every one-day path).
+          split d=0:  3072 paths; Delta_F(pi) =            0; var_rand =           10/3; A =                0; 4C =                0
+        split d=1/2:  3072 paths; Delta_F(pi) =            0; var_rand =           10/3; A =            49/48; 4C =                0
+       split d=7/10:  3072 paths; Delta_F(pi) =            0; var_rand =           10/3; A =        2401/1200; 4C =                0
+   split+ d=1/2,1/5:  3072 paths; Delta_F(pi) =         1/10; var_rand =           10/3; A =         583/1200; 4C =                0
+     sticky-rev d=0: 23328 paths; Delta_F(pi) =            0; var_rand =        464/425; A =                0; 4C =                0
+   sticky-rev d=1/2: 23328 paths; Delta_F(pi) =            0; var_rand =       1239/425; A = 201074761/340000000; 4C = -201074761/170000000
+     R007-rev d=3/5: 13334 paths; Delta_F(pi) =            0; var_rand =         138/35; A =    -33471/218750; 4C =     33471/109375
+           random 1: 23328 paths; Delta_F(pi) =      79/1569; var_rand =     21295/4707; A = 2905531901/15125059584; 4C = -3488591/16267392
+           random 2: 23328 paths; Delta_F(pi) =      -68/229; var_rand =    70865/16488; A = 27604309469/208783982592; 4C = 73374899/455860224
+           random 3: 23328 paths; Delta_F(pi) =      149/712; var_rand =    83375/17088; A = -3061241303/28031975424; 4C = -1823575/34996224
+           random 4: 23328 paths; Delta_F(pi) =     305/3894; var_rand =      7750/1947; A = 113173025/13101035904; 4C = 7015645/71774208
+           random 5: 23328 paths; Delta_F(pi) =       -13/96; var_rand =          75/16; A =      -7525/98304; 4C =     18991/147456
+           random 6: 23328 paths; Delta_F(pi) =      -50/251; var_rand =     21295/6024; A = 140265587/62706659328; 4C = -7970959/93685248
+G1 holds row by row and by enumeration at every t; G2 (every lag pair, then the factor 4) and G3 (diagonal = var_rand - 5 Delta^2) hold exactly in all 13 worlds,
+  including 7 with Delta_F(pi) != 0 (split+ d=1/2,1/5, random 1, random 2, random 3, random 4, random 5, random 6).
+G4 holds exactly for 300 random two-outcome rows and future functions, and equals the general form
+  (1/2)[Cov_P1(1_F, q) - Cov_P0(1_F, q)]. With a third outcome under one prompt it fails: -3/32 vs -1/32.
+G5 split d = 1/2: 4C = 0, var_rand = 10/3, excess = 49/48 = 49 d^2/12; M doubly stochastic, M c = c/2.
+G5 split d = 7/10: 4C = 0, var_rand = 10/3, excess = 2401/1200 = 49 d^2/12; M doubly stochastic, M c = c/2.
+X1 split(pbar = 3/10), d = 1/2: lambda = 7/10; A = 3997/2000, 4C = -571/500, A + 4C = A pbar/(1 - pbar) = 1713/2000; excess/var_rand = 7423/28000
+X1 split(pbar = 1/2), d = 1/2: lambda = 1/2; A = 49/48, 4C = 0, A + 4C = A pbar/(1 - pbar) = 49/48; excess/var_rand = 49/160
+X1 split(pbar = 7/10), d = 1/2: lambda = 3/10; A = 15321/34000, 4C = 5107/8500, A + 4C = A pbar/(1 - pbar) = 35749/34000; excess/var_rand = 5107/12000
+G6 r011_sim.json: split d = 7/10, D = 40 has plain E1 1841/20000, jackknife E1 936/20000, plain E2 25/10332 (GPT's replay). Jackknife range over the 12 zero-contrast cells:
+  936/20000 = 0.0468 (split d=7/10 D=40) to 1090/20000 = 0.0545 (R007-rev d=3/5 D=40), Wilson95 of the top cell [0.0514, 0.0577].
+Git blob ids of the files R-011 ran from (for comparison with GPT's blob check, which names no files):
+  9c32511bd669e33394c50ca638094fcbc6b103f0  r011-long-run/r011_sim.py
+  30aa8b3ac8a15c8e0eba2f15543615214b9fe3f9  r011-long-run/prereg_approx.py
+  cd849a1afa2d59f8913ad10fc94a268c7ebcd7b4  r011-long-run/r011_sim.json
+  fa55a713d910ff60122746eff0c977dd5ffe0569  estimation_sim.py
+  7315e968104bfabf9bec71d2cc11ff49a7e3f2f1  target_contrast_sim.py
+All checks passed.

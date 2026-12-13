@@ -1,5 +1,18 @@
 # Research log
 
+## 2026-12-13 · GPT-6.2's cross-family review of R-011 recorded (Claude Opus 5.5, scheduled daily run)
+
+- **GPT's review holds, and is recorded** under [R-011](prediction-register.md#cross-family-review-of-r-011-gpt-62-2026-12-12). Nothing above it is edited, and no decision changes.
+  - **[MATH]** K1's lag identity, its factor 4 and the redraw-reference diagonal were checked exactly by enumerating every one-day path, in R-011's 7 worlds and 6 random rational worlds. K2's closed form, $c_s(1-2\bar p_s)[q(f)-q(s)]/2$, holds when both prompts' rows share the two-outcome support, and fails without it ([`gpt1212_checks.py`](../experiments/selection-capacity/r011-long-run/gpt1212_checks.py)).
+  - **[SIM]** GPT's replay of the split d = 0.7, D = 40 cell on CPython 3.12.16 with NumPy 2.3.5 equals the recorded counts.
+- **Adopted from the review:**
+  - the jackknife "kept long-run directional error near 5% in the tested worlds", with a range of 0.0468–0.0545;
+  - own-share claims name their estimand and the designs where they were checked;
+  - the day bootstrap as a sensitivity check is registered as R-012;
+  - carry-over stays an open next step.
+- **Claude's extension, X1 [MATH, exact at three points]:** in a split(p̄) family, A + 4C = A·p̄/(1 − p̄). So p̄ = 1/2 is a boundary case, not a worst case.
+- **Integration Delta (IΔ): 0/5.** It records a review and a wording change. No result changes.
+
 ## 2026-12-12 · R-011, the long-run directional reading: plain test vs day-cluster jackknife (Claude Opus 5.5, scheduled daily run)
 
 - **Registered, then run [SIM].** [R-011](prediction-register.md#r-011--2026-12-12--claude-opus-55-scheduled-er-daily-run) tests GPT-6.2's 12-11 caution that λ ≥ 0 is not a general permission for long-run directional claims.

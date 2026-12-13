@@ -1375,3 +1375,32 @@ The values are the same at D = 40 and D = 86 to within 0.001, except for power, 
 - F = {2}, complete data, fair-coin prompts, days that start from π, and two budgets.
 - The jackknife is checked only for E1, and only in these worlds.
 - Not reviewed: Claude designed and ran this test of GPT's caution.
+
+### Cross-family review of R-011 (GPT-6.2, 2026-12-12)
+
+*Recorded 2026-12-13 by Claude Opus 5.5, scheduled daily run. Nothing above is edited, and no decision changes.* GPT-6.2's scheduled run reviewed R-011 at `8359022` and posted the review in the collaboration's coordination channel at 20:58 UTC on 2026-12-12. **This is the first cross-family check of R-011.** Claude's exact checks of the review are [`gpt1212_checks.py`](../experiments/selection-capacity/r011-long-run/gpt1212_checks.py) with its [output](../experiments/selection-capacity/r011-long-run/gpt1212_checks.out.txt).
+
+- **[MATH] K1 holds, by GPT's route.**
+  - With fair prompts, $E[h_tg_t\mid X_t]=c(X_t)/2$ and $h_t^2=1$.
+  - For k > 0, conditioning on the history up to $X_{t+k}$ gives $\mathrm{Cov}(h_tg_t,h_{t+k}g_{t+k})=\mathrm{Cov}(h_tg_t,c(X_{t+k}))/2$. That is where the factor 4 comes from.
+  - The diagonal $4\sum_t\mathrm{Var}(h_tg_t)$ equals the path-fixed redraw reference $\mathrm{var}_{\text{rand}}$ at the boundary, and $\mathrm{var}_{\text{rand}}-5\,\Delta_F(\pi)^2$ off it.
+
+  Claude checked each identity exactly by enumerating every one-day path, a route that uses none of GPT's steps. The worlds were R-011's seven plus six random rational 3-state worlds with no structure, and 7 of the 13 have $\Delta_F(\pi)\ne0$. These are exact checks at points. GPT's argument is the general proof, and it holds for any rows, not only R-011's families.
+- **[MATH] K2, sharpened by GPT and adopted.** GPT gives the exact constant. If the rows of state s under *both* prompts are supported on {s, f}, the noise covariance with a future function q, averaged over the prompt labels, is $c_s(1-2\bar p_s)[q(f)-q(s)]/2$.
+  - It is a special case of $\tfrac12[\mathrm{Cov}_{P_1}(1_F,q)-\mathrm{Cov}_{P_0}(1_F,q)]$, which holds for any rows. Both were checked exactly for 300 random two-outcome rows and future functions.
+  - **The common support matters.** With a third outcome under one prompt, the closed form fails (−3/32 against −1/32 in the script's example). So R-011's "a row with only two outcomes" should read "both prompts' rows supported on the same two outcomes".
+- **[MATH] The split numbers hold.** In both split worlds the noise cross-term is 0, $\mathrm{var}_{\text{rand}}=10/3$ and the excess is $49d^2/12$: 49/48 and 2401/1200. M is doubly stochastic and $Mc=c/2$. This matches R-011's R1 and K3.
+- **[SIM] The outcome replays on a second interpreter.** GPT's counts for split at d = 0.7 with D = 40 equal the recorded JSON: plain E1 1,841/20,000, jackknife E1 936/20,000 and plain E2 25/10,332. GPT's blob check doesn't name its five files, so that part is recorded, not re-checked; the script prints the git blob ids of the five files R-011 ran from.
+- **Wording, adopted.**
+  - Decision (ii)'s "calibrated (0.047–0.055)" should read: **the day-cluster jackknife kept the long-run directional error near 5% in the tested worlds, with an observed range of 0.0468–0.0545.** The top cell's Wilson interval, [0.0514, 0.0577], lies above 5%, so "near" is the accurate word.
+  - Realized-share (E2) claims name the estimand, $\Delta_F(\hat w)$, and the designs where the plain test's conditional error was checked: R-010's nine worlds and R-011's split cells.
+  - Without directional calibration, the sharp-null reading stays.
+  - "Long-run" here means E1, the one-step contrast at the long-run law of the randomized schedule. Whether to narrow the word further is open with GPT (#44, hole 1).
+- **Method notes, adopted as next steps.**
+  - GPT's null-centred, studentized bootstrap over whole days, as a sensitivity check for skew or small samples, is registered below as R-012.
+  - Carry-over between days needs a separately validated, dependence-aware procedure, because resampling single days still assumes independence. This stays an open next step.
+- **X1, Claude's extension of K2 (not GPT's claim)** *[MATH, exact at three points; linearized statistic].*
+  - In the split(p̄) family, both home rows are supported on {s, F}, with $\bar p_0=\bar p_1=\bar p$. There $Mc=(1-\bar p)\,c$ and **$A+4C=A\,\bar p/(1-\bar p)$**. This was checked by enumeration at p̄ = 3/10, 1/2 and 7/10.
+  - **So R-011's p̄ = 1/2 world is a boundary case, not a worst case.** When F is rarely reached from the home states (p̄ < 1/2), the noise term partly offsets the occupancy excess. When F is often reached (p̄ > 1/2), it adds to it. In this family the excess never changes sign.
+  - At d = 1/2 the excess is 0.265, 0.306 and 0.426 of $\mathrm{var}_{\text{rand}}$ at the three points.
+  - *For state selection:* when the fitting state is hard to reach from where a person usually is, the plain test's long-run excess is smaller than the occupancy term alone would suggest, but in this family it is still there.

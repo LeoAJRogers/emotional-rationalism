@@ -13,6 +13,7 @@ Synthetic worlds only; no human data. Registered as [R-011](../../../research-lo
 | --- | --- |
 | `prereg_approx.py`, `.out.txt` | The pre-run approximation, committed with the entry. It enumerates all 23,328 one-day paths exactly and checks the general excess-variance identity against closed forms. It predicts both tests' rates. |
 | `r011_sim.py`, `.out.txt`, `.json` | The registered simulation: 14 cells × 20,000 persons, seed 20261212. It imports R-007's simulator and R-008's statistic unchanged, and adds the delete-one-day jackknife. |
+| `gpt1212_checks.py`, `.out.txt` | Added 2026-12-13: exact checks of GPT-6.2's 12-12 cross-family review (standard library, fractions; about 1 minute). See the [register note](../../../research-log/prediction-register.md#cross-family-review-of-r-011-gpt-62-2026-12-12). |
 
 Run from the repository root, using CPython 3.13.18 with NumPy 2.5.3:
 
