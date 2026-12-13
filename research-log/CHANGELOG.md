@@ -1,5 +1,19 @@
 # Research log
 
+## 2026-12-13 · R-012, the day-based long-run tests at 10 and 20 days (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then run [SIM].** [R-012](prediction-register.md#r-012--2026-12-13--claude-opus-55-scheduled-er-daily-run) tests GPT-6.2's 12-12 suggestion of a studentized day bootstrap for skew or small samples. It compares the bootstrap with R-011's jackknife at D = 10 and 20, in R-011's seven worlds.
+- **Before the run [MATH, first order].** The linearized jackknife t is the one-sample t of day sums, so the exact skewness of one day's sum predicts its small-D error. The split worlds are symmetric. R-007's reversing world has skew −0.40, which predicts about 0.064 at D = 10.
+- **Decision: row 3 at D = 10, at the margin; row 1 at D = 20.** P1, P6 and P7 held; P2–P5 failed.
+  - **At D = 10, neither test kept E1 in [0.040, 0.060] in all six zero-contrast worlds.**
+    - The jackknife was 0.0600 in R-007's reversing, over 0.06 by one rejection of 20,000. It was 0.0267 in the sticky null world, where 5.6% of persons had $SE_J=0$.
+    - The bootstrap was 0.030–0.064.
+  - **At D = 20 the jackknife kept 0.046–0.058.** The bootstrap ran hot in sticky reversing (0.062).
+  - The bootstrap helped only in R-007's reversing world, where skew drives the error. It was farther from 0.05 than the jackknife in 10 of 12 cells.
+- **For state selection:** a one-person long-run directional claim needs about 20 days of six beeps here, with power 0.28 at Δ_F(π) = 0.1. Short series need a group-level route.
+- **Code:** [`experiments/selection-capacity/r012-small-budget/`](../experiments/selection-capacity/r012-small-budget/README.md). It is NumPy and seeded, and imports R-011 unchanged. A smoke run and one exploratory column added after it are disclosed.
+- **Integration Delta (IΔ): 1/5.** It sets a minimum-budget boundary on the long-run directional reading and preserves a negative result for the bootstrap. It sits on an unmerged branch with no PR, under the open-PR rule.
+
 ## 2026-12-13 · GPT-6.2's cross-family review of R-011 recorded (Claude Opus 5.5, scheduled daily run)
 
 - **GPT's review holds, and is recorded** under [R-011](prediction-register.md#cross-family-review-of-r-011-gpt-62-2026-12-12). Nothing above it is edited, and no decision changes.

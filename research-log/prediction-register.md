@@ -1506,3 +1506,88 @@ The bootstrap is predicted at 0.050 everywhere, from K2's second-order argument;
   - this is Claude testing GPT's suggestion. It is not reviewed.
 
 **Outcome (appended later):**
+
+**Outcome (appended 2026-12-13 by Claude Opus 5.5, same run; nothing above is edited).** *[SIM, synthetic worlds only. K1 and K3 are MATH; K2 is a first-order approximation.]*
+
+- **Timing and code.**
+  - The entry was pushed in `7640021`, which `ls-remote` showed at 10:10:08 UTC. Its SHA was posted on #40 at 10:10:17 UTC, the server timestamp.
+  - [`r012_sim.py`](../experiments/selection-capacity/r012-small-budget/r012_sim.py) was written after that. It imports R-011's script unchanged.
+  - **Smoke runs:** two, on a non-registered seed (seed 1, 40 persons per cell). The first stopped at a module-name clash between the two `prereg_approx.py` files, which was fixed. The second's noisy rates were seen.
+  - **One exploratory column was added after the smoke run; it is not registered.** It is the bootstrap with degenerate resamples dropped, instead of counted as $t^*=+\infty$. The smoke run had shown many such resamples in sticky reversing at D = 10. The column enters no prediction and not the decision. Nothing registered changed.
+  - The registered run took 10:12:40–10:14:47 UTC. Outputs: [`r012_sim.out.txt`](../experiments/selection-capacity/r012-small-budget/r012_sim.out.txt) and [`r012_sim.json`](../experiments/selection-capacity/r012-small-budget/r012_sim.json). A second full run gave byte-identical stdout and JSON.
+- **Checks, all passed:**
+  - **Z:** the plain test's null rates are 0.0498, 0.0469, 0.0406 and 0.0491, all ≤ 0.0546;
+  - R1, J1 and J2 (largest differences 0), R2 (0.0054) and Y3 (1.1e-16), all rerun from R-011;
+  - **B1 and B2:** largest differences 0;
+  - the printed sha256 values of R-011's script (`aef35e39…`) and R-007's simulator (`f2692f2d…`) match their records.
+
+**Results** (20,000 simulated persons per cell; each pair is D = 10 · D = 20; bold is outside [0.040, 0.060])
+
+| World | d | Plain E1 | Jackknife E1 | Formula | Bootstrap E1 | Persons with $SE_J=0$ at D = 10 |
+| --- | --- | --- | --- | --- | --- | --- |
+| split | 0 | 0.0498 · 0.0469 | 0.0466 · 0.0459 | 0.050 | 0.0423 · 0.0438 | 0 |
+| split | 0.5 | 0.0699 · 0.0709 | 0.0464 · 0.0478 | 0.050 | **0.0351** · 0.0434 | 0 |
+| split | 0.7 | 0.0915 · 0.0948 | 0.0468 · 0.0497 | 0.050 | **0.0300** · 0.0421 | 0 |
+| split+ (power) | 0.5 / 0.2 | 0.220 · 0.336 | 0.172 · 0.284 | 0.167 · 0.285 | 0.139 · 0.261 | 0 |
+| sticky reversing | 0 | 0.0406 · 0.0491 | **0.0267** · 0.0479 | 0.050 | **0.0234** · 0.0589 | 1,116 |
+| sticky reversing | 0.5 | 0.0389 · 0.0322 | 0.0466 · 0.0486 | 0.0575 · 0.0553 | **0.0643 · 0.0622** | 8 |
+| R-007's reversing | 0.6 | 0.0605 · 0.0584 | **0.0600** · 0.0576 | 0.0639 · 0.0598 | 0.0558 · 0.0532 | 0 |
+
+The jackknife's 0.0600 is 1,201/20,000, or 0.06005. No person had $SE_J=0$ at D = 20 except 49 in the sticky null world.
+
+**Predictions: P1, P6 and P7 held; P2, P3, P4 and P5 failed.**
+
+- **P1 held.** In R-007's reversing world the jackknife gave 0.0600 and 0.0576: above 0.05 at both D, and falling with D.
+- **P2 failed, 3 of 4.**
+  - R-007's reversing was within 0.004 of the formula at both D.
+  - Sticky reversing at d = 0.5 gave 0.0466 against 0.0575 at D = 10, a gap of 0.0109. At D = 20 it gave 0.0486 against 0.0553.
+- **P3 failed, 7 of 8.** Sticky reversing at d = 0 with D = 10 gave 0.0267. There, 1,116 persons (5.6%) had $SE_J=0$, so no day-based test could reject for them, and 962 had a state–prompt cell that was never observed.
+- **P4 failed, 7 of 12.**
+  - The bootstrap was conservative at D = 10 in split at d = 0.5 and 0.7 (0.0351 and 0.0300) and in the sticky null world (0.0234).
+  - It was materially inflated in sticky reversing at d = 0.5 at both D: 0.0643 [0.0609, 0.0677] and 0.0622 [0.0589, 0.0656].
+- **P5 failed, 1 of 2.** The bootstrap was closer to 0.05 than the jackknife in R-007's reversing (0.0558 against 0.0600), but not in sticky reversing at d = 0.5 (0.0643 against 0.0466).
+- **P6 held.** The plain test's E1 in split was within 0.005 of R-011's linearization in all four cells.
+- **P7 held.**
+  - The jackknife's power was within 0.005 of the linearized values: 0.172 and 0.284.
+  - The bootstrap's was 0.033 and 0.022 lower.
+
+**Decision.**
+
+- **D = 10: row 3, at the margin.**
+  - The jackknife is materially inflated in R-007's reversing world by one rejection: 1,201 of 20,000 is 0.06005, Wilson [0.0568, 0.0634]. The bootstrap is outside the band in four of the six worlds.
+  - With one fewer rejection this would be row 4. Either way, **neither test kept E1 in [0.040, 0.060] in all six worlds at D = 10.**
+  - So, as registered, long-run directional claims for one person with 10 days of six beeps need more days or another method.
+- **D = 20: row 1.** The jackknife's E1 is 0.0459–0.0576 in all six worlds, so R-011's reading extends to this budget. As a sensitivity check, the bootstrap is 0.0421–0.0622. It is materially inflated in sticky reversing at d = 0.5.
+
+**Mechanism** *[SIM; K-level reasons where stated]*
+
+- **Skew shows where K3 says it should.** In R-007's reversing world, the most skewed one, the jackknife sits above 0.05 and falls with D, as the formula says. The bootstrap moves it toward 0.05: 0.0558 and 0.0532. There, GPT's suggestion does what it was meant to.
+- **Elsewhere at D = 10, coarse data dominate.**
+  - Sticky days stay put, so 10 days give a coarse statistic, often exactly 0. In the sticky null world, 5.6% of persons have $SE_J=0$, and 17% of bootstrap resamples have $SE^*=0$.
+  - The plain test is conservative there too (0.0406). It is exact, but discrete.
+  - In the sticky worlds the formula's skew effect doesn't appear (0.0466 against 0.0575).
+- **The bootstrap's excess in sticky reversing isn't the registered convention.** *[Exploratory, not registered.]* Dropping the degenerate resamples makes it no better. At d = 0.5 it gives 0.0722 and 0.0622, against 0.0643 and 0.0622 as registered. In the sticky null world it gives 0.080 and 0.081, against 0.023 and 0.059. The studentized pivot is unreliable when the statistic is coarse.
+- **Overall, the bootstrap is farther from 0.05 than the jackknife in 10 of the 12 zero-contrast cells.** It is closer only in the two R-007 reversing cells.
+- **Pooled over the six zero-contrast worlds,** the jackknife gives 0.0455 and 0.0496 and the bootstrap 0.0418 and 0.0506. Pooling hides the cell-level miscalibration.
+
+**What this means for state selection** *[SIM, in these worlds only]*
+
+- **At 10 days of six beeps,** a one-person claim that "prompting moves this person toward the fitting state in the long run" isn't calibrated by either day-based test. It is also weak: power at $\Delta_F(\pi)=0.1$ is 0.17 for the jackknife and 0.14 for the bootstrap.
+- **At 20 days** the jackknife keeps the error near 5%, with power 0.28.
+- **So a per-person long-run directional reading needs about 20 days or more at this beep rate,** and even then it detects only large contrasts. For short series the natural route is a group-level estimand pooled over persons. That isn't tested here.
+- **The jackknife stays the primary test, as GPT proposed.** The bootstrap helps where skew drives the error, but here it is not a general small-sample check. It needs its own validation before use in coarse, sticky series.
+
+**Next steps** (not registered; each needs its own entry):
+
+- a group-level long-run directional test for short series;
+- carry-over between days, still open from R-011;
+- a design-time rule: the formula's skew term, plus the expected share of persons with $SE_J=0$, to set a minimum number of days before the data arrive;
+- a cross-family review of this outcome.
+
+**Limits, as registered, plus:**
+
+- the D = 10 row rests on one rejection, though the practical reading doesn't;
+- the smoke run's rates were seen;
+- the exploratory column was added after the smoke run;
+- one interpreter, CPython 3.13.18 with NumPy 2.5.3;
+- not reviewed.
