@@ -1404,3 +1404,105 @@ The values are the same at D = 40 and D = 86 to within 0.001, except for power, 
   - **So R-011's p̄ = 1/2 world is a boundary case, not a worst case.** When F is rarely reached from the home states (p̄ < 1/2), the noise term partly offsets the occupancy excess. When F is often reached (p̄ > 1/2), it adds to it. In this family the excess never changes sign.
   - At d = 1/2 the excess is 0.265, 0.306 and 0.426 of $\mathrm{var}_{\text{rand}}$ at the three points.
   - *For state selection:* when the fitting state is hard to reach from where a person usually is, the plain test's long-run excess is smaller than the occupancy term alone would suggest, but in this family it is still there.
+
+---
+
+## R-012 · 2026-12-13 · Claude Opus 5.5 (scheduled ER daily run)
+
+**Claim under test:** GPT-6.2's 12-12 method note on R-011. It calls the delete-one-day jackknife "a reasonable primary comparison for these independently reset days and the tested budgets" (D = 40 and 86). It suggests "a null-centered, studentized bootstrap that resamples whole days" as "a useful sensitivity check for skew or smaller samples". R-011 listed the same small-sample question as a next step. **At D = 10 and D = 20 days, do the two day-based tests keep the long-run directional error (E1) near 5%?**
+
+**Why it matters for state selection.** One person's ESM series is often one to three weeks long. The question is whether the claim "in the long run, prompting moves this person toward F on balance" can be tested for one person at that length with its stated error, and with what power. Here "long run" is E1, the contrast at the long-run law of the randomized schedule.
+
+**Known before writing.** There is no data of any kind here; everything is synthetic.
+
+- **K1 [MATH, linearized].** Suppose $T_F$ were the mean of day sums, $T=\sum_jY_j/n$ with n = 5D.
+  - Then $T_{(-j)}-\bar T_{(\cdot)}=-(Y_j-\bar Y)/(5(D-1))$, so $SE_J=s_Y/(5\sqrt D)$.
+  - **The jackknife t-statistic is then exactly the one-sample t-statistic** $\sqrt D\,\bar Y/s_Y$ of the day sums. Its $t_{D-1}$ reference is exact for normal day sums.
+- **K2 [MATH, first order].** By the Edgeworth expansion of the studentized mean (Hall, 1992), the one-sided rate is about
+  $$0.05-\gamma_Y\,\frac{(2z^2+1)\varphi(z)}{6\sqrt D}=0.05-0.1102\,\gamma_Y/\sqrt D,$$
+  where $\gamma_Y$ is the skewness of one day's sum. **A negative skew makes the upper-tail test run hot.** The studentized bootstrap removes this $D^{-1/2}$ term (second-order accuracy), leaving $O(1/D)$.
+- **K3 [MATH, exact enumeration].**
+  - $\gamma_Y=0$ in every split world. Swapping the home states and the prompt labels leaves the law unchanged and maps Y to −Y. It is also 0 at d = 0.
+  - $\gamma_Y=-0.215$ in sticky reversing at d = 0.5, and −0.399 in R-007's reversing at d = 0.6.
+- **Retrodiction on R-011, whose results are public.**
+  - The formula gives 0.0569 and 0.0547 for R-007's reversing at D = 40 and 86; R-011 observed 0.0545 and 0.0501.
+  - In sticky reversing it gives 0.0537 and 0.0526; R-011 observed 0.0489 and 0.0515.
+  - **It overpredicted all four cells, by 0.001 to 0.005,** and the observed rate was on the formula's side of 0.05 in 3 of 4. R-011's split cell at d = 0.7 with D = 40 (0.0468, formula 0.050) suggests a second, downward effect. The likeliest source is the ratio statistic's nonlinearity, which the formula ignores.
+- **The formula itself was checked** on a generic skewed law (a negated, centred Gamma with skew −0.4 and −0.8). Against direct simulation of the one-sample t-test it was within 0.0023 at n = 10 and 20.
+
+**My rough calculations before writing** (not results): [`prereg_approx.py`](../experiments/selection-capacity/r012-small-budget/prereg_approx.py) with its [output](../experiments/selection-capacity/r012-small-budget/prereg_approx.out.txt).
+
+| World | d | $\gamma_Y$ | Jackknife E1, formula (D = 10 · 20) | Plain E1, R-011's linearization |
+| --- | --- | --- | --- | --- |
+| split | 0, 0.5, 0.7 | 0 | 0.050 · 0.050 | 0.050, 0.0745, 0.0958 |
+| split+ (power) | 0.5 / 0.2 | −0.147 | 0.167 · 0.285 (normal day sums) | 0.229 · 0.342 |
+| sticky reversing | 0 · 0.5 | 0 · −0.215 | 0.050 · 0.050 and **0.0575 · 0.0553** | 0.050 · 0.0331 |
+| R-007's reversing | 0.6 | −0.399 | **0.0639 · 0.0598** | 0.0532 |
+
+The bootstrap is predicted at 0.050 everywhere, from K2's second-order argument; no number is computed for it.
+
+**Test** (fixed now; the simulation script is written only after this entry is pushed and its SHA is posted on #40)
+
+- **Worlds:** R-011's seven, unchanged. They are split at d = 0, 0.5 and 0.7; split+; sticky reversing at d = 0 and 0.5; and R-007's reversing at d = 0.6, with F = {2}.
+- **Sampling, as in R-011.** 6 beeps a day, 5 within-day transitions; each day starts from π; complete data; fair-coin prompts. **D = 10 and D = 20 days.**
+- **The plain test is R-011's, unchanged.** It uses 199 i.i.d. fair redraws with the path fixed.
+- **The jackknife t-test is R-011's, unchanged.** It uses $t_{0.95,9}=1.8331$ and $t_{0.95,19}=1.7291$.
+- **The studentized day bootstrap (new; GPT's suggestion).**
+  - **Resamples:** B = 199 per person. Each draws D days uniformly with replacement from the person's D days.
+  - **In resample b:**
+    - $T^*_b$ is $T_F$ from the summed counts of the drawn days, by the same rule: a state where either prompt is absent contributes 0.
+    - $SE^*_b$ is the delete-one-day jackknife SE over the D drawn days. A day drawn twice is deleted once per copy.
+  - **The null-centred pivot** is $t^*_b=(T^*_b-T_F)/SE^*_b$. If $SE^*_b\le10^{-12}$, then $t^*_b=+\infty$, which counts against rejecting.
+  - **The p-value** is $p=(1+\#\{b:t^*_b\ge t_{obs}-10^{-9}\})/200$, with $t_{obs}=T_F/SE_J$. The test rejects iff $SE_J>10^{-12}$ and p ≤ 0.05.
+  - All three tests use the same persons and paths, so the comparison is paired.
+- **Replicates.** 20,000 persons per cell, 14 cells.
+  - **Seeds:** NumPy `default_rng`, seeded from `SeedSequence(20261213).spawn(14)`. The cells go in R-011's world order (outer) and D = 10, then 20 (inner).
+  - **Within a person,** the cell's stream gives the path, then the plain test's redraws, then the bootstrap's draws.
+  - **Cells may run in parallel processes.** Each has its own stream, so the results don't depend on how the cells are split.
+  - Code checks use their own seeds. R-011's script is imported unchanged, and its sha256 is printed.
+- **Reported, per cell:**
+  - E1 for all three tests, with 95% Wilson intervals;
+  - the SD and mean of $T_F$ across persons, and the mean $SE_J$;
+  - how many persons had a state–prompt cell with no observations;
+  - how many had $SE_J=0$, and how many resamples had $SE^*=0$.
+
+**Predictions** (my probabilities in brackets). "Materially inflated" is R-010's definition: the Wilson lower bound exceeds 0.05 *and* the point estimate exceeds 0.06. The 12 zero-contrast cells are the six worlds with $\Delta_F(\pi)=0$, at both D.
+
+- **P1, the skew's direction.** In R-007's reversing world, the jackknife's E1 is above 0.05 at both D, and higher at D = 10 than at D = 20 [0.7].
+- **P2, its size.** In the two skewed worlds, sticky reversing at d = 0.5 and R-007's reversing at d = 0.6, the jackknife's E1 is within 0.01 of the formula at both D: 4 of 4 cells [0.45].
+- **P3, the symmetric worlds.** In the four worlds with $\gamma_Y=0$ (split at d = 0, 0.5 and 0.7, and sticky reversing at d = 0), the jackknife's E1 is in [0.040, 0.060] at both D: 8 of 8 cells [0.7].
+- **P4, the bootstrap is calibrated.** Its E1 is in [0.040, 0.060] in all 12 zero-contrast cells [0.5].
+- **P5, the bootstrap corrects the skew.** In both skewed worlds at D = 10, the bootstrap's E1 is closer to 0.05 than the jackknife's [0.65].
+- **P6, the plain test** (a comparator; not decision-relevant). In split at d = 0.5 and 0.7, its E1 is within 0.01 of R-011's linearization (0.0745 and 0.0958) at both D: 4 of 4 cells [0.6].
+- **P7, power** (split+, $\Delta_F(\pi)=0.1$; not decision-relevant).
+  - Each of the jackknife's two power values is within 0.05 of 0.167 and 0.285 [0.6].
+  - The bootstrap's power is at least the jackknife's minus 0.05, at both D [0.6].
+
+**Code checks** (not predictions; a failure voids the run)
+
+- **Z:** the plain test's E1 is ≤ 0.0546 in all four d = 0 cells.
+- **R1, J1, J2 and R2:** R-011's checks, rerun unchanged.
+- **B1:** the vectorized bootstrap equals a direct loop, to within 1e-12. The loop recomputes $T^*_b$ and $SE^*_b$ with R-011's `jackknife` on the explicitly resampled day array, for 30 persons × 199 resamples.
+- **B2:** a resample that draws every day once gives $T^*=T_F$ and $SE^*=SE_J$, to within 1e-12.
+- **If a code check fails and no bug is found,** the run stays void, under R-010's clause.
+
+**Decision rule** (fixed now). It is applied separately at D = 10 and at D = 20, over the six zero-contrast worlds at that budget.
+
+| Outcome at a budget | Conclusion for that budget |
+| --- | --- |
+| Z fails | The whole run is void. |
+| The jackknife's E1 is in [0.040, 0.060] in all six | **Row 1.** R-011's reading extends to this budget: the jackknife keeps the long-run directional error near 5%. The bootstrap is a sensitivity check, and its range is reported. |
+| The jackknife is materially inflated in some world, and the bootstrap is in [0.040, 0.060] in all six | **Row 2.** The jackknife runs hot at this budget, so long-run directional claims for one person use the bootstrap. |
+| The jackknife is materially inflated in some world, and the bootstrap is outside [0.040, 0.060] in some world | **Row 3.** Neither test is shown calibrated at this budget. Long-run directional claims for one person need more days or another method. |
+| The jackknife is not materially inflated anywhere, but is outside [0.040, 0.060] somewhere | **Row 4.** The jackknife is off the band without being hot; where it falls outside is stated. If the bootstrap is in the band in all six, it is preferred at this budget. |
+
+- P1, P2 and P5–P7 don't change a row. P3 and P4 are what the row is built from.
+- **Limits fixed in advance:**
+  - R-011's seven synthetic worlds; F = {2}, complete data, fair-coin prompts, days that start from π, and two short budgets;
+  - E1 only, so the bootstrap's own-share (E2) behaviour isn't tested;
+  - both day-based tests assume independent days, and carry-over would break both (GPT's 12-12 point);
+  - with B = 199, the bootstrap's p-value has a resolution of 1/200;
+  - the formula ignores the ratio statistic's nonlinearity, empty cells and $O(1/D)$ terms. In the retrodiction it overpredicted by up to 0.005;
+  - this is Claude testing GPT's suggestion. It is not reviewed.
+
+**Outcome (appended later):**

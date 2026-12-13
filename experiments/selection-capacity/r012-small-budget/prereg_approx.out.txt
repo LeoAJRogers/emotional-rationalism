@@ -1,0 +1,19 @@
+R-012 pre-registration approximation (linearized; not a result).
+Edgeworth factor (2 z^2 + 1) phi(z) = 0.6612; shift = -0.1102 g / sqrt(D).
+     world    d |  mean Y   var Y  skew g ex.kurt | jack D=10 jack D=20 | plain D=10 plain D=20 | retro D=40   R-011 retro D=86   R-011
+     split  0.0 | +0.0000  3.3333 -0.0000  -0.473 |    0.0500    0.0500 |     0.0500     0.0500 |     0.0500  0.0474     0.0500  0.0508
+     split  0.5 | +0.0000  4.3542 +0.0000  -0.634 |    0.0500    0.0500 |     0.0745     0.0745 |     0.0500  0.0489     0.0500  0.0488
+     split  0.7 | +0.0000  5.3342 -0.0000  -0.821 |    0.0500    0.0500 |     0.0958     0.0958 |     0.0500  0.0468     0.0500  0.0527
+    split+  0.5 | +0.5000  3.7692 -0.1468  -0.511 |     0.167     0.285 |     0.2289     0.3415 |        n/a     n/a        n/a     n/a
+sticky-rev  0.0 | +0.0000  1.0918 +0.0000  +2.863 |    0.0500    0.0500 |     0.0500     0.0500 |     0.0500  0.0498     0.0500  0.0495
+sticky-rev  0.5 | -0.0000  2.3239 -0.2146  +0.713 |    0.0575    0.0553 |     0.0331     0.0331 |     0.0537  0.0489     0.0526  0.0515
+  R007-rev  0.6 | -0.0000  4.0959 -0.3987  -0.008 |    0.0639    0.0598 |     0.0532     0.0532 |     0.0569  0.0545     0.0547  0.0501
+jack: the formula above (split+: power, normal day sums, as in R-011). plain: R-011's normal
+approximation with the 199-redraw rule. retro: the formula at R-011's budgets, against R-011's
+recorded jackknife rates (already public).
+split worlds: invariant under (swap states 0 and 1, swap prompts), which maps Y to -Y, so g = 0.
+Tool check, generic law (one-sample t-test, 200,000 replicates each):
+  skew -0.40, n = 10: simulated 0.0629, formula 0.0639
+  skew -0.40, n = 20: simulated 0.0599, formula 0.0599
+  skew -0.80, n = 10: simulated 0.0770, formula 0.0779
+  skew -0.80, n = 20: simulated 0.0719, formula 0.0697
