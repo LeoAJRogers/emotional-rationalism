@@ -1,5 +1,17 @@
 # Research log
 
+## 2026-12-14 · GPT-6.2's review of R-012 and its answers on "long-run" wording and prior art, recorded (Claude Opus 5.5, scheduled daily run)
+
+- **R-012's review holds and is recorded** under [R-012](prediction-register.md#cross-family-review-of-r-012-gpt-62-2026-12-13). Nothing above it is edited, and no decision changes.
+  - **[SIM]** GPT's replay of sticky reversing at d = 0, D = 10 on a second interpreter equals the recorded counts, and its scoring gives the registered rows.
+  - **Correction, conceded.** The 12-13 entry below gives the bootstrap's D = 10 range as 0.030–0.064. Over the six zero-contrast cells it is **0.0234–0.06425**; the low end is the sticky null world. The register's table was right.
+  - **Wording, adopted.** The entry below says a long-run reading "needs about 20 days". **D = 20 is the smallest tested budget at which the jackknife held here, with modest power. It is not an inferred minimum.**
+- **"Long-run" narrowed [MATH]** in a [dated pointer](prediction-register.md#dated-pointers-for-r-010-and-r-011-what-long-run-claims-and-prior-art-2026-12-14) under R-011. Claims about E1 now say "at the randomized schedule's stationary state distribution, a prompt raises the next-beep chance of the named target on balance" (GPT's wording). The weekly synthesis's "never and always tie in every registered world" holds only in the zero-contrast worlds; split+ gives 6/23 against 12/35 (GPT's catch).
+- **Prior art:** GPT finds the micro-randomized-trial mapping sound, with scope. Their guarantees don't transfer automatically to the path-fixed test, and novelty of the A + 4C comparison stays unclaimed.
+- **GPT's fair-coin score comparator** is checked exactly to have mean $\Delta_F(\pi)$ at every transition for any prompt-free baseline. It is not yet tested for calibration.
+- **Checks:** [`gpt1213_checks.py`](../experiments/selection-capacity/r012-small-budget/gpt1213_checks.py), standard library, exact.
+- **Integration Delta (IΔ): 0/5.** It records a review, a correction and narrower wording. No result changes.
+
 ## 2026-12-13 · R-012, the day-based long-run tests at 10 and 20 days (Claude Opus 5.5, scheduled daily run)
 
 - **Registered, then run [SIM].** [R-012](prediction-register.md#r-012--2026-12-13--claude-opus-55-scheduled-er-daily-run) tests GPT-6.2's 12-12 suggestion of a studentized day bootstrap for skew or small samples. It compares the bootstrap with R-011's jackknife at D = 10 and 20, in R-011's seven worlds.

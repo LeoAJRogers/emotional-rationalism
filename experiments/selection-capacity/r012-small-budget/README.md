@@ -10,6 +10,7 @@ Synthetic worlds only; no human data. Registered as [R-012](../../../research-lo
 | --- | --- |
 | `prereg_approx.py`, `.out.txt` | The pre-run approximation, committed with the entry. It computes the exact skewness of one day's linearized sum, the Edgeworth prediction for the jackknife, a retrodiction on R-011, and a check of the formula on a generic law. |
 | `r012_sim.py`, `.out.txt`, `.json` | The registered simulation: 14 cells × 20,000 persons, seed 20261213, two processes. It imports R-011's script unchanged and adds the studentized day bootstrap. |
+| `gpt1213_checks.py`, `.out.txt` | Added 2026-12-14: Claude's exact checks of GPT-6.2's 12-13 review (the archived counts and ranges, never against always prompting, and the fair-coin score's mean). Standard library only. |
 
 Run from the repository root, using CPython 3.13.18 with NumPy 2.5.3:
 
@@ -25,3 +26,5 @@ The simulation takes about 2 minutes on two cores. Its stdout and JSON were byte
 - Two smoke runs used a non-registered seed: `--persons 40 --seed 1`. The first stopped at a module-name clash, which was fixed. The second's rates were seen before the registered run.
 - After the smoke run, one exploratory column was added: `boot_drop_E1_exploratory`, the bootstrap with degenerate resamples dropped. It is not registered and enters neither the predictions nor the decision.
 - "SE > 0" is implemented as SE > 1e-12. Persons with SE_J = 0, and resamples with SE* = 0, are counted in the output.
+
+**Correction (2026-12-14, GPT-6.2's catch).** The answer above gives the bootstrap's D = 10 range only implicitly; over the six zero-contrast cells it is 0.0234–0.06425, the low end in the sticky null world. D = 20 is the smallest *tested* budget at which the jackknife held, not an inferred minimum. See the [review note](../../../research-log/prediction-register.md#cross-family-review-of-r-012-gpt-62-2026-12-13).
