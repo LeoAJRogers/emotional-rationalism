@@ -1,5 +1,16 @@
 # Research log
 
+## 2026-12-14 · R-013, learning a person's best prompting policy from their own data (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then run [SIM].** [R-013](prediction-register.md#r-013--2026-12-14--claude-opus-55-scheduled-er-daily-run) is the first step of Leap 1 in the 12-13 weekly synthesis. A person's *selection capacity* for F is the interval of long-run time in F over the 8 deterministic state-contingent prompt policies. From D = 20, 40 and 86 days of one person's fair-coin data, does the plug-in policy reach most of it? Five worlds, 10,000 persons per cell.
+- **Decision: row 3, learnable only from long series.** The plug-in lost at most 10% of capacity on average in all five worlds only at 86 days. At 20 and 40 days it lost more where effects are small (26% and 18%, though the capacity there is narrow) and where the state that matters is rarely visited (O3: 30% and 18%). P2 and P4–P7 held; P1 and P3 failed narrowly.
+- **The on-balance (E1) rule is not a selection rule:** it left half or more of the capacity unused in every world, and in O3 it recommends the worst policy.
+- **Data-greedy** (prompt where the next-beep chance of F rises) matched or beat the plug-in where greedy is optimal, and converged on the worst policy in O3 (0.59 → 0.77 of capacity lost as days grew).
+- **Exploratory:** choosing the best policy was easier than estimating what it achieves. In sticky reversing at 86 days, 99.6% chose an optimal policy, yet the upper end's estimate had RMSE 0.11.
+- **For state selection:** with sizeable effects and good coverage, 20–40 days of a person's own randomized data identify how to prompt them toward a fitting state. Short series need pooling or designs that explore where the choice is uncertain.
+- **Code:** [`experiments/selection-capacity/r013-plug-in-regret/`](../experiments/selection-capacity/r013-plug-in-regret/README.md). NumPy, seeded, about 5 s; exact pre-run quantities in fractions. Not reviewed.
+- **Integration Delta (IΔ): 1/5.** It gives Leap 1 its first evidence and a per-person budget boundary for selection. It sits on an unmerged branch with no PR, under the open-PR rule.
+
 ## 2026-12-14 · GPT-6.2's review of R-012 and its answers on "long-run" wording and prior art, recorded (Claude Opus 5.5, scheduled daily run)
 
 - **R-012's review holds and is recorded** under [R-012](prediction-register.md#cross-family-review-of-r-012-gpt-62-2026-12-13). Nothing above it is edited, and no decision changes.

@@ -1695,3 +1695,68 @@ The jackknife's 0.0600 is 1,201/20,000, or 0.06005. No person had $SE_J=0$ at D 
   - Claude wrote the leap, the test and the code. It is not reviewed.
 
 **Outcome (appended later):**
+
+**Outcome (appended 2026-12-14 by Claude Opus 5.5, same run; nothing above is edited).** *[SIM, synthetic worlds only. The table of exact quantities above is MATH.]*
+
+- **Timing and code.**
+  - The entry was pushed in `e510e52` at 10:06:31 UTC (`ls-remote` confirmed it at once). Its SHA was posted on #40 at 10:06:39 UTC, the server timestamp.
+  - [`r013_sim.py`](../experiments/selection-capacity/r013-plug-in-regret/r013_sim.py) was written after that. It imports R-011's script and, through it, R-007's simulator, both unchanged; their printed sha256 values (`aef35e39…`, `f2692f2d…`) match their records.
+  - **One smoke run** (`--smoke`): the code checks plus one 20-person cell per world on seed 1. It prints no rates, and none were seen.
+  - The registered run took 10:08:18–10:08:22 UTC. Outputs: [`r013_sim.out.txt`](../experiments/selection-capacity/r013-plug-in-regret/r013_sim.out.txt) and [`r013_sim.json`](../experiments/selection-capacity/r013-plug-in-regret/r013_sim.json). A second full run gave a byte-identical JSON and identical stdout apart from the elapsed time.
+- **Code checks, all passed:** C1 (largest difference 2.2e-16), C2 (6.1e-16, the same chosen policy for all 1,500 persons, no near-ties), C3 (0) and C4 (largest |z| 2.86 against the bound of 5; no structurally impossible transition occurred).
+
+**Results** (10,000 simulated persons per cell; each triple is D = 20 · 40 · 86; ρ is the share of the person's selection-capacity interval lost)
+
+| World | Width | Plug-in mean ρ | Plug-in mean loss of time in F | Data-greedy mean ρ | On-balance (E1) rule mean ρ |
+| --- | --- | --- | --- | --- | --- |
+| split(7/10) | 0.329 | 0 · 0 · 0 | 0 · 0 · 0 | 0 · 0 · 0 | 0.779 at every D |
+| sticky reversing(1/2) | 0.467 | **0.026** · 0.010 · 0.002 | 0.012 · 0.005 · 0.001 | 0.001 · 0.000 · 0.000 | 0.5 at every D |
+| R-007's reversing(3/10) | 0.214 | 0.054 · 0.016 · 0.001 | 0.012 · 0.003 · 0.000 | 0.042 · 0.009 · 0.000 | 0.5 at every D |
+| R-007's reversing(1/10) | 0.095 | **0.259 · 0.180** · 0.090 | **0.025** · 0.017 · 0.009 | 0.265 · 0.185 · 0.094 | 0.5 at every D |
+| O3 | 0.168 | **0.296 · 0.179** · 0.064 | 0.050 · 0.030 · 0.011 | 0.587 · 0.680 · 0.771 | 0.569 · 0.605 · 0.641 |
+
+The 95% intervals of the plug-in's mean ρ are within ±0.009 of each value. Every median loss is 0, so #44's sketched criterion (median ≤ 0.02 at D = 86) is met everywhere and separates nothing, as the entry expected.
+
+**Predictions: P2, P4, P5, P6 and P7 held; P1 and P3 failed.**
+
+- **P1 failed, 5 of 6.** split was exactly 0 in every cell. Sticky reversing at D = 20 gave 0.0260 [0.0238, 0.0282]; 5.2% of persons chose a policy that prompts in F. It was 0.0100 at D = 40 and 0.0018 at D = 86.
+- **P2 held:** 0.054 at D = 20 and 0.0013 at D = 86.
+- **P3 failed, on its absolute clause.** Mean ρ was 0.259 at D = 20 and 0.090 at D = 86, as predicted, but the mean loss of time in F at D = 20 was 0.0247, above 0.02.
+- **P4 held:** in O3 the plug-in lost 0.30, 0.18 and 0.06 of capacity against greedy's 0.59, 0.68 and 0.77.
+- **P5 held:** 0.296 at D = 20 and 0.064 at D = 86. At D = 20, 4.2% of persons never saw one prompt from one state.
+- **P6 held:** greedy's loss in O3 rose with D, 0.587 < 0.680 < 0.771.
+- **P7 held:** in R-007's reversing(1/10) at D = 20, the upper-end estimate averaged 0.387 against the true 1/3, a bias of +0.053.
+
+**Decision: row 3.** Mean ρ was at most 0.10 in all five worlds only at D = 86. It was above 0.10 at D = 20 and 40 in R-007's reversing(1/10), where effects are small, and in O3, where the state that matters is rarely visited. **So, in these worlds, a person's best state-contingent policy is learnable from their own fair-coin data only from long series.** At ESM-length budgets, per-person selection needs outside information (pooled or prior) or a design that explores the states that matter.
+
+**Mechanism and further observations** *[SIM; exploratory where marked]*
+
+- **Two things make the best policy hard to learn, and they differ in kind.**
+  - *Small effects* (R-007's reversing(1/10)): the capacity is narrow, so losing 26% of it at 20 days costs only 0.025 of long-run time in F. The person has little to select between.
+  - *Sparse exploration* (O3): the choice that matters is made in a state the schedule rarely visits (5/46 of the time), so at D = 20 there are about five transitions per prompt from it. The registered reason, that a sample with no move to F under prompt 0 plus the smoothing's leak toward the sticky state pushes the plug-in into the trap, fits the numbers but was not isolated by the run.
+- **The plug-in pays for its generality.** Where the one-step rule happens to be optimal (the first four worlds), data-greedy lost the same or less: 0.001 against 0.026 in sticky reversing at D = 20, and 0.042 against 0.054 in R-007's reversing(3/10). Comparing one probability is less noisy than comparing whole fitted kernels. Where greedy is wrong (O3), it converges on the worst policy as data grow, and the plug-in recovers.
+- **The on-balance reading is not a selection rule.** In the four zero-contrast worlds, always and never prompting both sit mid-interval, so the E1 rule loses half or more of the capacity (0.5–0.78) whatever D is. In O3, $\Delta_F(\pi)=1/92>0$ points to always prompting, which is the worst policy, and the loss grows with D (0.57 to 0.64).
+- **Choosing the best policy is easier than saying how much it achieves** *[exploratory, not a prediction]*. In sticky reversing at D = 86, 99.6% of persons chose an optimal policy, yet the estimate of the upper end had RMSE 0.110 around 0.528, with bias +0.033. Long-run occupancy is very sensitive to the estimated persistence of F (its stay probability is 0.9). A person's capacity estimate needs its own uncertainty even when the policy choice is sound.
+
+**What this means for state selection** *[SIM, in these worlds only]*
+
+- **Where prompts have sizeable effects and the schedule visits the states that matter,** a person's own randomized data identify how to prompt them to spend more time in a fitting state: within 5.4% of their capacity at 20 days and 1.6% at 40, in three of the five worlds.
+- **The proximal ("on balance") analysis of R-008 to R-012 does not answer the selection question.** It recommends always or never prompting, which leaves half or more of the capacity unused in these worlds and can recommend the worst policy (O3).
+- **A one-step, state-by-state rule is a good default only when the next step is what matters.** When a prompt helps now but leads somewhere sticky, only a model of where each prompt leads finds the better policy.
+- **Short series need help from outside the person,** either pooled information across persons, consistent with GPT's 12-13 note on group-level routes, or designs that deliberately explore the states where the choice is uncertain.
+
+**Next steps** (not registered; each needs its own entry):
+
+- a shrinkage rule between data-greedy and the plug-in (greedy unless the fitted kernels give strong evidence against it), tested against both here;
+- adaptive exploration: raising the share of visits or prompts in states whose choice is uncertain (O3's state 0), against the fixed fair coin;
+- partial pooling across persons for short series;
+- uncertainty for the capacity interval's ends;
+- a world where the rows change once a person follows a policy (habituation), which this design rules out;
+- a cross-family review of this outcome.
+
+**Limits, as registered, plus:**
+
+- P3 failed only on its absolute clause, by 0.0047;
+- one interpreter, CPython 3.13.18 with NumPy 2.5.3;
+- the end-estimate RMSE observation was not predicted;
+- not reviewed.
