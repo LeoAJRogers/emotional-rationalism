@@ -1,0 +1,36 @@
+R-013 exact pre-run quantities [MATH]. Policy (a0, a1, a2) = prompt used in states 0, 1, 2.
+
+split d=7/10: schedule law pi = ['1/3', '1/3', '1/3'], Delta_F(pi) = 0
+  000:0.2032  001:0.2032  010:0.1304  100:0.4595  011:0.1304  101:0.4595  110:0.2032  111:0.2032
+  interval [0.1304, 0.4595] = [3/23, 17/37], width 0.3290
+  best ['100', '101']  worst ['010', '011']
+  relative regret: never 0.7789  always 0.7789  true-row greedy 100 0.0000
+  absolute regret: never 0.2563  always 0.2563
+
+sticky-rev d=1/2: schedule law pi = ['5/17', '7/17', '5/17'], Delta_F(pi) = 0
+  000:0.2941  001:0.0607  010:0.2941  100:0.5275  011:0.0607  101:0.2941  110:0.5275  111:0.2941
+  interval [0.0607, 0.5275] = [65/1071, 565/1071], width 0.4669
+  best ['100', '110']  worst ['001', '011']
+  relative regret: never 0.5000  always 0.5000  true-row greedy 100 0.0000
+  absolute regret: never 0.2334  always 0.2334
+
+R007-rev d=3/10: schedule law pi = ['2/7', '3/7', '2/7'], Delta_F(pi) = 0
+  000:0.2857  001:0.1786  010:0.2857  100:0.3929  011:0.1786  101:0.2857  110:0.3929  111:0.2857
+  interval [0.1786, 0.3929] = [5/28, 11/28], width 0.2143
+  best ['100', '110']  worst ['001', '011']
+  relative regret: never 0.5000  always 0.5000  true-row greedy 100 0.0000
+  absolute regret: never 0.1071  always 0.1071
+
+R007-rev d=1/10: schedule law pi = ['2/7', '3/7', '2/7'], Delta_F(pi) = 0
+  000:0.2857  001:0.2381  010:0.2857  100:0.3333  011:0.2381  101:0.2857  110:0.3333  111:0.2857
+  interval [0.2381, 0.3333] = [5/21, 1/3], width 0.0952
+  best ['100', '110']  worst ['001', '011']
+  relative regret: never 0.5000  always 0.5000  true-row greedy 100 0.0000
+  absolute regret: never 0.0476  always 0.0476
+
+O3 d=-: schedule law pi = ['5/46', '35/46', '3/23'], Delta_F(pi) = 1/92
+  000:0.2857  001:0.2857  010:0.2857  100:0.1176  011:0.2857  101:0.1176  110:0.1176  111:0.1176
+  interval [0.1176, 0.2857] = [2/17, 2/7], width 0.1681
+  best ['000', '001', '010', '011']  worst ['100', '101', '110', '111']
+  relative regret: never 0.0000  always 1.0000  true-row greedy 100 1.0000
+  absolute regret: never 0.0000  always 0.1681

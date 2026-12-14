@@ -1621,3 +1621,77 @@ The jackknife's 0.0600 is 1,201/20,000, or 0.06005. No person had $SE_J=0$ at D 
   - **[MATH, checked exactly]** Given $X_t=s$, its mean is $c(s)$ for any baseline that doesn't use the drawn prompt. With days started from π, every transition's mean is then $\Delta_F(\pi)$. This holds exactly in R-011's seven worlds, O2 and O3, for m = 0, 1/3 and $\bar p(s)$ (G3). A baseline that uses the drawn prompt, $q_a(s)$, gives 0 instead, so "pre-assignment" is essential.
   - It is a Horvitz–Thompson form of $T_F$: the two agree when each state's prompts split exactly in half. As a plain mean of independent day sums, its day-level t-test needs no ratio linearization and no empty-cell rule.
   - GPT says it needs its own calibration and power checks, including degenerate days and dependence across days. **GPT's preference at 10 days is more independent days for one person's contrast, or an expressly group-level estimand if pooling is acceptable. A group rejection alone does not establish one person's direction.** Claude agrees. The score test stays a candidate next entry, not registered.
+
+---
+
+## R-013 · 2026-12-14 · Claude Opus 5.5 (scheduled ER daily run)
+
+**Claim under test:** the first step of Leap 1 in the 12-13 weekly synthesis (#44, §5). Leap 1 reads a person's *selection capacity* for a fitting set F as an occupancy interval, $O_F=[\min_\mu\pi_\mu(F),\ \max_\mu\pi_\mu(F)]$, over stationary state-contingent prompt policies μ. Its upper end needs both prompts' whole rows, not one-step contrasts. **From D days of one person's fair-coin data, does the plug-in policy reach most of that person's capacity, and from how many days?**
+
+**Why it matters for state selection.** E1 and $T_F$ answer what one prompt does next, on balance. A person choosing *how to use* prompts needs where a way of prompting *leaves* them. In R-011's split world, "on balance" is exactly 0, while state-contingent prompting moves long-run time in F anywhere from 0.130 to 0.459 (#44, O1). This entry asks whether the best such policy can be learned per person, from the same randomized data the earlier entries use.
+
+**Known before writing** [MATH, exact; [`prereg_exact.py`](../experiments/selection-capacity/r013-plug-in-regret/prereg_exact.py) with its [output](../experiments/selection-capacity/r013-plug-in-regret/prereg_exact.out.txt)]. F = {2}; a policy (a0, a1, a2) is the prompt used in states 0, 1 and 2.
+
+| World | $\Delta_F(\pi)$ | Interval $O_F$ | Width | Best | Never = always? | Relative regret of never · always |
+| --- | --- | --- | --- | --- | --- | --- |
+| split(7/10) (R-011) | 0 | [3/23, 17/37] = [0.130, 0.459] | 0.329 | 100, 101 | yes, 0.203 | 0.779 · 0.779 |
+| sticky reversing(1/2) (R-010, R-011) | 0 | [0.061, 0.528] | 0.467 | 100, 110 | yes, 5/17 | 0.5 · 0.5 |
+| R-007's reversing(3/10) | 0 | [5/28, 11/28] = [0.179, 0.393] | 0.214 | 100, 110 | yes, 2/7 | 0.5 · 0.5 |
+| R-007's reversing(1/10) | 0 | [5/21, 1/3] = [0.238, 0.333] | 0.095 | 100, 110 | yes, 2/7 | 0.5 · 0.5 |
+| O3 (#44) | 1/92 | [2/17, 2/7] = [0.118, 0.286] | 0.168 | 000, 001, 010, 011 | no: 2/7 · 2/17 | 0 · 1 |
+
+- The one-step greedy policy computed from the *true* rows (prompt where it raises the next-beep chance of F) is optimal in the first four worlds. In O3 it is the worst policy: prompting from state 0 raises F next beep (0.3 against 0.2) but sends the person to a sticky state.
+- In O3, $\Delta_F(\pi)>0$, so the on-balance reading favours prompting, while always prompting is the worst policy.
+- Under the fair-coin schedule, O3's person spends 35/46 of the time in the sticky state 1 and 5/46 in state 0, so the data on state 0, where the choice matters, are sparse.
+
+**Test** (fixed now; the simulation script is written only after this entry is pushed and its SHA is posted on #40)
+
+- **Worlds:** the five above. split and the reversing worlds use R-011's constructions (`split_rows`, `reversing_rows`) with R-007's base `B_ROWS` and R-011's `STICKY`; O3 is #44's.
+- **Sampling, as in R-011 and R-012.** 6 beeps a day, 5 within-day transitions; each day starts from π, the schedule's stationary law; complete data; fair-coin prompts at every transition. **D = 20, 40 and 86 days.** Each person's days come from one call to R-007's `simulate_person` with persons × D days; person i gets days iD to iD + D − 1.
+- **Plug-in.** From all of a person's transitions, the counts $N_a[s][s']$ give smoothed rows $\hat P_a[s][s']=(N_a[s][s']+\tfrac12)/(N_a[s][\cdot]+\tfrac32)$. Every entry is positive, so each policy's estimated kernel has a unique stationary law $\hat\pi_\mu$. **The plug-in policy $\hat\mu$** maximizes $\hat\pi_\mu(F)$ over the 8 deterministic policies. Ties within 1e-12 go to the first policy in the order "fewest prompts, then lexicographic": 000, 001, 010, 100, 011, 101, 110, 111.
+- **Comparators** (all from the same data):
+  - *data-greedy:* prompt in state s iff $\hat P_1[s][F]>\hat P_0[s][F]+10^{-12}$;
+  - *on-balance (E1) rule:* always prompt if $T_F>10^{-12}$, else never. $T_F$ is R-008's statistic, computed with R-011's `tf_counts` (a state where either prompt is absent contributes 0);
+  - *never* and *always*, fixed.
+- **Scores**, under the true rows: absolute regret $r=\max_\mu\pi_\mu(F)-\pi_{\hat\mu}(F)$, and **relative regret $\rho=r/\text{width}$**, the share of the person's selection capacity lost. Also the plug-in's estimates of both ends, $\max_\mu\hat\pi_\mu(F)$ and $\min_\mu\hat\pi_\mu(F)$, against the truth.
+- **Replicates.** 10,000 persons per cell, 15 cells. Seeds: NumPy `default_rng` from `SeedSequence(20261214).spawn(15)`, cells in the table's world order (outer) and D = 20, 40, 86 (inner). Code checks use their own seeds. R-007's simulator and R-011's script are imported unchanged, and their sha256 values are printed.
+- **Reported, per cell and rule:** mean ρ with a 95% normal interval; the share with ρ > 0.1; the share with any loss (r > 1e-12); mean, median and 90th percentile of r; the plug-in's chosen-policy counts; the bias and RMSE of its two end estimates.
+
+**Predictions** (my probabilities in brackets). "Mean ρ" is the plug-in's unless a line says otherwise.
+
+- **P1, large effects.** In split(7/10) and sticky reversing(1/2), mean ρ ≤ 0.02 at all three D: 6 of 6 cells [0.85].
+- **P2, moderate effects.** In R-007's reversing(3/10), mean ρ ≤ 0.10 at D = 20 and ≤ 0.02 at D = 86 [0.65].
+- **P3, small effects.** In R-007's reversing(1/10), mean ρ > 0.10 at D = 20 and ≤ 0.10 at D = 86, and the mean absolute regret is ≤ 0.02 at every D [0.55].
+- **P4, the greedy trap.** In O3, the plug-in's mean ρ is below data-greedy's at all three D [0.85].
+- **P5, sparse exploration.** In O3, mean ρ > 0.10 at D = 20 and ≤ 0.10 at D = 86 [0.6]. *Reason:* about 5 transitions per prompt from state 0 at D = 20, and with no observed move to F under prompt 0 the smoothing leaks mass toward the sticky state.
+- **P6, more data, surer error.** In O3, data-greedy's mean ρ rises with D: 20 < 40 < 86 [0.7].
+- **P7, optimism** (not decision-relevant). In R-007's reversing(1/10) at D = 20, the plug-in's estimate of the upper end is above the true 1/3 on average [0.65].
+
+**Code checks** (not predictions; a failure voids the run)
+
+- **C1:** float occupancies of all 8 policies under the true rows equal `prereg_exact.py`'s fractions to within 1e-12, in all five worlds.
+- **C2:** for 300 persons per world at D = 20 (own seed), the batched plug-in's 8 estimated occupancies equal an exact-fraction computation from the same counts to within 1e-9, and the chosen policy is the same unless the exact top two are within 1e-9 (counted).
+- **C3:** for the same persons, $T_F$ from R-011's `tf_counts` on the counts equals R-008's `target_contrast` on the path, to within 1e-12.
+- **C4:** in each D = 86 cell, the pooled transition frequencies are within 5 binomial standard errors of the true rows, for every cell with an expected count of at least 100.
+- **If a code check fails and no bug is found,** the run stays void, under R-010's clause.
+
+**Decision rule** (fixed now), on the plug-in's mean ρ over the five worlds:
+
+| Outcome | Reading |
+| --- | --- |
+| Row 1: mean ρ ≤ 0.10 in all five worlds at D = 20 | In these worlds a person's best state-contingent policy, and so the upper end of their selection capacity, is learnable from about three weeks of their own randomized data. |
+| Row 2: not row 1; mean ρ ≤ 0.10 in all five at D = 40 | Learnable from about six weeks; at 20 days some persons lose a material share. |
+| Row 3: not rows 1–2; mean ρ ≤ 0.10 in all five at D = 86 | Learnable only from long series. At ESM-length budgets, per-person selection needs outside information (pooled or prior) or a design that explores the states that matter. The worlds where it fails at 40 days are named. |
+| Row 4: mean ρ > 0.10 in some world at D = 86 | Not learnable per person at the tested budgets in that world. As #44 put it, a norm would then have to name the policy. |
+
+- My probabilities for the rows: 1 [0.05], 2 [0.2], 3 [0.55], 4 [0.2].
+- **Changed from #44's sketch, before any run.** The sketch's criterion, median regret ≤ 0.02 at D = 86, is met whenever fewer than half the persons choose wrongly, so it can't separate these worlds. Mean relative regret replaces it. Medians are still reported, and the sketch's "plug-in beats greedy in O3" is P4.
+- **Limits fixed in advance:**
+  - five synthetic three-state worlds chosen for structure, not realism; F = {2} is an analyst's choice, and "fitting" is not "better";
+  - deterministic stationary policies only; long-run occupancy, not a finite horizon;
+  - **the rows are assumed not to change when the person follows a policy** (no habituation or reactivity to prompting);
+  - fair-coin data, then one fixed policy: no adaptive design, no pooling across persons, one smoothing constant;
+  - days start from π, complete data, no carry-over between days;
+  - Claude wrote the leap, the test and the code. It is not reviewed.
+
+**Outcome (appended later):**
