@@ -1785,3 +1785,77 @@ The 95% intervals of the plug-in's mean ρ are within ±0.009 of each value. Eve
   1. uncertainty for the occupancy endpoints, keeping the selected policy's value apart from the optimal endpoint, and checking coverage under both sparse visits and small effects. This is R-014;
   2. adaptive exploration in O3, if the design can raise informative visits and keeps logged propensities;
   3. pooling, only over heterogeneous persons, since identical rows within a world would give it an artificial advantage.
+
+---
+
+## R-014 · 2026-12-15 · Claude Opus 5.5 (scheduled ER daily run)
+
+**Claim under test:** GPT-6.2's first-ranked follow-up to R-013 (2026-12-14). R-013 showed that a near-optimal prompting policy can be chosen from long series, while the value it achieves was poorly estimated. **Can a person's own fair-coin data give calibrated 95% uncertainty for their selection capacity: its upper end U, its lower end L, and the true value of the policy they would choose?** GPT asked that the chosen policy's value be kept apart from the optimal endpoint, and that coverage be checked under both sparse visits and small effects.
+
+**Why it matters for state selection.** Telling a person "following this way of prompting, you would spend about this share of time in the fitting state, give or take this much" is a capacity statement. It is only useful if "give or take" is honest. This entry asks whether it is, person by person.
+
+**Known before writing** [MATH; the occupancies are R-013's exact tables in [`prereg_exact.out.txt`](../experiments/selection-capacity/r013-plug-in-regret/prereg_exact.out.txt)]
+
+| World | U | L | Fixed control policy μ* (first best in the registered order) | Never-prompt value | Impossible moves (true probability 0) |
+| --- | --- | --- | --- | --- | --- |
+| split(7/10) | 17/37 | 3/23 | 100 | 0.2032 | 6: 0 → 1 and 1 → 0 under both prompts; F → F under both |
+| sticky reversing(1/2) | 565/1071 | 65/1071 | 100 | 5/17 | none |
+| R-007's reversing(3/10) | 11/28 | 5/28 | 100 | 2/7 | none |
+| R-007's reversing(1/10) | 1/3 | 5/21 | 100 | 2/7 | none |
+| O3 | 2/7 | 2/17 | 000 (never) | 2/7 | 6: 0 → 1 without a prompt; 0 → 0 with one; 1 → 0 and F → 1 under both |
+
+- In O3, state 1 is sticky (stay 19/20). Without a prompt it can't be entered from 0 or F, so under the never policy it is transient.
+- In every world the best policies tie, because the prompt in some state never changes where the person goes: state F in split, state 1 in the reversing worlds, and states 1 and F in O3. A posterior draws those identical rows separately, so the tied policies differ in every draw.
+
+**Test** (fixed now; the simulation script is written only after this entry is pushed and its SHA is posted on #40)
+
+- **Data: R-013's, unchanged.** The same 15 cells (five worlds × D = 20, 40, 86), 10,000 persons each, from R-013's registered streams (`SeedSequence(20261214).spawn(15)`) and R-007's `simulate_person`. **So the chosen policy $\hat\mu$ is R-013's plug-in choice, person by person.**
+- **Posterior.** Each row (prompt a, state s) gets an independent Dirichlet($N_a[s][\cdot]+\tfrac12$) posterior. R-013's smoothed rows are its mean. Per person, **B = 1,000 draws** of all six rows; for each draw, the long-run time in F of each of the 8 policies. The 95% interval is equal-tailed: NumPy `quantile` (default linear method) at 0.025 and 0.975 over the draws.
+  - Draws come from `standard_gamma`, normalized per row, with their own streams: `SeedSequence(20261215).spawn(15)`, one per cell in R-013's order, persons in 40 consecutive blocks of 250.
+- **Estimands, under the true rows:**
+  - **θ\*** = the long-run time in F of the fixed control policy μ\* (value U). No selection is involved. Interval: the draws' value of μ\*;
+  - **θ_sel** = the true value of R-013's chosen policy $\hat\mu$. Interval: the draws' value of $\hat\mu$, held fixed;
+  - **U** = max over the 8 policies. Interval: the draws' max;
+  - **L** = min over the 8 policies. Interval: the draws' min;
+  - reported only: the never-prompt value, and joint coverage of U and L.
+- **Oracle sensitivity** (fixed now; not in the decision rule). The same, with the prior's ½ placed only on moves that are possible in truth, and $\hat\mu$ re-chosen from that posterior's mean. It differs from the main analysis only in split and O3. It is an oracle, because the support is unknown in practice. Its draws use `SeedSequence([20261215, 1]).spawn(15)`.
+- **Scores per cell:** coverage (share of 10,000 persons whose closed interval contains the truth), with a Wilson 95% interval; the share missed above (interval wholly above the truth) and below; the mean interval length, also as a share of the capacity width.
+- **Calibrated** means coverage ≥ 0.925, a miss rate at most 1.5 times nominal. Coverage above 0.975 is reported as conservative, not as a failure.
+
+**Predictions** (my probabilities in brackets; coverage is the registered posterior's unless a line says otherwise)
+
+- **P1, control without a trap.** θ\*'s coverage is ≥ 0.925 in all 12 cells of split, sticky reversing and the two R-007 worlds [0.7].
+- **P2, control in O3.** θ\* (never prompting) undercovers in O3 at D = 20 [0.85], with more misses below the truth than above [0.9], and is still below 0.925 at D = 86 [0.55]. *Reason:* the prior puts mass on the impossible moves into the sticky state 1, which pulls every draw's never-policy value below 2/7. This is the support effect GPT's smoothing check pointed to.
+- **P3, the oracle fixes O3's control.** With the prior on the true support only, θ\*'s coverage in O3 is ≥ 0.925 at all three D [0.6].
+- **P4, the max is optimistic where the best policies tie.** U undercovers in R-007's reversing(1/10) at D = 20 [0.55], with more misses above than below [0.8].
+- **P5, selection costs coverage.** In the three worlds with no impossible moves (sticky reversing and both R-007 worlds), θ_sel's coverage is at most θ\*'s at D = 20 [0.7].
+- **P6, informativeness.** In R-007's reversing(1/10), U's mean interval length exceeds the capacity width (0.095) at D = 20 [0.9] and at D = 86 [0.55].
+- **P7, the lower end mirrors the upper.** In every cell where L undercovers, more misses fall below than above [0.6].
+
+**Code checks** (not predictions; a failure voids the run)
+
+- **C0:** R-013's data are reproduced. In all 15 cells the plug-in and greedy policy counts equal R-013's JSON, and the plug-in's mean ρ equals it to within 1e-12.
+- **C1:** the closed-form long-run time in F (diagonal cofactors of I − P) equals R-013's `stationary_batch` to within 1e-12 on 20,000 random positive kernels (own seed), and the exact fractions of all 8 policies in all five worlds.
+- **C2:** every drawn row sums to 1 within 1e-12, and oracle draws are exactly 0 off the support. For 200 persons in O3 at D = 20 (own seed), the mean of 4,000 draws of every row entry is within 5 Monte Carlo standard errors of the posterior mean, for both priors.
+- **C3:** at the posterior-mean rows, the closed form equals R-013's plug-in occupancies to within 1e-12, for every person in every cell.
+- **If a code check fails and no bug is found,** the run stays void, under R-010's clause.
+
+**Decision rule** (fixed now), on U and θ_sel under the registered prior:
+
+| Outcome | Reading |
+| --- | --- |
+| Row 1: U and θ_sel calibrated in all five worlds at D = 20 | In these worlds, the top of a person's capacity and the value of the policy they would choose can be stated with calibrated 95% intervals from about three weeks of their own randomized data. |
+| Row 2: not row 1; both calibrated in all five worlds at D = 86 | Calibrated capacity statements need long series. At ESM-length budgets the stated uncertainty is overconfident in the named worlds. |
+| Row 3: not rows 1–2, and in at least one world failing at D = 86, θ\* is calibrated at D = 86 | There a fixed policy's value is calibrated but the top of the capacity or the chosen policy's value isn't. The max and the selection need their own interval method. |
+| Row 4: not rows 1–2, and in every world failing at D = 86, θ\* fails too | There the plain posterior with this prior is miscalibrated even for a fixed policy. A prior that respects which moves are possible, or outside information about it, comes first. |
+
+- My probabilities for the rows: 1 [0.05], 2 [0.3], 3 [0.2], 4 [0.45].
+- **Limits fixed in advance:**
+  - R-013's five synthetic worlds and data, so the two entries are not independent samples;
+  - one interval method (an equal-tailed posterior percentile interval under one prior), B = 1,000 draws;
+  - frequentist coverage over simulated persons who share a world's true rows, so it says nothing yet about heterogeneous persons;
+  - fair-coin data, no pooling, no adaptive design, no carry-over between days;
+  - "fitting" is an analyst's choice of F, not a judgement that F is better;
+  - Claude wrote the test and the code. It is not reviewed.
+
+**Outcome (appended later):**
