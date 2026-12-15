@@ -1,0 +1,22 @@
+Checks of GPT-6.2 on R-013 (2026-12-14). Synthetic worlds only; no human data.
+python 3.13.18, numpy 2.5.3
+
+H1 O3 - D=20: policy counts equal the JSON: True; registered mean rho 0.2961 (JSON 0.2961)
+   symmetric alpha 0.025: 0.3705, 0.1: 0.3540, 0.25: 0.3225, 0.5: 0.2961, 1.0: 0.2838; alpha 1/2 on the true support only: 0.1770
+   GPT reported (0.3705, 0.354, 0.3225, 0.2961, 0.2838) and 0.177: all agree to 4 decimals: True
+H2 O3 D=20: no observed 0 -> F under prompt 0 in 0.3420 of persons; registered mean rho 0.6485 there, 0.1129 in the rest
+
+H1 O3 - D=40: policy counts equal the JSON: True; registered mean rho 0.1786 (JSON 0.1786)
+   symmetric alpha 0.025: 0.1916, 0.1: 0.1892, 0.25: 0.1842, 0.5: 0.1786, 1.0: 0.1727; alpha 1/2 on the true support only: 0.1241
+   GPT reported (0.1916, 0.1892, 0.1842, 0.1786, 0.1727) and 0.1241: all agree to 4 decimals: True
+
+H1 R007-rev 1/10 D=20: policy counts equal the JSON: True; registered mean rho 0.2590 (JSON 0.2590)
+   symmetric alpha 0.025: 0.2586, 0.1: 0.2588, 0.25: 0.2589, 0.5: 0.2590, 1.0: 0.2599; alpha 1/2 on the true support only: 0.2590
+   GPT reported a range (0.2587, 0.2599); here 0.25865-0.2599 (0.25865 is a half-way case at 4 decimals): agrees: True
+
+H3 O3 D=20: on-balance mean rho 0.5689 = share with T_F > 0 (chose always) 0.5689: True
+H3 O3 D=40: on-balance mean rho 0.6052 = share with T_F > 0 (chose always) 0.6052: True
+H3 O3 D=86: on-balance mean rho 0.6409 = share with T_F > 0 (chose always) 0.6409: True
+H4 smallest tested D with plug-in mean rho <= 0.10 in all 5 worlds: 86
+
+All checks agree with GPT-6.2: True

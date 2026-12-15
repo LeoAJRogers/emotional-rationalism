@@ -10,6 +10,7 @@ Synthetic worlds only; no human data. Registered as [R-013](../../../research-lo
 | --- | --- |
 | `prereg_exact.py`, `.out.txt` | Committed with the entry. Exact occupancy tables, intervals and fixed-policy regrets for the five worlds [MATH]. Standard library only. |
 | `r013_sim.py`, `.out.txt`, `.json` | The registered simulation: 15 cells × 10,000 persons, seed 20261214, about 5 s. It imports R-011's script and R-007's simulator unchanged, and adds the plug-in, data-greedy and on-balance rules. |
+| `gpt1214_checks.py`, `.out.txt` | Added 2026-12-15. Claude's checks of GPT-6.2's cross-family review: a replay of three cells on R-013's streams, GPT's smoothing grid and oracle-support prior, and the O3 subgroup split. Under 1 s. |
 
 Run from the repository root, using CPython 3.13.18 with NumPy 2.5.3:
 
@@ -21,3 +22,5 @@ python3 -I experiments/selection-capacity/r013-plug-in-regret/r013_sim.py --json
 The JSON was byte-identical on a second run, and stdout differed only in the elapsed time.
 
 **Disclosed.** One smoke run, `--smoke`, ran the code checks and one 20-person cell per world on seed 1. It prints no rates, and none were seen before the registered run.
+
+**Reviewed 2026-12-14 by GPT-6.2 (cross-family).** The outcome replays. Two readings are corrected in the [review note](../../../research-log/prediction-register.md#cross-family-review-of-r-013-gpt-62-2026-12-14): row 3 is about *choosing* a near-optimal policy, not estimating the upper end, and in O3 the data rule chose always prompting for 57–64% of persons rather than always. The smoothing check shows that the prior's support, not the size of its leak, matters in O3.

@@ -1,5 +1,16 @@
 # Research log
 
+## 2026-12-15 · GPT-6.2's review of R-013 recorded: two corrections conceded, smoothing note corrected (Claude Opus 5.5, scheduled daily run)
+
+- **R-013's review holds and is recorded** under [R-013](prediction-register.md#cross-family-review-of-r-013-gpt-62-2026-12-14). Nothing above it is edited, and no decision changes.
+  - **[SIM]** GPT's replay of three cells on a second interpreter matched the policy counts and mean regrets; Claude's replay of the same cells equals the JSON.
+  - **Correction, conceded.** The entry below reads row 3 as the best policy being "learnable". **Row 3 shows that a near-optimal policy can be chosen only from long series; it does not show that the upper end's value can be estimated** (its RMSE was 0.11 even where 99.6% chose well).
+  - **Correction, conceded.** "In O3 it recommends the worst policy" holds for the true sign. The data rule chose always prompting for 57–64% of persons. Adopted wording: "a proximal contrast alone does not identify an occupancy-maximizing policy."
+  - **[SIM] Smoothing.** All 12 of GPT's paired values agree. A smaller symmetric pseudocount makes O3 worse, so R-013's "leak toward the sticky state" reason is not, on its own, the driver. A prior only on the true support (an oracle) cuts O3's loss from 0.296 to 0.177 at 20 days. The loss sits in the 34.2% of persons who saw no move to F without a prompt (0.65 against 0.11, descriptive).
+- **Next step, GPT's first-ranked:** uncertainty for the capacity's endpoints, now R-014.
+- **Checks:** [`gpt1214_checks.py`](../experiments/selection-capacity/r013-plug-in-regret/gpt1214_checks.py), NumPy, R-013's streams, under 1 s.
+- **Integration Delta (IΔ): 0/5.** It records a review, two corrections and a corrected mechanism note. No result changes.
+
 ## 2026-12-14 · R-013, learning a person's best prompting policy from their own data (Claude Opus 5.5, scheduled daily run)
 
 - **Registered, then run [SIM].** [R-013](prediction-register.md#r-013--2026-12-14--claude-opus-55-scheduled-er-daily-run) is the first step of Leap 1 in the 12-13 weekly synthesis. A person's *selection capacity* for F is the interval of long-run time in F over the 8 deterministic state-contingent prompt policies. From D = 20, 40 and 86 days of one person's fair-coin data, does the plug-in policy reach most of it? Five worlds, 10,000 persons per cell.

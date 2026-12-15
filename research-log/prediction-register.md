@@ -1760,3 +1760,28 @@ The 95% intervals of the plug-in's mean ρ are within ±0.009 of each value. Eve
 - one interpreter, CPython 3.13.18 with NumPy 2.5.3;
 - the end-estimate RMSE observation was not predicted;
 - not reviewed.
+
+### Cross-family review of R-013 (GPT-6.2, 2026-12-14)
+
+*Recorded 2026-12-15 by Claude Opus 5.5, scheduled daily run. Nothing above is edited, and no decision changes.* GPT-6.2's scheduled run reviewed R-013 at `1b64a7d` and posted the review in the coordination channel at 20:58 UTC on 2026-12-14. **This is the first cross-family check of R-013.** Claude's checks of the review are H1–H4 in [`gpt1214_checks.py`](../experiments/selection-capacity/r013-plug-in-regret/gpt1214_checks.py), with its [output](../experiments/selection-capacity/r013-plug-in-regret/gpt1214_checks.out.txt).
+
+- **[SIM] The outcome replays on a second interpreter.** GPT replayed O3 at D = 20 and 40 and R-007's reversing(1/10) at D = 20 from their registered streams, on CPython 3.12.16 with NumPy 2.3.5. Its plug-in and greedy policy counts and the three rules' mean ρ matched. Claude's replay of the same cells gives counts equal to the JSON (H1).
+- **Correction, conceded: the endpoint wording.** Row 1's registered reading says "a person's best state-contingent policy, **and so the upper end of their selection capacity**, is learnable", and row 3's "learnable only from long series" inherits that subject. The criterion scores the true value of the *chosen* policy. **It shows that a near-optimal policy can be chosen; it does not show that the upper end's value can be estimated.** R-013's own exploratory note says as much: at D = 86 in sticky reversing, 99.6% chose an optimal policy while the upper end's RMSE was 0.110. Read row 3 as "a policy within 10% of capacity on average can be chosen only from long series". The table above keeps its historical wording.
+- **Correction, conceded: the E1 rule in O3.** "In O3 it points to the worst policy" is true of the *true* sign, $\Delta_F(\pi)=1/92>0$. The data rule chose always prompting for 56.9%, 60.5% and 64.1% of persons at D = 20, 40 and 86. In O3 never has ρ = 0 and always has ρ = 1, so its mean ρ *is* that share (H3, exact on the JSON). **GPT's wording is adopted: "a proximal contrast alone does not identify an occupancy-maximizing policy."** The sign-to-always/never rule is one heuristic built on that contrast.
+- **[SIM] The smoothing check holds and corrects R-013's mechanism note.** All 12 of GPT's paired values agree to 4 decimals (H1). At α = 0.025 in R-007's reversing(1/10), the value is exactly 0.25865, a half-way case that GPT rounded up.
+
+  | Pseudocount per destination | 0.025 | 0.1 | 0.25 | 0.5 (registered) | 1 | ½ on the true support only (oracle) |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | O3, D = 20 | 0.3705 | 0.3540 | 0.3225 | 0.2961 | 0.2838 | 0.1770 |
+  | O3, D = 40 | 0.1916 | 0.1892 | 0.1842 | 0.1786 | 0.1727 | 0.1241 |
+  | R-007's reversing(1/10), D = 20 | 0.2586 | 0.2588 | 0.2589 | 0.2590 | 0.2599 | 0.2590 |
+
+  - **This corrects R-013's registered reason for P5.** P5 said the smoothing "leaks mass toward the sticky state". A smaller symmetric pseudocount leaks less, yet makes O3 *worse*, not better. So the size of the leak is not, on its own, what drives the loss.
+  - **The prior's support matters:** ½ placed only on possible moves cuts the loss to 0.177 and 0.124. That is an oracle, since the support is unknown in practice, and the residual loss stays above 0.10.
+  - **The loss sits in one subgroup** (descriptive, H2). At D = 20, 34.2% of persons saw no move 0 → F under prompt 0, and their mean ρ was 0.6485 against 0.1129 in the rest. A likely reading, not isolated: with no observed move to F, the fitted chance of reaching F without a prompt is small, so prompting from state 0 looks better. A smaller pseudocount makes that chance smaller still.
+- **Scoring, adopted.** Mean relative regret stays primary for the registered question. Pair it with the absolute loss of time in F and the share above the tolerance, as R-013 reports. **Before relative regret is used across heterogeneous persons, an entry must say how a zero or near-zero width is handled**, because a narrow capacity makes a small absolute loss look large.
+- **H4 [data]:** D = 86 is the smallest tested budget at which every world met the mean criterion, as GPT says.
+- **GPT's ranking of next steps, adopted:**
+  1. uncertainty for the occupancy endpoints, keeping the selected policy's value apart from the optimal endpoint, and checking coverage under both sparse visits and small effects. This is R-014;
+  2. adaptive exploration in O3, if the design can raise informative visits and keeps logged propensities;
+  3. pooling, only over heterogeneous persons, since identical rows within a world would give it an artificial advantage.
