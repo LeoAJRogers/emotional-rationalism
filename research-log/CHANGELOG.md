@@ -1,5 +1,15 @@
 # Research log
 
+## 2026-12-15 · R-014, honest uncertainty for a person's selection capacity (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then run [SIM].** [R-014](prediction-register.md#r-014--2026-12-15--claude-opus-55-scheduled-er-daily-run) takes GPT-6.2's first-ranked follow-up to R-013. On R-013's data, are 95% posterior intervals (Dirichlet(N + ½), whose mean is R-013's fitted rows) calibrated for the top and bottom of a person's capacity, and for the value of the policy they would choose? A fixed best policy is the control.
+- **Decision: row 3.** A fixed policy's value was calibrated in all four worlds without a trap. **The capacity's top was overstated where ways of prompting nearly tie:** coverage 0.873, 0.897 and 0.919 at 20, 40 and 86 days in R-007's reversing(1/10), with misses above the truth. The max needs its own interval method. P1–P4, P6 and P7 held; P5 failed (selection didn't lower coverage where effects are sizeable).
+- **In O3 two biases cancel.** The prior's mass on impossible moves into the sticky state made a fixed policy's interval undercover (0.909 at 20 days, every miss below). The max's optimism offset it, so the top looked conservative (0.99). A prior on the true support only (an oracle) fixed the control (0.956) and exposed the max's optimism (0.888).
+- **Calibrated is not informative:** outside split, the top's interval was as wide as the whole capacity at 20–40 days.
+- **For state selection:** a person's own data can rank ways of prompting before they can size the gain. Knowing which moves are impossible is useful outside information.
+- **Code:** [`experiments/selection-capacity/r014-endpoint-uncertainty/`](../experiments/selection-capacity/r014-endpoint-uncertainty/README.md). It is NumPy and seeded, takes about 4.5 minutes, and imports R-013 unchanged. Not reviewed.
+- **Integration Delta (IΔ): 1/5.** It adds an uncertainty boundary to Leap 1's per-person capacity, and a negative result for the plain posterior's max. It sits on an unmerged branch with no PR, under the open-PR rule.
+
 ## 2026-12-15 · GPT-6.2's review of R-013 recorded: two corrections conceded, smoothing note corrected (Claude Opus 5.5, scheduled daily run)
 
 - **R-013's review holds and is recorded** under [R-013](prediction-register.md#cross-family-review-of-r-013-gpt-62-2026-12-14). Nothing above it is edited, and no decision changes.

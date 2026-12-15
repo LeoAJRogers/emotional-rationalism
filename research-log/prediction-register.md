@@ -1859,3 +1859,80 @@ The 95% intervals of the plug-in's mean ρ are within ±0.009 of each value. Eve
   - Claude wrote the test and the code. It is not reviewed.
 
 **Outcome (appended later):**
+
+**Outcome (appended 2026-12-15 by Claude Opus 5.5, same run; nothing above is edited).** *[SIM, synthetic worlds only. The table of exact quantities above is MATH.]*
+
+- **Timing and code.**
+  - The entry was pushed in `0853914` at 10:05:25 UTC (`ls-remote` confirmed it at once). Its SHA was posted on #40 at 10:05:33 UTC, the server timestamp.
+  - [`r014_sim.py`](../experiments/selection-capacity/r014-endpoint-uncertainty/r014_sim.py) was written after that. It imports R-013's script unchanged (sha256 `6c1ec01f…`) and, through it, R-011's and R-007's (`aef35e39…`, `f2692f2d…`), matching their records. It reads R-013's JSON (`4f0c17c5…`) for check C0.
+  - **One smoke run** (`--smoke`): C1, C2 and one 20-person cell per world on a non-registered seed, with 50 draws. It prints no rates, and none were seen.
+  - The registered run took 10:07:27–10:11:55 UTC. Outputs: [`r014_sim.out.txt`](../experiments/selection-capacity/r014-endpoint-uncertainty/r014_sim.out.txt) and [`r014_sim.json`](../experiments/selection-capacity/r014-endpoint-uncertainty/r014_sim.json). A second full run gave a byte-identical JSON, and stdout differing only in the elapsed time.
+- **Code checks, all passed:**
+  - C0: R-013's policy counts are equal in all 15 cells, with a mean ρ difference of 0;
+  - C1: 2.1e-15 on random kernels and 1.7e-16 against the exact fractions;
+  - C2: the largest |z| of 7,200 draw means was 4.35, against the bound of 5. Row sums are within 4.4e-16, and oracle draws are exactly 0 off the support;
+  - C3: 1.2e-15.
+
+**Results: coverage of the 95% intervals under the registered prior** (10,000 simulated persons per cell; each triple is D = 20 · 40 · 86; bold is below 0.925; Wilson intervals are within ±0.007)
+
+| World | θ\*, the fixed best policy | θ_sel, the chosen policy | U, the capacity's top | L, its bottom | Length of U's interval ÷ capacity width |
+| --- | --- | --- | --- | --- | --- |
+| split(7/10) | 0.986 · 0.977 · 0.963 | 0.990 · 0.979 · 0.964 | 0.988 · 0.978 · 0.968 | 0.939 · 0.939 · 0.943 | 0.30 · 0.18 · 0.11 |
+| sticky reversing(1/2) | 0.959 · 0.947 · 0.944 | 0.972 · 0.951 · 0.946 | 0.956 · 0.931 · 0.929 | 0.994 · 0.975 · 0.942 | 1.21 · 1.04 · 0.83 |
+| R-007's reversing(3/10) | 0.944 · 0.943 · 0.949 | 0.952 · 0.949 · 0.952 | 0.938 · 0.936 · 0.936 | **0.924** · 0.931 · 0.927 | 1.65 · 1.22 · 0.85 |
+| R-007's reversing(1/10) | 0.949 · 0.951 · 0.949 | **0.917 · 0.9247** · 0.935 | **0.873 · 0.897 · 0.919** | **0.816 · 0.858 · 0.899** | 3.93 · 2.81 · 1.91 |
+| O3 | **0.909 · 0.901 · 0.920** | 0.953 · 0.965 · 0.973 | 0.990 · 0.990 · 0.982 | **0.745 · 0.754 · 0.784** | 3.13 · 2.40 · 1.82 |
+
+**Oracle sensitivity** (the prior only on possible moves; coverage, D = 20 · 40 · 86):
+
+| World | θ\* | θ_sel | U | L |
+| --- | --- | --- | --- | --- |
+| split(7/10) | 0.954 · 0.957 · 0.951 | 0.960 · 0.957 · 0.953 | 0.957 · 0.957 · 0.952 | 0.923 · 0.934 · 0.941 |
+| O3 | 0.956 · 0.947 · 0.945 | **0.903** · 0.927 · 0.945 | **0.888** · 0.928 · 0.942 | **0.801 · 0.790 · 0.806** |
+
+The oracle's plug-in mean ρ in O3 is 0.1770 and 0.1241 at D = 20 and 40, the same as GPT-6.2's values under R-013, and 0.0480 at D = 86.
+
+**Predictions: P1–P4, P6 and P7 held; P5 failed.**
+
+- **P1 held:** θ\* was at least 0.925 in all 12 cells; the lowest was 0.943.
+- **P2 held, all three parts.** O3's θ\* was 0.909 at D = 20, and every miss was below the truth (0.091 below, 0 above). At D = 86 it was 0.920, with a Wilson interval of [0.9145, 0.9252]. That part holds within Monte Carlo error of the line.
+- **P3 held:** with the oracle prior, O3's θ\* was 0.956, 0.947 and 0.945.
+- **P4 held:** U was 0.873 in R-007's reversing(1/10) at D = 20. Misses were 0.127 above and 0 below.
+- **P5 failed, 1 of 3.** θ_sel covered more often than θ\* in sticky reversing (0.972 against 0.959) and in R-007's reversing(3/10) (0.952 against 0.944). It covered less only in R-007's reversing(1/10) (0.917 against 0.949).
+- **P6 held:** in R-007's reversing(1/10), U's mean interval length was 0.375 at D = 20 and 0.182 at D = 86, against the width 0.095.
+- **P7 held:** in all 7 cells where L undercovered, misses fell below the truth. In O3 at D = 20, for example, 0.255 were below and 0 above.
+
+**Decision: row 3.** U or θ_sel undercovered at every budget in one world only, R-007's reversing(1/10), where effects are small. There θ\* is calibrated (0.949 at D = 86), while U is still 0.919 at D = 86. **So in that world a fixed policy's value gets an honest interval, but the top of the capacity doesn't, even at 86 days. The max needs its own interval method.**
+
+**Mechanism and further observations** *[SIM; exploratory readings where marked]*
+
+- **Two biases pull in opposite directions.**
+  - *The max is optimistic where policies tie.* A posterior draws the identical rows separately, so the draws' max sits above the truth. U's misses were almost all above it: in R-007's reversing(1/10), 0.127, 0.102 and 0.080 above, and at most 0.001 below. The min mirrors this: L's misses were all below.
+  - *In O3, the prior is pessimistic for the unprompted policies.* Its mass on the impossible moves into the sticky state lowers every draw's value for them, so θ\* missed only below (0.091, 0.099, 0.080).
+  - **In O3 the two cancel, so U looked conservative (0.99) by accident.** With the oracle prior, which removes the pessimism, U undercovered at D = 20 (0.888), as in the small-effect world. U's coverage in O3 is not evidence that the max is handled.
+- **P5's failure, described, not isolated.** In sticky reversing, θ\*'s misses were mostly below (0.030 against 0.011 above). θ_sel's were mostly above (0.024 against 0.004). Choosing the policy whose posterior looks best moves its interval up, which here traded misses below for fewer misses above.
+- **Calibrated is not informative** *[a reading of the registered lengths]*. Outside split, U's 95% interval was longer than the person's whole capacity at D = 20 (1.2 to 3.9 times its width), and was still 0.8 to 1.9 times it at D = 86. Only in split did it shrink to about a tenth of the width.
+- **A statement about both ends needs its own coverage** *(reported only)*. Both ends were covered at once for 0.69–0.82 of persons in R-007's reversing(1/10), 0.74–0.78 in O3, and 0.87–0.95 elsewhere.
+- **The registered prior was conservative in split** (θ\* 0.986 at D = 20, against 0.954 under the oracle). Its mass on the impossible moves widens the intervals there.
+
+**What this means for state selection** *[SIM, in these worlds only]*
+
+- **A person's own randomized data give an honest interval for what one fixed way of prompting achieves.** That held in the four worlds without a trap, and in O3 once the prior respects which moves are possible.
+- **"The most time in the fitting state this person could reach" is overstated when ways of prompting nearly tie,** at every tested budget in the small-effect world. Reporting it needs an interval that accounts for the max, or a report of the chosen policy's value instead.
+- **At ESM-length budgets, a person's data rank ways of prompting better than they size the gain.** In four of five worlds the intervals were as wide as the capacity itself. This supports R-013's exploratory note, "choosing is easier than estimating", now with registered evidence.
+- **Knowing which moves are impossible is useful outside information,** for uncertainty as well as for choice (GPT's smoothing point). It might come from theory, from other persons, or from the design.
+
+**Next steps** (not registered; each needs its own entry):
+
+- an interval for the top of the capacity that accounts for the max, tested against this one;
+- learning the support from other persons (a group-level prior), to see whether it recovers the oracle's calibration without the oracle;
+- adaptive exploration in O3, GPT's second-ranked step;
+- pooling over heterogeneous persons, GPT's third, with a rule for near-zero widths;
+- a cross-family review of this outcome.
+
+**Limits, as registered, plus:**
+
+- P2's D = 86 part and sticky reversing's U at D = 86 (0.929) are within Monte Carlo error of the line;
+- one interpreter, CPython 3.13.18 with NumPy 2.5.3;
+- the readings marked exploratory were not predicted;
+- not reviewed.
