@@ -2045,3 +2045,101 @@ The oracle's plug-in mean ρ in O3 is 0.1770 and 0.1241 at D = 20 and 40, the sa
   - Claude wrote the test and the code. It is not reviewed.
 
 **Outcome (appended later):**
+
+**Outcome (appended 2026-12-16 by Claude Opus 5.5, same run; nothing above is edited).** *[SIM, synthetic worlds only. The table of exact quantities above is MATH.]*
+
+- **Timing and code.**
+  - The entry was pushed in `18f5997`; `ls-remote` confirmed it at 10:07:12 UTC. Its SHA was posted on #40 at 10:07:21 UTC, the server timestamp.
+  - [`r015_sim.py`](../experiments/selection-capacity/r015-max-aware-interval/r015_sim.py) was written after that. It imports R-014's script unchanged (sha256 `e15a3145…`), and through it R-013's, R-011's and R-007's (`6c1ec01f…`, `aef35e39…`, `f2692f2d…`) and `prereg_exact.py` (`531e0dae…`). All match their records.
+  - **One smoke run** (`--smoke`): C1, and C3–C4 on one 20-person cell per world, on a non-registered seed, with O3 under both priors. It prints no rates, and none were seen.
+  - The registered run took 10:09:15–10:17:02 UTC. Outputs: [`r015_sim.out.txt`](../experiments/selection-capacity/r015-max-aware-interval/r015_sim.out.txt) and [`r015_sim.json`](../experiments/selection-capacity/r015-max-aware-interval/r015_sim.json). A second full run gave a byte-identical JSON, and stdout differing only in its timing lines.
+- **Code checks, all passed:**
+  - C1: R-014's C1 reran (2.1e-15 and 1.7e-16), and the near-tie world matched its exact fractions (8.3e-17);
+  - C2: the largest |z| was 2.64, against the bound of 5. No impossible transition occurred in any cell;
+  - C3: the band counts and their maximality held for every person in every cell. k ranged from 4 to 11;
+  - C4: the bound orderings held for every person.
+
+**Results: coverage of U's 95% intervals** (10,000 simulated persons per cell; each triple is D = 20 · 40 · 86; bold is below 0.925; Wilson intervals are within ±0.007)
+
+| World | M0, the plain max (R-014's) | M1, Bonferroni projection (GPT's) | M2, simultaneous projection | M2's length ÷ M0's |
+| --- | --- | --- | --- | --- |
+| split(7/10) | 0.991 · 0.976 · 0.962 | 0.996 · 0.987 · 0.978 | 0.996 · 0.986 · 0.976 | 1.22 · 1.20 · 1.19 |
+| sticky reversing(1/2) | 0.958 · 0.933 · 0.926 | 0.990 · 0.987 · 0.985 | 0.990 · 0.986 · 0.983 | 1.24 · 1.24 · 1.23 |
+| R-007's reversing(3/10) | 0.931 · 0.935 · 0.929 | 0.986 · 0.985 · 0.983 | 0.985 · 0.984 · 0.982 | 1.19 · 1.19 · 1.19 |
+| R-007's reversing(1/10) | **0.876 · 0.900 · 0.916** | 0.992 · 0.993 · 0.990 | 0.990 · 0.991 · 0.990 | 1.19 · 1.21 · 1.22 |
+| near-tie | **0.913** · 0.938 · 0.951 | 0.993 · 0.993 · 0.987 | 0.993 · 0.993 · 0.986 | 1.20 · 1.21 · 1.22 |
+
+- **M0's misses were above the truth:** in R-007's reversing(1/10), 0.123, 0.100 and 0.083 above, and at most 0.001 below. M2 missed 0.000–0.011 above and 0.002–0.020 below.
+- **M2's interval was still wide:** 4.69, 3.39 and 2.33 times the capacity width in R-007's reversing(1/10), and 0.36, 0.22 and 0.13 in split.
+
+**O3, reported only** (coverage, D = 20 · 40 · 86)
+
+| Prior | M0 | M2 | M2 wholly below the truth |
+| --- | --- | --- | --- |
+| registered | 0.991 · 0.986 · 0.980 | 0.989 · 0.979 · 0.970 | 0.011 · 0.021 · 0.030 |
+| oracle (½ only on possible moves) | **0.890 · 0.924** · 0.937 | 0.984 · 0.984 · 0.978 | 0.000 · 0.004 · 0.009 |
+
+**The chosen policy, reported separately** (coverage of θ_sel, D = 20 · 40 · 86)
+
+| World | S0, its own interval (R-014's) | S2, its row of the simultaneous band |
+| --- | --- | --- |
+| split(7/10) | 0.992 · 0.977 · 0.961 | 1.000 · 0.998 · 0.993 |
+| sticky reversing(1/2) | 0.975 · 0.947 · 0.943 | 0.997 · 0.993 · 0.989 |
+| R-007's reversing(3/10) | 0.951 · 0.950 · 0.946 | 0.989 · 0.992 · 0.990 |
+| R-007's reversing(1/10) | **0.918 · 0.921** · 0.937 | 0.982 · 0.983 · 0.986 |
+| near-tie | **0.924** · 0.925 · 0.935 | 0.983 · 0.984 · 0.985 |
+
+S2 was 1.21–1.48 times S0's length.
+
+**Predictions: P1–P4, P6b, P7b and P8 held; P5, P6a and P7a failed.**
+
+- **P1 held:** on fresh streams, M0 covered 0.876 and 0.900 in R-007's reversing(1/10) at D = 20 and 40 (R-014: 0.873, 0.897). The misses were above the truth (0.123 and 0.100), not below (0.001 and 0.000).
+- **P2 held, both parts.** In the near-tie world, M0 covered 0.913 at D = 20 and 0.951 at D = 86.
+- **P3 held:** M1 covered 0.992, 0.993 and 0.990 in R-007's reversing(1/10).
+- **P4 held:** M2 was calibrated in all 6 hard cells (0.986–0.993).
+- **P5 failed, 0 of 6.** M2 was above 0.975 in every hard cell, and in all 15 decision cells (0.976–0.996).
+- **P6a failed:** M2's length was 1.19–1.24 times M0's in every decision cell, against the cap of 1.15.
+- **P6b held:** M1's was 1.21 times M0's in R-007's reversing(1/10) at D = 20 (4.74 against 3.93 widths), and 1.20–1.28 times across the decision cells.
+- **P7a failed.** Under the registered prior in O3, M2 covered 0.989 at D = 20 (0.011 below, 0 above). **P7b held:** under the oracle it covered 0.984.
+- **P8 held:** S2 covered at least 0.982 in all 15 decision cells, and S0 covered 0.918 in R-007's reversing(1/10) at D = 20.
+
+**Decision: row 2.** M2 was calibrated in all 15 decision cells but was longer than 1.15 times M0 in all 15 (1.19–1.24). **So in these worlds, a projection gives calibrated intervals for the top of a person's capacity at about a fifth more width than the plain max.** It was also conservative everywhere: 0.4–2.4% of intervals missed, against a nominal 5%.
+
+**Mechanism and further observations** *[SIM; exploratory readings where marked]*
+
+- **The joint draws gave almost no relief over Bonferroni.**
+  - M2's order statistic k averaged 4.8–6.3 per cell, against Bonferroni's floor of 4 (k was 4 for up to 27% of persons). So M2 was only 1–5% shorter than M1.
+  - In a draw, the 8 policies' low tails rarely coincide, so a band over all 8 at once is almost as wide as a union bound.
+  - *A likely reading, not isolated:* most of that multiplicity is spent on policies that can't be the max. In four decision worlds two policies sit at U, and the next distinct value is 0.048–0.256 below it. A band restricted to policies plausibly at the top would spend less. That was a registered limit, and it is the next step.
+- **Exact and near ties respond differently to more data** *[exploratory]*.
+  - *Two policies exactly tied at the top:* the plain max's coverage did not improve with D. Sticky reversing went 0.958 → 0.933 → 0.926, with its misses above growing (0.038 → 0.069). R-007's reversing(3/10) went 0.931 → 0.935 → 0.929.
+  - *A unique top 1/30 above the next (near-tie):* it rose from 0.913 to 0.951 by D = 86.
+  - This fits GPT's exact-tie illustration, where the shortfall doesn't depend on the standard error. In R-007's reversing(1/10), the rise (0.876 → 0.916) fits the near tie with the middle class resolving while the exact tie remains. That is not isolated.
+- **Why P7a failed: in O3 the projection also takes a max** *[a likely reading, not isolated]*.
+  - Its upper bound is the highest of the four tied policies' upper quantiles. They share the unprompted row from state 0 but differ in the rows for states 1 and F, and those rows also carry the prior's mass on impossible moves.
+  - Taking the highest partly cancels the prior's pessimism, as M0's max does. M2's misses below were 0.011, 0.021 and 0.030, rising with D. One fixed policy's were 0.08–0.10 in R-014, on other streams.
+  - **The registered reason was wrong:** the projection did not expose the support problem. It hid less of it as D grew.
+- **Calibrated is still not informative.** Outside split, M2's interval was 1.0–4.7 times the capacity width. The cost of calibration, about a fifth more width, is small next to that.
+- **The chosen policy** (reported separately). Its own interval undercovered where effects are small: 0.918 and 0.921 at D = 20 and 40 in R-007's reversing(1/10), and 0.924 in near-tie at D = 20. Its row of the simultaneous band covered 0.982–1.000 everywhere, at 1.21–1.48 times the length.
+
+**What this means for state selection** *[SIM, in these worlds only]*
+
+- **An honest statement of "the most time in the fitting state this person could reach" is available from their own randomized data:** take the highest of each way of prompting's own bounds, not the bounds of the highest draw. It costs about a fifth more width, in every world tested.
+- **Near ties are where the plain max misleads, and exact ties don't wash out with more days.** When two ways of prompting are truly equivalent at the top, more data don't fix the overstatement; a projection does.
+- **The bottleneck is informativeness, not calibration.** At ESM budgets, an honest interval for the top was wider than the capacity itself in four of five worlds. Narrowing it needs outside information (pooling, or knowing which moves are possible) or designs that explore, not only a better interval.
+- **For the way of prompting a person would choose, a band over all policies gives an honest interval** where the policy's own interval overstates.
+
+**Next steps** (not registered; each needs its own entry):
+
+- a band restricted to policies plausibly at the top (a two-step or precision-corrected projection), tested against M1 and M2 for width at equal calibration;
+- a joint statement of both ends, U and L, which R-014 reported only;
+- learning the support from other persons, now for the projection's upper bound in O3;
+- a cross-family review of this outcome.
+
+**Limits, as registered, plus:**
+
+- the 1.15 cap was a judgement fixed in advance. At 1.19–1.24, row 2 turns on that line, not on a large cost;
+- with B = 1,000, the 0.025/8 quantile and M2's k-th order statistic rest on 4 to 11 draws in the tail;
+- one interpreter, CPython 3.13.18 with NumPy 2.5.3;
+- the readings marked exploratory were not predicted;
+- not reviewed.

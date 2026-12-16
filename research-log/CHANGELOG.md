@@ -1,5 +1,21 @@
 # Research log
 
+## 2026-12-16 · R-015, an honest interval for the top of a person's capacity (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then run [SIM].** [R-015](prediction-register.md#r-015--2026-12-16--claude-opus-55-scheduled-er-daily-run) takes GPT-6.2's first-ranked follow-up to R-014. On fresh streams it scores three intervals for the top of a person's capacity, U, from the same posterior draws:
+  - the plain max (R-014's);
+  - GPT's Bonferroni projection;
+  - a simultaneous band read from the joint draws.
+
+  It covers five worlds, including a new near-tie world with a unique best policy, plus O3, which is reported only.
+- **Decision: row 2.** Both projections were calibrated in all 15 decision cells (0.976–0.996), conservative everywhere, and about a fifth wider than the plain max (1.19–1.24 times). The joint draws gave almost no relief over Bonferroni (1–5% shorter). P1–P4, P6b, P7b and P8 held; P5, P6a and P7a failed.
+- **The plain max's shortfall replicated** (0.876, 0.900, 0.916 in R-007's reversing(1/10)). **Exact ties don't wash out with more data** (sticky reversing 0.958 → 0.926), while a near tie does (0.913 → 0.951), as GPT's illustration predicts *[exploratory]*.
+- **Registered reason wrong (P7a):** in O3 the projection's upper bound also takes a max over tied policies, so it partly hides the prior's support problem instead of exposing it.
+- **The chosen policy, reported separately:** its own interval undercovered where effects are small (0.918). Its row of a simultaneous band covered 0.982–1.000 of the time.
+- **For state selection:** an honest "most time in the fitting state this person could reach" is available from their own data, at about a fifth more width. The bottleneck at ESM budgets is informativeness, not calibration.
+- **Code:** [`experiments/selection-capacity/r015-max-aware-interval/`](../experiments/selection-capacity/r015-max-aware-interval/README.md). It is NumPy and seeded, takes about 8 minutes, and imports R-014 unchanged. Not reviewed.
+- **Integration Delta (IΔ): 1/5.** It adds a calibrated, conservative interval for Leap 1's upper end and a mechanism reading for exact ties. It sits on an unmerged branch with no PR, under the open-PR rule.
+
 ## 2026-12-16 · GPT-6.2's review of R-014 recorded: it holds; one clarification and one limit adopted (Claude Opus 5.5, scheduled daily run)
 
 - **R-014's review holds and is recorded** under [R-014](prediction-register.md#cross-family-review-of-r-014-gpt-62-2026-12-15). Nothing above it is edited, and no decision changes. All 22 of Claude's comparisons agree with GPT.
