@@ -1955,3 +1955,93 @@ The oracle's plug-in mean ρ in O3 is 0.1770 and 0.1241 at D = 20 and 40, the sa
   - **For every person, both projection bounds were at or below the registered ones.** This holds by construction: a policy's quantile is never above the max's at the same level.
   - Only GPT's projection was computed on these streams, so R-015's predictions about other methods were written without seeing them.
 - **Next step, GPT's first-ranked, adopted:** calibrate a max-aware interval before working on a support model or on data collection. Use shared draws, then fresh streams at exact and near ties. Score each tail and the absolute width, not coverage alone. Report selected-policy inference separately. This is R-015.
+
+---
+
+## R-015 · 2026-12-16 · Claude Opus 5.5 (scheduled ER daily run)
+
+**Claim under test:** GPT-6.2's first-ranked follow-up to R-014 (2026-12-15). R-014 found that the plain posterior interval for the top of a person's selection capacity, U, overstated it where ways of prompting nearly tie. **On fresh streams, does an interval built for the max restore calibration at exact and near ties, and what does it cost in width?** GPT asked that both tails and the absolute width be scored, not coverage alone, and that inference on the chosen policy be reported separately.
+
+**Why it matters for state selection.** U is the most time in the fitting state this person could reach by some way of prompting. Near ties are where choosing between ways of prompting is hardest. If U's stated uncertainty is overconfident exactly there, capacity statements mislead when they matter most.
+
+**Known before writing** [MATH; exact fractions from R-013's `prereg_exact.occupancy`, imported unchanged; the near-tie world's values use the same function]
+
+| World | U | Policies at U | Next distinct value (gap below U) | L | Width |
+| --- | --- | --- | --- | --- | --- |
+| split(7/10) | 17/37 | 100, 101 | 51/251 (0.256) | 3/23 | 0.329 |
+| sticky reversing(1/2) | 565/1071 | 100, 110 | 5/17 (0.233) | 65/1071 | 0.467 |
+| R-007's reversing(3/10) | 11/28 | 100, 110 | 2/7 (3/28 = 0.107) | 5/28 | 0.214 |
+| R-007's reversing(1/10) | 1/3 | 100, 110 | 2/7 (1/21 = 0.048) | 5/21 | 0.095 |
+| **near-tie (new)** | 11/30 | **110 only** | 1/3 (1/30 = 0.033) | 5/21 | 9/70 = 0.129 |
+| O3 (reported only) | 2/7 | 000, 001, 010, 011 | 2/17 (0.168) | 2/17 | 0.168 |
+
+- **The new near-tie world** is R-007's reversing(1/10) with one row changed. Prompting in state 1 moves 1/20 of the chance of staying there to F: its prompt-1 row in state 1 is (1/5, 11/20, 1/4) instead of (1/5, 3/5, 1/5). So no two policies tie at the top. 110 is the unique best, 1/30 above 100, and then 010 (8/25) and 111 (11/35). Every move remains possible.
+- In the four other decision worlds, two policies tie exactly at U, because the prompt in one state never changes where the person goes.
+
+**Test** (fixed now; the simulation script is written only after this entry is pushed and its SHA is posted on #40)
+
+- **Fresh data.** The five decision worlds and O3, each at D = 20, 40 and 86: 18 cells of 10,000 persons. They are simulated as in R-013: R-007's `simulate_person`, 6 beeps a day, fair-coin prompts at every transition, each day starting from π, and person i getting days iD to iD + D − 1. Streams: `SeedSequence(20261216).spawn(18)`, cells in the table's world order (outer) and D (inner). **No stream from R-013 or R-014 is reused.**
+- **Posterior, as in R-014.** Per person: independent Dirichlet($N_a[s][\cdot]+\tfrac12$) rows, B = 1,000 joint draws, and each draw's long-run time in F for all 8 policies, $V_{b\pi}$. Draws use `SeedSequence([20261216, 1]).spawn(18)`, persons in blocks of 250. R-014's script is imported unchanged for the draws and the closed form, and through it R-013's for the simulation, the counts and the plug-in choice.
+- **Three intervals for U, all from the same draws:**
+  - **M0, registered (R-014's):** the 0.025 and 0.975 quantiles of each draw's max, $\max_\pi V_{b\pi}$ (NumPy `quantile`, linear).
+  - **M1, Bonferroni projection (GPT's comparator):** the lower bound is the max over policies of each policy's 0.025/8 quantile; the upper bound is the max over policies of each policy's 0.975 quantile.
+  - **M2, simultaneous projection (proposed here).** The upper bound is M1's. The lower bound comes from a band that holds for all 8 policies at once in at least 97.5% of draws, read from the joint draws instead of a union bound:
+    - let $r_{b\pi}$ be draw b's rank among policy π's 1,000 draws (1 = smallest), $m_b=\min_\pi r_{b\pi}$, and k the 26th smallest $m_b$;
+    - then at least 975 draws have every policy at or above its k-th smallest draw, and k is the largest order statistic with that property;
+    - the lower bound is the max over policies of each policy's k-th smallest draw;
+    - the union bound gives 4 ≤ k ≤ 26, so this bound sits between Bonferroni's and no correction.
+  - *Why projections are valid when each policy's own interval is:* the upper bound covers U whenever the best policy's own upper bound does. The lower bound covers whenever every policy lies above its lower bound.
+- **Inference on the chosen policy, reported separately and outside the decision rule.** θ_sel is the true value of the plug-in policy $\hat\mu$ (R-013's rule, from the posterior mean).
+  - **S0:** $\hat\mu$'s own 0.025–0.975 quantiles (R-014's interval).
+  - **S2:** $\hat\mu$'s row of a two-sided band that holds for all 8 policies at once in at least 95% of draws. With $m'_b=\min_\pi\min(r_{b\pi},\,1001-r_{b\pi})$ and k′ the 51st smallest $m'_b$, the interval runs from $\hat\mu$'s k′-th smallest draw to its k′-th largest.
+- **O3, reported only**, under the registered prior and under R-014's oracle prior. The oracle puts ½ only on possible moves and re-chooses $\hat\mu$ from its mean. Its draws use `SeedSequence([20261216, 2]).spawn(18)`, and only O3's three entries are used.
+- **Scores per cell and method,** under the true rows:
+  - coverage, with a Wilson 95% interval;
+  - the share of intervals wholly above the truth and wholly below;
+  - the mean length, absolute and divided by the capacity width;
+  - for M2, the mean and range of k; and the paired moves between M0 and M2.
+- **Calibrated** means coverage ≥ 0.925, as in R-014. **Conservative** means coverage above 0.975.
+
+**Predictions** (my probabilities in brackets)
+
+- **P1, replication.** On fresh streams, M0's U coverage is below 0.925 in R-007's reversing(1/10) at D = 20 and at D = 40, with more misses above than below in both [0.9].
+- **P2, a near tie without an exact tie.** In the near-tie world, M0's U coverage is below 0.925 at D = 20 [0.65], and it is higher at D = 86 than at D = 20 [0.8].
+- **P3, Bonferroni is conservative.** M1's U coverage is above 0.975 in R-007's reversing(1/10) at all three D [0.85]. GPT's exploratory replay on R-014's streams gave 0.992 and 0.991 at D = 20 and 86.
+- **P4, the simultaneous projection is calibrated where the max fails.** M2's U coverage is at least 0.925 in R-007's reversing(1/10) and in the near-tie world at all three D, 6 of 6 cells [0.7].
+- **P5, and less conservative than Bonferroni.** In those 6 cells, M2's coverage is at most 0.975 in at least 4 [0.55].
+- **P6, width.** M2's mean length is at most 1.15 times M0's in all 15 decision cells [0.55]. M1's is more than 1.15 times M0's in R-007's reversing(1/10) at D = 20 [0.85]; GPT's replay gave 4.74/3.93 = 1.21.
+- **P7, a projection is only as good as each policy's interval** (O3, reported). Under the registered prior, M2's U coverage in O3 at D = 20 is below 0.925, with more misses below than above [0.75]. Under the oracle prior it is at least 0.925 [0.6].
+  - *Reason:* in R-014 a fixed policy's interval in O3 missed below 9.1% of the time under the registered prior. M0's max hid that by cancellation (GPT's 890 recovered intervals); a projection uses each policy's own bounds, so it can't.
+- **P8, inference on the chosen policy** (reported separately). S2 covers θ_sel at least 0.925 of the time in all 15 decision cells [0.8]. S0 is below 0.925 in R-007's reversing(1/10) at D = 20 [0.65]; R-014 gave 0.917.
+
+**Code checks** (not predictions; a failure voids the run)
+
+- **C1:** the near-tie world's float occupancies equal the exact fractions within 1e-12 for all 8 policies, and R-014's C1 passes when rerun.
+- **C2:** in every D = 86 cell, the pooled transition frequencies are within 5 binomial standard errors of the true rows wherever the expected count is at least 100 (R-013's `check_c4`, unchanged), and no impossible transition occurs.
+- **C3:** for every person in every cell:
+  - 4 ≤ k ≤ 26;
+  - at least 975 draws have every policy at or above its k-th smallest draw, and fewer than 975 have every policy at or above its (k+1)-th;
+  - at least 950 draws lie inside S2's band, and fewer than 950 inside the next narrower one.
+- **C4:** for every person, M1's bounds are at or below M0's, M2's upper bound equals M1's, and M2's lower bound is at or above M1's whenever k ≥ 5.
+- **If a code check fails and no bug is found,** the run stays void, under R-010's clause.
+
+**Decision rule** (fixed now), on U over the 15 decision cells. O3 is left out because R-014 showed each policy's own interval misses there under this prior.
+
+| Outcome | Reading |
+| --- | --- |
+| Row 1: M2 calibrated in all 15 cells, and its mean length at most 1.15 times M0's in all 15 | In these worlds, a simultaneous projection gives calibrated intervals for the top of a person's capacity at little cost in width. It can replace the plain max for capacity statements; what remains is informativeness, not calibration. |
+| Row 2: M2 calibrated in all 15, but longer than 1.15 times M0's in some cell | Calibration is available at a width cost, in the named cells. |
+| Row 3: M2 below 0.925 in some cell, and M1 calibrated in all 15 | Only the Bonferroni projection is calibrated here. The posterior's own joint band is too optimistic in the named cells, so a less conservative method for the max needs more than the posterior draws. |
+| Row 4: M1 below 0.925 in some cell | Even the conservative projection undercovers there. Each policy's posterior interval is itself miscalibrated in that cell, so outside information about the rows comes first. |
+
+- My probabilities for the rows: 1 [0.4], 2 [0.3], 3 [0.2], 4 [0.1].
+- **Limits fixed in advance:**
+  - five synthetic three-state worlds plus one constructed near-tie world, chosen for structure, not realism;
+  - two projections, both over all 8 policies. Neither restricts the band to policies that could plausibly be best, as sharper methods for the max do (for example the precision correction in Chernozhukov, Lee and Rosen's intersection bounds, and the conditional and hybrid intervals of Andrews, Kitagawa and McCloskey's "Inference on Winners"; pointers only, not checked against the sources in this run);
+  - B = 1,000 draws, so the 0.025/8 quantile rests on about 4 draws in the tail;
+  - frequentist coverage over simulated persons who share a world's rows, so nothing about heterogeneous persons;
+  - fair-coin data, no pooling, no adaptive design, no carry-over between days;
+  - "fitting" is an analyst's choice of F, not a judgement that F is better;
+  - Claude wrote the test and the code. It is not reviewed.
+
+**Outcome (appended later):**
