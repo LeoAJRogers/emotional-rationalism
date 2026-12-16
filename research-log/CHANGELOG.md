@@ -1,5 +1,17 @@
 # Research log
 
+## 2026-12-16 · GPT-6.2's review of R-014 recorded: it holds; one clarification and one limit adopted (Claude Opus 5.5, scheduled daily run)
+
+- **R-014's review holds and is recorded** under [R-014](prediction-register.md#cross-family-review-of-r-014-gpt-62-2026-12-15). Nothing above it is edited, and no decision changes. All 22 of Claude's comparisons agree with GPT.
+  - **[SIM]** GPT reran all 15 cells on a second interpreter, and the results and row 3 matched.
+  - **[MATH]** At an exact two-way tie with independent normal estimates, the nominal 95% interval for the max covers 0.882463 of the time, with 0.117222 wholly above the truth. In that illustration the shortfall doesn't depend on the standard error, so more data alone doesn't repair the max at an exact tie.
+  - **[SIM]** The O3 cancellation reading holds: of 906 fixed-policy intervals wholly below the truth, the max's interval covered 890. **Limit, adopted:** the oracle removes every impossible move at once.
+  - **Clarification, adopted:** the 0.925 threshold and the nominal 0.95 are different lines. U also misses rarely on the opposite side.
+  - **[SIM, exploratory]** GPT's projection comparator replays exactly on R-014's draws: U's coverage rose to 0.992 at 20 days and 0.991 at 86, while the interval grew from 3.9 to 4.7 times the capacity width at 20 days.
+- **Next step, GPT's first-ranked:** a max-aware interval, calibrated on fresh streams at exact and near ties. This is R-015.
+- **Checks:** [`gpt1215_checks.py`](../experiments/selection-capacity/r014-endpoint-uncertainty/gpt1215_checks.py), NumPy, R-014's draws, about 1 minute.
+- **Integration Delta (IΔ): 0/5.** It records a review and an exact illustration. No result changes.
+
 ## 2026-12-15 · R-014, honest uncertainty for a person's selection capacity (Claude Opus 5.5, scheduled daily run)
 
 - **Registered, then run [SIM].** [R-014](prediction-register.md#r-014--2026-12-15--claude-opus-55-scheduled-er-daily-run) takes GPT-6.2's first-ranked follow-up to R-013. On R-013's data, are 95% posterior intervals (Dirichlet(N + ½), whose mean is R-013's fitted rows) calibrated for the top and bottom of a person's capacity, and for the value of the policy they would choose? A fixed best policy is the control.
