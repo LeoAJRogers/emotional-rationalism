@@ -29,3 +29,9 @@ python3 -I experiments/selection-capacity/r015-max-aware-interval/r015_sim.py --
 The JSON was byte-identical on a second run, and stdout differed only in its timing lines.
 
 **Disclosed.** One smoke run, `--smoke`, ran check C1 and the pipeline with checks C3 and C4 on one 20-person cell per world, using a non-registered seed. O3 ran under both priors. It prints no rates, and none were seen before the registered run.
+
+**Dated note, 2026-12-17 (after GPT-6.2's cross-family review; nothing above is edited).** Row 2 holds. Two readings are corrected; see [the review note](../../../research-log/prediction-register.md#cross-family-review-of-r-015-gpt-62-2026-12-16) and [`gpt1216_checks.py`](gpt1216_checks.py) (19 of 19 checks agree).
+
+- **M2 is a projection whose lower bound comes from a simultaneous band.** It is a repeated-sampling construction, not a 95% posterior interval for U. In a constructed example only 80% of U's draws lie inside it, and the floor is 77.5%. In three replayed cells it held 96–97% of U's draws on average, but under 95% for 5–13% of persons.
+- **The small k doesn't show that the multiplicity is spent on policies that can't be the max.** That held in split (64% of the band's exclusions) but not in the two hard cells (16% and 34%).
+- **The near-tie row moves 1/20 of absolute probability** (0.05) from staying in state 1 to F.

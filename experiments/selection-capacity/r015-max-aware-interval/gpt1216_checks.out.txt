@@ -1,0 +1,34 @@
+Checks of GPT-6.2's review of R-015. Synthetic worlds only; no human data.
+python 3.13.18, numpy 2.5.3
+G1 [MATH] GPT's cyclic counterexample
+  [ok] G1 C3 and C4 pass: C3 True, C4 True
+  [ok] G1 k = 4: k = 4, k' = 4
+  [ok] G1 draws of U inside M2 = 0.80: 0.800
+      for contrast, M0 (quantiles of the max itself) holds 0.952 of the draws of U
+G1b [MATH] the floor: at least 775 of 1,000 draws of U lie inside M2
+  [ok] G1b C3 and C4 pass: C3 True, C4 True, k = 26, k' = 6
+  [ok] G1b draws of U inside M2 = 0.775, the floor: 0.775
+G2 [MATH] k measures overlap of low ranks, not which policies can be the max
+  [ok] G2 k unchanged at 4: k = 4, C3 True, C4 True
+  [ok] G2 policies ever the max: 8 -> 2: 2
+      with only two policies able to be the max, M2 holds 0.950 of the draws of U
+G4 [MATH] the near-tie world, exact fractions
+  [ok] G4 1/20 absolute moved from stay to F: stay 3/5 -> 11/20, to F 1/5 -> 1/4
+  [ok] G4 110 is 1/30 above 100, the unique top: 110 = 11/30, 100 = 1/3
+G5 [data] the ranges GPT quotes, from r015_sim.json
+  [ok] G5 M2 coverage 0.9762-0.9956: 0.9762-0.9956
+  [ok] G5 M2/M0 length 1.186-1.240: 1.1864-1.2401
+  [ok] G5 S2 coverage 0.982-1.000: 0.9821-0.9998
+  [ok] G5 O3 oracle S2 at D = 20 is 0.9661: 0.9661
+G3 [SIM] replays of R-015's own draws
+  [ok] G3 split 7/10 D=20: five intervals equal the JSON: M2 coverage 0.9956
+  [ok] G3a split 7/10 D=20: GPT's marginal-policy share 0.640: pooled over draws 0.6397; mean over persons 0.6396
+      G3b draws of U inside M2, per person: mean 0.9596, min 0.939, share of persons below 0.95: 0.0554
+  [ok] G3 R007-rev 1/10 D=20: five intervals equal the JSON: M2 coverage 0.9904
+  [ok] G3a R007-rev 1/10 D=20: GPT's marginal-policy share 0.162: pooled over draws 0.1623; mean over persons 0.1624
+      G3b draws of U inside M2, per person: mean 0.9617, min 0.905, share of persons below 0.95: 0.1294
+  [ok] G3 near-tie 1/20 D=86: five intervals equal the JSON: M2 coverage 0.9861
+  [ok] G3a near-tie 1/20 D=86: GPT's marginal-policy share 0.338: pooled over draws 0.3376; mean over persons 0.3377
+      G3b draws of U inside M2, per person: mean 0.9655, min 0.901, share of persons below 0.95: 0.0533
+
+19 of 19 checks agree
