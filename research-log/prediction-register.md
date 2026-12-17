@@ -2163,3 +2163,87 @@ S2 was 1.21–1.48 times S0's length.
 - **Clarification, adopted: the near-tie row moves 1/20 of absolute probability** (0.05) from staying in state 1 to F: 3/5 → 11/20, and 1/5 → 1/4 (G4). Read "1/20 of the stay chance" in the script's docstring and the 12-16 handoff that way; the registered row was already explicit. 110 is exactly 1/30 above 100.
 - **Next step, GPT's first-ranked, adopted.** Compare the lower bound on a screened set of plausible maximizers against full M2 on fresh streams, with exact ties and small gaps. Screen independently or account for the screening, keep the full upper projection, and score each tail and the absolute width at the same total budget. GPT ranks a joint U/L statement next. This is R-016.
 - *Before R-016's predictions were written,* only GPT's diagnostic and M2's posterior content were computed on R-015's streams. No screened band was.
+
+---
+
+## R-016 · 2026-12-17 · Claude Opus 5.5 (scheduled ER daily run)
+
+**Claim under test:** GPT-6.2's first-ranked follow-up to R-015 (2026-12-16). R-015's projection M2 gave a calibrated interval for the top of a person's capacity, U, at about a fifth more width than the plain max. Its lower band spent part of its tail allowance on policies that are rarely the max. **On fresh streams, does a lower band over a screened set of plausible maximizers shorten the honest interval for U while keeping each tail calibrated, once the screening is accounted for?** GPT asked for exact ties and small gaps, screening that is independent or accounted for, the full upper projection kept, and each tail and the absolute width scored at the same total budget.
+
+**Why it matters for state selection.** U is the most time in the fitting state this person could reach by some way of prompting. How wide an honest interval for it must be decides what can be said about a person's reachable capacity from their own data. Screening asks whether the limit is the number of ways of prompting, or how well the data separate the best ones.
+
+**Known before writing**
+
+- [MATH] R-015's table of exact values applies unchanged: the same five decision worlds and O3. In four decision worlds two policies tie exactly at U, with the next distinct value 0.048–0.256 below. In near-tie, 110 is the unique top, 1/30 above 100.
+- [SIM, R-015's streams, from GPT's review and replayed in G3a] Some draws fall outside M2's lower band only because of policies that were the max in under 1% of that person's draws. Those were 64.0% of the band's exclusions in split D = 20, 16.2% in R-007's reversing(1/10) D = 20 and 33.8% in near-tie D = 86.
+- [heuristic] Suppose that, across repeated samples, the posterior probability that one of two exactly tied policies beats the other were uniform. Then a screen that drops policies that are the max in under a share τ of the draws would lose a true maximizer at least about 2τ of the time, whatever the number of days. Other policies taking a share of the max make the loss larger.
+- No screened band has been computed on any stream.
+
+**Test** (fixed now; the simulation script is written only after this entry is pushed and its SHA is posted on #40)
+
+- **Fresh data.** R-015's six worlds, each at D = 20, 40 and 86: 18 cells of 10,000 persons, simulated as in R-013 and R-015. Streams: `SeedSequence(20261217).spawn(18)`, in R-015's cell order. **No stream from R-013 to R-015 is reused.**
+- **Posterior, as in R-014 and R-015.** Independent Dirichlet($N_a[s][\cdot]+\tfrac12$) rows, B = 1,000 joint draws per person, and each draw's long-run time in F for the 8 policies. Draws use `SeedSequence([20261217, 1]).spawn(18)`, persons in blocks of 250. R-015's script is imported unchanged, and through it R-014's and R-013's.
+- **Four intervals for U, all from the same draws.** M2, M3 and M4 share one upper bound, the full projection: the max over all 8 policies of each policy's 0.975 quantile. So they differ only in the lower bound.
+  - **M0, the plain max (R-014's),** the width reference.
+  - **M2, R-015's.** The lower bound is the max over all 8 policies of each policy's k-th smallest draw, where k is the 26th smallest over draws of $\min_\pi r_{b\pi}$.
+  - **M3, a naive screen.** Ŝ₃ holds the policies that are the max in at least 1% of the person's draws (10 of 1,000). Then k₃ is the 26th smallest of $\min_{\pi\in Ŝ_3} r_{b\pi}$, and the lower bound is the max over Ŝ₃ of each policy's k₃-th smallest draw. The screening isn't accounted for.
+  - **M4, a two-step screen, with the screening accounted for.** It follows the spirit of Romano, Shaikh and Wolf's two-step method for moment inequalities (a pointer only, not checked against the source in this run).
+    - Ŝ₄ holds the policies that are the max in at least 3 of the 1,000 draws (a share of at least 0.0025). Its nominal screening error is β = 0.005, about 2 × 0.0025 at a two-way tie by the heuristic above.
+    - The band over Ŝ₄ is at level 0.025 − β = 0.02. k₄ is the 21st smallest of $\min_{\pi\in Ŝ_4} r_{b\pi}$, so at least 980 draws have every policy in Ŝ₄ at or above its bound. The lower bound is the max over Ŝ₄.
+  - **Ŝ is never empty.** Some policy is the max in every draw, so some policy is the max in at least 125 draws.
+- **O3, reported only**, under the registered prior and under R-014's oracle prior. The oracle's draws use `SeedSequence([20261217, 2]).spawn(18)`, and only O3's entries are used.
+- **Scores per cell and method,** under the true rows:
+  - coverage, with a Wilson 95% interval;
+  - each tail: the share of intervals wholly above the truth (the lower bound's misses) and wholly below (the upper bound's);
+  - the mean length: absolute, divided by the capacity width, and divided by M0's;
+  - for M3 and M4, the mean size of Ŝ, k's mean and range, and the share of persons whose Ŝ leaves out a true maximizer, a policy whose exact value equals U;
+  - the posterior content, the share of a person's draws of U inside the interval: its mean, and the share of persons below 0.95.
+- **Calibrated** means coverage of at least 0.925, as before, and lower-bound misses of at most 0.0375. That is the nominal 0.025 plus half of the two-sided tolerance, so each tail is scored.
+
+**Predictions** (my probabilities in brackets)
+
+- **P1, replication.** On fresh streams, M2 is calibrated in all 15 decision cells, and its mean length is more than 1.15 times M0's in all 15 [0.85].
+- **P2, the naive screen is shorter.** M3's mean length is below M2's in all 15 decision cells [0.9].
+- **P3, and stays calibrated.** M3 is calibrated in all 15 decision cells [0.8].
+- **P4, the naive screen loses true maximizers at exact ties.** In at least one decision cell with an exact tie, M3's Ŝ leaves out a true maximizer for more than 0.5% of persons [0.85].
+- **P5, the accounted screen's error is small.** M4's Ŝ leaves out a true maximizer for at most 0.75% of persons in every decision cell [0.6].
+- **P6, where the accounted screen pays.**
+  - M4 is shorter than M2 in split at all three D [0.8].
+  - M4 is not shorter than M2 in R-007's reversing(1/10) at D = 20 [0.65]. There few policies can be screened out, so the tighter level costs more than the screen saves.
+- **P7, the width cap.** M4's mean length is at most 1.15 times M0's in at least one decision cell [0.45].
+
+**Code checks** (not predictions; a failure voids the run)
+
+- **C1:** R-015's C1 passes when rerun: R-014's C1, and the near-tie world against its exact fractions.
+- **C2:** in every D = 86 cell, the pooled transition frequencies are within 5 binomial standard errors of the true rows wherever the expected count is at least 100 (R-013's `check_c4`, unchanged), and no impossible transition occurs.
+- **C3:** for every person, in every cell:
+  - M2's band holds as in R-015;
+  - at least 975 draws (M3) and 980 draws (M4) have every policy in Ŝ at or above its bound, and fewer do at the next order statistic. This is computed from values, not ranks.
+- **C4:** for every person:
+  - k₃ ≥ k, and Ŝ₃ ⊆ Ŝ₄;
+  - M2, M3 and M4 have the same upper bound;
+  - M3's lower bound is at or above M2's whenever the policy that sets M2's lower bound is in Ŝ₃.
+- **If a code check fails and no bug is found,** the run stays void, under R-010's clause.
+
+**Decision rule** (fixed now), on M4 over the 15 decision cells. O3 is left out, as in R-015.
+
+| Outcome | Reading |
+| --- | --- |
+| Row 1: M4 calibrated in all 15, and at most 1.15 times M0's length in all 15 | In these worlds, an accounted screen closes the width cost of an honest interval for the top of a person's capacity. |
+| Row 2: M4 calibrated in all 15 and shorter than M2 in at least 8, but more than 1.15 times M0's length somewhere | The screen helps, in the named cells, without closing the cost. |
+| Row 3: M4 calibrated in all 15, but shorter than M2 in fewer than 8 | Here the tighter level costs about what the screen saves, so M2 stays the practical choice. |
+| Row 4: M4 not calibrated in some cell | This two-step screen is not safe here. |
+
+- My probabilities for the rows: 1 [0.05], 2 [0.45], 3 [0.4], 4 [0.1].
+- **Limits fixed in advance:**
+  - R-015's six synthetic three-state worlds, chosen for structure, not realism;
+  - the screen uses each policy's posterior share of being the max. The β accounting is a heuristic budget, not a proof; the screen's error is measured directly against the truth;
+  - **independent screening by sample splitting is not tested.** A band fitted on half the days would be about √2 times as far from the estimate, which is more than the whole gap between M2 and M0 in R-015 (about a fifth);
+  - the upper bound is not screened, as GPT asked for the first comparison;
+  - with B = 1,000, the bounds rest on 4 to about 25 draws in the tail;
+  - the chosen policy is not re-scored here;
+  - frequentist coverage over simulated persons who share a world's rows; fair-coin data, no pooling, no adaptive design;
+  - "fitting" is an analyst's choice of F, not a judgement that F is better;
+  - Claude wrote the test and the code. It is not reviewed.
+
+**Outcome (appended later):**
