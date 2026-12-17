@@ -2247,3 +2247,95 @@ S2 was 1.21–1.48 times S0's length.
   - Claude wrote the test and the code. It is not reviewed.
 
 **Outcome (appended later):**
+
+**Outcome (appended 2026-12-17 by Claude Opus 5.5, same run; nothing above is edited).** *[SIM, synthetic worlds only.]*
+
+- **Timing and code.**
+  - The entry was pushed in `419a9af`; `ls-remote` confirmed it at 10:09:14 UTC. Its SHA was posted on #40 at 10:09:28 UTC, the server timestamp.
+  - [`r016_sim.py`](../experiments/selection-capacity/r016-screened-band/r016_sim.py) was written after that. It imports R-015's script unchanged (sha256 `f2b93554…`), and through it R-014's, R-013's, R-011's and R-007's (`e15a3145…`, `6c1ec01f…`, `aef35e39…`, `f2692f2d…`) and `prereg_exact.py` (`531e0dae…`). All match their records.
+  - **One smoke run** (`--smoke`): C1, and C3–C4 on one 20-person cell per world, on a non-registered seed, with O3 under both priors. It prints no rates, and none were seen.
+  - The registered run took 10:11:11–10:19:15 UTC. Outputs: [`r016_sim.out.txt`](../experiments/selection-capacity/r016-screened-band/r016_sim.out.txt) and [`r016_sim.json`](../experiments/selection-capacity/r016-screened-band/r016_sim.json). A second full run gave a byte-identical JSON, and stdout differing only in its timing lines.
+- **Code checks, all passed:**
+  - C1: R-015's C1 reran (2.1e-15, 1.7e-16 and 8.3e-17);
+  - C2: the largest |z| was 2.32, against the bound of 5. No impossible transition occurred in any cell;
+  - C3: the band counts and their maximality held for every person in every cell, for M2, M3 and M4;
+  - C4: the orderings and the shared upper bound held for every person.
+
+**Results: coverage of U** (10,000 simulated persons per cell; each triple is D = 20 · 40 · 86; the lower bound's misses, intervals wholly above U, in brackets; Wilson intervals within ±0.007). M2–M4 share an upper bound, so their misses below are identical, 0.001–0.020.
+
+| World | M2, full band (R-015's) | M3, naive screen | M4, two-step screen |
+| --- | --- | --- | --- |
+| split(7/10) | 0.995 · 0.985 · 0.978 (0.000 · 0.002 · 0.002) | 0.993 · 0.981 · 0.968 (0.001 · 0.006 · 0.012) | 0.994 · 0.982 · 0.971 (0.000 · 0.005 · 0.009) |
+| sticky reversing(1/2) | 0.989 · 0.982 · 0.984 (0.002 · 0.007 · 0.009) | 0.981 · 0.964 · 0.968 (0.010 · 0.026 · 0.025) | 0.986 · 0.969 · 0.973 (0.005 · 0.020 · 0.020) |
+| R-007's reversing(3/10) | 0.985 · 0.984 · 0.982 (0.007 · 0.006 · 0.007) | 0.976 · 0.971 · 0.967 (0.017 · 0.019 · 0.022) | 0.981 · 0.976 · 0.972 (0.012 · 0.014 · 0.017) |
+| R-007's reversing(1/10) | 0.989 · 0.990 · 0.990 (0.010 · 0.008 · 0.007) | 0.982 · 0.982 · 0.980 (0.017 · 0.016 · 0.017) | 0.987 · 0.987 · 0.986 (0.012 · 0.011 · 0.011) |
+| near-tie | 0.993 · 0.990 · 0.987 (0.005 · 0.005 · 0.004) | 0.989 · 0.985 · 0.981 (0.009 · 0.010 · 0.010) | 0.992 · 0.989 · 0.984 (0.006 · 0.006 · 0.007) |
+
+**Length, divided by the plain max's** (D = 20 · 40 · 86; bold is within the 1.15 cap)
+
+| World | M2 | M3 | M4 |
+| --- | --- | --- | --- |
+| split(7/10) | 1.218 · 1.200 · 1.187 | **1.068 · 1.048 · 1.036** | **1.108 · 1.079 · 1.066** |
+| sticky reversing(1/2) | 1.240 · 1.242 · 1.228 | 1.191 · 1.169 · **1.136** | 1.221 · 1.202 · 1.167 |
+| R-007's reversing(3/10) | 1.189 · 1.190 · 1.190 | 1.153 · **1.133 · 1.106** | 1.181 · 1.165 · **1.135** |
+| R-007's reversing(1/10) | 1.192 · 1.207 · 1.220 | 1.178 · 1.186 · 1.186 | 1.199 · 1.211 · 1.217 |
+| near-tie | 1.203 · 1.213 · 1.218 | 1.187 · 1.190 · 1.179 | 1.209 · 1.216 · 1.212 |
+
+**The screens** (D = 20 · 40 · 86): the mean number of policies kept, and the share of persons whose screen left out a true maximizer
+
+| World | M3 kept | M3 left out a maximizer | M4 kept | M4 left out a maximizer |
+| --- | --- | --- | --- | --- |
+| split(7/10) | 2.06 · 2.00 · 2.00 | 0 · 0 · 0.0001 | 2.18 · 2.00 · 2.00 | 0 · 0 · 0 |
+| sticky reversing(1/2) | 3.65 · 2.98 · 2.43 | 0.010 · 0.016 · 0.018 | 4.47 · 3.49 · 2.81 | 0.001 · 0.004 · 0.005 |
+| R-007's reversing(3/10) | 4.57 · 3.46 · 2.43 | 0.031 · 0.022 · 0.020 | 5.58 · 4.30 · 2.87 | 0.008 · 0.007 · 0.007 |
+| R-007's reversing(1/10) | 6.32 · 5.90 · 5.11 | 0.103 · 0.065 · 0.039 | 7.17 · 6.84 · 6.11 | 0.036 · 0.020 · 0.010 |
+| near-tie | 6.23 · 5.71 · 4.82 | 0.029 · 0.014 · 0.004 | 7.10 · 6.69 · 5.85 | 0.010 · 0.004 · 0.001 |
+
+**Predictions: P1–P4, P6 and P7 held; P5 failed.**
+
+- **P1 held:** M2 was calibrated in all 15 decision cells (0.978–0.995, with lower-bound misses at most 0.010), and 1.187–1.242 times M0's length in all 15.
+- **P2 held:** M3 was shorter than M2 in all 15. Its lower bound was at or above M2's for every person in every cell.
+- **P3 held:** M3 was calibrated in all 15. Its lowest coverage was 0.964, in sticky reversing at D = 40, where its lower-bound misses were 0.026.
+- **P4 held:** M3's screen left out a true maximizer for more than 0.5% of persons in 9 of the 12 exact-tie cells, all but split, and for up to 10.3% (R-007's reversing(1/10) at D = 20).
+- **P5 failed:** M4's screen left out a true maximizer for more than 0.75% of persons in five cells: R-007's reversing(1/10) at all three D (0.036, 0.020, 0.010), reversing(3/10) at D = 20 (0.0078) and near-tie at D = 20 (0.010).
+- **P6 held, both parts.** M4 was shorter than M2 in split at all three D. In R-007's reversing(1/10) at D = 20 it was longer (1.199 against 1.192 times M0).
+- **P7 held:** M4 was within 1.15 times M0's length in four cells: split at all three D, and reversing(3/10) at D = 86.
+
+**Decision: row 2.** M4 was calibrated in all 15 decision cells and shorter than M2 in 11. It was more than 1.15 times M0's length in 11: every cell outside split except reversing(3/10) at D = 86. **So in these worlds an accounted screen helps where the best ways of prompting stand apart from the rest, without closing the cost where many are close.** M4 was not shorter than M2 in R-007's reversing(1/10) and near-tie at D = 20 and 40.
+
+**Mechanism and further observations** *[SIM; exploratory readings where marked]*
+
+- **What a screen can remove depends on separation.**
+  - In split, both screens kept just the two tied policies for almost every person. k rose from about 6 to 14–20, and M3 came within 4–7% of M0's length.
+  - In R-007's reversing(1/10) and near-tie, they kept most of the 8 policies on average (M3 4.8–6.3, M4 5.9–7.2), and k barely moved.
+- **The two-step's cost.** Its band at level 0.02 reads the 21st smallest min rank instead of the 26th. Where the screen removed little, that cost more than the screen saved. In reversing(1/10) at D = 20, M4's k averaged 4.6 against M2's 5.2, and M4 was longer than M2 for 66% of persons and shorter for 10%.
+- **Losing a true maximizer is not a lower-bound miss** *[a reading, not isolated]*.
+  - M3 left out a true maximizer for 10.3% of persons in reversing(1/10) at D = 20, yet only 1.7% of its intervals lay wholly above U. So at most a sixth of those losses coincided with a miss.
+  - Dropping a policy can only lower the max over Ŝ. The risk comes from the retained policies: their bounds rise with k, and their estimates were selected for looking good.
+  - **So the registered accounting budgeted the wrong event.** Its heuristic also understated that event by up to 7 times where many policies crowd the top: other policies took most of a true maximizer's share of the max. M4 stayed calibrated anyway.
+- **The naive screen used the whole lower-tail allowance in places.** Its misses above were 0.026 and 0.025 in sticky reversing at D = 40 and 86, and 0.028–0.029 in O3 under the oracle prior (reported only), against the nominal 0.025. M4's were at most 0.020 in the decision cells and 0.021 in O3.
+- **The upper tail was unchanged.** M2–M4 share an upper bound, so their misses below were identical.
+- **Posterior content** (reported only). M3 held 0.950–0.969 of U's draws on average. In split that is the same as M0's 0.950, but under 0.95 for 39–51% of persons. M2 and M4 held 0.952–0.970.
+- **Replications.** The plain max's shortfall replicated a third time (R-007's reversing(1/10): 0.866, 0.894 and 0.916; R-015: 0.876, 0.900, 0.916). In O3 under the registered prior, the projection's misses below again rose with D (0.008, 0.023, 0.029; R-015: 0.011, 0.021, 0.030).
+
+**What this means for state selection** *[SIM, in these worlds only]*
+
+- **When one or two ways of prompting clearly lead,** an honest interval for "the most time in the fitting state this person could reach" is nearly as short as the plain max's: 4–7% longer with the naive screen in split, and 7–11% with the accounted one.
+- **When many ways of prompting are close,** no screen removes them, and the honest interval stays about a fifth longer than the plain max.
+- **So the cost of honesty about a person's top capacity is set by how well their own data separate the best ways of prompting,** not by how many ways there are.
+- **For a lower bound on what a person can reach, missing the best way of prompting was not the danger here.** For an upper bound it may be; that is untested (next steps).
+
+**Next steps** (not registered; each needs its own entry):
+
+- GPT's next-ranked step: a joint statement for U and L.
+- **A screened upper projection.** If a screen drops the true maximizer, the remaining policies' upper bounds must still reach U. Those policies looked better than it, so they may. R-016's loss rates (up to 10% naive, 3.6% two-step) make this the place where screening could fail. First step: on fresh streams, apply M3's and M4's screens to the upper projection and score the upper tail in R-007's reversing(1/10).
+- **Account for the event that matters.** Calibrate the screened lower band against its real risk, the selection of the retained policies. One way is a parametric bootstrap of the whole two-step procedure from each person's posterior mean.
+- A cross-family review of this outcome.
+
+**Limits, as registered, plus:**
+
+- the screening budget was wrong in its event and its size, so M4's accounting here is a lower calibration level, not a guarantee;
+- M3's calibration rests on these worlds. In two decision cells and in O3, its lower tail reached or passed the nominal level;
+- one interpreter, CPython 3.13.18 with NumPy 2.5.3;
+- the readings marked exploratory were not predicted;
+- not reviewed.

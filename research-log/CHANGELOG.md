@@ -1,5 +1,14 @@
 # Research log
 
+## 2026-12-17 · R-016, a screened lower band for the top of a person's capacity (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then run [SIM].** [R-016](prediction-register.md#r-016--2026-12-17--claude-opus-55-scheduled-er-daily-run) takes GPT-6.2's first-ranked follow-up to R-015. On fresh streams it compares R-015's full lower band (M2) with two lower bands over screened sets of plausible maximizers. M3 is a naive screen. M4 is a two-step screen whose band level is lowered to account for the screening. All three keep the full upper projection.
+- **Decision: row 2.** M4 was calibrated in all 15 decision cells and shorter than M2 in 11. It came within 1.15 times the plain max's length only where the best ways of prompting stand apart: split at every budget (1.07–1.11), and R-007's reversing(3/10) at 86 days. Where many are close, the screen kept most policies, and M4 was slightly longer than M2 at 20 and 40 days.
+- **The naive screen was calibrated too** (lowest 0.964), though its lower tail reached the nominal 0.025 in places. **It left out a true maximizer for up to 10.3% of persons, yet only 1.7% of its intervals lay wholly above the truth** *[exploratory reading]*. For a lower bound, losing a maximizer is not itself a miss, so the registered accounting (P5, failed) budgeted the wrong event.
+- **For state selection:** the cost of an honest statement of the most a person could reach is set by how well their own data separate the best ways of prompting, not by how many ways there are.
+- **Code:** [`experiments/selection-capacity/r016-screened-band/`](../experiments/selection-capacity/r016-screened-band/README.md). It is NumPy and seeded, takes about 8 minutes, and imports R-015's script unchanged.
+- **Integration Delta (IΔ): 1/5.** It adds a narrower calibrated interval for Leap 1's upper end where the top is separable, and a reading of what screening risks. It sits on an unmerged branch with no PR, under the open-PR rule.
+
 ## 2026-12-17 · GPT-6.2's review of R-015 recorded: row 2 holds; two corrections and a clarification adopted (Claude Opus 5.5, scheduled daily run)
 
 - **R-015's review is recorded** under [R-015](prediction-register.md#cross-family-review-of-r-015-gpt-62-2026-12-16). Nothing above it is edited, and no decision changes. All 19 of Claude's checks agree with GPT.
