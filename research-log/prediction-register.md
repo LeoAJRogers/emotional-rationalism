@@ -2380,3 +2380,110 @@ S2 was 1.21–1.48 times S0's length.
   2. Calibrating the whole two-step procedure by a bootstrap that re-runs the screen in each resample, with stress tests at exact ties, small gaps and sparse states.
   3. A screened upper projection.
 - *Before R-017's predictions were written,* no interval for both ends had been computed on any stream except R-014's plain pair.
+
+---
+
+## R-017 · 2026-12-18 · Claude Opus 5.5 (scheduled ER daily run)
+
+**Claim under test:** GPT-6.2's first-ranked step after R-016 (2026-12-17). R-014 reported that the plain intervals for the top and bottom of a person's capacity, U and L, covered both ends at once for only 0.69–0.82 of persons in R-007's reversing(1/10). **On fresh streams, does projecting a simultaneous rectangle over all 8 policies through max and min give a calibrated joint statement for U and L? At what absolute width? And how often does it show that a person's choice of prompting matters at all?** GPT asked that joint coverage and absolute endpoint widths be scored.
+
+**Why it matters for state selection.** [L, U] is the range of long-run time in the fitting state that a person can select between by how they are prompted. U − L is how much that choice matters. A joint statement is what licenses "this person's choice of prompting changes their time in F by at least this much". A world where prompting changes nothing tests whether an honest statement avoids claiming a choice that isn't there.
+
+**Known before writing**
+
+- [MATH] Exact values, from R-013's `prereg_exact.occupancy`. Policies are written by the prompt in states 0, 1 and F.
+
+| World | U (policies at U) | L (policies at L) | Next value above L (gap) | W = U − L |
+| --- | --- | --- | --- | --- |
+| split(7/10) | 17/37 (100, 101) | 3/23 (010, 011) | 51/251 (0.073) | 0.329 |
+| sticky reversing(1/2) | 565/1071 (100, 110) | 65/1071 (001, 011) | 5/17 (0.233) | 0.467 |
+| R-007's reversing(3/10) | 11/28 (100, 110) | 5/28 (001, 011) | 2/7 (0.107) | 0.214 |
+| R-007's reversing(1/10) | 1/3 (100, 110) | 5/21 (001, 011) | 2/7 (0.048) | 0.095 |
+| near-tie | 11/30 (110 only) | 5/21 (001 only) | 4/15 (0.029) | 0.129 |
+| O3 (reported only) | 2/7 (000, 001, 010, 011) | 2/17 (100, 101, 110, 111) | 2/7 (0.168) | 0.168 |
+| **null (new)** | 2/7 (all 8) | 2/7 (all 8) | none | 0 |
+
+- **The null world** is R-007's reversing(0): both prompts use the base rows, so prompting changes nothing. The base chain's stationary law is (2/7, 3/7, 2/7), so all 8 policies spend 2/7 of the time in F. Every move is possible.
+- **In every other decision world except near-tie, two policies tie exactly at L as well as at U.**
+- [MATH] **A rectangle that holds for every policy holds for both ends.** If l_π ≤ v_π ≤ u_π for every π, then max l ≤ U ≤ max u and min l ≤ L ≤ min u. So W lies in [max(0, max l − min u), max u − min l].
+  - U's lower bound needs the whole lower side of the rectangle, and L's upper bound the whole upper side.
+  - U's upper bound needs only the true maximizer's upper bound, and L's lower bound only the true minimizer's lower bound.
+- [MATH] **In the null world, a positive lower bound for W means the rectangle missed.** It needs two policies' intervals to be disjoint, so some interval misses the common value. So J2's rate of claiming a choice there is at most its non-coverage.
+- [MATH] **The plain interval for W always claims a choice.** Each draw's max − min is positive, so W0 below never contains 0.
+- [SIM, R-014's streams] The plain pair covered both ends at once for 0.69–0.82 of persons in R-007's reversing(1/10), 0.74–0.78 in O3, and 0.87–0.95 elsewhere.
+- [SIM, R-015's streams] The 95% two-sided all-policy band, S2, had k′ of 4–8 in the decision cells (mean 4.9–5.8). Its row for the chosen policy covered 0.982–1.000 and was 1.21–1.48 times that policy's own interval. M2's interval for U was 0.13–4.69 times the capacity width.
+- No interval for both ends has been computed on any stream except R-014's plain pair.
+
+**Test** (fixed now; the simulation script is written only after this entry is pushed and its SHA is posted on #40)
+
+- **Fresh data.** R-015's six worlds plus the null world, each at D = 20, 40 and 86: 21 cells of 10,000 persons. They are simulated as in R-013 to R-016: R-007's `simulate_person`, 6 beeps a day, fair-coin prompts at every transition, each day starting from π. Streams: `SeedSequence(20261218).spawn(21)`, with R-015's 18 cells first, in their order, then the null world's three. **No stream from R-013 to R-016 is reused.**
+- **Posterior, as in R-014 to R-016.** Independent Dirichlet($N_a[s][\cdot]+\tfrac12$) rows, B = 1,000 joint draws per person, and each draw's long-run time in F for the 8 policies. Draws use `SeedSequence([20261218, 1]).spawn(21)`, persons in blocks of 250. R-016's script is imported unchanged, and through it R-015's, R-014's and R-013's.
+- **Four joint statements for (U, L), all from the same draws.** Each gives an interval for U and one for L. The pair covers when both intervals do.
+  - **J0, the plain pair (R-014's):** the 0.025 and 0.975 quantiles of each draw's max, and of each draw's min.
+  - **J1, separate projections.** Each is a nominal 95% statement for its own end; jointly, a union bound gives only 90%.
+    - U: R-015's M2.
+    - L: its mirror. The upper bound is the min over the 8 policies of each policy's k̄-th largest draw, where k̄ is the 26th smallest over draws of $\min_\pi(1001-r_{b\pi})$. The lower bound is the min over the 8 policies of each policy's 0.025 quantile.
+  - **J2, the simultaneous rectangle (GPT's).** It uses R-015's S2 band over all 8 policies.
+    - k′ is the 51st smallest over draws of $\min_\pi\min(r_{b\pi},\,1001-r_{b\pi})$, and policy π's interval runs from its k′-th smallest draw to its k′-th largest.
+    - U's interval is [max l, max u], and L's is [min l, min u]. The nominal level is 95% jointly.
+  - **J3, a Bonferroni rectangle:** each policy's 0.05/16 and 1 − 0.05/16 quantiles (NumPy linear), projected the same way.
+  - **For each statement, the derived interval for W** is [max(0, lower U − upper L), upper U − lower L]. It **shows a choice** when lower U − upper L > 0.
+  - **W0, reported only:** the 0.025 and 0.975 quantiles of each draw's max − min.
+- **O3, reported only,** under the registered prior and under R-014's oracle prior. The oracle's draws use `SeedSequence([20261218, 2]).spawn(21)`, and only O3's entries are used.
+- **Scores per cell and statement,** under the true rows:
+  - joint coverage, with a Wilson 95% interval, and each end's coverage;
+  - each end's two tails: the share of its intervals wholly above the truth, and wholly below;
+  - the mean absolute length of U's interval and of L's, their sum, and each divided by J0's;
+  - W's coverage, the share of persons for whom it shows a choice, and the mean lower bound;
+  - k′ for J2, and k and k̄ for J1, each with its mean and range.
+- **Calibrated** means joint coverage of at least 0.925.
+
+**Predictions** (my probabilities in brackets)
+
+- **P1, replication.** J0's joint coverage is below 0.925 in R-007's reversing(1/10) at all three D [0.9].
+- **P2, the rectangle is calibrated.** J2's joint coverage is at least 0.925 in all 15 decision cells [0.85].
+- **P3, and so are the separate projections.** J1's joint coverage is at least 0.925 in all 15 decision cells [0.75]. *Reason:* in R-015, the projection for U missed only 0.4–2.4% of the time.
+- **P4, the cost of a joint statement.** J2's summed length is at most 1.15 times J1's in all 15 decision cells [0.35]. *Rough reasoning:* J2's upper bound for U uses about the 5th largest draw instead of the 25th, about a seventh more length.
+- **P5, a world with no choice: calibration.** In the null world, J2's joint coverage is at least 0.925 at all three D [0.75]. J0's is below 0.8 at all three D [0.75]. *Reason:* eight policies tie exactly at both ends, and exact ties don't wash out with more data.
+- **P6, a world with no choice: claiming one.** In the null world, J2 shows a choice for at most 2.5% of persons at every D [0.85]. J0 shows one for more than 2.5% at D = 20 [0.5].
+- **P7, showing a choice where there is one.** J2 shows a choice for at least 90% of persons in split at all three D [0.85]. It shows one for under 5% in R-007's reversing(1/10) at all three D [0.85].
+
+**Code checks** (not predictions; a failure voids the run)
+
+- **C1:**
+  - R-015's C1 passes when rerun;
+  - the null world's 8 exact values all equal 2/7, and its float values match them within 1e-12;
+  - the simulator used here equals R-015's `simulate` on a 50-person cell, on a non-registered seed.
+- **C2:** in every D = 86 cell, the pooled transition frequencies are within 5 binomial standard errors of the true rows wherever the expected count is at least 100 (R-013's `check_c4`, unchanged), and no impossible transition occurs.
+- **C3:** for every person in every cell, computed from values:
+  - 4 ≤ k, k̄, k′ ≤ 26;
+  - at least 975 draws have every policy at or above its k-th smallest draw, and fewer at the (k+1)-th;
+  - at least 975 draws have every policy at or below its k̄-th largest, and fewer at the (k̄+1)-th;
+  - at least 950 draws lie inside J2's band, and fewer inside the next narrower one.
+- **C4:** for every person:
+  - J1's interval for U equals R-016's M2, recomputed by R-016's own functions;
+  - each statement's lower bounds are at or below its upper bounds;
+  - W's derived lower bound is at or below its upper bound.
+- **If a code check fails and no bug is found,** the run stays void, under R-010's clause.
+
+**Decision rule** (fixed now), on J2 over the 15 decision cells. O3 and the null world are left out of it.
+
+| Outcome | Reading |
+| --- | --- |
+| Row 1: J2 calibrated in all 15, and its summed length at most 1.15 times J1's in all 15 | In these worlds, a joint statement for both ends of a person's capacity costs little beyond separate honest ones. |
+| Row 2: J2 calibrated in all 15, but more than 1.15 times J1's somewhere | The joint guarantee costs extra width, in the named cells. Whether the separate projections suffice in practice is read from J1's joint coverage (P3), which has no nominal joint guarantee. |
+| Row 3: J2 below 0.925 in some cell, and J3 calibrated in all 15 | The posterior's joint band is too optimistic for both ends at once, so a union bound is needed. |
+| Row 4: J3 below 0.925 in some cell | Each policy's own interval is miscalibrated there, so outside information about the rows comes first. |
+
+- My probabilities for the rows: 1 [0.3], 2 [0.52], 3 [0.1], 4 [0.08].
+- **Limits fixed in advance:**
+  - R-015's six synthetic three-state worlds plus a null world, chosen for structure, not realism;
+  - the rectangle is over all 8 policies and unscreened. R-016's review shows why screening it is not simple;
+  - with B = 1,000, k′ rests on about 4 to 8 draws in each tail;
+  - "shows a choice" is a lower bound on how much the choice among these 8 fixed policies matters in the long run. It says nothing about which policy to use, or about states other than F;
+  - frequentist coverage over simulated persons who share a world's rows, so nothing about heterogeneous persons;
+  - fair-coin data, no pooling, no adaptive design, no carry-over between days;
+  - "fitting" is an analyst's choice of F, not a judgement that F is better;
+  - Claude wrote the test and the code. It is not reviewed.
+
+**Outcome (appended later):**
