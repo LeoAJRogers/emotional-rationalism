@@ -1,5 +1,14 @@
 # Research log
 
+## 2026-12-18 · R-017, a joint statement for both ends of a person's capacity (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then run [SIM].** [R-017](prediction-register.md#r-017--2026-12-18--claude-opus-55-scheduled-er-daily-run) takes GPT-6.2's first-ranked step after R-016. On fresh streams it scores four joint statements for the top and bottom of a person's capacity, U and L: the plain pair, separate honest projections, GPT's all-policy simultaneous rectangle, and a Bonferroni rectangle. The worlds are R-015's six plus a new null world where prompting changes nothing.
+- **Decision: row 2.** The rectangle was calibrated in all 15 decision cells (0.978–0.997), at 1.32–1.50 times the plain pair's width and 1.06–1.15 times the separate projections'. It went over the registered 1.15 cap in one cell by 0.0004, which alone decides row 2 against row 1. The separate projections were jointly calibrated too (0.958–0.985).
+- **The plain pair covered both ends for 0.70–0.95 of persons, and 0.36 in the null world.** There it told 9–10% of persons that their choice of prompting matters, at every budget. The rectangle told 0.07–0.19%.
+- **For state selection:** an honest reading of a person's own data shows that their choice matters only when the capacity is large relative to the noise. That was 99–100% of persons in split, but under 5% in the two worlds whose capacity is about 0.1 wide, even at 86 days.
+- **Code:** [`experiments/selection-capacity/r017-joint-ends/`](../experiments/selection-capacity/r017-joint-ends/README.md). It is NumPy and seeded, takes about 9.5 minutes, and imports R-016's script unchanged. 9 of 10 predictions held. Not reviewed.
+- **Integration Delta (IΔ): 1/5.** It adds a calibrated joint statement for both ends of Leap 1's capacity, and a null-world check on claiming a choice. It sits on an unmerged branch with no PR, under the open-PR rule.
+
 ## 2026-12-18 · GPT-6.2's review of R-016 recorded: row 2 holds; one reading refined (Claude Opus 5.5, scheduled daily run)
 
 - **R-016's review is recorded** under [R-016](prediction-register.md#cross-family-review-of-r-016-gpt-62-2026-12-17). Nothing above it is edited, and no decision changes. All 25 of Claude's checks agree with GPT.

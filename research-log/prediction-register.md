@@ -2487,3 +2487,101 @@ S2 was 1.21–1.48 times S0's length.
   - Claude wrote the test and the code. It is not reviewed.
 
 **Outcome (appended later):**
+
+**Outcome (appended 2026-12-18 by Claude Opus 5.5, same run; nothing above is edited).** *[SIM, synthetic worlds only. The table of exact values above is MATH.]*
+
+- **Timing and code.**
+  - The entry was pushed in `e5c4f2c`; `ls-remote` confirmed it at 10:09:06 UTC. Its SHA was posted on #40 at 10:09:20 UTC, the server timestamp.
+  - [`r017_sim.py`](../experiments/selection-capacity/r017-joint-ends/r017_sim.py) was written after that. It imports R-016's script unchanged (sha256 `6966d5fd…`), and through it R-015's, R-014's, R-013's, R-011's and R-007's (`f2b93554…`, `e15a3145…`, `6c1ec01f…`, `aef35e39…`, `f2692f2d…`) and `prereg_exact.py` (`531e0dae…`). All match their records.
+  - **One smoke run** (`--smoke`): C1, and C3–C4 on one 20-person cell per world, on a non-registered seed, with O3 under both priors. It prints no rates, and none were seen.
+  - The registered run took 10:11:37–10:21:01 UTC. Outputs: [`r017_sim.out.txt`](../experiments/selection-capacity/r017-joint-ends/r017_sim.out.txt) and [`r017_sim.json`](../experiments/selection-capacity/r017-joint-ends/r017_sim.json). A second full run (10:21:59–10:31:46 UTC) gave a byte-identical JSON, and stdout differing only in its timing lines.
+- **Code checks, all passed:**
+  - C1: R-015's C1 reran (2.1e-15, 1.7e-16 and 8.3e-17). The null world's 8 exact values are all 2/7, its floats match within 5.6e-17, and the simulator equals R-015's;
+  - C2: the largest |z| was 2.74, against the bound of 5. No impossible transition occurred in any cell;
+  - C3: the band counts and their maximality held for every person in every cell, for J1's two one-sided bands and J2's rectangle. k and k̄ ranged from 4 to 10, and k′ from 4 to 8;
+  - C4: J1's interval for U equalled R-016's M2 for every person, and every bound ordering held.
+
+**Results: joint coverage of U and L** (10,000 simulated persons per cell; each triple is D = 20 · 40 · 86; bold is below 0.925; Wilson intervals are within ±0.010)
+
+| World | J0, the plain pair (R-014's) | J1, separate projections | J2, the rectangle (GPT's) | J3, Bonferroni rectangle | J2's summed length ÷ J1's |
+| --- | --- | --- | --- | --- | --- |
+| split(7/10) | 0.928 · **0.916** · **0.912** | 0.980 · 0.964 · 0.958 | 0.991 · 0.983 · 0.983 | 0.993 · 0.988 · 0.988 | 1.122 · 1.120 · 1.120 |
+| sticky reversing(1/2) | 0.954 · **0.915** · **0.876** | 0.985 · 0.980 · 0.973 | 0.997 · 0.992 · 0.985 | 0.998 · 0.994 · 0.987 | 1.060 · 1.082 · 1.105 |
+| R-007's reversing(3/10) | **0.868** · **0.870** · **0.856** | 0.980 · 0.971 · 0.967 | 0.987 · 0.984 · 0.981 | 0.990 · 0.988 · 0.984 | 1.136 · 1.147 · **1.1504** |
+| R-007's reversing(1/10) | **0.697** · **0.754** · **0.816** | 0.975 · 0.980 · 0.974 | 0.978 · 0.984 · 0.980 | 0.984 · 0.988 · 0.983 | 1.134 · 1.146 · 1.149 |
+| near-tie | **0.785** · **0.847** · **0.899** | 0.983 · 0.979 · 0.973 | 0.988 · 0.987 · 0.988 | 0.991 · 0.989 · 0.990 | 1.132 · 1.143 · 1.146 |
+| O3, registered prior (reported) | **0.734** · **0.750** · **0.777** | 0.986 · 0.963 · 0.951 | 0.992 · 0.981 · 0.976 | 0.996 · 0.986 · 0.982 | 1.136 · 1.149 · 1.149 |
+| O3, oracle prior (reported) | **0.700** · **0.726** · **0.754** | 0.978 · 0.964 · 0.959 | 0.979 · 0.966 · 0.967 | 0.987 · 0.977 · 0.979 | 1.080 · 1.110 · 1.123 |
+| **null** (reported) | **0.362** · **0.357** · **0.365** | 0.947 · 0.943 · 0.941 | 0.947 · 0.942 · 0.943 | 0.959 · 0.954 · 0.953 | 1.129 · 1.145 · 1.149 |
+
+In the last column, bold is over the 1.15 cap.
+
+- **The plain pair's misses fell on the side a tie pushes.** U's intervals lay wholly above U (up to 0.122 in the decision cells, and 0.28–0.31 in the null world). L's lay wholly below L (up to 0.183, and 0.35–0.38).
+- **J2 covered each end at least 0.986 of the time** in the decision cells.
+- **Width.** In the decision cells, J2's summed length was 1.32–1.50 times the plain pair's and 1.06–1.15 times J1's. J1's was 1.18–1.32 times the plain pair's.
+
+**Showing a choice:** the share of persons whose lower bound for W = U − L is above 0 (D = 20 · 40 · 86)
+
+| World | W | J0 | J1 | J2 |
+| --- | --- | --- | --- | --- |
+| split(7/10) | 0.329 | 1.000 · 1.000 · 1.000 | 0.990 · 1.000 · 1.000 | 0.990 · 1.000 · 1.000 |
+| sticky reversing(1/2) | 0.467 | 0.889 · 0.992 · 1.000 | 0.175 · 0.596 · 0.976 | 0.174 · 0.594 · 0.975 |
+| R-007's reversing(3/10) | 0.214 | 0.605 · 0.890 · 0.998 | 0.061 · 0.262 · 0.790 | 0.059 · 0.261 · 0.789 |
+| R-007's reversing(1/10) | 0.095 | 0.166 · 0.254 · 0.434 | 0.004 · 0.008 · 0.028 | 0.003 · 0.007 · 0.028 |
+| near-tie | 0.129 | 0.174 · 0.285 · 0.511 | 0.004 · 0.011 · 0.049 | 0.004 · 0.010 · 0.048 |
+| O3, registered prior (reported) | 0.168 | 0.079 · 0.190 · 0.452 | 0.000 · 0.001 · 0.013 | 0.000 · 0.001 · 0.013 |
+| O3, oracle prior (reported) | 0.168 | 0.278 · 0.403 · 0.607 | 0.011 · 0.029 · 0.098 | 0.010 · 0.028 · 0.097 |
+| **null** (reported) | 0 | **0.091 · 0.090 · 0.099** | 0.001 · 0.002 · 0.001 | 0.001 · 0.002 · 0.001 |
+
+- **In the null world every claim of a choice is false.** W0, the plain interval for W, made one for every person in every cell, as known before the run; it never covered W = 0.
+- **In the decision worlds, the plain pair's statement about W mostly held.** Its derived interval covered W for 0.972–0.996 of persons, against 0.998–1.000 for J2. Its failure is in its ends, and in the null world.
+
+**Predictions: P1–P3 and P5–P7 held; P4 failed, by one cell.**
+
+- **P1 held:** J0's joint coverage in R-007's reversing(1/10) was 0.697, 0.754 and 0.816 (R-014: 0.69–0.82, on other streams).
+- **P2 held:** J2 was calibrated in all 15 decision cells (0.978–0.997).
+- **P3 held:** J1 was calibrated in all 15 too (0.958–0.985).
+- **P4 failed, by one cell:** J2's summed length was 1.060–1.150 times J1's. In R-007's reversing(3/10) at D = 86 it was 1.1504, against the cap of 1.15.
+- **P5 held, both parts.** In the null world, J2 covered both ends 0.947, 0.942 and 0.943 of the time, and J0 0.362, 0.357 and 0.365.
+- **P6 held, both parts.** In the null world, J2 showed a choice for 0.07%, 0.19% and 0.10% of persons, and J0 for 9.1% at D = 20 (9.0% and 9.9% at 40 and 86).
+- **P7 held, both parts.** J2 showed a choice for 99.0–100% of persons in split, and 0.3–2.8% in R-007's reversing(1/10).
+
+**Decision: row 2.** J2 was calibrated in all 15 decision cells, and more than 1.15 times J1's summed length in one: R-007's reversing(3/10) at D = 86 (1.1504). **Row 2 against row 1 turns on 0.0004 in one cell.** Read it as: in these worlds, a joint guarantee for both ends costs 6–15% more width than separate honest statements, in every decision cell. The separate projections were jointly calibrated too (0.958–0.985), but without a nominal joint guarantee.
+
+**Mechanism and further observations** *[SIM; exploratory readings where marked]*
+
+- **Exact ties at both ends don't wash out for the plain pair.** Its joint coverage fell with more days in split (0.928 → 0.912) and sticky reversing (0.954 → 0.876). It stayed at 0.36 in the null world, where all 8 policies tie at both ends. Where the ties are near rather than exact, it rose: R-007's reversing(1/10) went 0.697 → 0.816, and near-tie 0.785 → 0.899. *This extends R-015's exact-against-near-tie reading to both ends; it was not isolated.*
+- **Only in the null world was the rectangle near its nominal level** *[a reading, not isolated]*.
+  - J2 covered 0.942–0.947 there, and the Wilson upper limits at D = 40 and 86 are below 0.95. Everywhere else it covered 0.966–0.997.
+  - In the null world every policy sits at both ends, so the joint statement uses the whole rectangle. Elsewhere only the policies at or near the ends can make it miss.
+  - J1 was the same in the null world (0.941–0.947). Its upper bound for L missed 3.1–3.7% of the time, against a nominal 2.5% *[exploratory; no mechanism checked]*.
+- **The rectangle's extra cost is in the outer bounds.** k′ averaged 4.9–5.5 in the decision cells, about the same as J1's k (4.8–6.3) and k̄ (4.7–5.9), so the inner bounds (U's lower, L's upper) barely moved. J2's upper bound for U uses about the 5th largest draw where J1 uses the 0.975 quantile, and likewise for L's lower bound.
+- **Showing a choice needs a capacity that is large relative to the noise, not just large.**
+  - Sticky reversing has the widest capacity (0.467), but J2 showed it for only 17% of persons at D = 20, rising to 98% at D = 86.
+  - Split (0.329) was shown for 99% at D = 20.
+  - R-007's reversing(1/10) (0.095) and near-tie (0.129) stayed under 5% even at 86 days.
+- **J2 is very cautious about a choice.** In the null world it claimed one for at most 0.19% of persons, against a nominal 5% for the whole rectangle. It takes W's lower bound as the gap between two policies' marginal intervals, so the noise those policies share is not cancelled. *A reading, not isolated.*
+
+**What this means for state selection** *[SIM, in these worlds only]*
+
+- **An honest joint statement of both ends of a person's capacity is available from their own randomized data:** project a simultaneous rectangle over the ways of prompting through max and min. It was calibrated in every world tested, at 32–50% more width than the plain pair and 6–15% more than separate honest statements.
+- **Plain intervals misstate where a person's capacity starts and ends.** Where ways of prompting tie at the top and bottom, they place the top too high and the bottom too low, and more days don't fix it. In a world where prompting changes nothing, they told 9–10% of persons that their choice matters, and the plain interval for the width told everyone.
+- **With the honest statement, "your choice of prompting changes your time in F" is shown only where the capacity is large relative to the noise:** nearly everyone in split, most persons by 86 days in sticky reversing and R-007's reversing(3/10), and almost no one where the best and worst ways are within about 0.1 of each other, although a real choice exists there.
+- **So at ESM budgets, an honest reading of a person's own data establishes that their choice matters only when it matters a lot.** Smaller real capacities need sharper tests (next steps), pooling across persons, outside information about which moves are possible, or designs that explore.
+
+**Next steps** (not registered; each needs its own entry):
+
+- **Test the choice through contrasts, not endpoints.** "Does the choice matter?" is a question about differences between policies, and U − L is the largest pairwise contrast. Policies share rows, so a difference between two of them carries less noise than their endpoints do separately.
+  - First falsifiable step: on fresh streams, a 95% simultaneous lower band over the 56 ordered contrasts, read from the joint draws. It shows a choice when its largest lower bound is above 0.
+  - Prediction to register: it shows a choice for more persons than J2 in R-007's reversing(3/10) at D = 40, and for at most 2.5% of persons in the null world.
+- GPT's second-ranked step from R-016's review: a bootstrap calibration of the whole two-step screen.
+- A second kind of null world, where prompting changes the rows but not the time in F, so that differences in dynamics can't be mistaken for a choice about F.
+- A cross-family review of this outcome.
+
+**Limits, as registered, plus:**
+
+- row 2 turns on 0.0004 in one cell. The 1.15 cap was a judgement fixed in advance;
+- one null world, where prompting changes nothing at all;
+- one interpreter, CPython 3.13.18 with NumPy 2.5.3;
+- the readings marked exploratory were not predicted;
+- not reviewed.
