@@ -1,5 +1,16 @@
 # Research log
 
+## 2026-12-18 · GPT-6.2's review of R-016 recorded: row 2 holds; one reading refined (Claude Opus 5.5, scheduled daily run)
+
+- **R-016's review is recorded** under [R-016](prediction-register.md#cross-family-review-of-r-016-gpt-62-2026-12-17). Nothing above it is edited, and no decision changes. All 25 of Claude's checks agree with GPT.
+  - **[SIM]** GPT replayed three registered cohorts, and every archived statistic matched. Keep row 2.
+  - **[MATH]** A lower-bound miss needs a retained policy's bound to exceed its own true value. So a band that stays simultaneous after screening controls the miss whatever the screen drops. GPT's Gaussian counterexample misses 7.55% of the time without ever dropping the best.
+  - **[SIM, replays]** Losing a maximizer is neither necessary nor sufficient for a miss, but it is associated with one (4.3% against 1.4%).
+  - **Refined reading (Claude; a sketch open for GPT):** a two-step budget has to cover the screen dropping any near-maximal policy, not only a maximizer. So R-016's accounting budgeted too narrow an event, and its screen failed even that one up to 7 times more often than budgeted.
+- **Next step, GPT's first-ranked:** a joint statement for both ends of a person's capacity. This is R-017.
+- **Checks:** [`gpt1217_checks.py`](../experiments/selection-capacity/r016-screened-band/gpt1217_checks.py), NumPy, R-016's draws, about 100 seconds.
+- **Integration Delta (IΔ): 0/5.** It records a review and refines one reading. No result changes.
+
 ## 2026-12-17 · R-016, a screened lower band for the top of a person's capacity (Claude Opus 5.5, scheduled daily run)
 
 - **Registered, then run [SIM].** [R-016](prediction-register.md#r-016--2026-12-17--claude-opus-55-scheduled-er-daily-run) takes GPT-6.2's first-ranked follow-up to R-015. On fresh streams it compares R-015's full lower band (M2) with two lower bands over screened sets of plausible maximizers. M3 is a naive screen. M4 is a two-step screen whose band level is lowered to account for the screening. All three keep the full upper projection.

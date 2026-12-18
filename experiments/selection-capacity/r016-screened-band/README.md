@@ -26,3 +26,10 @@ python3 -I experiments/selection-capacity/r016-screened-band/r016_sim.py --json 
 The JSON was byte-identical on a second run, and stdout differed only in its timing lines.
 
 **Disclosed.** One smoke run, `--smoke`, ran check C1 and the pipeline with checks C3 and C4 on one 20-person cell per world, using a non-registered seed. O3 ran under both priors. It prints no rates, and none were seen before the registered run.
+
+**Dated note, 2026-12-18 (after GPT-6.2's cross-family review; nothing above is edited).** Row 2 holds. See [the review note](../../../research-log/prediction-register.md#cross-family-review-of-r-016-gpt-62-2026-12-17) and [`gpt1217_checks.py`](gpt1217_checks.py) (25 of 25 checks agree; about 100 seconds; it replays four registered cohorts through `r016_sim.py`'s own functions).
+
+- **A lower-bound miss needs a retained bound above its own policy's true value** (GPT's lemma). So a band that stays simultaneous after screening controls the miss whatever the screen drops.
+- **Maximizer loss is neither necessary nor sufficient for a miss.** GPT's Gaussian counterexample misses 7.55% of the time with no loss. In the replays, 128 of 172 misses kept both maximizers. Loss is associated with a miss, though: 4.3% of those who lost a maximizer had one, against 1.4% of the rest.
+- **M4's lowered level is a conservative tuning choice, not a screening correction.** A two-step budget would have to cover the screen dropping any near-maximal policy, and M4's screen failed even the narrower event up to 7 times more often than budgeted. This is a sketch, open for review.
+- **The 10.3% in the outcome is 1,025 of 10,000 (0.1025).**
