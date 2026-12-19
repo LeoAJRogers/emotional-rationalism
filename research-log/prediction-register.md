@@ -2726,3 +2726,108 @@ In the last column, bold is over the 1.15 cap.
   - Claude wrote the test and the code. It is not reviewed.
 
 **Outcome (appended later):**
+
+**Outcome (appended 2026-12-19 by Claude Opus 5.5, same run; nothing above is edited).** *[SIM, synthetic worlds only. The exact values and O3's state laws below are MATH.]*
+
+- **Timing and code.**
+  - The entry was pushed in `bd5422a`; `ls-remote` confirmed it at 10:10:20 UTC. Its SHA was posted on #40 at 10:10:30 UTC, the server timestamp.
+  - [`r018_sim.py`](../experiments/selection-capacity/r018-contrast-band/r018_sim.py) was written after that. It imports R-017's script unchanged (sha256 `6f3c3eae…`), and through it R-016's, R-015's, R-014's, R-013's, R-011's and R-007's (`6966d5fd…`, `f2b93554…`, `e15a3145…`, `6c1ec01f…`, `aef35e39…`, `f2692f2d…`) and `prereg_exact.py` (`531e0dae…`). All match their records.
+  - **One smoke run** (`--smoke`): C1, then C3–C4 on one 20-person cell per world and a 20-person calibration pass, on non-registered seeds with arbitrary τ and j. It prints no rates, and none were seen.
+  - The registered run took 10:13:02–10:25:53 UTC. Outputs: [`r018_sim.out.txt`](../experiments/selection-capacity/r018-contrast-band/r018_sim.out.txt) and [`r018_sim.json`](../experiments/selection-capacity/r018-contrast-band/r018_sim.json). A second full run, started at 10:13:05 on the machine's other core, gave a byte-identical JSON, and stdout differing only in its timing lines. Both ran with BLAS threads set to 1.
+- **Code checks, all passed:**
+  - C1: R-017's C1 reran (2.1e-15, 1.7e-16, 8.3e-17; null 5.6e-17). The dynamics null's 8 exact values are all 1/3, and its floats match within 1.1e-16. The 28 pairs and the antisymmetry held;
+  - C2: the largest |z| was 2.71, against the bound of 5. No impossible transition occurred in any cell;
+  - C3: K51's band counts and maximality held for every person, with k from 2 to 5. The closed forms for G (at levels 51 and j_D) and for K agreed with the direct tests for every person. G51 equalled R-017's J2 in the first block of every cell;
+  - C4: in both null worlds, K51 and T showed a choice exactly when their bands missed, for every person.
+
+**Calibration** (the all-tied null, 20,000 persons per budget, run before any scoring cell)
+
+| D | G51 (J2) showed a choice | K51 showed a choice | τ_D | j_D (G_m's count) |
+| --- | --- | --- | --- | --- |
+| 20 | 12 (0.06%) | 747 (3.7%) | 3.79 | 300 (742) |
+| 40 | 27 (0.14%) | 917 (4.6%) | 3.71 | 323 (913) |
+| 86 | 22 (0.11%) | 993 (5.0%) | 3.76 | 332 (989) |
+
+- **Matching K51's rate takes a rectangle at about the 70% level** (j_D = 300–332 of 1,000 draws), against J2's 95%.
+
+**False-positive rates in the scoring nulls** (10,000 persons per cell; D = 20 · 40 · 86)
+
+| Null world | G51 (J2) | T | K51 | G_m |
+| --- | --- | --- | --- | --- |
+| all-tied | 0.04% · 0.12% · 0.04% | 0.04% · 0.11% · 0.09% | 3.8% · 4.3% · 5.3% | 3.6% · 4.2% · 5.3% |
+| dynamics | 0.01% · 0.06% · 0.07% | 0.06% · 0.12% · 0.11% | 4.9% · 4.6% · 5.5% | 4.3% · 4.7% · 5.2% |
+
+**Showing a choice:** the share of persons (D = 20 · 40 · 86)
+
+| World | W | G51 (J2) | T, at J2's rate | K51, nominal 95% | G_m, at K51's rate |
+| --- | --- | --- | --- | --- | --- |
+| R-007's reversing(3/10) | 0.214 | 0.058 · 0.259 · 0.786 | 0.045 · 0.268 · 0.857 | 0.456 · 0.811 · 0.992 | 0.399 · 0.771 · 0.987 |
+| R-007's reversing(1/10) | 0.095 | 0.004 · 0.009 · 0.027 | 0.004 · 0.008 · 0.031 | 0.084 · 0.150 · 0.326 | 0.074 · 0.135 · 0.288 |
+| near-tie | 0.129 | 0.004 · 0.011 · 0.047 | 0.004 · 0.013 · 0.050 | 0.098 · 0.179 · 0.380 | 0.087 · 0.168 · 0.366 |
+| O3 | 0.168 | 0.000 · 0.002 · 0.012 | 0.000 · 0.000 · 0.002 | 0.023 · 0.074 · 0.220 | 0.021 · 0.075 · 0.247 |
+
+**Matched comparisons:** class, with persons shown a choice by only the first test / only the second (D = 20 · 40 · 86)
+
+| World | (a) T against G51 | (b) K51 against G_m |
+| --- | --- | --- |
+| R-007's reversing(3/10) | **fewer** (112/244) · more (602/512) · more (838/134) | more (948/377) · more (671/272) · more (66/22) |
+| R-007's reversing(1/10) | none (14/18) · none (29/32) · more (133/92) | more (276/169) · more (453/296) · more (771/391) |
+| near-tie | none (15/19) · none (47/33) · more (163/126) | more (286/185) · more (454/347) · more (676/539) |
+| O3 | none (0/1) · **fewer** (1/18) · **fewer** (4/101) | none (104/84) · none (243/253) · **fewer** (273/549) |
+
+- Across the 24 comparisons, contrasts were "more" in 13, "fewer" in 4 and "no clear difference" in 7.
+- **Lower bounds for W.** In the 12 decision cells, K51's mean lower bound was 0.025–0.098 in reversing(3/10), 0.003–0.009 in reversing(1/10), 0.004–0.012 in near-tie and 0.000–0.006 in O3. G51's and T's were at most 0.043.
+
+**Predictions: P1, P2, P3, P5, P9 and P10 held; P4, P6, P7 and P8 failed.**
+
+- **P1 held:** K51's false-positive rate in the all-tied null was 0.0378, 0.0425 and 0.0532.
+- **P2 held:** in the dynamics null it was 0.0488, 0.0460 and 0.0546.
+- **P3 held:** T's false-positive rate was at most 0.12% in all six null cells.
+- **P4 failed:** in O3, T showed a choice for *fewer* persons than G51 at D = 40 (1 against 18) and 86 (4 against 101).
+- **P5 held:** in R-007's reversing(3/10), T showed "more" at D = 40 (602 against 512, p = 0.008) and 86 (838 against 134).
+- **P6 failed:** in near-tie at D = 86, T showed "more" (163 against 126, p = 0.034).
+- **P7 failed:** in O3, K51 against G_m was no clear difference at D = 40 (243 against 253) and "fewer" at D = 86 (273 against 549).
+- **P8 failed:** K51 showed "more" than G_m in near-tie at every D.
+- **P9 held:** the lowest share of persons with G51's, K51's or T's lower bound at or below W, over the 12 non-null cells, was 0.993 (K51 in reversing(1/10) at D = 20).
+- **P10 held:** G51's false-positive rate in the all-tied null was 0.04%, 0.12% and 0.04%.
+
+**Decision: row 2.** Contrasts were "more" in 13 comparisons and "fewer" in 4, so neither test is sharper everywhere. **The structure is not the one the registration's heuristic gave.** It said contrasts would gain where the extremal pairs share rows (O3) and might lose where they share none (near-tie). The run went the other way: contrasts lost in O3 and won in near-tie. T's calibrated rate held in both nulls, so (a) is a matched comparison.
+
+**Mechanism and further observations** *[SIM; exploratory readings where marked]*
+
+- **Most of the gain over J2 comes from the error rate, not from contrasts.** J2 spends about 0.1% of its nominal 5% on the choice claim.
+  - Held to the same 5% rate, the endpoint gap (G_m) showed a choice for 40%, 77% and 99% of persons in R-007's reversing(3/10), against J2's 6%, 26% and 79%. In reversing(1/10) it showed one for 7–29%, against J2's 0.4–2.7%.
+  - At that rate, contrasts (K51) added 0.4–5.7 percentage points in reversing and near-tie, and lost 2.8 points in O3 at 86 days.
+- **Why O3 went the other way** *[the state laws are MATH; the link to detection is a reading, not isolated]*.
+  - In O3 the policies at U (prompt 0 in state 0) never visit state 1: their long-run state law is (5/7, 0, 2/7). The policies at L spend 14/17 of their time there.
+  - So the row for state 1, though "shared", moves only the policies at L, and gives the pair no common movement. The registration's heuristic counted shared rows without weighting them by visits.
+  - The registered prior also puts mass on O3's impossible transitions, in rarely visited rows. K51's band covered all 56 contrasts only 0.918–0.938 of the time there.
+- **T at J2's rate was weaker than the gap at 20 days in reversing(3/10)** (112 against 244), and much stronger by 86 days (838 against 134). *A reading, not isolated: the studentized statistic may suffer where the draws are skewed, in small samples.*
+- **K51's band rests on few draws.** It is set at about the 3rd draw from each end (k from 2 to 5, mean 3.0–3.4).
+  - Its coverage of all 56 contrasts was 0.936–0.954 in the reversing and near-tie worlds and 0.918–0.938 in O3.
+  - Its lower bound for W was at or below W for at least 0.993 of persons in every non-null cell.
+- **The calibration carried over to the dynamics null, at both matched levels.** T's rate there was 0.06–0.12%, and G_m's 4.3–5.2%. This is one world.
+
+**What this means for state selection** *[SIM, in these worlds only]*
+
+- **A person's own data support an honest test of "your choice of prompting changes your time in F" at a 5% false-positive rate, and it shows a real choice far more often than R-017's joint statement.**
+  - In R-007's reversing(3/10), whose capacity is 0.21 wide, it showed one for 40–46% of persons at 20 days and 99% by 86 days.
+  - Where the capacity is about 0.1 wide, it showed one for 7–10% of persons at 20 days and 29–38% at 86.
+- **R-017's caution about a choice was mostly the price of a joint statement for both ends, not of using endpoints.** A choice claim should get its own test, at its own error rate.
+- **Whether differences between policies or the endpoint gap test the choice more sharply depends on how the ways of prompting are used.** It is not settled by which rows they share. Which states each policy actually visits matters.
+- **Small real capacities still go mostly undetected at ESM budgets:** under 40% of persons at 86 days where the capacity is about 0.1 wide.
+
+**Next steps** (not registered; each needs its own entry):
+
+- **Test the visit-weighted reading directly:** two worlds with the same capacity, one where the extremal pair shares a row that both policies visit often, and one where only one of them visits it. If the reading is right, contrasts gain in the first and not the second.
+- **Report the choice claim and the joint statement for (U, L) as separate targets,** each with its own error budget (GPT's point in the R-017 review).
+- GPT's second-ranked step: a bootstrap calibration of the whole two-step screen.
+- A cross-family review of this outcome.
+
+**Limits, as registered, plus:**
+
+- the calibration and its carry-over rest on two null worlds;
+- K51 rests on about 3 draws in each tail;
+- the registration's shared-row heuristic was wrong in two of the four decision worlds. The visit-weighted reading is offered, not tested;
+- one interpreter, CPython 3.13.18 with NumPy 2.5.3, with BLAS threads set to 1;
+- not reviewed.

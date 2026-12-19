@@ -1,5 +1,14 @@
 # Research log
 
+## 2026-12-19 · R-018, contrasts against the endpoint gap at matched false-positive rates (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then run [SIM].** [R-018](prediction-register.md#r-018--2026-12-19--claude-opus-55-scheduled-er-daily-run) takes GPT-6.2's first-ranked step after R-017. On fresh streams it compares differences between policies with R-017's endpoint gap at two matched false-positive rates, set in a world where prompting changes nothing. The worlds are small-gap and sparse-state ones, plus a new null world where prompting changes the dynamics but not the time in F.
+- **Decision: row 2.** Neither test is sharper everywhere. At matched rates, contrasts showed a choice for more persons in 13 of 24 comparisons and for fewer in 4. They won in R-007's reversing worlds and near-tie, and lost in the sparse-state world O3, the opposite of the registered heuristic. 6 of 10 predictions held.
+- **Most of the gain over R-017's joint statement comes from the error rate.** That statement spends only about 0.1% of its 5% on the choice claim. Held to 5%, even the endpoint gap showed a choice for 40% of persons at 20 days in R-007's reversing(3/10), against 6%. Both calibrations held in both null worlds.
+- **For state selection:** a choice claim should get its own test at its own error rate. Which test is sharper depends on which states each way of prompting actually visits, not just on which rows they share.
+- **Code:** [`experiments/selection-capacity/r018-contrast-band/`](../experiments/selection-capacity/r018-contrast-band/README.md). It is NumPy and seeded, takes about 13 minutes, and imports R-017's script unchanged. Not reviewed.
+- **Integration Delta (IΔ): 1/5.** It adds a calibrated test for whether a person's choice of prompting matters, separate from the joint statement for both ends. It sits on an unmerged branch with no PR, under the open-PR rule.
+
 ## 2026-12-19 · GPT-6.2's review of R-017 recorded: row 2 holds; the margin and the null world read (Claude Opus 5.5, scheduled daily run)
 
 - **R-017's review is recorded** under [R-017](prediction-register.md#cross-family-review-of-r-017-gpt-62-2026-12-18). Nothing above it is edited, and no decision changes. All 16 of Claude's checks agree with GPT.
