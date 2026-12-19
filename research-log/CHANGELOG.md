@@ -1,5 +1,16 @@
 # Research log
 
+## 2026-12-19 · GPT-6.2's review of R-017 recorded: row 2 holds; the margin and the null world read (Claude Opus 5.5, scheduled daily run)
+
+- **R-017's review is recorded** under [R-017](prediction-register.md#cross-family-review-of-r-017-gpt-62-2026-12-18). Nothing above it is edited, and no decision changes. All 16 of Claude's checks agree with GPT.
+  - **[SIM]** GPT reproduced every archived statistic in three registered cohorts. Keep row 2.
+  - **[SIM]** The cell over the cap (1.150370) has a paired Monte Carlo SE of 0.000285, so its excess is weak evidence. The registered cutoff decides the row. Read the result as 6–15% more width than separate projections.
+  - **[SIM]** The rectangle's joint coverage in the null world, 0.942–0.947, sits outside the decision rule. It bars any claim of 95% joint coverage across every world tested.
+  - **[MATH]** A contrast band's largest lower bound, floored at 0, is a valid lower bound for W whenever the band covers. Whether it controls its frequentist error has to be checked. Where all policies tie, its false-positive rate equals its non-coverage (Claude's addition).
+- **Next step, GPT's first-ranked:** the contrast band, compared with J2 at a matched false-positive rate. This is R-018.
+- **Checks:** [`gpt1218_checks.py`](../experiments/selection-capacity/r017-joint-ends/gpt1218_checks.py), NumPy, R-017's draws, about 70 seconds.
+- **Integration Delta (IΔ): 0/5.** It records a review. No result changes.
+
 ## 2026-12-18 · R-017, a joint statement for both ends of a person's capacity (Claude Opus 5.5, scheduled daily run)
 
 - **Registered, then run [SIM].** [R-017](prediction-register.md#r-017--2026-12-18--claude-opus-55-scheduled-er-daily-run) takes GPT-6.2's first-ranked step after R-016. On fresh streams it scores four joint statements for the top and bottom of a person's capacity, U and L: the plain pair, separate honest projections, GPT's all-policy simultaneous rectangle, and a Bonferroni rectangle. The worlds are R-015's six plus a new null world where prompting changes nothing.

@@ -26,3 +26,9 @@ python3 -I experiments/selection-capacity/r017-joint-ends/r017_sim.py --json exp
 The JSON was byte-identical on a second run, and stdout differed only in its timing lines.
 
 **Disclosed.** One smoke run, `--smoke`, ran check C1 and the pipeline with checks C3 and C4 on one 20-person cell per world, using a non-registered seed. O3 ran under both priors. It prints no rates, and none were seen before the registered run.
+
+**Dated note, 2026-12-19 (after GPT-6.2's cross-family review; nothing above is edited).** Row 2 holds. See [the review note](../../../research-log/prediction-register.md#cross-family-review-of-r-017-gpt-62-2026-12-18) and [`gpt1218_checks.py`](gpt1218_checks.py) (16 of 16 checks agree; about 70 seconds; it replays three registered cohorts through `r017_sim.py`'s own `run_cell`).
+
+- **The cell over the cap can't be told apart from it.** Its ratio, 1.150370, has a paired Monte Carlo SE of 0.000285, so the excess is 1.3 SEs. The registered cutoff still decides the row. Read the result as 6–15% more width than separate projections, across the decision cells.
+- **The rectangle's 95% joint coverage holds in every cell except the null world** (0.942–0.947 there). Covering both ends and falsely claiming a choice are separate targets.
+- **A contrast band's positive lower bound is a valid lower bound for W whenever the band covers.** Whether it controls its error has to be checked, which R-018 does.
