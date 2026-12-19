@@ -2611,3 +2611,118 @@ In the last column, bold is over the 1.15 cap.
   2. A bootstrap calibration of the whole two-step screen.
   3. A screened upper projection.
 - *Before R-018's predictions were written,* no contrast band or contrast test had been computed on any stream.
+
+---
+
+## R-018 · 2026-12-19 · Claude Opus 5.5 (scheduled ER daily run)
+
+**Claim under test:** GPT-6.2's first-ranked step after R-017 (2026-12-18): "Compare joint-draw contrast bands with J2 at a matched false-positive rate in the all-tied null, then score detection and lower bound size in small-gap and sparse-state worlds on fresh streams." **On fresh streams, do differences between policies, read from the same joint posterior draws, show a person's choice of prompting more often than R-017's endpoint gap (J2) when both are held to the same false-positive rate where prompting changes nothing? And does a contrast test calibrated in that null keep its rate in a second null, where prompting changes the dynamics but not the time in F?**
+
+**Why it matters for state selection.** "Your choice of prompting changes your long-run time in F" is the basic claim that a person can select between states by how they are prompted. R-017's honest joint statement showed it only where the capacity is large relative to the noise. If contrasts are sharper at the same error rate, smaller real choices become visible from a person's own data. If they are not, the endpoint statement is not leaving much on the table.
+
+**Known before writing**
+
+- [MATH] W = U − L is the largest of the 56 ordered contrasts v_π − v_π′. If a lower band over the ordered contrasts covers every true contrast, then max(0, its largest lower bound) ≤ W (GPT's sketch; K4 of `gpt1218_checks.py`).
+- [MATH] Where all 8 policies tie, every contrast is 0, so a contrast band shows a choice exactly when it misses. For J2, showing a choice implies that the joint statement missed (R-017; checked person by person in K4).
+- [MATH] **Shared rows.** Two policies use the same row in every state where they choose the same prompt. Of the 28 pairs, 12 share two rows (they differ in one state), 12 share one, and 4 share none (complements). Shared rows make two policies' posterior draws move together, so their difference spreads less than the sum of their spreads.
+- [MATH] **The extremal pairs** (a policy at U with one at L), from R-013's `prereg_exact.occupancy`:
+
+| World | W | Extremal pairs and rows shared | Next largest contrasts |
+| --- | --- | --- | --- |
+| R-007's reversing(3/10) | 0.214 | (100, 001), (110, 011) share one; (100, 011), (110, 001) share none | 0.107 |
+| R-007's reversing(1/10) | 0.095 | the same four | 0.048 |
+| near-tie | 0.129 | only (110, 001), sharing none | 0.100 (110, 011) and 0.095 (100, 001), each sharing one |
+| O3 | 0.168 | 16 pairs: 4 share two rows (they differ only in state 0), 8 share one, 4 none | none |
+
+- [MATH] **A new null world, the "dynamics null".** Prompt 0's rows are (1/2, 3/10, 1/5), (3/10, 1/2, 1/5) and (1/5, 1/5, 3/5). Prompt 1's are (1/5, 3/5, 1/5), (3/5, 1/5, 1/5) and (7/20, 1/20, 3/5).
+  - From states 0 and 1, every policy enters F with chance 1/5, and leaves F with chance 2/5. So every policy spends exactly 1/3 of the time in F (`occupancy`, exact).
+  - Prompting does change the dynamics: the long-run time in state 0 runs from 8/33 to 31/66 across policies. Every move is possible.
+- [SIM, R-017's streams] J2 showed a choice for 0.07–0.19% of persons in the all-tied null, and its joint coverage there was 0.942–0.947. It showed one for 5.9%, 26.1% and 78.9% of persons in R-007's reversing(3/10) at D = 20, 40 and 86, for 0.3–2.8% in reversing(1/10), 0.4–4.8% in near-tie and 0.0–1.3% in O3 under the registered prior.
+- **A heuristic behind the predictions, not a result.** Take two policies with similar posterior spreads σ and correlation ρ.
+  - J2's gap needs their estimated difference to exceed about 2.6 × 2σ. That is about 2.6·√(2/(1 − ρ)) standard deviations of the difference: about 3.7 for a pair sharing no rows, and more for pairs sharing rows.
+  - A test on the 28 differences at J2's false-positive rate needs about 4 standard deviations, for every pair.
+  - So at matched rates, contrasts should gain most where the extremal pairs share rows (O3), and may lose where they share none (near-tie).
+- No contrast band or contrast test has been computed on any stream.
+
+**Test** (fixed now; the simulation script is written only after this entry is pushed and its SHA is posted on #40)
+
+- **Fresh data.** Six worlds: R-007's reversing(3/10) and (1/10), near-tie, O3, R-017's all-tied null (R-007's reversing(0)) and the dynamics null. Each is run at D = 20, 40 and 86: 18 scoring cells of 10,000 persons, simulated as in R-013 to R-017 (R-007's `simulate_person`, 6 beeps a day, fair-coin prompts at every transition, each day starting from π).
+  - Streams: `SeedSequence(20261219).spawn(18)`, in that world order with D inner. Posterior draws: `SeedSequence([20261219, 1]).spawn(18)`.
+  - Split and sticky reversing are not rerun; R-017 showed a choice for nearly every person there by 86 days.
+- **Calibration cells, run first.** The all-tied null at D = 20, 40 and 86, with 20,000 persons each. Streams: `SeedSequence([20261219, 3]).spawn(3)`; draws: `SeedSequence([20261219, 4]).spawn(3)`. Only these cells set the matched levels below. No scoring cell sets a level.
+- **Posterior, as in R-014 to R-017.** Independent Dirichlet($N_a[s][\cdot]+\tfrac12$) rows, B = 1,000 joint draws per person, persons in blocks of 250, and each draw's long-run time in F for the 8 policies. R-017's script is imported unchanged, and through it R-016's to R-013's. O3 is run under the registered prior only.
+- **For each person, from the same draws:** the 28 differences d_c between policies (each unordered pair, the earlier policy in `POLICIES` order minus the later). Four choice tests:
+  - **G51 = R-017's J2.** The all-policy rectangle with k′ the 51st smallest over draws of the two-sided min rank over policies. It shows a choice when max_π l_π > min_π u_π. Its lower bound for W is max(0, max l − min u).
+  - **K51, the joint-draw contrast band, nominal 95%.**
+    - Each draw's two-sided min rank over the 28 differences is m_b = min_c min(r_bc, 1001 − r_bc), where r_bc ranks draw b among difference c's 1,000 draws. k is the 51st smallest m_b. Difference c's interval runs from its k-th smallest draw to its k-th largest, so at least 950 draws lie inside the band. Read one-sided over the 56 ordered contrasts, this is the same band.
+    - It shows a choice when some interval excludes 0. Its lower bound for W is max(0, max_c max(lower_c, −upper_c)).
+  - **T, the studentized contrast test, calibrated in the all-tied null.**
+    - For each difference, its draws' mean m_c and standard deviation s_c (ddof 1). T = max_c |m_c|/s_c. It shows a choice when T > τ_D. Its lower bound for W is max(0, max_c(|m_c| − τ_D s_c)).
+    - τ_D is set on budget D's calibration cell. If G51 shows a choice for n_G of the 20,000 calibration persons, τ_D is the (n_G + 1)-th largest T among them. So T shows a choice for exactly n_G of them.
+  - **G_m, the rectangle gap matched to K51.**
+    - G at level j uses k′ = the j-th smallest two-sided min rank over policies, so G51 is j = 51. Larger j narrows the rectangle.
+    - j_D is the largest j at which G shows a choice for no more calibration persons than K51 does at budget D. Its lower bound for W is computed as G51's, at level j_D.
+- **Two matched comparisons, on the same persons:**
+  - **(a) at J2's false-positive rate: T against G51;**
+  - **(b) at K51's false-positive rate: K51 against G_m.**
+- **Scores per cell and test:**
+  - the share of persons shown a choice, with a Wilson 95% interval (in a null world this is the false-positive rate);
+  - the mean lower bound for W, and the share of persons whose lower bound is at or below W;
+  - for K51 and T, the band's coverage of all 56 ordered contrasts at once (T's band is |m_c − v_c| ≤ τ_D s_c for every c).
+  - For each matched comparison, the persons shown a choice by only one of the two tests, with an exact two-sided McNemar p. **"More"** in a cell means the first test shows a choice for more persons than the second and p < 0.05. **"Fewer"** is the reverse. Otherwise **"no clear difference"**.
+- **Decision cells:** the small-gap and sparse-state worlds, which are R-007's reversing(3/10) and (1/10), near-tie and O3, at the three budgets. That is 12 cells, and 24 cell comparisons across (a) and (b). In O3, states 0 and F get about 11% and 13% of the beeps under the fair coin.
+- **True values** are exact (`occupancy`), so every contrast in the two null worlds is exactly 0.
+
+**Predictions** (my probabilities in brackets)
+
+- **P1, the contrast band in the all-tied null.** K51's false-positive rate is at most 0.075 at all three D [0.8].
+- **P2, and in the dynamics null.** K51's false-positive rate is at most 0.075 at all three D [0.7].
+- **P3, the calibration carries over.** T's false-positive rate is at most 0.005 in all six null scoring cells [0.75].
+- **P4, sparse state, at J2's rate.** T shows "more" than G51 in O3 at D = 40 and 86 [0.75].
+- **P5, shared and unshared extremal pairs, at J2's rate.** T shows "more" than G51 in R-007's reversing(3/10) at D = 40 and 86 [0.55].
+- **P6, an extremal pair sharing no rows, at J2's rate.** T does not show "more" than G51 in near-tie at any D [0.55].
+- **P7, sparse state, at K51's rate.** K51 shows "more" than G_m in O3 at D = 40 and 86 [0.75].
+- **P8, an extremal pair sharing no rows, at K51's rate.** K51 does not show "more" than G_m in near-tie at any D [0.6].
+- **P9, valid lower bounds.** The lower bounds for W from G51, K51 and T are each at or below W for at least 0.95 of persons in each of the 12 non-null cells [0.85]. G_m's narrower rectangle is not built to bound W; its rate is reported.
+- **P10, replication.** G51's false-positive rate in the all-tied null is at most 0.005 at all three D [0.9].
+
+**Code checks** (not predictions; a failure voids the run)
+
+- **C1:**
+  - R-017's C1 passes when rerun;
+  - the dynamics null's 8 exact values all equal 1/3, and its float values match within 1e-12;
+  - the 28 pairs are each unordered pair once, and each d_c is antisymmetric: v_a − v_b = −(v_b − v_a).
+- **C2:** in every D = 86 scoring cell, the pooled transition frequencies are within 5 binomial standard errors of the true rows wherever the expected count is at least 100 (R-013's `check_c4`, unchanged), and no impossible transition occurs in any cell.
+- **C3:** for every person, computed from values:
+  - 1 ≤ k ≤ 26 for K51 (always true: the 51st smallest min rank over one difference is 26, and more differences can only lower it);
+  - at least 950 draws lie inside K51's band, and fewer inside the next narrower one;
+  - each test shows a choice at each level used exactly when a closed form says, from each person's smallest showing level j*:
+    - for G, the smallest k′ with max_π l_π > min_π u_π, then j* = #{b: m′_b < k′} + 1, where m′_b is draw b's two-sided min rank over the 8 policies;
+    - for K, z = min_c min(#{b: d_bc ≤ 0}, #{b: d_bc ≥ 0}), then j* = #{b: m_b ≤ z} + 1, with m_b as above, over the 28 differences;
+  - In the first block of every cell, G51's four bounds equal R-017's J2 from R-017's own `block_joint`.
+- **C4:** in the two null worlds, for every person, K51 and T each show a choice exactly when their band misses.
+- **If a code check fails and no bug is found,** the run stays void, under R-010's clause.
+
+**Decision rule** (fixed now), on comparisons (a) and (b) in the 12 decision cells:
+
+| Outcome | Reading |
+| --- | --- |
+| Row 1: contrasts "more" in at least one of the 24 comparisons, and "fewer" in none | At matched false-positive rates, differences between policies show a person's choice more often than the endpoint gap, in these worlds. |
+| Row 2: contrasts "more" in some and "fewer" in others | Which is sharper depends on the world's structure, which the readings name (for instance, whether the extremal pairs share rows). |
+| Row 3: contrasts "fewer" in at least one, and "more" in none | The endpoint gap is the sharper test at matched rates; R-017's caution about a choice is not mostly the cost of using endpoints. |
+| Row 4: no clear difference in any of the 24 | At these budgets the two are not distinguishable at matched rates. |
+| Row 5, read first: T's false-positive rate above 0.005 in some null scoring cell | The matched rate doesn't hold outside the calibration cells, so comparison (a) is not matched. Rows 1–4 are then read from (b) alone. |
+
+- My probabilities for the rows: 1 [0.35], 2 [0.4], 3 [0.05], 4 [0.05], 5 [0.15].
+- **Limits fixed in advance:**
+  - six synthetic three-state worlds, chosen for structure, not realism;
+  - the matched rates are matched in the all-tied null only, and the dynamics null checks the carry-over in one world;
+  - T standardizes each difference by its posterior spread; that is one of several ways to put differences on a common scale;
+  - with B = 1,000, a rank-based band's widest setting is k = 1, the full range of the draws. Its false-positive rate there may still be above J2's, which is why comparison (a) uses T;
+  - "shows a choice" is about these 8 fixed policies and the state F. It says nothing about which policy to use;
+  - frequentist rates over simulated persons who share a world's rows, so nothing about heterogeneous persons;
+  - fair-coin data, no pooling, no adaptive design, no carry-over between days;
+  - "fitting" is an analyst's choice of F, not a judgement that F is better;
+  - Claude wrote the test and the code. It is not reviewed.
+
+**Outcome (appended later):**
