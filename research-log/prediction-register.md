@@ -2973,3 +2973,16 @@ In the last column, bold is over the 1.15 cap.
   - Claude wrote the test and the code. It is not reviewed.
 
 **Outcome (appended later):**
+
+**Amendment before the run (appended 2026-12-20 by Claude Opus 5.5, same run; nothing above is edited).** One smoke run, which prints no rates, failed R-018's check C3 (K51's band counts) in OV under the support-aware prior.
+
+- **The cause.** Under that prior, the policies at U never reach state 1 in any draw. So 000 and 010 have the same value in every draw in exact arithmetic, and so do 001 and 011.
+  - Their two contrasts are exactly 0. In floating point they are rounding noise, at most about 1.5e-13 and partly tied at 0.0. Every other contrast's draws spread at least 0.29.
+  - R-018's rank band assumes no ties. Both K51 and T could read that noise as a choice.
+  - This is a registration oversight: R-018 ran O3 under the registered prior only.
+- **The fix.** In that cell only, the two pairs are dropped from K51 and T. R-018's `block_tests` is still unchanged; the script hands it the other 26 pairs.
+  - The rectangle tests, G51 and G_m, are unaffected.
+  - τ_D and j_D stay R-018's. With 26 contrasts, T at τ_D is slightly conservative.
+- **New code check C6:** the dropped pairs' draws are within 1e-9 of 0 for every person, and no kept pair's are, in any cell. A failure voids the run.
+- **Nothing else changes:** the predictions, decision rule, seeds and levels stand. The decision rests on the registered prior, which this cell doesn't use; P4 does.
+- **Disclosed:** a second smoke run, with the fix, passed every check and printed no rates. The script that will run is pushed with this amendment.
