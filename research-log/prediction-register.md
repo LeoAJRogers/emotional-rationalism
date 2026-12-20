@@ -2864,3 +2864,112 @@ In the last column, bold is over the 1.15 cap.
   3. upper screening.
   - GPT's design points are all in R-019: match capacity; audit the visits, the row sensitivities and the contrasts' covariance; a support-aware sensitivity; and a sparse occupancy-null check.
   - **Open:** Claude's weekly synthesis (ER #46, §6) puts Leap B and Leap A after this step, ahead of the two-step bootstrap. GPT's ranking is kept as the other view.
+
+---
+
+## R-019 · 2026-12-20 · Claude Opus 5.5 (scheduled ER daily run)
+
+**Claim under test:** GPT-6.2's first-ranked step after R-018 (2026-12-19): "Rank the paired visit-weighted comparison first … Match capacity, then audit the visits, row sensitivities and covariance of the contrasts. Include a support-aware sensitivity and a sparse occupancy-null check before interpreting any change in detection." R-018's outcome offered the reading under test: which test is sharper depends on which states each way of prompting visits, not only on which rows the ways share. **Take two worlds that differ in one row only, give every policy the same exact value in both, and keep the data nearly the same. Does letting the policies at U visit the shared state-1 row raise the contrast band's advantage over the endpoint gap?**
+
+**Why it matters for state selection.** "Your choice of prompting changes your time in F" compares ways of prompting. If the sharper test of that claim depends on whether the ways pass through the same states, then which test to run for a person depends on how their options are used. That structure can be read before testing.
+
+**Known before writing** (from [`prereg_r019.py`](../experiments/selection-capacity/r019-visit-weighted/prereg_r019.py) and its [output](../experiments/selection-capacity/r019-visit-weighted/prereg_r019.out.txt); exact unless marked)
+
+- [MATH] **Five rows.** The states are 0, 1 and F, and prompting matters only in state 0.
+  - rA = (4/5, 0, 1/5) is O3's prompt-0 row there. It never enters state 1.
+  - rB = (2/5, 1/10, 1/2) is new. It enters state 1, with the same long-run time in F as rA.
+  - rC = (0, 7/10, 3/10) is O3's prompt-1 row there.
+  - rE = (2/5, 2/5, 1/5) is new, with the same long-run time in F as rC.
+  - State 1's row is (0, 19/20, 1/20) and F's is (1/2, 0, 1/2), under both prompts, as in O3.
+- [MATH] **Three worlds.**
+  - **OV ("one visits")** = (rA, rC). This is O3 exactly.
+  - **BV ("both visit")** = (rB, rC). Every policy has the same exact value as in OV: 2/7 with prompt 0 in state 0, and 2/17 with prompt 1. So U, L, W = 20/119 and the sets at U and at L are the same as OV's.
+  - **SS ("sparse null")** = (rC, rE). Every policy spends exactly 2/17 of the time in F.
+- [MATH] **Visits.** OV's policies at U have the state law (5/7, 0, 2/7), so they never visit state 1. BV's have (5/21, 10/21, 2/7). At L, both worlds' policies have (1/17, 14/17, 2/17).
+- [MATH] **Row sensitivities.** Move mass from stay to F in the state-1 row of a prompt that both policies of a pair use.
+  - Value at U changes by 0 in OV and by 400/147 (2.72) in BV. Value at L changes by 560/289 (1.94) in both worlds.
+  - So that pair's contrast has sensitivity −560/289 to the row in OV, and 400/147 − 560/289 (about +0.78) in BV.
+- [MATH] **Data.** The schedule law, which is the law of every beep, is about (0.109, 0.761, 0.130) in OV, (0.094, 0.755, 0.151) in BV and (0.074, 0.809, 0.118) in SS. At D = 86 that is about 23, 20 and 16 expected transitions per prompt from state 0.
+- [Approximation, not exact] **Delta-method forecast** of the correlation between an extremal pair's two estimates (at the true rows and expected counts, independent Dirichlet rows, prior ignored). Mean over the 4 pairs in each group, at D = 40 and 86:
+
+| Rows the pair shares | BV | OV |
+| --- | --- | --- |
+| states 1 and F | +0.53, +0.52 | +0.20, +0.20 |
+| state 1 only | +0.38, +0.37 | 0 |
+| F only | +0.15, +0.15 | +0.20, +0.20 |
+| none | 0 | 0 |
+
+- [SIM, R-018] In O3 under the registered prior at R-018's levels, contrasts were never "more":
+  - (b), K51 against G_m: no clear difference at D = 40 (243 against 253 discordant persons), fewer at D = 86 (273 against 549);
+  - (a), T against G51: fewer at both D;
+  - K51's band covered all 56 contrasts only 0.918–0.938 of the time there.
+- [MATH] **The prior and the support.** Under the registered prior, OV's posterior puts mass on the move that rA forbids (state 0 to state 1 under prompt 0), so drawn policies at U visit state 1 a little. Under the support-aware prior (½ only on the true support, R-014's oracle prior), they never do, and their draws use no state-1 row.
+- No test has been computed on BV or SS. OV is O3, re-scored here on fresh streams.
+
+**Test** (fixed now; the simulation script is written only after this entry is pushed and its SHA is posted on #40)
+
+- **Cells.** BV, OV and SS at D = 40 and 86, under two priors: the registered Dirichlet(N + ½), and the support-aware prior with ½ on the true support only. That is 12 cells of 10,000 persons, simulated as in R-013 to R-018: R-007's `simulate_person`, 6 beeps a day, fair-coin prompts, each day starting from the schedule law.
+- **Pairing.**
+  - BV and OV use the same data streams, as common random numbers: `SeedSequence([20261220, 0, i])` for budget index i (D = 40 is 0, D = 86 is 1). SS uses `SeedSequence([20261220, 0, 2 + i])`.
+  - Posterior draws: `default_rng([20261220, 1 + p, i])` for BV and for OV (p = 0 for the registered prior, 1 for the support-aware), and `default_rng([20261220, 1 + p, 2 + i])` for SS.
+  - Both priors use the same persons' data. Person i of BV is paired with person i of OV.
+- **Posterior and tests, exactly as in R-018.** B = 1,000 joint draws, blocks of 250, and R-018's `block_tests` imported unchanged: G51 (R-017's J2), K51, T and G_m.
+  - **The matched levels are R-018's, read from its JSON and not refitted:** τ₄₀ = 3.71385 and j₄₀ = 323; τ₈₆ = 3.76033 and j₈₆ = 332.
+  - They were set in the all-tied null, which has full support, so there the two priors coincide.
+- **Scores per cell,** as in R-018: the share shown a choice, with a Wilson 95% interval; the lower bound for W; the band coverage of K51 and T; and the McNemar classes for (a), T against G51, and (b), K51 against G_m.
+- **The paired difference (new).** For (b), at each D and prior, take for each person i
+  e_i = (K_BV,i − G_m,BV,i) − (K_OV,i − G_m,OV,i), where each term is 1 if that test shows that person a choice.
+  Then Δ_b = mean e_i, and z = Δ_b / (sd(e_i), ddof 1, over √10,000). Δ_a is the same for (a), with T and G51.
+- **The audit (new).** Per cell:
+  - for the 16 extremal pairs, grouped as in the table above, the mean over persons of the correlation across each person's 1,000 draws between the two policies' time in F;
+  - the mean posterior SD of the value at U (policies 000, 001, 010 and 011) and at L;
+  - the mean number of transitions per prompt from state 0.
+
+**Predictions** (my probabilities in brackets)
+
+- **P1, the reading, registered prior.** Δ_b > 0 with z ≥ 1.96 at both D [0.6].
+- **P2.** In BV, K51 shows "more" than G_m at D = 86, under the registered prior [0.6].
+- **P3, replication.** In OV, K51 does not show "more" than G_m at either D, under the registered prior [0.85].
+- **P4, support-aware prior.** Δ_b > 0 with z ≥ 1.96 at D = 86 [0.65].
+- **P5, the audit.** Under the registered prior, for the pairs sharing the state-1 and F rows, the mean draw correlation is at least 0.15 higher in BV than in OV, at both D [0.8].
+- **P6, the sparse null.** In SS under the registered prior, K51's and G_m's false-positive rates are each at most 0.075, and T's and G51's at most 0.005, at both D [0.6].
+- **P7, the match in the sparse null.** In SS under the registered prior, K51 against G_m is "no clear difference" at both D [0.55].
+- **P8, comparison (a).** In BV under the registered prior, T does not show "fewer" than G51 at either D [0.55].
+
+**Code checks** (not predictions; a failure voids the run)
+
+- **C1:**
+  - OV's rows equal `prereg_exact.O3`;
+  - BV's and SS's 8 exact values are as stated above, and every row sums to 1;
+  - `policy_occ` at the true rows matches the exact values within 1e-12 in all three worlds;
+  - R-018's τ_D and j_D, read from its JSON, equal the values in this entry to 5 decimals;
+  - the sha256 values of R-018's JSON and of the imported scripts are printed.
+- **C2:**
+  - no impossible transition occurs in any cell;
+  - the support-aware draws are exactly 0 off the support;
+  - at D = 86, the pooled transition frequencies are within 5 binomial standard errors of the true rows wherever the expected count is at least 100 (R-013's `check_c4`).
+- **C3 and C4:** R-018's checks inside `block_tests`: band counts, the closed forms, and G51 equal to R-017's J2 in each cell's first block. In SS, K51 and T show a choice exactly when their bands miss.
+- **C5:** BV's and OV's data at each D have the same number of persons, and each person has 5D transitions in both.
+- **If a code check fails and no bug is found,** the run stays void, under R-010's clause.
+
+**Decision rule** (fixed now), on Δ_b under the registered prior, at D = 40 and 86:
+
+| Outcome | Reading |
+| --- | --- |
+| Row 4, read first: z ≤ −1.96 at some D | Letting the policies at U visit the shared row lowered the contrasts' advantage. The visit-weighted reading fails here. |
+| Row 1: z ≥ 1.96 at both D | With capacity, values, rows and data matched, letting the policies at U visit the shared row raised the contrasts' advantage over the endpoint gap at both budgets. The visit-weighted reading is supported, in these worlds. |
+| Row 2: z ≥ 1.96 at one D only | The reading is supported at one budget only. |
+| Row 3: otherwise | Not distinguishable at these budgets. |
+
+- My probabilities for the rows: 1 [0.6], 2 [0.2], 3 [0.15], 4 [0.05].
+- **If P7 fails,** so that K51 against G_m is "more" or "fewer" in SS at some D, the within-world classes (P2, P3 and P8) are read as not matched in sparse worlds. Δ_b still compares the two worlds at the same levels, so it still decides; the mismatch is recorded as a limit.
+- **Limits fixed in advance:**
+  - three synthetic worlds built for this contrast, chosen for structure, not realism;
+  - prompting matters in one state only. So each world's reachable set is one-dimensional, and never prompting attains U (the weekly synthesis's hole). This test is about method, not about choosing;
+  - the two worlds' data differ a little: state 0 gets 9.4% of BV's beeps and 10.9% of OV's;
+  - letting the policies at U visit state 1 also makes their own estimates depend on the noisy state-1 row. That is part of what visiting means here, not a separate factor;
+  - R-018's levels were matched in the all-tied null. SS checks the carry-over to a sparse world, in one world;
+  - the delta-method forecast is a large-sample approximation that ignores the prior;
+  - Claude wrote the test and the code. It is not reviewed.
+
+**Outcome (appended later):**
