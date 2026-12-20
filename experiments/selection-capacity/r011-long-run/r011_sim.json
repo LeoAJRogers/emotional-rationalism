@@ -1,0 +1,870 @@
+{
+ "entry": "R-011",
+ "seed": 20261212,
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "sha256": {
+  "estimation_sim.py": "f2692f2d5f320ea3bfa4f73092fa2cb557c7ba1e6105c53268d6538259ad5303",
+  "target_contrast_sim.py": "94daa29ccf0a5e85ea2d57320a4105746fbc5953867edf45e0a6b250156f1c7d",
+  "prereg_approx.py": "8c72afd6590cbc379cd85d85f2db613f7d503c061380c101ab3b9d694a8567fc"
+ },
+ "checks": {
+  "R1": {
+   "split d=0": {
+    "pi": [
+     "1/3",
+     "1/3",
+     "1/3"
+    ],
+    "c": [
+     "0",
+     "0",
+     "0"
+    ],
+    "Delta_F_pi": "0",
+    "lambda": "1/2",
+    "4C": "0"
+   },
+   "split d=1/2": {
+    "pi": [
+     "1/3",
+     "1/3",
+     "1/3"
+    ],
+    "c": [
+     "1/2",
+     "-1/2",
+     "0"
+    ],
+    "Delta_F_pi": "0",
+    "lambda": "1/2",
+    "4C": "0"
+   },
+   "split d=7/10": {
+    "pi": [
+     "1/3",
+     "1/3",
+     "1/3"
+    ],
+    "c": [
+     "7/10",
+     "-7/10",
+     "0"
+    ],
+    "Delta_F_pi": "0",
+    "lambda": "1/2",
+    "4C": "0"
+   },
+   "split+ d=1/2,1/5": {
+    "pi": [
+     "1/3",
+     "1/3",
+     "1/3"
+    ],
+    "c": [
+     "1/2",
+     "-1/5",
+     "0"
+    ],
+    "Delta_F_pi": "1/10",
+    "4C": "0"
+   },
+   "sticky-rev d=0": {
+    "pi": [
+     "5/17",
+     "7/17",
+     "5/17"
+    ],
+    "c": [
+     "0",
+     "0",
+     "0"
+    ],
+    "Delta_F_pi": "0",
+    "lambda": "87/100"
+   },
+   "sticky-rev d=1/2": {
+    "pi": [
+     "5/17",
+     "7/17",
+     "5/17"
+    ],
+    "c": [
+     "1/2",
+     "0",
+     "-1/2"
+    ],
+    "Delta_F_pi": "0",
+    "lambda": "37/100"
+   },
+   "R007-rev d=3/5": {
+    "pi": [
+     "2/7",
+     "3/7",
+     "2/7"
+    ],
+    "c": [
+     "3/5",
+     "0",
+     "-3/5"
+    ],
+    "Delta_F_pi": "0",
+    "lambda": "-1/10"
+   }
+  },
+  "J": {
+   "J1_persons": 300,
+   "J1_largest_difference": 0.0,
+   "J2_persons": 50,
+   "J2_largest_difference": 0.0
+  },
+  "R2": {
+   "transitions": 215000,
+   "largest_difference": 0.005443147790557767
+  },
+  "R008_Y3_rerun": {
+   "label_sets": 1200,
+   "largest_difference": 1.1102230246251565e-16,
+   "largest_swap_residual": 0.0,
+   "label_sets_with_an_empty_cell": 547
+  }
+ },
+ "cells": [
+  {
+   "world": "split",
+   "d": "0",
+   "days": 40,
+   "transitions_per_person": 200,
+   "persons": 20000,
+   "redraws": 199,
+   "Delta_F_pi": "0",
+   "start_law": [
+    0.333333,
+    0.333333,
+    0.333333
+   ],
+   "plain_E1": {
+    "rejections": 989,
+    "persons": 20000,
+    "rate": 0.04945,
+    "wilson95": [
+     0.04653084673116873,
+     0.05254219696171652
+    ]
+   },
+   "jack_E1": {
+    "rejections": 948,
+    "persons": 20000,
+    "rate": 0.0474,
+    "wilson95": [
+     0.04454096837650812,
+     0.05043286266421958
+    ]
+   },
+   "plain_E2": {
+    "rejections": 989,
+    "persons": 20000,
+    "rate": 0.04945,
+    "wilson95": [
+     0.04653084673116873,
+     0.05254219696171652
+    ]
+   },
+   "eligible_share": 1.0,
+   "sd_T_F": 0.05811204389889023,
+   "mean_T_F": 1.8882992022882883e-05,
+   "mean_SE_jack": 0.05837980170548035,
+   "mean_sd_randomization": 0.05811796975316293,
+   "persons_with_SE_jack_zero": 0,
+   "approx": {
+    "plain_E1": 0.05000000000000003,
+    "jack_E1": 0.050000000000002265,
+    "plain_E2": null
+   }
+  },
+  {
+   "world": "split",
+   "d": "0",
+   "days": 86,
+   "transitions_per_person": 430,
+   "persons": 20000,
+   "redraws": 199,
+   "Delta_F_pi": "0",
+   "start_law": [
+    0.333333,
+    0.333333,
+    0.333333
+   ],
+   "plain_E1": {
+    "rejections": 1012,
+    "persons": 20000,
+    "rate": 0.0506,
+    "wilson95": [
+     0.04764775019722854,
+     0.0537248518127207
+    ]
+   },
+   "jack_E1": {
+    "rejections": 1015,
+    "persons": 20000,
+    "rate": 0.05075,
+    "wilson95": [
+     0.04779346559695466,
+     0.05387907880217685
+    ]
+   },
+   "plain_E2": {
+    "rejections": 1012,
+    "persons": 20000,
+    "rate": 0.0506,
+    "wilson95": [
+     0.04764775019722854,
+     0.0537248518127207
+    ]
+   },
+   "eligible_share": 1.0,
+   "sd_T_F": 0.03974340009183269,
+   "mean_T_F": 0.0006235867195027045,
+   "mean_SE_jack": 0.03956885471519728,
+   "mean_sd_randomization": 0.03944480672746631,
+   "persons_with_SE_jack_zero": 0,
+   "approx": {
+    "plain_E1": 0.05000000000000006,
+    "jack_E1": 0.04999999999999338,
+    "plain_E2": null
+   }
+  },
+  {
+   "world": "split",
+   "d": "1/2",
+   "days": 40,
+   "transitions_per_person": 200,
+   "persons": 20000,
+   "redraws": 199,
+   "Delta_F_pi": "0",
+   "start_law": [
+    0.333333,
+    0.333333,
+    0.333333
+   ],
+   "plain_E1": {
+    "rejections": 1503,
+    "persons": 20000,
+    "rate": 0.07515,
+    "wilson95": [
+     0.07157732349698914,
+     0.07888584954245662
+    ]
+   },
+   "jack_E1": {
+    "rejections": 978,
+    "persons": 20000,
+    "rate": 0.0489,
+    "wilson95": [
+     0.045996833315403995,
+     0.0519764216171463
+    ]
+   },
+   "plain_E2": {
+    "rejections": 98,
+    "persons": 10174,
+    "rate": 0.009632396304305091,
+    "wilson95": [
+     0.007910955741847617,
+     0.011723999242336398
+    ]
+   },
+   "eligible_share": 0.5087,
+   "sd_T_F": 0.0659181015232906,
+   "mean_T_F": 0.0007101069961384054,
+   "mean_SE_jack": 0.06632011981216407,
+   "mean_sd_randomization": 0.05812334256100114,
+   "persons_with_SE_jack_zero": 0,
+   "approx": {
+    "plain_E1": 0.07452424689084498,
+    "jack_E1": 0.050000000000002265,
+    "plain_E2": 0.009813912241298486
+   }
+  },
+  {
+   "world": "split",
+   "d": "1/2",
+   "days": 86,
+   "transitions_per_person": 430,
+   "persons": 20000,
+   "redraws": 199,
+   "Delta_F_pi": "0",
+   "start_law": [
+    0.333333,
+    0.333333,
+    0.333333
+   ],
+   "plain_E1": {
+    "rejections": 1479,
+    "persons": 20000,
+    "rate": 0.07395,
+    "wilson95": [
+     0.07040447748132246,
+     0.07765915644466524
+    ]
+   },
+   "jack_E1": {
+    "rejections": 977,
+    "persons": 20000,
+    "rate": 0.04885,
+    "wilson95": [
+     0.04594829178991535,
+     0.05192498234624086
+    ]
+   },
+   "plain_E2": {
+    "rejections": 99,
+    "persons": 10074,
+    "rate": 0.009827278141751042,
+    "wilson95": [
+     0.008079167440408295,
+     0.011949075681378384
+    ]
+   },
+   "eligible_share": 0.5037,
+   "sd_T_F": 0.04499234476386228,
+   "mean_T_F": 0.0003924872514818048,
+   "mean_SE_jack": 0.04510942512756524,
+   "mean_sd_randomization": 0.03948546671017207,
+   "persons_with_SE_jack_zero": 0,
+   "approx": {
+    "plain_E1": 0.07452424689084505,
+    "jack_E1": 0.049999999999993605,
+    "plain_E2": 0.009663066948913153
+   }
+  },
+  {
+   "world": "split",
+   "d": "7/10",
+   "days": 40,
+   "transitions_per_person": 200,
+   "persons": 20000,
+   "redraws": 199,
+   "Delta_F_pi": "0",
+   "start_law": [
+    0.333333,
+    0.333333,
+    0.333333
+   ],
+   "plain_E1": {
+    "rejections": 1841,
+    "persons": 20000,
+    "rate": 0.09205,
+    "wilson95": [
+     0.08812136018243408,
+     0.09613532203821301
+    ]
+   },
+   "jack_E1": {
+    "rejections": 936,
+    "persons": 20000,
+    "rate": 0.0468,
+    "wilson95": [
+     0.043958847540875014,
+     0.04981521394312365
+    ]
+   },
+   "plain_E2": {
+    "rejections": 25,
+    "persons": 10332,
+    "rate": 0.0024196670538133955,
+    "wilson95": [
+     0.0016395468928794696,
+     0.0035696524834356114
+    ]
+   },
+   "eligible_share": 0.5166,
+   "sd_T_F": 0.07290045906991029,
+   "mean_T_F": -0.0009142379070775391,
+   "mean_SE_jack": 0.07329232078756123,
+   "mean_sd_randomization": 0.05810516875024624,
+   "persons_with_SE_jack_zero": 0,
+   "approx": {
+    "plain_E1": 0.09583170200366409,
+    "jack_E1": 0.050000000000002265,
+    "plain_E2": 0.0022996019635759713
+   }
+  },
+  {
+   "world": "split",
+   "d": "7/10",
+   "days": 86,
+   "transitions_per_person": 430,
+   "persons": 20000,
+   "redraws": 199,
+   "Delta_F_pi": "0",
+   "start_law": [
+    0.333333,
+    0.333333,
+    0.333333
+   ],
+   "plain_E1": {
+    "rejections": 1933,
+    "persons": 20000,
+    "rate": 0.09665,
+    "wilson95": [
+     0.09263204161650505,
+     0.10082287387239798
+    ]
+   },
+   "jack_E1": {
+    "rejections": 1055,
+    "persons": 20000,
+    "rate": 0.05275,
+    "wilson95": [
+     0.04973702921601916,
+     0.0559347470388758
+    ]
+   },
+   "plain_E2": {
+    "rejections": 12,
+    "persons": 10168,
+    "rate": 0.0011801730920535012,
+    "wilson95": [
+     0.0006752578622779556,
+     0.002061853111565124
+    ]
+   },
+   "eligible_share": 0.5084,
+   "sd_T_F": 0.05001304382817086,
+   "mean_T_F": 0.00015101373816831637,
+   "mean_SE_jack": 0.049828913505182024,
+   "mean_sd_randomization": 0.03945349536849154,
+   "persons_with_SE_jack_zero": 0,
+   "approx": {
+    "plain_E1": 0.09583170200366421,
+    "jack_E1": 0.04999999999999383,
+    "plain_E2": 0.0022264215076741875
+   }
+  },
+  {
+   "world": "split+",
+   "d": "1/2,1/5",
+   "days": 40,
+   "transitions_per_person": 200,
+   "persons": 20000,
+   "redraws": 199,
+   "Delta_F_pi": "1/10",
+   "start_law": [
+    0.333333,
+    0.333333,
+    0.333333
+   ],
+   "plain_E1": {
+    "rejections": 10442,
+    "persons": 20000,
+    "rate": 0.5221,
+    "wilson95": [
+     0.5151736724682564,
+     0.5290178395379298
+    ]
+   },
+   "jack_E1": {
+    "rejections": 9457,
+    "persons": 20000,
+    "rate": 0.47285,
+    "wilson95": [
+     0.4659365803975578,
+     0.4797738471604531
+    ]
+   },
+   "plain_E2": null,
+   "eligible_share": null,
+   "sd_T_F": 0.062107103996933984,
+   "mean_T_F": 0.10006997797038318,
+   "mean_SE_jack": 0.061825810407722157,
+   "mean_sd_randomization": 0.058074509657385615,
+   "persons_with_SE_jack_zero": 0,
+   "approx": {
+    "plain_E1": 0.5255026515064432,
+    "jack_E1": 0.4777983348290068,
+    "plain_E2": null
+   }
+  },
+  {
+   "world": "split+",
+   "d": "1/2,1/5",
+   "days": 86,
+   "transitions_per_person": 430,
+   "persons": 20000,
+   "redraws": 199,
+   "Delta_F_pi": "1/10",
+   "start_law": [
+    0.333333,
+    0.333333,
+    0.333333
+   ],
+   "plain_E1": {
+    "rejections": 15862,
+    "persons": 20000,
+    "rate": 0.7931,
+    "wilson95": [
+     0.7874299076796102,
+     0.7986575207825258
+    ]
+   },
+   "jack_E1": {
+    "rejections": 15217,
+    "persons": 20000,
+    "rate": 0.76085,
+    "wilson95": [
+     0.7548884889710457,
+     0.7667113258169045
+    ]
+   },
+   "plain_E2": null,
+   "eligible_share": null,
+   "sd_T_F": 0.041808923281209866,
+   "mean_T_F": 0.09997428659850054,
+   "mean_SE_jack": 0.04199298717961445,
+   "mean_sd_randomization": 0.03946313703217219,
+   "persons_with_SE_jack_zero": 0,
+   "approx": {
+    "plain_E1": 0.7927090988922013,
+    "jack_E1": 0.7648893794745246,
+    "plain_E2": null
+   }
+  },
+  {
+   "world": "sticky-rev",
+   "d": "0",
+   "days": 40,
+   "transitions_per_person": 200,
+   "persons": 20000,
+   "redraws": 199,
+   "Delta_F_pi": "0",
+   "start_law": [
+    0.294118,
+    0.411765,
+    0.294118
+   ],
+   "plain_E1": {
+    "rejections": 1010,
+    "persons": 20000,
+    "rate": 0.0505,
+    "wilson95": [
+     0.04755061070257562,
+     0.053622029714585455
+    ]
+   },
+   "jack_E1": {
+    "rejections": 995,
+    "persons": 20000,
+    "rate": 0.04975,
+    "wilson95": [
+     0.0468221701628232,
+     0.05285075830842657
+    ]
+   },
+   "plain_E2": {
+    "rejections": 1010,
+    "persons": 20000,
+    "rate": 0.0505,
+    "wilson95": [
+     0.04755061070257562,
+     0.053622029714585455
+    ]
+   },
+   "eligible_share": 1.0,
+   "sd_T_F": 0.033341631483138096,
+   "mean_T_F": 0.00027074263689359405,
+   "mean_SE_jack": 0.03305713300355928,
+   "mean_sd_randomization": 0.032948241665689056,
+   "persons_with_SE_jack_zero": 0,
+   "approx": {
+    "plain_E1": 0.04999999999999985,
+    "jack_E1": 0.050000000000002265,
+    "plain_E2": null
+   }
+  },
+  {
+   "world": "sticky-rev",
+   "d": "0",
+   "days": 86,
+   "transitions_per_person": 430,
+   "persons": 20000,
+   "redraws": 199,
+   "Delta_F_pi": "0",
+   "start_law": [
+    0.294118,
+    0.411765,
+    0.294118
+   ],
+   "plain_E1": {
+    "rejections": 1018,
+    "persons": 20000,
+    "rate": 0.0509,
+    "wilson95": [
+     0.04793918835845932,
+     0.054033298429854444
+    ]
+   },
+   "jack_E1": {
+    "rejections": 991,
+    "persons": 20000,
+    "rate": 0.04955,
+    "wilson95": [
+     0.046627951160011366,
+     0.05264505412566205
+    ]
+   },
+   "plain_E2": {
+    "rejections": 1018,
+    "persons": 20000,
+    "rate": 0.0509,
+    "wilson95": [
+     0.04793918835845932,
+     0.054033298429854444
+    ]
+   },
+   "eligible_share": 1.0,
+   "sd_T_F": 0.022545965878549144,
+   "mean_T_F": 0.00019130961877180576,
+   "mean_SE_jack": 0.022541707620909113,
+   "mean_sd_randomization": 0.022496531355929786,
+   "persons_with_SE_jack_zero": 0,
+   "approx": {
+    "plain_E1": 0.04999999999999985,
+    "jack_E1": 0.04999999999999338,
+    "plain_E2": null
+   }
+  },
+  {
+   "world": "sticky-rev",
+   "d": "1/2",
+   "days": 40,
+   "transitions_per_person": 200,
+   "persons": 20000,
+   "redraws": 199,
+   "Delta_F_pi": "0",
+   "start_law": [
+    0.294118,
+    0.411765,
+    0.294118
+   ],
+   "plain_E1": {
+    "rejections": 654,
+    "persons": 20000,
+    "rate": 0.0327,
+    "wilson95": [
+     0.030323508557361,
+     0.03525596834350522
+    ]
+   },
+   "jack_E1": {
+    "rejections": 978,
+    "persons": 20000,
+    "rate": 0.0489,
+    "wilson95": [
+     0.045996833315403995,
+     0.0519764216171463
+    ]
+   },
+   "plain_E2": {
+    "rejections": 99,
+    "persons": 10172,
+    "rate": 0.009732599292174597,
+    "wilson95": [
+     0.00800126905393954,
+     0.011834089004349813
+    ]
+   },
+   "eligible_share": 0.5086,
+   "sd_T_F": 0.04847290788832074,
+   "mean_T_F": -3.839766572664782e-05,
+   "mean_SE_jack": 0.048549327607483296,
+   "mean_sd_randomization": 0.05425171433765426,
+   "persons_with_SE_jack_zero": 0,
+   "approx": {
+    "plain_E1": 0.0330905420757608,
+    "jack_E1": 0.05000000000000204,
+    "plain_E2": 0.010831109522435671
+   }
+  },
+  {
+   "world": "sticky-rev",
+   "d": "1/2",
+   "days": 86,
+   "transitions_per_person": 430,
+   "persons": 20000,
+   "redraws": 199,
+   "Delta_F_pi": "0",
+   "start_law": [
+    0.294118,
+    0.411765,
+    0.294118
+   ],
+   "plain_E1": {
+    "rejections": 693,
+    "persons": 20000,
+    "rate": 0.03465,
+    "wilson95": [
+     0.03220332917031863,
+     0.03727539878991697
+    ]
+   },
+   "jack_E1": {
+    "rejections": 1030,
+    "persons": 20000,
+    "rate": 0.0515,
+    "wilson95": [
+     0.04852215241059981,
+     0.054650103934442994
+    ]
+   },
+   "plain_E2": {
+    "rejections": 111,
+    "persons": 10094,
+    "rate": 0.010996631662373687,
+    "wilson95": [
+     0.009140116763245196,
+     0.013225203567929441
+    ]
+   },
+   "eligible_share": 0.5047,
+   "sd_T_F": 0.033079864032018236,
+   "mean_T_F": 0.00027842491539143094,
+   "mean_SE_jack": 0.03298101050512506,
+   "mean_sd_randomization": 0.036880499045210985,
+   "persons_with_SE_jack_zero": 0,
+   "approx": {
+    "plain_E1": 0.03309054207576074,
+    "jack_E1": 0.04999999999999294,
+    "plain_E2": 0.010731211553931447
+   }
+  },
+  {
+   "world": "R007-rev",
+   "d": "3/5",
+   "days": 40,
+   "transitions_per_person": 200,
+   "persons": 20000,
+   "redraws": 199,
+   "Delta_F_pi": "0",
+   "start_law": [
+    0.285714,
+    0.428571,
+    0.285714
+   ],
+   "plain_E1": {
+    "rejections": 1114,
+    "persons": 20000,
+    "rate": 0.0557,
+    "wilson95": [
+     0.05260602951123784,
+     0.058964613730908236
+    ]
+   },
+   "jack_E1": {
+    "rejections": 1090,
+    "persons": 20000,
+    "rate": 0.0545,
+    "wilson95": [
+     0.051438666417573393,
+     0.0577324377111146
+    ]
+   },
+   "plain_E2": {
+    "rejections": 123,
+    "persons": 10383,
+    "rate": 0.011846287200231146,
+    "wilson95": [
+     0.009938306451787901,
+     0.01411534449401222
+    ]
+   },
+   "eligible_share": 0.51915,
+   "sd_T_F": 0.0641117362568289,
+   "mean_T_F": 0.0002670653484228706,
+   "mean_SE_jack": 0.0643194412576681,
+   "mean_sd_randomization": 0.06320422340010252,
+   "persons_with_SE_jack_zero": 0,
+   "approx": {
+    "plain_E1": 0.05320959049538646,
+    "jack_E1": 0.05000000000000204,
+    "plain_E2": 0.011655128368307113
+   }
+  },
+  {
+   "world": "R007-rev",
+   "d": "3/5",
+   "days": 86,
+   "transitions_per_person": 430,
+   "persons": 20000,
+   "redraws": 199,
+   "Delta_F_pi": "0",
+   "start_law": [
+    0.285714,
+    0.428571,
+    0.285714
+   ],
+   "plain_E1": {
+    "rejections": 1063,
+    "persons": 20000,
+    "rate": 0.05315,
+    "wilson95": [
+     0.05012589280281595,
+     0.05634572982323172
+    ]
+   },
+   "jack_E1": {
+    "rejections": 1002,
+    "persons": 20000,
+    "rate": 0.0501,
+    "wilson95": [
+     0.04716208576597569,
+     0.05321070828003269
+    ]
+   },
+   "plain_E2": {
+    "rejections": 110,
+    "persons": 10358,
+    "rate": 0.01061981077428075,
+    "wilson95": [
+     0.008819270283044942,
+     0.012783208366098833
+    ]
+   },
+   "eligible_share": 0.5179,
+   "sd_T_F": 0.04365728804833012,
+   "mean_T_F": -0.0006561479425150438,
+   "mean_SE_jack": 0.04375341071838949,
+   "mean_sd_randomization": 0.04291481089196919,
+   "persons_with_SE_jack_zero": 0,
+   "approx": {
+    "plain_E1": 0.05320959049538643,
+    "jack_E1": 0.04999999999999338,
+    "plain_E2": 0.011431186071069566
+   }
+  }
+ ],
+ "evaluation": {
+  "Z_plain_null_rate_le_0.0546_all": true,
+  "P1_plain_materially_inflated_split_4_of_4": true,
+  "P1_count": "4/4",
+  "P2_plain_within_0.01_of_lin_split_4_of_4": true,
+  "P3_jack_in_0.040_0.060_all_12": true,
+  "P3_jack_range": [
+   0.0468,
+   0.0545
+  ],
+  "P4_jack_not_materially_inflated_all_12": true,
+  "P5_plain_E2_le_0.02_split": true,
+  "P6a_jack_power_ge_plain_minus_0.08": true,
+  "P6b_power_within_0.05_of_lin_4_of_4": true,
+  "materially_inflated_plain": [
+   "split d=1/2 D=40",
+   "split d=1/2 D=86",
+   "split d=7/10 D=40",
+   "split d=7/10 D=86"
+  ],
+  "materially_inflated_jack": [],
+  "jack_below_0.040": [],
+  "decision": "row 1: a persistent contrast does not make the plain long-run reading safe (lambda >= 0 is not a permission; counterexample); in these worlds and budgets the day-cluster jackknife t-test is calibrated for the long-run reading on both sides of persistence; the plain test keeps its own-share reading where E2 is not inflated"
+ }
+}

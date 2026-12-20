@@ -1,0 +1,23 @@
+Exact checks of GPT-6.2's 2026-12-11 R-010 review (fractions; standard library).
+G1-G5, then G6 (all 23,328 one-day paths), in the 9 registered worlds:
+    R007 d=   0: lambda =    1/2, A = +0.000000, 4C = +0.000000, Var_day(Y) - var_rand = +0.000000 (= -A, exact)
+    R007 d=1/10: lambda =    2/5, A = +0.025527, 4C = -0.051054, Var_day(Y) - var_rand = -0.025527 (= -A, exact)
+    R007 d=3/10: lambda =    1/5, A = +0.096439, 4C = -0.192878, Var_day(Y) - var_rand = -0.096439 (= -A, exact)
+    R007 d= 1/2: lambda =      0, A = +0.000000, 4C = +0.000000, Var_day(Y) - var_rand = +0.000000 (= -A, exact)
+    R007 d= 3/5: lambda =  -1/10, A = -0.153010, 4C = +0.306021, Var_day(Y) - var_rand = +0.153010 (= -A, exact)
+  sticky d=   0: lambda = 87/100, A = +0.000000, 4C = +0.000000, Var_day(Y) - var_rand = +0.000000 (= -A, exact)
+  sticky d=1/10: lambda = 77/100, A = +0.072039, 4C = -0.144078, Var_day(Y) - var_rand = -0.072039 (= -A, exact)
+  sticky d=3/10: lambda = 57/100, A = +0.395010, 4C = -0.790019, Var_day(Y) - var_rand = -0.395010 (= -A, exact)
+  sticky d= 1/2: lambda = 37/100, A = +0.591396, 4C = -1.182793, Var_day(Y) - var_rand = -0.591396 (= -A, exact)
+  40 random rational worlds of the family: G1-G5 and 4C = -2A hold exactly in all 40 (lambda > 0: 17, = 0: 0, < 0: 23); G6 enumeration on the first 6.
+GPT's replayed counts (CPython 3.12.16 / NumPy 2.3.5) equal the recorded JSON in both cells:
+  R007 d=3/5 D=40: E1 1130/20000, E2 121/10476, ties 27/802
+  sticky d=1/2 D=40: E1 717/20000, E2 120/10265, ties 11/530
+Label correction (GPT): at d = 0, c = 0, so Delta_F(w_hat) = 0 for every person. The
+estimand-eligible set and the estimand ties are the full sample, and the E2 rate is the E1 rate.
+The recorded d = 0 "E2" and "ties" columns are occupancy subgroups (n_0 <= n_2; n_0 = n_2):
+    R007 D=40: estimand E2 = E1 = 998/20000 (0.0499); n_0 <= n_2 subgroup 523/10114 (0.0517); n_0 = n_2 subgroup 18/480 (0.0375)
+    R007 D=86: estimand E2 = E1 = 971/20000 (0.0486); n_0 <= n_2 subgroup 507/10180 (0.0498); n_0 = n_2 subgroup 18/344 (0.0523)
+  sticky D=40: estimand E2 = E1 = 975/20000 (0.0488); n_0 <= n_2 subgroup 507/10205 (0.0497); n_0 = n_2 subgroup 21/359 (0.0585)
+  sticky D=86: estimand E2 = E1 = 1035/20000 (0.0517); n_0 <= n_2 subgroup 512/10070 (0.0508); n_0 = n_2 subgroup 15/249 (0.0602)
+All checks passed.

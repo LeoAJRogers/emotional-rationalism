@@ -1,0 +1,34 @@
+G1. R-012 archived counts (r012_sim.json)
+  D=10 jack_E1 range over the six zero-contrast cells: 535/20000 = 0.02675 (sticky-rev d=0)  to  1201/20000 = 0.06005 (R007-rev d=3/5)
+  D=10 boot_E1 range over the six zero-contrast cells: 468/20000 = 0.02340 (sticky-rev d=0)  to  1285/20000 = 0.06425 (sticky-rev d=1/2)
+  D=20 jack_E1 range over the six zero-contrast cells: 918/20000 = 0.04590 (split d=0)  to  1152/20000 = 0.05760 (R007-rev d=3/5)
+  D=20 boot_E1 range over the six zero-contrast cells: 842/20000 = 0.04210 (split d=7/10)  to  1244/20000 = 0.06220 (sticky-rev d=1/2)
+  sticky-rev d=0, D=10: plain, jackknife, bootstrap, SE_J = 0, SE* = 0 -> (811, 535, 468, 1116, 686801)
+
+G2. Never vs always prompting, against the one-step contrast at the schedule law [MATH]
+  split d=0          Delta_F(pi) =         0   never    1/3   always    1/3   always - never =            0 = +0.0000
+  split d=1/2        Delta_F(pi) =         0   never   3/11   always   3/11   always - never =            0 = +0.0000
+  split d=7/10       Delta_F(pi) =         0   never 51/251   always 51/251   always - never =            0 = +0.0000
+  split+ (1/2, 1/5)  Delta_F(pi) =      1/10   never   6/23   always  12/35   always - never =       66/805 = +0.0820
+  sticky-rev d=0     Delta_F(pi) =         0   never   5/17   always   5/17   always - never =            0 = +0.0000
+  sticky-rev d=1/2   Delta_F(pi) =         0   never   5/17   always   5/17   always - never =            0 = +0.0000
+  R007-rev d=3/5     Delta_F(pi) =         0   never    2/7   always    2/7   always - never =            0 = +0.0000
+  O2                 Delta_F(pi) =   43/2975   never 56/127   always 61/156   always - never =   -989/19812 = -0.0499
+  O3                 Delta_F(pi) =      1/92   never    2/7   always   2/17   always - never =      -20/119 = -0.1681
+  split+: never 6/23, always 12/35, difference 66/805 against Delta_F(pi) = 1/10: exact (GPT, 12-13)
+  O2: Delta_F(pi) = 43/2975 and always - never = -989/19812: exact (GPT, 12-13)
+  so "never and always tie" holds in the zero-contrast R-011 worlds only, not in split+
+
+G3. GPT's fair-coin score: mean at each transition of a day started from pi [MATH]
+  split d=0          Delta_F(pi) =         0: all five transitions equal it for m = 0, 1/3 and pbar(s); a baseline using the drawn prompt gives 0
+  split d=1/2        Delta_F(pi) =         0: all five transitions equal it for m = 0, 1/3 and pbar(s); a baseline using the drawn prompt gives 0
+  split d=7/10       Delta_F(pi) =         0: all five transitions equal it for m = 0, 1/3 and pbar(s); a baseline using the drawn prompt gives 0
+  split+ (1/2, 1/5)  Delta_F(pi) =      1/10: all five transitions equal it for m = 0, 1/3 and pbar(s); a baseline using the drawn prompt gives 0
+  sticky-rev d=0     Delta_F(pi) =         0: all five transitions equal it for m = 0, 1/3 and pbar(s); a baseline using the drawn prompt gives 0
+  sticky-rev d=1/2   Delta_F(pi) =         0: all five transitions equal it for m = 0, 1/3 and pbar(s); a baseline using the drawn prompt gives 0
+  R007-rev d=3/5     Delta_F(pi) =         0: all five transitions equal it for m = 0, 1/3 and pbar(s); a baseline using the drawn prompt gives 0
+  O2                 Delta_F(pi) =   43/2975: all five transitions equal it for m = 0, 1/3 and pbar(s); a baseline using the drawn prompt gives 0
+  O3                 Delta_F(pi) =      1/92: all five transitions equal it for m = 0, 1/3 and pbar(s); a baseline using the drawn prompt gives 0
+  (the score has mean c(s) given X = s for any prompt-free m; the prompt-dependent baseline q_a(s) cancels it)
+
+All assertions passed.

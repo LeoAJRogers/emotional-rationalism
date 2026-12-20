@@ -1,0 +1,42 @@
+R-009 Leap A simulation (synthetic only). SMOKE RUN, NOT REGISTERED.
+R-007 estimation_sim.py sha256 f2692f2d5f320ea3bfa4f73092fa2cb557c7ba1e6105c53268d6538259ad5303
+E1 exact: 0->1 rows are laws, G_1 = 3/20, 3/20, 1/10, zero contrast for state 2; pi* = 611/2027, 71487/211199, 252531/414899; Delta and rho for C0-C2 as registered.
+E2: masked contrast equals an exact-fraction loop on 1200 label sets (563 with an empty prompt cell); largest difference 1.1e-16.
+E3: leave-one-out targets checked for 12 persons (pool minus own = others only; unchanged when own labels are redrawn).
+E4: pooled 0->1 simulator frequencies match the rows; 215000 transitions, largest absolute difference 0.0056.
+N = 227, D = 40, redraws = 199, seed = 1
+
+Rejection rates by cell and type [95% Wilson]; T_LOO is primary.
+      cell type      n | mean T_LOO |                 T_LOO |                 T_{2} |                 T_own |               plug-in
+-----------------------------------------------------------------------------------------------------------------------------------
+        W0    P    454 |    -0.0021 |  0.046 [0.030, 0.070] |  0.059 [0.041, 0.085] |                     - |  0.029 [0.017, 0.048]
+   pi=0.15    A    386 |     0.1471 |  0.759 [0.714, 0.799] |  0.777 [0.733, 0.816] |  0.777 [0.733, 0.816] |  0.402 [0.354, 0.451]
+   pi=0.15    D     68 |    -0.0027 |  0.044 [0.015, 0.122] |  0.044 [0.015, 0.122] |  0.647 [0.528, 0.750] |  0.529 [0.412, 0.643]
+knife edge    A    795 |     0.1401 |  0.704 [0.672, 0.735] |  0.770 [0.739, 0.798] |  0.770 [0.739, 0.798] |  0.398 [0.364, 0.432]
+knife edge    D    340 |     0.0035 |  0.068 [0.045, 0.100] |  0.059 [0.038, 0.089] |  0.615 [0.562, 0.665] |  0.429 [0.378, 0.482]
+   pi=0.45    A    250 |     0.0897 |  0.372 [0.314, 0.433] |  0.688 [0.628, 0.742] |  0.688 [0.628, 0.742] |  0.352 [0.295, 0.413]
+   pi=0.45    D    204 |     0.1058 |  0.539 [0.471, 0.606] |  0.049 [0.027, 0.088] |  0.583 [0.515, 0.649] |  0.471 [0.403, 0.539]
+
+Target configurations (origins 0, 1, 2):
+  W0: full-pool per population {'{0,2},{2},{2}': 1, '{0},{2},{2}': 1}; populations with one leave-one-out configuration for everyone {'mixed': 1, '{0,2},{2},{2}': 1}; mixed 1; full-pool origin-0 target includes state 1 in 0 of 2
+  pi=0.15: full-pool per population {'{2},{2},{2}': 2}; populations with one leave-one-out configuration for everyone {'mixed': 1, '{2},{2},{2}': 1}; mixed 1; full-pool origin-0 target includes state 1 in 0 of 2
+  knife edge: full-pool per population {'{1,2},{2},{2}': 2, '{2},{2},{2}': 3}; populations with one leave-one-out configuration for everyone {'mixed': 2, '{1,2},{2},{2}': 1, '{2},{2},{2}': 2}; mixed 2; full-pool origin-0 target includes state 1 in 2 of 5
+  pi=0.45: full-pool per population {'{1,2},{1,2},{2}': 2}; populations with one leave-one-out configuration for everyone {'{1,2},{1,2},{2}': 2}; mixed 0; full-pool origin-0 target includes state 1 in 2 of 2
+
+By type and realized leave-one-out configuration, pi=0.15:
+  A {1,2},{2},{2}        n    43 | mean T_LOO 0.1201 (exact Delta 0.1390) | T_LOO 0.674 [0.525, 0.795] | plug-in 0.419 [0.284, 0.567]
+  A {2},{2},{2}          n   343 | mean T_LOO 0.1505 (exact Delta 0.1500) | T_LOO 0.770 [0.722, 0.811] | plug-in 0.399 [0.349, 0.452]
+  D {2},{2},{2}          n    68 | mean T_LOO -0.0027 (exact Delta 0.0000) | T_LOO 0.044 [0.015, 0.122] | plug-in 0.529 [0.412, 0.643]
+
+By type and realized leave-one-out configuration, knife edge:
+  A {1,2},{2},{2}        n   346 | mean T_LOO 0.1312 (exact Delta 0.1390) | T_LOO 0.627 [0.575, 0.676] | plug-in 0.402 [0.351, 0.454]
+  A {2},{2},{2}          n   449 | mean T_LOO 0.1469 (exact Delta 0.1500) | T_LOO 0.764 [0.723, 0.801] | plug-in 0.394 [0.350, 0.440]
+  D {1,2},{2},{2}        n   100 | mean T_LOO 0.0181 (exact Delta 0.0255) | T_LOO 0.090 [0.048, 0.162] | plug-in 0.360 [0.273, 0.458]
+  D {2},{2},{2}          n   240 | mean T_LOO -0.0026 (exact Delta 0.0000) | T_LOO 0.058 [0.035, 0.096] | plug-in 0.458 [0.396, 0.521]
+
+By type and realized leave-one-out configuration, pi=0.45:
+  A {1,2},{1,2},{2}      n   250 | mean T_LOO 0.0897 (exact Delta 0.0987) | T_LOO 0.372 [0.314, 0.433] | plug-in 0.352 [0.295, 0.413]
+  D {1,2},{1,2},{2}      n   204 | mean T_LOO 0.1058 (exact Delta 0.1043) | T_LOO 0.539 [0.471, 0.606] | plug-in 0.471 [0.403, 0.539]
+
+Checks and predictions (as registered):
+  note: smoke run; not evaluated

@@ -1,0 +1,6 @@
+overall rate 0.0501
+|S|/sqrt(N) in [0, 0.1): 0.079 of populations, mean false-rejection rate 0.0000
+|S|/sqrt(N) in [0.1, 0.5): 0.301 of populations, mean false-rejection rate 0.0465
+|S|/sqrt(N) in [0.5, 1): 0.302 of populations, mean false-rejection rate 0.0549
+|S|/sqrt(N) in [1, 2): 0.274 of populations, mean false-rejection rate 0.0599
+|S|/sqrt(N) in [2, 9): 0.045 of populations, mean false-rejection rate 0.0684

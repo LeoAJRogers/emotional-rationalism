@@ -1,0 +1,18 @@
+stationary WA ['13/59', '169/472', '199/472']  0->1 ['8/47', '74/141', '43/141']
+G_1 WA ['3/20', '3/20', '3/20'] G = 3/20 | G_1 0->1 ['3/20', '3/20', '1/10'] G = 19/141
+A2: 0->1 contrast for state 2 is 0 from every origin: ['0', '0', '0']
+pi*_0: bisection bracket [0.301430685742, 0.301430685742]; registered 611/2027 = 0.301430685742 is an exact root; state 2 in for all pi<1, state 0 never
+pi*_1: bisection bracket [0.338481716296, 0.338481716296]; registered 71487/211199 = 0.338481716296 is an exact root; state 2 in for all pi<1, state 0 never
+pi*_2: bisection bracket [0.608656564610, 0.608656564610]; registered 252531/414899 = 0.608656564610 is an exact root; state 2 in for all pi<1, state 0 never
+C0               WA Delta        3/20 = 0.1500 rho 1.000 | 0->1 Delta       0 = 0.0000 rho 0.000
+C1               WA Delta      41/295 = 0.1390 rho 0.927 | 0->1 Delta   6/235 = 0.0255 rho 0.189
+C2               WA Delta  3727/37760 = 0.0987 rho 0.658 | 0->1 Delta  49/470 = 0.1043 rho 0.774
+X {2},{1,2},{2}  WA Delta  4143/37760 = 0.1097 rho 0.731 | 0->1 Delta  37/470 = 0.0787 rho 0.584
+witness check: sum of positive parts = max_F contrast = G_1(s) for both types, every origin
+registered Z (9,080 iid): SE 0.00229; 0.05 + 3 SE = 0.05686
+amendment Z (45,400, deff 2.0): SE 0.00145; 0.05 + 3 SE = 0.05434
+amendment Z with run 2 deff 2.24: SE 0.00153; 0.05 + 3 SE = 0.05459
+0.055 is 0.05 + 3.46 clustered SEs at deff 2.0, or 3 SEs at deff 2.65
+design effect seed 11: (SD/3.28)^2 = 1.86; vs binomial at the observed rate 3.45: 1.69
+design effect seed 12: (SD/3.28)^2 = 2.01; vs binomial at the observed rate 3.30: 1.99
+design effect run 2: (SD/3.28)^2 = 2.19; vs binomial at the observed rate 3.25: 2.24

@@ -1,0 +1,48 @@
+vA ['13/59', '169/472', '199/472'] vD ['8/47', '74/141', '43/141']
+G_WA 3/20 G_01 19/141 0.1347517730496454
+pi* by origin: ['611/2027 = 0.3014', '71487/211199 = 0.3385', '252531/414899 = 0.6087']
+
+Realized populations (fixed counts):
+ pi = 0.15: nD = 34, nA = 193, share 34/227 = 0.1498; LOO share for a WA person 34/226 = 0.1504, for a 0->1 person 33/226 = 0.1460
+   WA person    origin 0: expected target [2]; contrast(1) -0.0259 SE 0.0092 P(1 in) 0.002 | P(0 in) 0.00e+00 | P(2 in) 1.000000
+   WA person    origin 1: expected target [2]; contrast(1) -0.0584 SE 0.0075 P(1 in) 0.000 | P(0 in) 0.00e+00 | P(2 in) 1.000000
+   WA person    origin 2: expected target [2]; contrast(1) -0.0884 SE 0.0064 P(1 in) 0.000 | P(0 in) 0.00e+00 | P(2 in) 1.000000
+   0->1 person  origin 0: expected target [2]; contrast(1) -0.0267 SE 0.0092 P(1 in) 0.002 | P(0 in) 0.00e+00 | P(2 in) 1.000000
+   0->1 person  origin 1: expected target [2]; contrast(1) -0.0599 SE 0.0075 P(1 in) 0.000 | P(0 in) 0.00e+00 | P(2 in) 1.000000
+   0->1 person  origin 2: expected target [2]; contrast(1) -0.0891 SE 0.0064 P(1 in) 0.000 | P(0 in) 0.00e+00 | P(2 in) 1.000000
+ pi = 0.30: nD = 68, nA = 159, share 68/227 = 0.2996; LOO share for a WA person 68/226 = 0.3009, for a 0->1 person 67/226 = 0.2965
+   WA person    origin 0: expected target [2]; contrast(1) -0.0001 SE 0.0095 P(1 in) 0.496 | P(0 in) 0.00e+00 | P(2 in) 1.000000
+   WA person    origin 1: expected target [2]; contrast(1) -0.0110 SE 0.0072 P(1 in) 0.065 | P(0 in) 0.00e+00 | P(2 in) 1.000000
+   WA person    origin 2: expected target [2]; contrast(1) -0.0621 SE 0.0067 P(1 in) 0.000 | P(0 in) 0.00e+00 | P(2 in) 1.000000
+   0->1 person  origin 0: expected target [2]; contrast(1) -0.0009 SE 0.0095 P(1 in) 0.463 | P(0 in) 0.00e+00 | P(2 in) 1.000000
+   0->1 person  origin 1: expected target [2]; contrast(1) -0.0123 SE 0.0072 P(1 in) 0.045 | P(0 in) 0.00e+00 | P(2 in) 1.000000
+   0->1 person  origin 2: expected target [2]; contrast(1) -0.0629 SE 0.0067 P(1 in) 0.000 | P(0 in) 0.00e+00 | P(2 in) 1.000000
+ pi = 0.45: nD = 102, nA = 125, share 102/227 = 0.4493; LOO share for a WA person 102/226 = 0.4513, for a 0->1 person 101/226 = 0.4469
+   WA person    origin 0: expected target [1, 2]; contrast(1) +0.0277 SE 0.0098 P(1 in) 0.998 | P(0 in) 0.00e+00 | P(2 in) 1.000000
+   WA person    origin 1: expected target [1, 2]; contrast(1) +0.0310 SE 0.0069 P(1 in) 1.000 | P(0 in) 0.00e+00 | P(2 in) 1.000000
+   WA person    origin 2: expected target [2]; contrast(1) -0.0332 SE 0.0070 P(1 in) 0.000 | P(0 in) 0.00e+00 | P(2 in) 1.000000
+   0->1 person  origin 0: expected target [1, 2]; contrast(1) +0.0269 SE 0.0098 P(1 in) 0.997 | P(0 in) 0.00e+00 | P(2 in) 1.000000
+   0->1 person  origin 1: expected target [1, 2]; contrast(1) +0.0298 SE 0.0070 P(1 in) 1.000 | P(0 in) 0.00e+00 | P(2 in) 1.000000
+   0->1 person  origin 2: expected target [2]; contrast(1) -0.0341 SE 0.0070 P(1 in) 0.000 | P(0 in) 0.00e+00 | P(2 in) 1.000000
+
+One-sided target-test powers at D = 40 (normal approximation):
+  {2},{2},{2}         WA: Delta 0.1500 rho 1.000 power 0.777 | 0->1: Delta 0.0000 rho 0.000 power 0.050
+  {1,2},{2},{2}       WA: Delta 0.1390 rho 0.927 power 0.678 | 0->1: Delta 0.0255 rho 0.189 power 0.107
+  {1,2},{1,2},{2}     WA: Delta 0.0987 rho 0.658 power 0.466 | 0->1: Delta 0.1043 rho 0.774 power 0.551
+  {2},{1,2},{2}       WA: Delta 0.1097 rho 0.731 power 0.579 | 0->1: Delta 0.0787 rho 0.584 power 0.425
+  own: {1},{1},{1}    WA: Delta -0.0987 rho -0.658 power 0.001 | 0->1: Delta 0.1348 rho 1.000 power 0.644
+  D = 10: WA own {2} power 0.325; 0->1 own {1} power 0.259
+  D = 40: WA own {2} power 0.777; 0->1 own {1} power 0.644
+  D = 86: WA own {2} power 0.971; 0->1 own {1} power 0.906
+
+Knife edge, origin 0, P(state 1 in full-pool target) at nD = 68 of 227:
+  occupancy-weighted: contrast -0.00033, SE 0.0095, P 0.486
+  unweighted account: contrast +0.00991, P 0.852
+  origin 1 (weighted): contrast -0.01135, SE 0.0072, P 0.058
+
+Exact contrast along each target configuration, Delta = sum_s v_s sum_{e in F_s} c[s][e],
+and alignment rho = Delta / G at the type's own occupancy:
+  C0 {2},{2},{2}       WA: Delta 3/20 = 0.1500, rho 1 = 1.000 | 0->1: Delta 0 = 0.0000, rho 0 = 0.000
+  C1 {1,2},{2},{2}     WA: Delta 41/295 = 0.1390, rho 164/177 = 0.927 | 0->1: Delta 6/235 = 0.0255, rho 18/95 = 0.189
+  C2 {1,2},{1,2},{2}   WA: Delta 3727/37760 = 0.0987, rho 3727/5664 = 0.658 | 0->1: Delta 49/470 = 0.1043, rho 147/190 = 0.774
+  0->1 contrast for state 2 is exactly 0 from every origin.

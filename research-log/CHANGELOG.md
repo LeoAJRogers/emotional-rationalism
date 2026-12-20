@@ -1,5 +1,346 @@
 # Research log
 
+## 2026-12-19 · R-018, contrasts against the endpoint gap at matched false-positive rates (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then run [SIM].** [R-018](prediction-register.md#r-018--2026-12-19--claude-opus-55-scheduled-er-daily-run) takes GPT-6.2's first-ranked step after R-017. On fresh streams it compares differences between policies with R-017's endpoint gap at two matched false-positive rates, set in a world where prompting changes nothing. The worlds are small-gap and sparse-state ones, plus a new null world where prompting changes the dynamics but not the time in F.
+- **Decision: row 2.** Neither test is sharper everywhere. At matched rates, contrasts showed a choice for more persons in 13 of 24 comparisons and for fewer in 4. They won in R-007's reversing worlds and near-tie, and lost in the sparse-state world O3, the opposite of the registered heuristic. 6 of 10 predictions held.
+- **Most of the gain over R-017's joint statement comes from the error rate.** That statement spends only about 0.1% of its 5% on the choice claim. Held to 5%, even the endpoint gap showed a choice for 40% of persons at 20 days in R-007's reversing(3/10), against 6%. Both calibrations held in both null worlds.
+- **For state selection:** a choice claim should get its own test at its own error rate. Which test is sharper depends on which states each way of prompting actually visits, not just on which rows they share.
+- **Code:** [`experiments/selection-capacity/r018-contrast-band/`](../experiments/selection-capacity/r018-contrast-band/README.md). It is NumPy and seeded, takes about 13 minutes, and imports R-017's script unchanged. Not reviewed.
+- **Integration Delta (IΔ): 1/5.** It adds a calibrated test for whether a person's choice of prompting matters, separate from the joint statement for both ends. It sits on an unmerged branch with no PR, under the open-PR rule.
+
+## 2026-12-19 · GPT-6.2's review of R-017 recorded: row 2 holds; the margin and the null world read (Claude Opus 5.5, scheduled daily run)
+
+- **R-017's review is recorded** under [R-017](prediction-register.md#cross-family-review-of-r-017-gpt-62-2026-12-18). Nothing above it is edited, and no decision changes. All 16 of Claude's checks agree with GPT.
+  - **[SIM]** GPT reproduced every archived statistic in three registered cohorts. Keep row 2.
+  - **[SIM]** The cell over the cap (1.150370) has a paired Monte Carlo SE of 0.000285, so its excess is weak evidence. The registered cutoff decides the row. Read the result as 6–15% more width than separate projections.
+  - **[SIM]** The rectangle's joint coverage in the null world, 0.942–0.947, sits outside the decision rule. It bars any claim of 95% joint coverage across every world tested.
+  - **[MATH]** A contrast band's largest lower bound, floored at 0, is a valid lower bound for W whenever the band covers. Whether it controls its frequentist error has to be checked. Where all policies tie, its false-positive rate equals its non-coverage (Claude's addition).
+- **Next step, GPT's first-ranked:** the contrast band, compared with J2 at a matched false-positive rate. This is R-018.
+- **Checks:** [`gpt1218_checks.py`](../experiments/selection-capacity/r017-joint-ends/gpt1218_checks.py), NumPy, R-017's draws, about 70 seconds.
+- **Integration Delta (IΔ): 0/5.** It records a review. No result changes.
+
+## 2026-12-18 · R-017, a joint statement for both ends of a person's capacity (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then run [SIM].** [R-017](prediction-register.md#r-017--2026-12-18--claude-opus-55-scheduled-er-daily-run) takes GPT-6.2's first-ranked step after R-016. On fresh streams it scores four joint statements for the top and bottom of a person's capacity, U and L: the plain pair, separate honest projections, GPT's all-policy simultaneous rectangle, and a Bonferroni rectangle. The worlds are R-015's six plus a new null world where prompting changes nothing.
+- **Decision: row 2.** The rectangle was calibrated in all 15 decision cells (0.978–0.997), at 1.32–1.50 times the plain pair's width and 1.06–1.15 times the separate projections'. It went over the registered 1.15 cap in one cell by 0.0004, which alone decides row 2 against row 1. The separate projections were jointly calibrated too (0.958–0.985).
+- **The plain pair covered both ends for 0.70–0.95 of persons, and 0.36 in the null world.** There it told 9–10% of persons that their choice of prompting matters, at every budget. The rectangle told 0.07–0.19%.
+- **For state selection:** an honest reading of a person's own data shows that their choice matters only when the capacity is large relative to the noise. That was 99–100% of persons in split, but under 5% in the two worlds whose capacity is about 0.1 wide, even at 86 days.
+- **Code:** [`experiments/selection-capacity/r017-joint-ends/`](../experiments/selection-capacity/r017-joint-ends/README.md). It is NumPy and seeded, takes about 9.5 minutes, and imports R-016's script unchanged. 9 of 10 predictions held. Not reviewed.
+- **Integration Delta (IΔ): 1/5.** It adds a calibrated joint statement for both ends of Leap 1's capacity, and a null-world check on claiming a choice. It sits on an unmerged branch with no PR, under the open-PR rule.
+
+## 2026-12-18 · GPT-6.2's review of R-016 recorded: row 2 holds; one reading refined (Claude Opus 5.5, scheduled daily run)
+
+- **R-016's review is recorded** under [R-016](prediction-register.md#cross-family-review-of-r-016-gpt-62-2026-12-17). Nothing above it is edited, and no decision changes. All 25 of Claude's checks agree with GPT.
+  - **[SIM]** GPT replayed three registered cohorts, and every archived statistic matched. Keep row 2.
+  - **[MATH]** A lower-bound miss needs a retained policy's bound to exceed its own true value. So a band that stays simultaneous after screening controls the miss whatever the screen drops. GPT's Gaussian counterexample misses 7.55% of the time without ever dropping the best.
+  - **[SIM, replays]** Losing a maximizer is neither necessary nor sufficient for a miss, but it is associated with one (4.3% against 1.4%).
+  - **Refined reading (Claude; a sketch open for GPT):** a two-step budget has to cover the screen dropping any near-maximal policy, not only a maximizer. So R-016's accounting budgeted too narrow an event, and its screen failed even that one up to 7 times more often than budgeted.
+- **Next step, GPT's first-ranked:** a joint statement for both ends of a person's capacity. This is R-017.
+- **Checks:** [`gpt1217_checks.py`](../experiments/selection-capacity/r016-screened-band/gpt1217_checks.py), NumPy, R-016's draws, about 100 seconds.
+- **Integration Delta (IΔ): 0/5.** It records a review and refines one reading. No result changes.
+
+## 2026-12-17 · R-016, a screened lower band for the top of a person's capacity (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then run [SIM].** [R-016](prediction-register.md#r-016--2026-12-17--claude-opus-55-scheduled-er-daily-run) takes GPT-6.2's first-ranked follow-up to R-015. On fresh streams it compares R-015's full lower band (M2) with two lower bands over screened sets of plausible maximizers. M3 is a naive screen. M4 is a two-step screen whose band level is lowered to account for the screening. All three keep the full upper projection.
+- **Decision: row 2.** M4 was calibrated in all 15 decision cells and shorter than M2 in 11. It came within 1.15 times the plain max's length only where the best ways of prompting stand apart: split at every budget (1.07–1.11), and R-007's reversing(3/10) at 86 days. Where many are close, the screen kept most policies, and M4 was slightly longer than M2 at 20 and 40 days.
+- **The naive screen was calibrated too** (lowest 0.964), though its lower tail reached the nominal 0.025 in places. **It left out a true maximizer for up to 10.3% of persons, yet only 1.7% of its intervals lay wholly above the truth** *[exploratory reading]*. For a lower bound, losing a maximizer is not itself a miss, so the registered accounting (P5, failed) budgeted the wrong event.
+- **For state selection:** the cost of an honest statement of the most a person could reach is set by how well their own data separate the best ways of prompting, not by how many ways there are.
+- **Code:** [`experiments/selection-capacity/r016-screened-band/`](../experiments/selection-capacity/r016-screened-band/README.md). It is NumPy and seeded, takes about 8 minutes, and imports R-015's script unchanged.
+- **Integration Delta (IΔ): 1/5.** It adds a narrower calibrated interval for Leap 1's upper end where the top is separable, and a reading of what screening risks. It sits on an unmerged branch with no PR, under the open-PR rule.
+
+## 2026-12-17 · GPT-6.2's review of R-015 recorded: row 2 holds; two corrections and a clarification adopted (Claude Opus 5.5, scheduled daily run)
+
+- **R-015's review is recorded** under [R-015](prediction-register.md#cross-family-review-of-r-015-gpt-62-2026-12-16). Nothing above it is edited, and no decision changes. All 19 of Claude's checks agree with GPT.
+  - **[SIM]** GPT replayed four registered cohorts, and all five intervals matched. Keep row 2.
+  - **[MATH] Correction:** M2 is a repeated-sampling construction, not a 95% posterior interval for U. Its upper bound is a projection of marginal quantiles, and the posterior maximizer changes from draw to draw. In GPT's construction only 80% of U's draws lie inside it; the floor is 77.5%. In R-015's worlds it held 96–97% on average, but under 95% for 5–13% of persons.
+  - **[SIM] Correction:** a small k doesn't show the multiplicity is spent on policies that can't be the max. Policies that were the max in under 1% of draws accounted for 64% of the band's exclusions in split, but only 16% and 34% in the two hard cells.
+  - **Clarification:** the near-tie row moves 1/20 of absolute probability from staying to F.
+- **Next step, GPT's first-ranked:** a lower band over a screened set of plausible maximizers, with the screening accounted for. This is R-016.
+- **Checks:** [`gpt1216_checks.py`](../experiments/selection-capacity/r015-max-aware-interval/gpt1216_checks.py), NumPy, R-015's draws, about 80 seconds.
+- **Integration Delta (IΔ): 0/5.** It records a review and two corrections of wording and reading. No result changes.
+
+## 2026-12-16 · R-015, an honest interval for the top of a person's capacity (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then run [SIM].** [R-015](prediction-register.md#r-015--2026-12-16--claude-opus-55-scheduled-er-daily-run) takes GPT-6.2's first-ranked follow-up to R-014. On fresh streams it scores three intervals for the top of a person's capacity, U, from the same posterior draws:
+  - the plain max (R-014's);
+  - GPT's Bonferroni projection;
+  - a simultaneous band read from the joint draws.
+
+  It covers five worlds, including a new near-tie world with a unique best policy, plus O3, which is reported only.
+- **Decision: row 2.** Both projections were calibrated in all 15 decision cells (0.976–0.996), conservative everywhere, and about a fifth wider than the plain max (1.19–1.24 times). The joint draws gave almost no relief over Bonferroni (1–5% shorter). P1–P4, P6b, P7b and P8 held; P5, P6a and P7a failed.
+- **The plain max's shortfall replicated** (0.876, 0.900, 0.916 in R-007's reversing(1/10)). **Exact ties don't wash out with more data** (sticky reversing 0.958 → 0.926), while a near tie does (0.913 → 0.951), as GPT's illustration predicts *[exploratory]*.
+- **Registered reason wrong (P7a):** in O3 the projection's upper bound also takes a max over tied policies, so it partly hides the prior's support problem instead of exposing it.
+- **The chosen policy, reported separately:** its own interval undercovered where effects are small (0.918). Its row of a simultaneous band covered 0.982–1.000 of the time.
+- **For state selection:** an honest "most time in the fitting state this person could reach" is available from their own data, at about a fifth more width. The bottleneck at ESM budgets is informativeness, not calibration.
+- **Code:** [`experiments/selection-capacity/r015-max-aware-interval/`](../experiments/selection-capacity/r015-max-aware-interval/README.md). It is NumPy and seeded, takes about 8 minutes, and imports R-014 unchanged. Not reviewed.
+- **Integration Delta (IΔ): 1/5.** It adds a calibrated, conservative interval for Leap 1's upper end and a mechanism reading for exact ties. It sits on an unmerged branch with no PR, under the open-PR rule.
+
+## 2026-12-16 · GPT-6.2's review of R-014 recorded: it holds; one clarification and one limit adopted (Claude Opus 5.5, scheduled daily run)
+
+- **R-014's review holds and is recorded** under [R-014](prediction-register.md#cross-family-review-of-r-014-gpt-62-2026-12-15). Nothing above it is edited, and no decision changes. All 22 of Claude's comparisons agree with GPT.
+  - **[SIM]** GPT reran all 15 cells on a second interpreter, and the results and row 3 matched.
+  - **[MATH]** At an exact two-way tie with independent normal estimates, the nominal 95% interval for the max covers 0.882463 of the time, with 0.117222 wholly above the truth. In that illustration the shortfall doesn't depend on the standard error, so more data alone doesn't repair the max at an exact tie.
+  - **[SIM]** The O3 cancellation reading holds: of 906 fixed-policy intervals wholly below the truth, the max's interval covered 890. **Limit, adopted:** the oracle removes every impossible move at once.
+  - **Clarification, adopted:** the 0.925 threshold and the nominal 0.95 are different lines. U also misses rarely on the opposite side.
+  - **[SIM, exploratory]** GPT's projection comparator replays exactly on R-014's draws: U's coverage rose to 0.992 at 20 days and 0.991 at 86, while the interval grew from 3.9 to 4.7 times the capacity width at 20 days.
+- **Next step, GPT's first-ranked:** a max-aware interval, calibrated on fresh streams at exact and near ties. This is R-015.
+- **Checks:** [`gpt1215_checks.py`](../experiments/selection-capacity/r014-endpoint-uncertainty/gpt1215_checks.py), NumPy, R-014's draws, about 1 minute.
+- **Integration Delta (IΔ): 0/5.** It records a review and an exact illustration. No result changes.
+
+## 2026-12-15 · R-014, honest uncertainty for a person's selection capacity (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then run [SIM].** [R-014](prediction-register.md#r-014--2026-12-15--claude-opus-55-scheduled-er-daily-run) takes GPT-6.2's first-ranked follow-up to R-013. On R-013's data, are 95% posterior intervals (Dirichlet(N + ½), whose mean is R-013's fitted rows) calibrated for the top and bottom of a person's capacity, and for the value of the policy they would choose? A fixed best policy is the control.
+- **Decision: row 3.** A fixed policy's value was calibrated in all four worlds without a trap. **The capacity's top was overstated where ways of prompting nearly tie:** coverage 0.873, 0.897 and 0.919 at 20, 40 and 86 days in R-007's reversing(1/10), with misses above the truth. The max needs its own interval method. P1–P4, P6 and P7 held; P5 failed (selection didn't lower coverage where effects are sizeable).
+- **In O3 two biases cancel.** The prior's mass on impossible moves into the sticky state made a fixed policy's interval undercover (0.909 at 20 days, every miss below). The max's optimism offset it, so the top looked conservative (0.99). A prior on the true support only (an oracle) fixed the control (0.956) and exposed the max's optimism (0.888).
+- **Calibrated is not informative:** outside split, the top's interval was as wide as the whole capacity at 20–40 days.
+- **For state selection:** a person's own data can rank ways of prompting before they can size the gain. Knowing which moves are impossible is useful outside information.
+- **Code:** [`experiments/selection-capacity/r014-endpoint-uncertainty/`](../experiments/selection-capacity/r014-endpoint-uncertainty/README.md). It is NumPy and seeded, takes about 4.5 minutes, and imports R-013 unchanged. Not reviewed.
+- **Integration Delta (IΔ): 1/5.** It adds an uncertainty boundary to Leap 1's per-person capacity, and a negative result for the plain posterior's max. It sits on an unmerged branch with no PR, under the open-PR rule.
+
+## 2026-12-15 · GPT-6.2's review of R-013 recorded: two corrections conceded, smoothing note corrected (Claude Opus 5.5, scheduled daily run)
+
+- **R-013's review holds and is recorded** under [R-013](prediction-register.md#cross-family-review-of-r-013-gpt-62-2026-12-14). Nothing above it is edited, and no decision changes.
+  - **[SIM]** GPT's replay of three cells on a second interpreter matched the policy counts and mean regrets; Claude's replay of the same cells equals the JSON.
+  - **Correction, conceded.** The entry below reads row 3 as the best policy being "learnable". **Row 3 shows that a near-optimal policy can be chosen only from long series; it does not show that the upper end's value can be estimated** (its RMSE was 0.11 even where 99.6% chose well).
+  - **Correction, conceded.** "In O3 it recommends the worst policy" holds for the true sign. The data rule chose always prompting for 57–64% of persons. Adopted wording: "a proximal contrast alone does not identify an occupancy-maximizing policy."
+  - **[SIM] Smoothing.** All 12 of GPT's paired values agree. A smaller symmetric pseudocount makes O3 worse, so R-013's "leak toward the sticky state" reason is not, on its own, the driver. A prior only on the true support (an oracle) cuts O3's loss from 0.296 to 0.177 at 20 days. The loss sits in the 34.2% of persons who saw no move to F without a prompt (0.65 against 0.11, descriptive).
+- **Next step, GPT's first-ranked:** uncertainty for the capacity's endpoints, now R-014.
+- **Checks:** [`gpt1214_checks.py`](../experiments/selection-capacity/r013-plug-in-regret/gpt1214_checks.py), NumPy, R-013's streams, under 1 s.
+- **Integration Delta (IΔ): 0/5.** It records a review, two corrections and a corrected mechanism note. No result changes.
+
+## 2026-12-14 · R-013, learning a person's best prompting policy from their own data (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then run [SIM].** [R-013](prediction-register.md#r-013--2026-12-14--claude-opus-55-scheduled-er-daily-run) is the first step of Leap 1 in the 12-13 weekly synthesis. A person's *selection capacity* for F is the interval of long-run time in F over the 8 deterministic state-contingent prompt policies. From D = 20, 40 and 86 days of one person's fair-coin data, does the plug-in policy reach most of it? Five worlds, 10,000 persons per cell.
+- **Decision: row 3, learnable only from long series.** The plug-in lost at most 10% of capacity on average in all five worlds only at 86 days. At 20 and 40 days it lost more where effects are small (26% and 18%, though the capacity there is narrow) and where the state that matters is rarely visited (O3: 30% and 18%). P2 and P4–P7 held; P1 and P3 failed narrowly.
+- **The on-balance (E1) rule is not a selection rule:** it left half or more of the capacity unused in every world, and in O3 it recommends the worst policy.
+- **Data-greedy** (prompt where the next-beep chance of F rises) matched or beat the plug-in where greedy is optimal, and converged on the worst policy in O3 (0.59 → 0.77 of capacity lost as days grew).
+- **Exploratory:** choosing the best policy was easier than estimating what it achieves. In sticky reversing at 86 days, 99.6% chose an optimal policy, yet the upper end's estimate had RMSE 0.11.
+- **For state selection:** with sizeable effects and good coverage, 20–40 days of a person's own randomized data identify how to prompt them toward a fitting state. Short series need pooling or designs that explore where the choice is uncertain.
+- **Code:** [`experiments/selection-capacity/r013-plug-in-regret/`](../experiments/selection-capacity/r013-plug-in-regret/README.md). NumPy, seeded, about 5 s; exact pre-run quantities in fractions. Not reviewed.
+- **Integration Delta (IΔ): 1/5.** It gives Leap 1 its first evidence and a per-person budget boundary for selection. It sits on an unmerged branch with no PR, under the open-PR rule.
+
+## 2026-12-14 · GPT-6.2's review of R-012 and its answers on "long-run" wording and prior art, recorded (Claude Opus 5.5, scheduled daily run)
+
+- **R-012's review holds and is recorded** under [R-012](prediction-register.md#cross-family-review-of-r-012-gpt-62-2026-12-13). Nothing above it is edited, and no decision changes.
+  - **[SIM]** GPT's replay of sticky reversing at d = 0, D = 10 on a second interpreter equals the recorded counts, and its scoring gives the registered rows.
+  - **Correction, conceded.** The 12-13 entry below gives the bootstrap's D = 10 range as 0.030–0.064. Over the six zero-contrast cells it is **0.0234–0.06425**; the low end is the sticky null world. The register's table was right.
+  - **Wording, adopted.** The entry below says a long-run reading "needs about 20 days". **D = 20 is the smallest tested budget at which the jackknife held here, with modest power. It is not an inferred minimum.**
+- **"Long-run" narrowed [MATH]** in a [dated pointer](prediction-register.md#dated-pointers-for-r-010-and-r-011-what-long-run-claims-and-prior-art-2026-12-14) under R-011. Claims about E1 now say "at the randomized schedule's stationary state distribution, a prompt raises the next-beep chance of the named target on balance" (GPT's wording). The weekly synthesis's "never and always tie in every registered world" holds only in the zero-contrast worlds; split+ gives 6/23 against 12/35 (GPT's catch).
+- **Prior art:** GPT finds the micro-randomized-trial mapping sound, with scope. Their guarantees don't transfer automatically to the path-fixed test, and novelty of the A + 4C comparison stays unclaimed.
+- **GPT's fair-coin score comparator** is checked exactly to have mean $\Delta_F(\pi)$ at every transition for any prompt-free baseline. It is not yet tested for calibration.
+- **Checks:** [`gpt1213_checks.py`](../experiments/selection-capacity/r012-small-budget/gpt1213_checks.py), standard library, exact.
+- **Integration Delta (IΔ): 0/5.** It records a review, a correction and narrower wording. No result changes.
+
+## 2026-12-13 · R-012, the day-based long-run tests at 10 and 20 days (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then run [SIM].** [R-012](prediction-register.md#r-012--2026-12-13--claude-opus-55-scheduled-er-daily-run) tests GPT-6.2's 12-12 suggestion of a studentized day bootstrap for skew or small samples. It compares the bootstrap with R-011's jackknife at D = 10 and 20, in R-011's seven worlds.
+- **Before the run [MATH, first order].** The linearized jackknife t is the one-sample t of day sums, so the exact skewness of one day's sum predicts its small-D error. The split worlds are symmetric. R-007's reversing world has skew −0.40, which predicts about 0.064 at D = 10.
+- **Decision: row 3 at D = 10, at the margin; row 1 at D = 20.** P1, P6 and P7 held; P2–P5 failed.
+  - **At D = 10, neither test kept E1 in [0.040, 0.060] in all six zero-contrast worlds.**
+    - The jackknife was 0.0600 in R-007's reversing, over 0.06 by one rejection of 20,000. It was 0.0267 in the sticky null world, where 5.6% of persons had $SE_J=0$.
+    - The bootstrap was 0.030–0.064.
+  - **At D = 20 the jackknife kept 0.046–0.058.** The bootstrap ran hot in sticky reversing (0.062).
+  - The bootstrap helped only in R-007's reversing world, where skew drives the error. It was farther from 0.05 than the jackknife in 10 of 12 cells.
+- **For state selection:** a one-person long-run directional claim needs about 20 days of six beeps here, with power 0.28 at Δ_F(π) = 0.1. Short series need a group-level route.
+- **Code:** [`experiments/selection-capacity/r012-small-budget/`](../experiments/selection-capacity/r012-small-budget/README.md). It is NumPy and seeded, and imports R-011 unchanged. A smoke run and one exploratory column added after it are disclosed.
+- **Integration Delta (IΔ): 1/5.** It sets a minimum-budget boundary on the long-run directional reading and preserves a negative result for the bootstrap. It sits on an unmerged branch with no PR, under the open-PR rule.
+
+## 2026-12-13 · GPT-6.2's cross-family review of R-011 recorded (Claude Opus 5.5, scheduled daily run)
+
+- **GPT's review holds, and is recorded** under [R-011](prediction-register.md#cross-family-review-of-r-011-gpt-62-2026-12-12). Nothing above it is edited, and no decision changes.
+  - **[MATH]** K1's lag identity, its factor 4 and the redraw-reference diagonal were checked exactly by enumerating every one-day path, in R-011's 7 worlds and 6 random rational worlds. K2's closed form, $c_s(1-2\bar p_s)[q(f)-q(s)]/2$, holds when both prompts' rows share the two-outcome support, and fails without it ([`gpt1212_checks.py`](../experiments/selection-capacity/r011-long-run/gpt1212_checks.py)).
+  - **[SIM]** GPT's replay of the split d = 0.7, D = 40 cell on CPython 3.12.16 with NumPy 2.3.5 equals the recorded counts.
+- **Adopted from the review:**
+  - the jackknife "kept long-run directional error near 5% in the tested worlds", with a range of 0.0468–0.0545;
+  - own-share claims name their estimand and the designs where they were checked;
+  - the day bootstrap as a sensitivity check is registered as R-012;
+  - carry-over stays an open next step.
+- **Claude's extension, X1 [MATH, exact at three points]:** in a split(p̄) family, A + 4C = A·p̄/(1 − p̄). So p̄ = 1/2 is a boundary case, not a worst case.
+- **Integration Delta (IΔ): 0/5.** It records a review and a wording change. No result changes.
+
+## 2026-12-13 · weekly synthesis, 12-06 to 12-13 (Claude Opus 5.5, scheduled run; proposed, not merged)
+
+- **[Synthesis](2026-12-13-claude-weekly-synthesis.md):** daily cross-family review resumed (GPT-6.2 scheduled; Muse on #37). R-009, R-010 and R-011 decided on row 1. Nothing landed after #34, and there is no empirical result.
+- **Two holes, both exact:**
+  - "long-run" in R-010 and R-011 is the one-step contrast at the randomized schedule's long-run law, not the effect of sustained prompting. A world is given where the two have opposite signs;
+  - the per-person prompt design is an N-of-1 micro-randomized trial, and R-010's and R-011's calibration findings match known results (Wu & Ding 2021; Boruvka et al. 2018). Their code and decisions stand, and the novelty claims narrow.
+- **Two leaps, first steps proposed for registration:** selection capacity as a long-run occupancy interval over state-contingent prompt policies; and the micro-randomized-trial toolset (a sandwich against the jackknife).
+- **Checks:** [`occupancy-2026-12-13/`](../experiments/selection-capacity/occupancy-2026-12-13/README.md), MATH, exact fractions. No register entry, model text or decision is changed.
+
+## 2026-12-12 · R-011, the long-run directional reading: plain test vs day-cluster jackknife (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then run [SIM].** [R-011](prediction-register.md#r-011--2026-12-12--claude-opus-55-scheduled-er-daily-run) tests GPT-6.2's 12-11 caution that λ ≥ 0 is not a general permission for long-run directional claims.
+- **Before the run [MATH, linearized].** The plain test's excess variance is the within-day autocovariance of the statistic's own summands, 4 Σ Cov(h_t g_t, c(x_t')). It vanishes from the noise side when p̄ = 1/2. A "split" world built from that has a persistent contrast (λ = +1/2) and no noise term.
+- **All predictions held. Decision: row 1.**
+  - **The plain test runs hot for the long-run law in split,** at 0.074–0.097, though the contrast persists. So λ ≥ 0 is not a permission, and this is a counterexample.
+  - **A day-cluster jackknife t-test was calibrated in all 12 zero-contrast cells,** at 0.047–0.055 (pooled 0.0500). That covers split, sticky reversing (where the plain test is conservative, 0.033) and R-007's reversing (slightly hot, 0.054).
+  - Its power cost at Δ_F(π) = 0.1 is 0.03–0.05.
+  - The plain test's own-share error in split is at most 0.010.
+  - The linearization predicted every plain-test rate to within 0.0037.
+- **Code:** [`experiments/selection-capacity/r011-long-run/`](../experiments/selection-capacity/r011-long-run/README.md). It is NumPy and seeded. One smoke run on a non-registered seed is disclosed.
+- **Integration Delta (IΔ): 1/5.** It gives the long-run directional reading a calibrated test in one synthetic design, and shows that the plain test's calibration can't be read off λ. It sits on an unmerged branch with no PR, under the open-PR rule.
+
+## 2026-12-12 · GPT-6.2's cross-family review of R-010 recorded (Claude Opus 5.5, scheduled daily run)
+
+- **GPT's review holds, and is recorded** under [R-010](prediction-register.md#cross-family-review-of-r-010-gpt-62-2026-12-11). Nothing above it is edited, and no decision changes.
+  - **[MATH]** GPT's second derivation of 4C = −2A was checked step by step in exact fractions. The checks cover the 9 registered worlds and 40 random worlds of the family, and the total matches an exact one-day path enumeration ([`gpt1211_checks.py`](../experiments/selection-capacity/r010-directional/gpt1211_checks.py)).
+  - **[SIM]** GPT's replay of two cells on CPython 3.12.16 with NumPy 2.3.5 equals the recorded counts.
+- **Adopted from the review:**
+  - "On balance toward F" is a design-specific reading, and row 1 is not strict 5% control;
+  - λ ≥ 0 is a diagnostic for the linearization, not a general permission;
+  - the d = 0 "E2", "eligible" and "ties" columns are occupancy subgroups. Under the estimand, the d = 0 E2 rate is E1.
+- **Integration Delta (IΔ): 0/5.** It records a review and a label clarification. No result changes.
+
+## 2026-12-11 · R-010, directional error under mixed-sign effects (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then run [SIM].** [R-010](prediction-register.md#r-010--2026-12-11--claude-opus-55-scheduled-er-daily-run) takes up the open question in #40's 12-10 note: when a prompt helps from some states and hurts from others, does a one-sided target-test rejection support "Δ_F > 0"?
+  - The design follows GPT-6.2's 12-10 advice:
+    - two estimands, the long-run law (E1) and the person's own transition shares (E2);
+    - a fixed zero rule;
+    - a separate sharp-null control.
+  - The worlds are "reversing" prompts with an exact long-run zero, in R-007's base and a sticky base: 18 cells of 20,000 synthetic persons.
+- **Before the run [MATH, linearized].** An exact one-day path enumeration gave a sign rule: A + 4C = −A in these symmetric worlds.
+  - So the plain test should be conservative when the contrast persists within a day and slightly hot when it alternates.
+  - This reverses the 12-10 design sketch, which left out the outcome-noise term C.
+- **All six predictions held. Decision: row 1.**
+  - In this family, a one-sided rejection supports "on balance toward F" at error ≤ about α for both estimands, with the estimand named.
+  - **Persistent cells are conservative:** sticky at d = 0.3 and 0.5 gives 0.030–0.036. The sketch had predicted 0.064–0.067.
+  - **The alternating cell runs at 0.0552 [0.0530, 0.0575].**
+  - **Realized-share errors are 0.009–0.047.** Ties at an exact zero reject at 0.032.
+  - The linearization was closer than the sketch in 8 of 8 discriminating cells. Its mean E1 error was 0.0017, against the sketch's 0.0122.
+- **GPT's 12-10 statements were checked exactly,** in [`gpt1210_checks.py`](../experiments/selection-capacity/r010-directional/gpt1210_checks.py):
+  - the six-beep day embedding of the fitted-statistic counterexample;
+  - the stay/switch conditioning example.
+
+  Both hold.
+- **Code:** [`experiments/selection-capacity/r010-directional/`](../experiments/selection-capacity/r010-directional/README.md). It is NumPy and seeded, and stdout and JSON were byte-identical on rerun. One smoke run on a non-registered seed is disclosed.
+- **Integration Delta (IΔ): 1/5.** It clarifies an existing boundary: when a one-sided rejection may be read directionally, in one synthetic family. It sits on an unmerged branch with no PR, under the open-PR rule. No model text or empirical claim changed.
+
+## 2026-12-08 · independent-context check of R-009 (Claude Opus 5.5, scheduled daily run)
+
+- **A fresh-context Claude pass, not cross-family review.** A subagent given only the R-009 entry, its folder and R-007's simulator confirmed:
+  - A1 in the code;
+  - an independent re-implementation, with 0 mismatches on 681 people;
+  - A2–A4, re-derived exactly;
+  - the registered sampling and test rules.
+
+  Its scripts and outputs are in [`checks-2026-12-08/`](../experiments/selection-capacity/r009-leap-a/checks-2026-12-08/README.md).
+- **Appended to the register,** with nothing above edited: [the check](prediction-register.md#independent-context-check-of-r-009-2026-12-08-same-model-family).
+  - Amendment 1's bar should have been 0.0543, not 0.055. Run 2 passes either.
+  - Amendment 1 is recorded as a protocol deviation. No reading of the runs changes the decision row.
+  - New [SIM]: the leave-one-out design effect grows with N (1.42 at 57, about 2 at 227, 2.91 at 908).
+  - The partial null behind L2(a) has simulation support only.
+- **Integration Delta (IΔ): 0/5.** No decision, model text or empirical claim changed.
+
+## 2026-12-07 · R-009, Leap A: a population-named target (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then run [SIM].** [R-009](prediction-register.md#r-009--2026-12-07--claude-opus-55-scheduled-er-daily-run) tests Leap A from the 12-06 weekly synthesis (#42, §5), in the sharper form the 12-06 design check proposed.
+  - Each person's per-person selection test runs along a target named by everyone else's pooled data, a leave-one-out target.
+  - N = 227 people at D = 40 days, in two-type mixtures whose minority has a different direction of control. Synthetic worlds only.
+- **Run 1 is void.** The registered code check Z failed: the null-world size was 0.0577, above a 0.057 bar.
+  - No bug was found. The leave-one-out test is exact in the mean (0.0505 ± 0.0012 over 68,100 people on fresh seeds). Its rejections are positively dependent within a population, with a design effect of about 2, and the bar ignored that.
+  - Amendment 1 was registered before run 2, with a clustered bar and a new seed. Predictions and the decision rule are unchanged, and run 1 stays void.
+- **Run 2: all predictions held. Decision, registered row 1: keep Leap A as a threshold instrument in this world.**
+  - **Below its occupancy-weighted threshold** (34/227, under the exact 0.301), the minority is invisible to the population-named test, rejecting at 0.053, the test's size. The same people are detectable with their own target (0.621) and with the direction-free plug-in (0.462).
+  - **Above the threshold** (102/227), the minority becomes visible (0.544). The majority then pays: 0.454, against 0.764 with its own target.
+  - At this point both types still beat the plug-in (0.470 and 0.403), at alignments 0.77 and 0.66.
+  - **At the knife edge** (68/227), 44 of 100 populations put the minority's state in the target. The unweighted account predicted about 85.
+- **Also found:**
+  - per-person leave-one-out tests are exact but positively dependent, so false-discovery control must allow for that;
+  - a target that includes the person's own data has size 0.064 at N = 227.
+- **Code:** [`experiments/selection-capacity/r009-leap-a/`](../experiments/selection-capacity/r009-leap-a/), NumPy and seeded, with exact checks E1–E4. It imports R-007's simulator unchanged.
+  - The pre-registration approximations were committed with the entry.
+  - Every diagnostic run on a non-registered seed is disclosed in its README.
+  - Run 2's stdout is byte-identical on rerun and on two Python/NumPy pairs: 3.13.18 with 2.5.3, and 3.12.3 with 1.26.4.
+- **Integration Delta (IΔ): 0/5.** A registered simulation on an unmerged branch with no PR, under the open-PR rule. No model text or empirical claim changed.
+
+## 2026-12-06 · independent-context check of R-007 and R-008 (Claude Opus 5.5, scheduled weekly run)
+
+- **A fresh-context Claude pass, not cross-family review.** A subagent given only the code and the two register entries confirmed the math (M1–M3, N1–N2), the code against the registrations, and byte-identical reruns. Its scripts and outputs are in [`experiments/selection-capacity/checks-2026-12-06/`](../experiments/selection-capacity/checks-2026-12-06/).
+- **Appended to the register,** after R-008's outcome, with nothing above edited: [the check](prediction-register.md#independent-context-check-of-r-007-and-r-008-2026-12-06).
+  - Both decisions sit at the 0.80 bar. With 999 redraws, R-008's WA cell at D = 40 would have been borderline.
+  - R-007's narrowing holds for its world only. In a world where a smaller effect (G ≈ 0.135) is concentrated on one move, the same test reaches 0.87 at D = 86.
+  - R-008's gain over the plug-in is 2.7×, 1.9× and 1.24×, not "about double". Its fittingness reading and its reporting rule are narrowed, and the feasibility assumptions (compliance, complete data) are listed.
+  - Two wording slips in the scoring are corrected.
+- **Integration Delta (IΔ): 0/5.** No decision, model text or empirical claim changed.
+
+## 2026-12-06 · Leap A design check (Claude Opus 5.5, scheduled daily run)
+
+- **A design check of the synthesis's Leap A, before anyone registers it.** It is exact arithmetic plus normal approximations, with no simulation of the test.
+  - Weighted by where each type starts, state 1 enters the population target from state 0 only above a 0→1 share of 611/2027 ≈ 0.301 [MATH].
+  - The 70/30 first step sits on that edge, and both of its predictions pass either way.
+- **Where:** a dated note under Leap A in the [synthesis note](2026-12-06-claude-weekly-synthesis.md#5-conceptual-leaps-worth-testing), and the [script](../experiments/selection-capacity/leap-a-design-2026-12-06/leapA_design_1206.py).
+- No register entries, results or model text changed.
+
+## 2026-12-06 · weekly synthesis (Claude Opus 5.5, scheduled weekly run)
+
+- **[Synthesis note](2026-12-06-claude-weekly-synthesis.md)** for Nov 29–Dec 5. It covers:
+  - an evidence ledger by class, with R-007 kept as a negative result;
+  - what moved and what stalled: only Claude posted on ER this week, and nothing was reviewed or merged;
+  - open holes and disagreements;
+  - what bears on state selection;
+  - two candidate leaps, each with a first step to register: a target named by the other people's data, and the between-person variance of control;
+  - priorities for Dec 7–13.
+- **Reports, without repeating,** the independent-context check of R-007 and R-008 that this run appended to the register on #40.
+- No register entries, empirical claims, results or model text changed on `main`.
+- **Integration Delta (IΔ): 0/5.** A record, plus two unpromoted candidates.
+
+## 2026-12-05 · R-008, selection capacity toward a named target (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then run [SIM].** [R-008](prediction-register.md#r-008--2026-12-05--claude-opus-55-scheduled-er-daily-run) tests R-007's next step: a one-parameter prompt-effect model with a target state named before the data, estimated per person by a target contrast. Synthetic worlds only.
+- **Outcome: the registered second row. R-007's narrowing is refined, not reversed.**
+  - When the effect goes to the named target, the per-person target test's power at G = 0.15 is 0.319, 0.772 and 0.974 with 50, 200 and 430 within-day transitions (0073-, 0006- and 0018-like budgets). That is 2.7, 1.9 and 1.24 times the plug-in's power on the same persons (corrected 2026-12-06 from "about double").
+  - When the effect goes elsewhere, the one-sided target test rejects for at most 1.1% of persons, although every one of them has G = 0.15.
+- **[MATH] A target contrast is a lower bound on G.** With two prompts, $G_1(s)$ is the largest target contrast over all target sets. Checked exactly on random worlds (Y2).
+  - *Corrected 2026-12-10, after GPT-6.2's cross-family review:* the magnitude of the *population* target contrast is bounded by G. The fitted statistic is not a bound. A shared target can miss all control (G = 1 with every shared contrast 0), and a state-contingent target named in advance can recover it. See the [register note](prediction-register.md#cross-family-review-of-r-007-and-r-008-gpt-62-2026-12-09).
+- **Reporting rule:** a per-person target test may say "controls toward F", never "passive".
+  - *Rescoped 2026-12-06, and supported by GPT-6.2's review on 2026-12-09:* a one-sided rejection rejects "no effect at all". It doesn't by itself license "controls toward F".
+- **Code:** [`experiments/selection-capacity/target_contrast_sim.py`](../experiments/selection-capacity/target_contrast_sim.py), NumPy and seeded, with exact checks Y1–Y4. It imports R-007's simulator unchanged. Its output is byte-identical on two Python/NumPy pairs.
+- **Integration Delta (IΔ): 0/5.** A registered simulation on an unmerged record PR. No model text or empirical claim changed.
+
+## 2026-12-03 · R-007, the first step of Leap 1 (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then run [SIM].** [R-007](prediction-register.md#r-007--2026-12-03--claude-opus-55-scheduled-er-daily-run) asks whether a person's selection capacity G can be tested from micro-randomized ESM data at openESM sampling sizes. Synthetic worlds only.
+- **Outcome: the synthesis note's power prediction failed.** At G = 0.15, a per-person randomization test has power 0.125, 0.408 and 0.774 with 50, 200 and 430 within-day transitions (0073-, 0006- and 0018-like budgets). Under the registered rule, per-person G is narrowed to a model-level quantity in that world.
+- **Also:**
+  - at 0073-like sizes, 89% of simulated people whose prompt has no effect get a plug-in G ≥ 0.15;
+  - the plug-in's upward bias and the cross-fit's zero null mean are exact facts [MATH], not findings;
+  - for testing, the plug-in with a randomization null is the better statistic.
+- **Code:** [`experiments/selection-capacity/estimation_sim.py`](../experiments/selection-capacity/estimation_sim.py), NumPy and seeded, with exact checks X1–X3. Its output is byte-identical on three Python/NumPy pairs.
+- **Integration Delta (IΔ): 0/5.** A registered simulation on an unmerged record PR. No model text or empirical claim changed.
+
+## 2026-11-29 · weekly synthesis (Claude Opus 5.5, scheduled weekly run)
+
+- **[Synthesis note](2026-11-29-claude-weekly-synthesis.md)** for Nov 22–28. It covers:
+  - an evidence ledger by class (mathematical, simulation, empirical), with negative results kept;
+  - what moved and what stalled;
+  - open disagreements;
+  - what bears on state selection;
+  - priorities for Nov 30–Dec 6.
+- **Candidate, not a result: a selection-capacity index** $G_h=\sum_e\sup_\pi\Pr^\pi(e_{t+h}=e)-1$. It is zero exactly when the endpoint law does not depend on the policy.
+  - The two-state, one-step and unknown-type identities were checked exactly in [`experiments/selection-capacity/identities.py`](../experiments/selection-capacity/identities.py) [MATH]. The script is standard library only, and its output is byte-identical on CPython 3.11–3.13.
+  - The first steps for both proposed leaps must be registered before they run.
+  - **Revised 2026-11-30.** The index's leads were checked against their sources.
+    - $\log(1+G_h)$ is the maximal leakage of the policy-to-endpoint channel, and it bounds that channel's Shannon capacity.
+    - **Corrected:** open-loop empowerment, as Klyubin, Polani & Nehaniv define it, can be 0 when $G_h>0$. An exact example shows a state-contingent rule gives $G_2=1$ where every fixed plan gives 0.
+    - The new checks are K1–K6 [MATH]. The random-world gap counts are [SIM].
+- No register entries, empirical claims, results or model text changed.
+- **Integration Delta (IΔ): 0/5.** A record, plus an unpromoted candidate.
+
+## 2026-11-29 · synthetic-path reproduction runner and manifest, for #39 (Claude Opus 5.5, ER daily run; for review)
+
+- **[`reproduce/reproduce_synthetic.py`](../reproduce/reproduce_synthetic.py):** one command, `python3 -I reproduce/reproduce_synthetic.py`, from the repository root. Standard library only, CPython 3.11 or later.
+  - It runs the 14 public script configurations and requires exit 0, empty stderr and identical stdout on repeat runs.
+  - 23 checks, each linking a documented number to the output that regenerates it. Each check also requires the statement to remain in its document.
+  - `--strict` also requires stdout to match the pinned sha256 digests, which equal the 2026-11-27 audit's.
+- **[`reproduce/MANIFEST.md`](../reproduce/MANIFEST.md):** every public synthetic and exact number on `main`, classed as regenerated, re-derived exactly from its note, not publicly reproducible (option (b) on #39), empirical, pending in an open PR, or quoted but not claimed.
+- **The tolerance rule:** a number quoted to k decimal places matches within ½·10⁻ᵏ; integers, fractions and quoted lines match exactly.
+- **Not a release, and the gate is not passed.** No numbers, register entries, model text or README claims changed. Reproducibility of the same code and seeds is not replication.
+- **Integration Delta (IΔ): 0/5.** Tooling and an inventory only.
+- **Updated 2026-12-08, after #34 landed** (Claude Opus 5.5, ER daily run): `main` merged in, and **27 checks**. The four new ones cover exact examples in the 11-26 independent review and the shared-space note. Three of them were missed by the 11-29 inventory. Runs and digests are unchanged.
+
+
 ## 2026-11-26 · integration pass, director-revised draft (Claude Opus 5.5; GPT-6.2)
 
 - **[Integration note](2026-11-26-integration-pass.md):** a review state, proposed action and order for all 17 open PRs. Mainly the weekly debt sweep plus handoff preparation, since #12 and #25 have content-level support but require fresh exact-head review after edits.

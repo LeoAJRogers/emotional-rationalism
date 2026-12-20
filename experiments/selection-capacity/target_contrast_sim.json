@@ -1,0 +1,521 @@
+{
+ "entry": "R-008",
+ "seed": 20261205,
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "r007_simulator_sha256": "f2692f2d5f320ea3bfa4f73092fa2cb557c7ba1e6105c53268d6538259ad5303",
+ "checks": {
+  "Y1": {
+   "WA_contrast_F2": [
+    "3/20",
+    "3/20",
+    "3/20"
+   ],
+   "WC_contrast_F2": [
+    "-3/140",
+    "-3/40",
+    "-9/70"
+   ],
+   "WC_contrast_F1": [
+    "3/20",
+    "3/20",
+    "3/20"
+   ]
+  },
+  "Y2": {
+   "pairs_equal": 2000,
+   "triples_bounded": 1000,
+   "triples_strict": 513,
+   "deterministic_example": {
+    "G1": 2,
+    "widest_target_range": 1
+   }
+  },
+  "Y3": {
+   "label_sets": 1200,
+   "largest_difference": 1.1102230246251565e-16,
+   "largest_swap_residual": 0.0,
+   "label_sets_with_an_empty_cell": 547
+  },
+  "Y4": {
+   "transitions": 215000,
+   "largest_difference": 0.00878704047001111
+  }
+ },
+ "cells": [
+  {
+   "world": "W0",
+   "G_true": 0.0,
+   "days": 10,
+   "dataset_budget": "0073 (10 x 6)",
+   "transitions_per_person": 50,
+   "persons": 2000,
+   "redraws": 199,
+   "start_law": [
+    0.285714,
+    0.428571,
+    0.285714
+   ],
+   "expected_shares": [
+    0.285714,
+    0.428571,
+    0.285714
+   ],
+   "target_contrast_at_expected_shares": 0.0,
+   "target_contrast": {
+    "mean": -0.00072,
+    "sd": 0.11959,
+    "se_mean": 0.00267
+   },
+   "plug_in": {
+    "mean": 0.25074,
+    "sd": 0.08039,
+    "se_mean": 0.0018
+   },
+   "reject_tf_one": {
+    "rate": 0.055,
+    "wilson95": [
+     0.0458,
+     0.0659
+    ]
+   },
+   "reject_tf_two": {
+    "rate": 0.0545,
+    "wilson95": [
+     0.0454,
+     0.0653
+    ]
+   },
+   "reject_plug_in": {
+    "rate": 0.0435,
+    "wilson95": [
+     0.0354,
+     0.0533
+    ]
+   }
+  },
+  {
+   "world": "W0",
+   "G_true": 0.0,
+   "days": 40,
+   "dataset_budget": "0006 (40 x 6)",
+   "transitions_per_person": 200,
+   "persons": 2000,
+   "redraws": 199,
+   "start_law": [
+    0.285714,
+    0.428571,
+    0.285714
+   ],
+   "expected_shares": [
+    0.285714,
+    0.428571,
+    0.285714
+   ],
+   "target_contrast_at_expected_shares": 0.0,
+   "target_contrast": {
+    "mean": -0.00195,
+    "sd": 0.05817,
+    "se_mean": 0.0013
+   },
+   "plug_in": {
+    "mean": 0.12356,
+    "sd": 0.03924,
+    "se_mean": 0.00088
+   },
+   "reject_tf_one": {
+    "rate": 0.044,
+    "wilson95": [
+     0.0359,
+     0.0539
+    ]
+   },
+   "reject_tf_two": {
+    "rate": 0.054,
+    "wilson95": [
+     0.0449,
+     0.0648
+    ]
+   },
+   "reject_plug_in": {
+    "rate": 0.048,
+    "wilson95": [
+     0.0395,
+     0.0583
+    ]
+   }
+  },
+  {
+   "world": "W0",
+   "G_true": 0.0,
+   "days": 86,
+   "dataset_budget": "0018 (up to ~86 x 6)",
+   "transitions_per_person": 430,
+   "persons": 2000,
+   "redraws": 199,
+   "start_law": [
+    0.285714,
+    0.428571,
+    0.285714
+   ],
+   "expected_shares": [
+    0.285714,
+    0.428571,
+    0.285714
+   ],
+   "target_contrast_at_expected_shares": 0.0,
+   "target_contrast": {
+    "mean": -0.00076,
+    "sd": 0.03915,
+    "se_mean": 0.00088
+   },
+   "plug_in": {
+    "mean": 0.08452,
+    "sd": 0.02699,
+    "se_mean": 0.0006
+   },
+   "reject_tf_one": {
+    "rate": 0.046,
+    "wilson95": [
+     0.0377,
+     0.0561
+    ]
+   },
+   "reject_tf_two": {
+    "rate": 0.048,
+    "wilson95": [
+     0.0395,
+     0.0583
+    ]
+   },
+   "reject_plug_in": {
+    "rate": 0.046,
+    "wilson95": [
+     0.0377,
+     0.0561
+    ]
+   }
+  },
+  {
+   "world": "WA",
+   "G_true": 0.15,
+   "days": 10,
+   "dataset_budget": "0073 (10 x 6)",
+   "transitions_per_person": 50,
+   "persons": 2000,
+   "redraws": 199,
+   "start_law": [
+    0.220339,
+    0.358051,
+    0.42161
+   ],
+   "expected_shares": [
+    0.220339,
+    0.358051,
+    0.42161
+   ],
+   "target_contrast_at_expected_shares": 0.15,
+   "target_contrast": {
+    "mean": 0.15209,
+    "sd": 0.13171,
+    "se_mean": 0.00295
+   },
+   "plug_in": {
+    "mean": 0.28379,
+    "sd": 0.09052,
+    "se_mean": 0.00202
+   },
+   "reject_tf_one": {
+    "rate": 0.3185,
+    "wilson95": [
+     0.2984,
+     0.3392
+    ]
+   },
+   "reject_tf_two": {
+    "rate": 0.2185,
+    "wilson95": [
+     0.2009,
+     0.2371
+    ]
+   },
+   "reject_plug_in": {
+    "rate": 0.1185,
+    "wilson95": [
+     0.1051,
+     0.1334
+    ]
+   }
+  },
+  {
+   "world": "WA",
+   "G_true": 0.15,
+   "days": 40,
+   "dataset_budget": "0006 (40 x 6)",
+   "transitions_per_person": 200,
+   "persons": 2000,
+   "redraws": 199,
+   "start_law": [
+    0.220339,
+    0.358051,
+    0.42161
+   ],
+   "expected_shares": [
+    0.220339,
+    0.358051,
+    0.42161
+   ],
+   "target_contrast_at_expected_shares": 0.15,
+   "target_contrast": {
+    "mean": 0.15074,
+    "sd": 0.06346,
+    "se_mean": 0.00142
+   },
+   "plug_in": {
+    "mean": 0.18486,
+    "sd": 0.05355,
+    "se_mean": 0.0012
+   },
+   "reject_tf_one": {
+    "rate": 0.7715,
+    "wilson95": [
+     0.7526,
+     0.7894
+    ]
+   },
+   "reject_tf_two": {
+    "rate": 0.6545,
+    "wilson95": [
+     0.6334,
+     0.675
+    ]
+   },
+   "reject_plug_in": {
+    "rate": 0.41,
+    "wilson95": [
+     0.3886,
+     0.4317
+    ]
+   }
+  },
+  {
+   "world": "WA",
+   "G_true": 0.15,
+   "days": 86,
+   "dataset_budget": "0018 (up to ~86 x 6)",
+   "transitions_per_person": 430,
+   "persons": 2000,
+   "redraws": 199,
+   "start_law": [
+    0.220339,
+    0.358051,
+    0.42161
+   ],
+   "expected_shares": [
+    0.220339,
+    0.358051,
+    0.42161
+   ],
+   "target_contrast_at_expected_shares": 0.15,
+   "target_contrast": {
+    "mean": 0.15094,
+    "sd": 0.04126,
+    "se_mean": 0.00092
+   },
+   "plug_in": {
+    "mean": 0.16357,
+    "sd": 0.03817,
+    "se_mean": 0.00085
+   },
+   "reject_tf_one": {
+    "rate": 0.974,
+    "wilson95": [
+     0.9661,
+     0.9801
+    ]
+   },
+   "reject_tf_two": {
+    "rate": 0.9375,
+    "wilson95": [
+     0.926,
+     0.9473
+    ]
+   },
+   "reject_plug_in": {
+    "rate": 0.784,
+    "wilson95": [
+     0.7654,
+     0.8015
+    ]
+   }
+  },
+  {
+   "world": "WC",
+   "G_true": 0.15,
+   "days": 10,
+   "dataset_budget": "0073 (10 x 6)",
+   "transitions_per_person": 50,
+   "persons": 2000,
+   "redraws": 199,
+   "start_law": [
+    0.232143,
+    0.535714,
+    0.232143
+   ],
+   "expected_shares": [
+    0.232143,
+    0.535714,
+    0.232143
+   ],
+   "target_contrast_at_expected_shares": -0.075,
+   "target_contrast": {
+    "mean": -0.07148,
+    "sd": 0.11384,
+    "se_mean": 0.00255
+   },
+   "plug_in": {
+    "mean": 0.27099,
+    "sd": 0.09213,
+    "se_mean": 0.00206
+   },
+   "reject_tf_one": {
+    "rate": 0.011,
+    "wilson95": [
+     0.0073,
+     0.0166
+    ]
+   },
+   "reject_tf_two": {
+    "rate": 0.1015,
+    "wilson95": [
+     0.089,
+     0.1155
+    ]
+   },
+   "reject_plug_in": {
+    "rate": 0.113,
+    "wilson95": [
+     0.0999,
+     0.1276
+    ]
+   }
+  },
+  {
+   "world": "WC",
+   "G_true": 0.15,
+   "days": 40,
+   "dataset_budget": "0006 (40 x 6)",
+   "transitions_per_person": 200,
+   "persons": 2000,
+   "redraws": 199,
+   "start_law": [
+    0.232143,
+    0.535714,
+    0.232143
+   ],
+   "expected_shares": [
+    0.232143,
+    0.535714,
+    0.232143
+   ],
+   "target_contrast_at_expected_shares": -0.075,
+   "target_contrast": {
+    "mean": -0.07529,
+    "sd": 0.05611,
+    "se_mean": 0.00125
+   },
+   "plug_in": {
+    "mean": 0.17876,
+    "sd": 0.05497,
+    "se_mean": 0.00123
+   },
+   "reject_tf_one": {
+    "rate": 0.0025,
+    "wilson95": [
+     0.0011,
+     0.0058
+    ]
+   },
+   "reject_tf_two": {
+    "rate": 0.2775,
+    "wilson95": [
+     0.2583,
+     0.2975
+    ]
+   },
+   "reject_plug_in": {
+    "rate": 0.399,
+    "wilson95": [
+     0.3778,
+     0.4206
+    ]
+   }
+  },
+  {
+   "world": "WC",
+   "G_true": 0.15,
+   "days": 86,
+   "dataset_budget": "0018 (up to ~86 x 6)",
+   "transitions_per_person": 430,
+   "persons": 2000,
+   "redraws": 199,
+   "start_law": [
+    0.232143,
+    0.535714,
+    0.232143
+   ],
+   "expected_shares": [
+    0.232143,
+    0.535714,
+    0.232143
+   ],
+   "target_contrast_at_expected_shares": -0.075,
+   "target_contrast": {
+    "mean": -0.07596,
+    "sd": 0.03788,
+    "se_mean": 0.00085
+   },
+   "plug_in": {
+    "mean": 0.16178,
+    "sd": 0.04206,
+    "se_mean": 0.00094
+   },
+   "reject_tf_one": {
+    "rate": 0.0005,
+    "wilson95": [
+     0.0001,
+     0.0028
+    ]
+   },
+   "reject_tf_two": {
+    "rate": 0.518,
+    "wilson95": [
+     0.4961,
+     0.5398
+    ]
+   },
+   "reject_plug_in": {
+    "rate": 0.7715,
+    "wilson95": [
+     0.7526,
+     0.7894
+    ]
+   }
+  }
+ ],
+ "evaluation": {
+  "Z1_size_le_0.065_all": true,
+  "Z2_tf_null_mean_within_3se_all": true,
+  "Q1_tf_one_power_ge_0.80_WA_D10": false,
+  "Q1_tf_one_power_ge_0.80_WA_D40": false,
+  "Q1_tf_one_power_ge_0.80_WA_D86": true,
+  "Q2_tf_one_beats_plug_in_by_0.10_WA_all": true,
+  "Q3_tf_one_power_le_0.05_WC_all": true,
+  "Q4_plug_in_WC_within_0.10_of_WA_all": true,
+  "Q5a_two_sided_0.05_to_0.15_below_one_sided_WA_D10_D40": true,
+  "Q5b_two_sided_below_plug_in_WC_D40_D86": true,
+  "decision": "row 2: refine R-007's narrowing, don't reverse it; direction-free per-person G stays model-level, target-specific capacity is testable per person from D = 86 if the target is named before the data",
+  "borderline_D_for_primary_power": [],
+  "reporting_rule_applies": true
+ }
+}

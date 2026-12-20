@@ -1,0 +1,1072 @@
+{
+ "entry": "R-012",
+ "seed": 20261213,
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "sha256": {
+  "r011_sim.py": "aef35e39104d90d47b0d058eb8ff5349ee1ed2ec6715ee5946fda5b16c23f1a9",
+  "estimation_sim.py": "f2692f2d5f320ea3bfa4f73092fa2cb557c7ba1e6105c53268d6538259ad5303",
+  "target_contrast_sim.py": "94daa29ccf0a5e85ea2d57320a4105746fbc5953867edf45e0a6b250156f1c7d",
+  "r011 prereg_approx.py": "8c72afd6590cbc379cd85d85f2db613f7d503c061380c101ab3b9d694a8567fc",
+  "r012 prereg_approx.py": "0d7b7fddded1c56c19debe47c27d7934efc7f5969db52a6999e04471b0a74649"
+ },
+ "checks": {
+  "R1": {
+   "split d=0": {
+    "pi": [
+     "1/3",
+     "1/3",
+     "1/3"
+    ],
+    "c": [
+     "0",
+     "0",
+     "0"
+    ],
+    "Delta_F_pi": "0",
+    "lambda": "1/2",
+    "4C": "0"
+   },
+   "split d=1/2": {
+    "pi": [
+     "1/3",
+     "1/3",
+     "1/3"
+    ],
+    "c": [
+     "1/2",
+     "-1/2",
+     "0"
+    ],
+    "Delta_F_pi": "0",
+    "lambda": "1/2",
+    "4C": "0"
+   },
+   "split d=7/10": {
+    "pi": [
+     "1/3",
+     "1/3",
+     "1/3"
+    ],
+    "c": [
+     "7/10",
+     "-7/10",
+     "0"
+    ],
+    "Delta_F_pi": "0",
+    "lambda": "1/2",
+    "4C": "0"
+   },
+   "split+ d=1/2,1/5": {
+    "pi": [
+     "1/3",
+     "1/3",
+     "1/3"
+    ],
+    "c": [
+     "1/2",
+     "-1/5",
+     "0"
+    ],
+    "Delta_F_pi": "1/10",
+    "4C": "0"
+   },
+   "sticky-rev d=0": {
+    "pi": [
+     "5/17",
+     "7/17",
+     "5/17"
+    ],
+    "c": [
+     "0",
+     "0",
+     "0"
+    ],
+    "Delta_F_pi": "0",
+    "lambda": "87/100"
+   },
+   "sticky-rev d=1/2": {
+    "pi": [
+     "5/17",
+     "7/17",
+     "5/17"
+    ],
+    "c": [
+     "1/2",
+     "0",
+     "-1/2"
+    ],
+    "Delta_F_pi": "0",
+    "lambda": "37/100"
+   },
+   "R007-rev d=3/5": {
+    "pi": [
+     "2/7",
+     "3/7",
+     "2/7"
+    ],
+    "c": [
+     "3/5",
+     "0",
+     "-3/5"
+    ],
+    "Delta_F_pi": "0",
+    "lambda": "-1/10"
+   }
+  },
+  "J": {
+   "J1_persons": 300,
+   "J1_largest_difference": 0.0,
+   "J2_persons": 50,
+   "J2_largest_difference": 0.0
+  },
+  "R2": {
+   "transitions": 215000,
+   "largest_difference": 0.005443147790557767
+  },
+  "R008_Y3_rerun": {
+   "label_sets": 1200,
+   "largest_difference": 1.1102230246251565e-16,
+   "largest_swap_residual": 0.0,
+   "label_sets_with_an_empty_cell": 547
+  },
+  "B": {
+   "B1_persons": 30,
+   "B1_resamples_each": 199,
+   "B1_largest_difference": 0.0,
+   "B2_persons": 30,
+   "B2_largest_difference": 0.0
+  }
+ },
+ "cells": [
+  {
+   "world": "split",
+   "d": "0",
+   "days": 10,
+   "transitions_per_person": 50,
+   "persons": 20000,
+   "redraws": 199,
+   "bootstrap_resamples": 199,
+   "Delta_F_pi": "0",
+   "start_law": [
+    0.333333,
+    0.333333,
+    0.333333
+   ],
+   "plain_E1": {
+    "rejections": 995,
+    "persons": 20000,
+    "rate": 0.04975,
+    "wilson95": [
+     0.0468221701628232,
+     0.05285075830842657
+    ]
+   },
+   "jack_E1": {
+    "rejections": 932,
+    "persons": 20000,
+    "rate": 0.0466,
+    "wilson95": [
+     0.043764836515111684,
+     0.04960930178331064
+    ]
+   },
+   "boot_E1": {
+    "rejections": 846,
+    "persons": 20000,
+    "rate": 0.0423,
+    "wilson95": [
+     0.03959733176839157,
+     0.045178458040139285
+    ]
+   },
+   "boot_drop_E1_exploratory": {
+    "rejections": 846,
+    "persons": 20000,
+    "rate": 0.0423,
+    "wilson95": [
+     0.03959733176839157,
+     0.045178458040139285
+    ]
+   },
+   "sd_T_F": 0.12065582271435384,
+   "mean_T_F": 7.943283890714036e-05,
+   "mean_SE_jack": 0.12289468834639387,
+   "persons_with_empty_state_prompt_cell": 47,
+   "persons_with_SE_jack_zero": 0,
+   "resamples_with_SE_star_zero": 586,
+   "approx": {
+    "skew_day_sum": -9.121412916732149e-18,
+    "jack_E1": 0.05,
+    "plain_E1": 0.05000000000000003
+   }
+  },
+  {
+   "world": "split",
+   "d": "0",
+   "days": 20,
+   "transitions_per_person": 100,
+   "persons": 20000,
+   "redraws": 199,
+   "bootstrap_resamples": 199,
+   "Delta_F_pi": "0",
+   "start_law": [
+    0.333333,
+    0.333333,
+    0.333333
+   ],
+   "plain_E1": {
+    "rejections": 937,
+    "persons": 20000,
+    "rate": 0.04685,
+    "wilson95": [
+     0.04400735259542129,
+     0.04986668968497147
+    ]
+   },
+   "jack_E1": {
+    "rejections": 918,
+    "persons": 20000,
+    "rate": 0.0459,
+    "wilson95": [
+     0.04308591488011613,
+     0.048888492268788976
+    ]
+   },
+   "boot_E1": {
+    "rejections": 876,
+    "persons": 20000,
+    "rate": 0.0438,
+    "wilson95": [
+     0.04105027629259916,
+     0.046724937407754304
+    ]
+   },
+   "boot_drop_E1_exploratory": {
+    "rejections": 876,
+    "persons": 20000,
+    "rate": 0.0438,
+    "wilson95": [
+     0.04105027629259916,
+     0.046724937407754304
+    ]
+   },
+   "sd_T_F": 0.08262763914786082,
+   "mean_T_F": -0.0004917177291945976,
+   "mean_SE_jack": 0.0836389358793161,
+   "persons_with_empty_state_prompt_cell": 0,
+   "persons_with_SE_jack_zero": 0,
+   "resamples_with_SE_star_zero": 0,
+   "approx": {
+    "skew_day_sum": -9.121412916732149e-18,
+    "jack_E1": 0.05,
+    "plain_E1": 0.05000000000000001
+   }
+  },
+  {
+   "world": "split",
+   "d": "1/2",
+   "days": 10,
+   "transitions_per_person": 50,
+   "persons": 20000,
+   "redraws": 199,
+   "bootstrap_resamples": 199,
+   "Delta_F_pi": "0",
+   "start_law": [
+    0.333333,
+    0.333333,
+    0.333333
+   ],
+   "plain_E1": {
+    "rejections": 1398,
+    "persons": 20000,
+    "rate": 0.0699,
+    "wilson95": [
+     0.0664482132477153,
+     0.07351697617035138
+    ]
+   },
+   "jack_E1": {
+    "rejections": 929,
+    "persons": 20000,
+    "rate": 0.04645,
+    "wilson95": [
+     0.04361933793721353,
+     0.04945485797202651
+    ]
+   },
+   "boot_E1": {
+    "rejections": 702,
+    "persons": 20000,
+    "rate": 0.0351,
+    "wilson95": [
+     0.03263744570936217,
+     0.03774110941842021
+    ]
+   },
+   "boot_drop_E1_exploratory": {
+    "rejections": 702,
+    "persons": 20000,
+    "rate": 0.0351,
+    "wilson95": [
+     0.03263744570936217,
+     0.03774110941842021
+    ]
+   },
+   "sd_T_F": 0.13478867203845343,
+   "mean_T_F": -0.00047504474008272214,
+   "mean_SE_jack": 0.13678002943435807,
+   "persons_with_empty_state_prompt_cell": 46,
+   "persons_with_SE_jack_zero": 0,
+   "resamples_with_SE_star_zero": 454,
+   "approx": {
+    "skew_day_sum": 8.553634656940629e-17,
+    "jack_E1": 0.05,
+    "plain_E1": 0.07452424689084496
+   }
+  },
+  {
+   "world": "split",
+   "d": "1/2",
+   "days": 20,
+   "transitions_per_person": 100,
+   "persons": 20000,
+   "redraws": 199,
+   "bootstrap_resamples": 199,
+   "Delta_F_pi": "0",
+   "start_law": [
+    0.333333,
+    0.333333,
+    0.333333
+   ],
+   "plain_E1": {
+    "rejections": 1419,
+    "persons": 20000,
+    "rate": 0.07095,
+    "wilson95": [
+     0.06747359324320393,
+     0.07459119289913857
+    ]
+   },
+   "jack_E1": {
+    "rejections": 957,
+    "persons": 20000,
+    "rate": 0.04785,
+    "wilson95": [
+     0.04497764431080945,
+     0.050896013897465016
+    ]
+   },
+   "boot_E1": {
+    "rejections": 868,
+    "persons": 20000,
+    "rate": 0.0434,
+    "wilson95": [
+     0.04066273376205477,
+     0.046312633567146
+    ]
+   },
+   "boot_drop_E1_exploratory": {
+    "rejections": 868,
+    "persons": 20000,
+    "rate": 0.0434,
+    "wilson95": [
+     0.04066273376205477,
+     0.046312633567146
+    ]
+   },
+   "sd_T_F": 0.09393300676828754,
+   "mean_T_F": -0.00011836949947490187,
+   "mean_SE_jack": 0.09441348217889185,
+   "persons_with_empty_state_prompt_cell": 0,
+   "persons_with_SE_jack_zero": 0,
+   "resamples_with_SE_star_zero": 0,
+   "approx": {
+    "skew_day_sum": 8.553634656940629e-17,
+    "jack_E1": 0.05,
+    "plain_E1": 0.07452424689084497
+   }
+  },
+  {
+   "world": "split",
+   "d": "7/10",
+   "days": 10,
+   "transitions_per_person": 50,
+   "persons": 20000,
+   "redraws": 199,
+   "bootstrap_resamples": 199,
+   "Delta_F_pi": "0",
+   "start_law": [
+    0.333333,
+    0.333333,
+    0.333333
+   ],
+   "plain_E1": {
+    "rejections": 1830,
+    "persons": 20000,
+    "rate": 0.0915,
+    "wilson95": [
+     0.08758223860192854,
+     0.09557465485838357
+    ]
+   },
+   "jack_E1": {
+    "rejections": 936,
+    "persons": 20000,
+    "rate": 0.0468,
+    "wilson95": [
+     0.043958847540875014,
+     0.04981521394312365
+    ]
+   },
+   "boot_E1": {
+    "rejections": 599,
+    "persons": 20000,
+    "rate": 0.02995,
+    "wilson95": [
+     0.0276765044642976,
+     0.03240402863489386
+    ]
+   },
+   "boot_drop_E1_exploratory": {
+    "rejections": 601,
+    "persons": 20000,
+    "rate": 0.03005,
+    "wilson95": [
+     0.027772670711763627,
+     0.032507823980216004
+    ]
+   },
+   "sd_T_F": 0.14885808364909403,
+   "mean_T_F": -0.0002400229905502293,
+   "mean_SE_jack": 0.14919574825792697,
+   "persons_with_empty_state_prompt_cell": 58,
+   "persons_with_SE_jack_zero": 0,
+   "resamples_with_SE_star_zero": 457,
+   "approx": {
+    "skew_day_sum": -3.3343568887745383e-16,
+    "jack_E1": 0.05000000000000002,
+    "plain_E1": 0.095831702003664
+   }
+  },
+  {
+   "world": "split",
+   "d": "7/10",
+   "days": 20,
+   "transitions_per_person": 100,
+   "persons": 20000,
+   "redraws": 199,
+   "bootstrap_resamples": 199,
+   "Delta_F_pi": "0",
+   "start_law": [
+    0.333333,
+    0.333333,
+    0.333333
+   ],
+   "plain_E1": {
+    "rejections": 1895,
+    "persons": 20000,
+    "rate": 0.09475,
+    "wilson95": [
+     0.09076857918113229,
+     0.09888706604479544
+    ]
+   },
+   "jack_E1": {
+    "rejections": 994,
+    "persons": 20000,
+    "rate": 0.0497,
+    "wilson95": [
+     0.046773614147002145,
+     0.052799333527853536
+    ]
+   },
+   "boot_E1": {
+    "rejections": 842,
+    "persons": 20000,
+    "rate": 0.0421,
+    "wilson95": [
+     0.03940367690711699,
+     0.044972189715837524
+    ]
+   },
+   "boot_drop_E1_exploratory": {
+    "rejections": 842,
+    "persons": 20000,
+    "rate": 0.0421,
+    "wilson95": [
+     0.03940367690711699,
+     0.044972189715837524
+    ]
+   },
+   "sd_T_F": 0.10457916307015709,
+   "mean_T_F": 0.0006155638790462427,
+   "mean_SE_jack": 0.10371935653117176,
+   "persons_with_empty_state_prompt_cell": 0,
+   "persons_with_SE_jack_zero": 0,
+   "resamples_with_SE_star_zero": 0,
+   "approx": {
+    "skew_day_sum": -3.3343568887745383e-16,
+    "jack_E1": 0.05000000000000001,
+    "plain_E1": 0.09583170200366403
+   }
+  },
+  {
+   "world": "split+",
+   "d": "1/2,1/5",
+   "days": 10,
+   "transitions_per_person": 50,
+   "persons": 20000,
+   "redraws": 199,
+   "bootstrap_resamples": 199,
+   "Delta_F_pi": "1/10",
+   "start_law": [
+    0.333333,
+    0.333333,
+    0.333333
+   ],
+   "plain_E1": {
+    "rejections": 4398,
+    "persons": 20000,
+    "rate": 0.2199,
+    "wilson95": [
+     0.21421397004373566,
+     0.22569360855659104
+    ]
+   },
+   "jack_E1": {
+    "rejections": 3445,
+    "persons": 20000,
+    "rate": 0.17225,
+    "wilson95": [
+     0.16707992436553298,
+     0.17754595527122907
+    ]
+   },
+   "boot_E1": {
+    "rejections": 2788,
+    "persons": 20000,
+    "rate": 0.1394,
+    "wilson95": [
+     0.13466894528302764,
+     0.14426955112281947
+    ]
+   },
+   "boot_drop_E1_exploratory": {
+    "rejections": 2791,
+    "persons": 20000,
+    "rate": 0.13955,
+    "wilson95": [
+     0.13481675396044895,
+     0.14442168483458045
+    ]
+   },
+   "sd_T_F": 0.1256332353598444,
+   "mean_T_F": 0.10015635278434586,
+   "mean_SE_jack": 0.12860886469456043,
+   "persons_with_empty_state_prompt_cell": 43,
+   "persons_with_SE_jack_zero": 0,
+   "resamples_with_SE_star_zero": 484,
+   "approx": {
+    "skew_day_sum": -0.14680381771899995,
+    "jack_E1": 0.167474590213901,
+    "plain_E1": 0.2289313956422254
+   }
+  },
+  {
+   "world": "split+",
+   "d": "1/2,1/5",
+   "days": 20,
+   "transitions_per_person": 100,
+   "persons": 20000,
+   "redraws": 199,
+   "bootstrap_resamples": 199,
+   "Delta_F_pi": "1/10",
+   "start_law": [
+    0.333333,
+    0.333333,
+    0.333333
+   ],
+   "plain_E1": {
+    "rejections": 6709,
+    "persons": 20000,
+    "rate": 0.33545,
+    "wilson95": [
+     0.32893864071725504,
+     0.3420245583498059
+    ]
+   },
+   "jack_E1": {
+    "rejections": 5670,
+    "persons": 20000,
+    "rate": 0.2835,
+    "wilson95": [
+     0.27729581074891096,
+     0.2897873408646938
+    ]
+   },
+   "boot_E1": {
+    "rejections": 5221,
+    "persons": 20000,
+    "rate": 0.26105,
+    "wilson95": [
+     0.2550093101582256,
+     0.26718246387443434
+    ]
+   },
+   "boot_drop_E1_exploratory": {
+    "rejections": 5221,
+    "persons": 20000,
+    "rate": 0.26105,
+    "wilson95": [
+     0.2550093101582256,
+     0.26718246387443434
+    ]
+   },
+   "sd_T_F": 0.08874514586870001,
+   "mean_T_F": 0.0993589956424525,
+   "mean_SE_jack": 0.08836337895603417,
+   "persons_with_empty_state_prompt_cell": 0,
+   "persons_with_SE_jack_zero": 0,
+   "resamples_with_SE_star_zero": 0,
+   "approx": {
+    "skew_day_sum": -0.14680381771899995,
+    "jack_E1": 0.28523370268242143,
+    "plain_E1": 0.34150379726890656
+   }
+  },
+  {
+   "world": "sticky-rev",
+   "d": "0",
+   "days": 10,
+   "transitions_per_person": 50,
+   "persons": 20000,
+   "redraws": 199,
+   "bootstrap_resamples": 199,
+   "Delta_F_pi": "0",
+   "start_law": [
+    0.294118,
+    0.411765,
+    0.294118
+   ],
+   "plain_E1": {
+    "rejections": 811,
+    "persons": 20000,
+    "rate": 0.04055,
+    "wilson95": [
+     0.03790344001935386,
+     0.043373021915383975
+    ]
+   },
+   "jack_E1": {
+    "rejections": 535,
+    "persons": 20000,
+    "rate": 0.02675,
+    "wilson95": [
+     0.024603067366923463,
+     0.029078694763046448
+    ]
+   },
+   "boot_E1": {
+    "rejections": 468,
+    "persons": 20000,
+    "rate": 0.0234,
+    "wilson95": [
+     0.02139465308968999,
+     0.025588395681876118
+    ]
+   },
+   "boot_drop_E1_exploratory": {
+    "rejections": 1608,
+    "persons": 20000,
+    "rate": 0.0804,
+    "wilson95": [
+     0.07671164741970829,
+     0.08424950924111657
+    ]
+   },
+   "sd_T_F": 0.06805456440708445,
+   "mean_T_F": -0.0010782886315504263,
+   "mean_SE_jack": 0.06626186773789886,
+   "persons_with_empty_state_prompt_cell": 962,
+   "persons_with_SE_jack_zero": 1116,
+   "resamples_with_SE_star_zero": 686801,
+   "approx": {
+    "skew_day_sum": 2.4330815344749713e-17,
+    "jack_E1": 0.05,
+    "plain_E1": 0.04999999999999985
+   }
+  },
+  {
+   "world": "sticky-rev",
+   "d": "0",
+   "days": 20,
+   "transitions_per_person": 100,
+   "persons": 20000,
+   "redraws": 199,
+   "bootstrap_resamples": 199,
+   "Delta_F_pi": "0",
+   "start_law": [
+    0.294118,
+    0.411765,
+    0.294118
+   ],
+   "plain_E1": {
+    "rejections": 983,
+    "persons": 20000,
+    "rate": 0.04915,
+    "wilson95": [
+     0.04623955385176856,
+     0.05223360506275217
+    ]
+   },
+   "jack_E1": {
+    "rejections": 958,
+    "persons": 20000,
+    "rate": 0.0479,
+    "wilson95": [
+     0.04502616832327818,
+     0.050947470681390376
+    ]
+   },
+   "boot_E1": {
+    "rejections": 1178,
+    "persons": 20000,
+    "rate": 0.0589,
+    "wilson95": [
+     0.05572098442138402,
+     0.06224842978998361
+    ]
+   },
+   "boot_drop_E1_exploratory": {
+    "rejections": 1613,
+    "persons": 20000,
+    "rate": 0.08065,
+    "wilson95": [
+     0.0769562609036234,
+     0.08450479973917191
+    ]
+   },
+   "sd_T_F": 0.047621278427929944,
+   "mean_T_F": -0.0004091793002261193,
+   "mean_SE_jack": 0.04681741604390812,
+   "persons_with_empty_state_prompt_cell": 17,
+   "persons_with_SE_jack_zero": 49,
+   "resamples_with_SE_star_zero": 104518,
+   "approx": {
+    "skew_day_sum": 2.4330815344749713e-17,
+    "jack_E1": 0.05,
+    "plain_E1": 0.049999999999999836
+   }
+  },
+  {
+   "world": "sticky-rev",
+   "d": "1/2",
+   "days": 10,
+   "transitions_per_person": 50,
+   "persons": 20000,
+   "redraws": 199,
+   "bootstrap_resamples": 199,
+   "Delta_F_pi": "0",
+   "start_law": [
+    0.294118,
+    0.411765,
+    0.294118
+   ],
+   "plain_E1": {
+    "rejections": 778,
+    "persons": 20000,
+    "rate": 0.0389,
+    "wilson95": [
+     0.036307605355850626,
+     0.04166949029788234
+    ]
+   },
+   "jack_E1": {
+    "rejections": 931,
+    "persons": 20000,
+    "rate": 0.04655,
+    "wilson95": [
+     0.04371633606379934,
+     0.04955782143822888
+    ]
+   },
+   "boot_E1": {
+    "rejections": 1285,
+    "persons": 20000,
+    "rate": 0.06425,
+    "wilson95": [
+     0.06093477073497725,
+     0.06773258869055764
+    ]
+   },
+   "boot_drop_E1_exploratory": {
+    "rejections": 1445,
+    "persons": 20000,
+    "rate": 0.07225,
+    "wilson95": [
+     0.06874342323687054,
+     0.0759208636117182
+    ]
+   },
+   "sd_T_F": 0.10153640892670884,
+   "mean_T_F": 0.0010237402217940198,
+   "mean_SE_jack": 0.10267780387335729,
+   "persons_with_empty_state_prompt_cell": 319,
+   "persons_with_SE_jack_zero": 8,
+   "resamples_with_SE_star_zero": 34524,
+   "approx": {
+    "skew_day_sum": -0.2146110897004801,
+    "jack_E1": 0.05747896228227783,
+    "plain_E1": 0.033090542075760884
+   }
+  },
+  {
+   "world": "sticky-rev",
+   "d": "1/2",
+   "days": 20,
+   "transitions_per_person": 100,
+   "persons": 20000,
+   "redraws": 199,
+   "bootstrap_resamples": 199,
+   "Delta_F_pi": "0",
+   "start_law": [
+    0.294118,
+    0.411765,
+    0.294118
+   ],
+   "plain_E1": {
+    "rejections": 644,
+    "persons": 20000,
+    "rate": 0.0322,
+    "wilson95": [
+     0.02984187191395486,
+     0.03473779702297049
+    ]
+   },
+   "jack_E1": {
+    "rejections": 972,
+    "persons": 20000,
+    "rate": 0.0486,
+    "wilson95": [
+     0.04570559714040764,
+     0.05166777301377814
+    ]
+   },
+   "boot_E1": {
+    "rejections": 1244,
+    "persons": 20000,
+    "rate": 0.0622,
+    "wilson95": [
+     0.05893612559357149,
+     0.06563202117980585
+    ]
+   },
+   "boot_drop_E1_exploratory": {
+    "rejections": 1245,
+    "persons": 20000,
+    "rate": 0.06225,
+    "wilson95": [
+     0.058984860943970145,
+     0.06568326662580129
+    ]
+   },
+   "sd_T_F": 0.06957429690294506,
+   "mean_T_F": -0.0010843110014305947,
+   "mean_SE_jack": 0.06942461815100957,
+   "persons_with_empty_state_prompt_cell": 0,
+   "persons_with_SE_jack_zero": 0,
+   "resamples_with_SE_star_zero": 171,
+   "approx": {
+    "skew_day_sum": -0.2146110897004801,
+    "jack_E1": 0.05528842494603707,
+    "plain_E1": 0.03309054207576084
+   }
+  },
+  {
+   "world": "R007-rev",
+   "d": "3/5",
+   "days": 10,
+   "transitions_per_person": 50,
+   "persons": 20000,
+   "redraws": 199,
+   "bootstrap_resamples": 199,
+   "Delta_F_pi": "0",
+   "start_law": [
+    0.285714,
+    0.428571,
+    0.285714
+   ],
+   "plain_E1": {
+    "rejections": 1210,
+    "persons": 20000,
+    "rate": 0.0605,
+    "wilson95": [
+     0.057279493657720386,
+     0.06388930603825801
+    ]
+   },
+   "jack_E1": {
+    "rejections": 1201,
+    "persons": 20000,
+    "rate": 0.06005,
+    "wilson95": [
+     0.05684109579685768,
+     0.06342787673157393
+    ]
+   },
+   "boot_E1": {
+    "rejections": 1117,
+    "persons": 20000,
+    "rate": 0.05585,
+    "wilson95": [
+     0.05275197920080429,
+     0.059118606430524044
+    ]
+   },
+   "boot_drop_E1_exploratory": {
+    "rejections": 1119,
+    "persons": 20000,
+    "rate": 0.05595,
+    "wilson95": [
+     0.05284928256721302,
+     0.05922126465690349
+    ]
+   },
+   "sd_T_F": 0.13191386349514364,
+   "mean_T_F": 0.001508181531119941,
+   "mean_SE_jack": 0.13359185902889975,
+   "persons_with_empty_state_prompt_cell": 63,
+   "persons_with_SE_jack_zero": 0,
+   "resamples_with_SE_star_zero": 888,
+   "approx": {
+    "skew_day_sum": -0.39868173995108785,
+    "jack_E1": 0.06389362357690136,
+    "plain_E1": 0.05320959049538646
+   }
+  },
+  {
+   "world": "R007-rev",
+   "d": "3/5",
+   "days": 20,
+   "transitions_per_person": 100,
+   "persons": 20000,
+   "redraws": 199,
+   "bootstrap_resamples": 199,
+   "Delta_F_pi": "0",
+   "start_law": [
+    0.285714,
+    0.428571,
+    0.285714
+   ],
+   "plain_E1": {
+    "rejections": 1168,
+    "persons": 20000,
+    "rate": 0.0584,
+    "wilson95": [
+     0.055234088291349175,
+     0.06173551795607759
+    ]
+   },
+   "jack_E1": {
+    "rejections": 1152,
+    "persons": 20000,
+    "rate": 0.0576,
+    "wilson95": [
+     0.05445519436186574,
+     0.06091471914325563
+    ]
+   },
+   "boot_E1": {
+    "rejections": 1065,
+    "persons": 20000,
+    "rate": 0.05325,
+    "wilson95": [
+     0.050223116381531485,
+     0.05644846783730435
+    ]
+   },
+   "boot_drop_E1_exploratory": {
+    "rejections": 1065,
+    "persons": 20000,
+    "rate": 0.05325,
+    "wilson95": [
+     0.050223116381531485,
+     0.05644846783730435
+    ]
+   },
+   "sd_T_F": 0.09230525128243514,
+   "mean_T_F": -0.00043902974915252725,
+   "mean_SE_jack": 0.09152041665189825,
+   "persons_with_empty_state_prompt_cell": 0,
+   "persons_with_SE_jack_zero": 0,
+   "resamples_with_SE_star_zero": 0,
+   "approx": {
+    "skew_day_sum": -0.39868173995108785,
+    "jack_E1": 0.059824275446480245,
+    "plain_E1": 0.05320959049538646
+   }
+  }
+ ],
+ "evaluation": {
+  "Z_plain_null_rate_le_0.0546_all": true,
+  "P1_R007_jack_above_0.05_both_and_D10_gt_D20": true,
+  "P2_jack_within_0.01_of_formula_skewed_4_of_4": false,
+  "P3_jack_in_band_symmetric_8_of_8": false,
+  "P4_boot_in_band_all_12": false,
+  "P5_boot_closer_to_0.05_than_jack_skewed_D10": false,
+  "P6_plain_within_0.01_of_lin_split_4_of_4": true,
+  "P7a_jack_power_within_0.05_of_lin": true,
+  "P7b_boot_power_ge_jack_minus_0.05": true,
+  "D=10": {
+   "jack_range": [
+    0.0267,
+    0.06
+   ],
+   "boot_range": [
+    0.0234,
+    0.0643
+   ],
+   "jack_materially_inflated": [
+    "R007-rev d=3/5"
+   ],
+   "jack_outside_band": [
+    "sticky-rev d=0",
+    "R007-rev d=3/5"
+   ],
+   "boot_materially_inflated": [
+    "sticky-rev d=1/2"
+   ],
+   "boot_outside_band": [
+    "split d=1/2",
+    "split d=7/10",
+    "sticky-rev d=0",
+    "sticky-rev d=1/2"
+   ],
+   "row": "row 3: neither test is shown calibrated at this budget; long-run directional claims for one person need more days or another method"
+  },
+  "D=20": {
+   "jack_range": [
+    0.0459,
+    0.0576
+   ],
+   "boot_range": [
+    0.0421,
+    0.0622
+   ],
+   "jack_materially_inflated": [],
+   "jack_outside_band": [],
+   "boot_materially_inflated": [
+    "sticky-rev d=1/2"
+   ],
+   "boot_outside_band": [
+    "sticky-rev d=1/2"
+   ],
+   "row": "row 1: the jackknife keeps the long-run directional error near 5% at this budget; the bootstrap is a sensitivity check"
+  },
+  "decision": {
+   "D=10": "row 3: neither test is shown calibrated at this budget; long-run directional claims for one person need more days or another method",
+   "D=20": "row 1: the jackknife keeps the long-run directional error near 5% at this budget; the bootstrap is a sensitivity check"
+  }
+ }
+}

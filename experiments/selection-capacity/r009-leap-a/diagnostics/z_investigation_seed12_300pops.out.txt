@@ -1,0 +1,3 @@
+loo  : 3441/68100 = 0.0505  (z vs 0.05 iid +0.63; clustered SE 0.0012, iid SE 0.0008); per-population counts SD 4.65 (binomial SD 3.28)
+full : 4336/68100 = 0.0637  (z vs 0.05 iid +16.37; clustered SE 0.0009, iid SE 0.0008); per-population counts SD 3.42 (binomial SD 3.28)
+ind  : 3404/68100 = 0.0500  (z vs 0.05 iid -0.02; clustered SE 0.0008, iid SE 0.0008); per-population counts SD 3.15 (binomial SD 3.28)

@@ -1,0 +1,59 @@
+R-009 Leap A simulation (synthetic only).
+R-007 estimation_sim.py sha256 f2692f2d5f320ea3bfa4f73092fa2cb557c7ba1e6105c53268d6538259ad5303
+E1 exact: 0->1 rows are laws, G_1 = 3/20, 3/20, 1/10, zero contrast for state 2; pi* = 611/2027, 71487/211199, 252531/414899; Delta and rho for C0-C2 as registered.
+E2: masked contrast equals an exact-fraction loop on 1200 label sets (563 with an empty prompt cell); largest difference 1.1e-16.
+E3: leave-one-out targets checked for 12 persons (pool minus own = others only; unchanged when own labels are redrawn).
+E4: pooled 0->1 simulator frequencies match the rows; 215000 transitions, largest absolute difference 0.0056.
+N = 227, D = 40, redraws = 199, seed = 20261207
+
+Rejection rates by cell and type [95% Wilson]; T_LOO is primary.
+      cell type      n | mean T_LOO |                 T_LOO |                 T_{2} |                 T_own |               plug-in
+-----------------------------------------------------------------------------------------------------------------------------------
+        W0    P   9080 |     0.0018 |  0.058 [0.053, 0.063] |  0.049 [0.044, 0.053] |                     - |  0.053 [0.049, 0.058]
+   pi=0.15    A   7720 |     0.1503 |  0.772 [0.762, 0.781] |  0.772 [0.762, 0.781] |  0.772 [0.762, 0.781] |  0.406 [0.395, 0.417]
+   pi=0.15    D   1360 |    -0.0018 |  0.047 [0.037, 0.060] |  0.047 [0.037, 0.060] |  0.629 [0.603, 0.654] |  0.460 [0.433, 0.486]
+knife edge    A  15900 |     0.1424 |  0.710 [0.703, 0.717] |  0.766 [0.759, 0.773] |  0.766 [0.759, 0.773] |  0.406 [0.399, 0.414]
+knife edge    D   6800 |     0.0139 |  0.100 [0.093, 0.108] |  0.052 [0.047, 0.057] |  0.632 [0.621, 0.644] |  0.476 [0.465, 0.488]
+   pi=0.45    A   5000 |     0.0997 |  0.456 [0.442, 0.470] |  0.768 [0.756, 0.779] |  0.768 [0.756, 0.779] |  0.404 [0.390, 0.417]
+   pi=0.45    D   4080 |     0.1041 |  0.548 [0.533, 0.563] |  0.053 [0.046, 0.060] |  0.629 [0.615, 0.644] |  0.464 [0.449, 0.479]
+
+Target configurations (origins 0, 1, 2):
+  W0: full-pool per population {'{0,1},{0,2},{1,2}': 1, '{0,1},{1},{0,2}': 1, '{0,2},{0,1},{0,1}': 1, '{0,2},{0,2},{2}': 2, '{0,2},{1,2},{2}': 1, '{0,2},{1},{0}': 1, '{0,2},{2},{1,2}': 1, '{0},{0,1},{0,2}': 1, '{0},{0,1},{2}': 2, '{0},{0,2},{0,1}': 1, '{0},{0,2},{1}': 1, '{0},{0,2},{2}': 1, '{0},{0},{0,1}': 1, '{0},{0},{0,2}': 1, '{0},{1,2},{2}': 1, '{0},{1},{0,1}': 1, '{0},{1},{0}': 1, '{0},{1},{2}': 1, '{1,2},{0,2},{0,1}': 2, '{1,2},{0,2},{0}': 1, '{1,2},{0},{0,2}': 1, '{1,2},{0},{0}': 1, '{1,2},{1,2},{0,2}': 1, '{1,2},{1,2},{1}': 2, '{1,2},{1,2},{2}': 1, '{1,2},{1},{0,1}': 2, '{1,2},{1},{2}': 1, '{1,2},{2},{2}': 1, '{1},{0,2},{1,2}': 1, '{1},{1},{1,2}': 1, '{1},{2},{1}': 1, '{2},{0,1},{0,2}': 1, '{2},{0,2},{0,1}': 1, '{2},{1},{1}': 1, '{2},{1},{2}': 1}; populations with one leave-one-out configuration for everyone {'mixed': 32, '{0,2},{0,2},{2}': 1, '{0},{0,2},{2}': 1, '{0},{1},{0,1}': 1, '{1,2},{1,2},{1}': 2, '{1},{1},{1,2}': 1, '{2},{0,2},{0,1}': 1, '{2},{1},{2}': 1}; mixed 32; full-pool origin-0 target includes state 1 in 18 of 40
+  pi=0.15: full-pool per population {'{2},{2},{2}': 40}; populations with one leave-one-out configuration for everyone {'{2},{2},{2}': 40}; mixed 0; full-pool origin-0 target includes state 1 in 0 of 40
+  knife edge: full-pool per population {'{1,2},{1,2},{2}': 1, '{1,2},{2},{2}': 36, '{2},{1,2},{2}': 7, '{2},{2},{2}': 56}; populations with one leave-one-out configuration for everyone {'mixed': 21, '{1,2},{2},{2}': 29, '{2},{1,2},{2}': 2, '{2},{2},{2}': 48}; mixed 21; full-pool origin-0 target includes state 1 in 37 of 100
+  pi=0.45: full-pool per population {'{1,2},{1,2},{2}': 40}; populations with one leave-one-out configuration for everyone {'{1,2},{1,2},{2}': 40}; mixed 0; full-pool origin-0 target includes state 1 in 40 of 40
+
+By type and realized leave-one-out configuration, pi=0.15:
+  A {2},{2},{2}          n  7720 | mean T_LOO 0.1503 (exact Delta 0.1500) | T_LOO 0.772 [0.762, 0.781] | plug-in 0.406 [0.395, 0.417]
+  D {2},{2},{2}          n  1360 | mean T_LOO -0.0018 (exact Delta 0.0000) | T_LOO 0.047 [0.037, 0.060] | plug-in 0.460 [0.433, 0.486]
+
+By type and realized leave-one-out configuration, knife edge:
+  A {1,2},{1,2},{2}      n   163 | mean T_LOO 0.1001 (exact Delta 0.0987) | T_LOO 0.460 [0.385, 0.537] | plug-in 0.393 [0.321, 0.469]
+  A {1,2},{2},{2}        n  5979 | mean T_LOO 0.1381 (exact Delta 0.1390) | T_LOO 0.654 [0.642, 0.666] | plug-in 0.410 [0.398, 0.423]
+  A {2},{1,2},{2}        n  1109 | mean T_LOO 0.1132 (exact Delta 0.1097) | T_LOO 0.590 [0.560, 0.618] | plug-in 0.398 [0.369, 0.427]
+  A {2},{2},{2}          n  8649 | mean T_LOO 0.1500 (exact Delta 0.1500) | T_LOO 0.768 [0.759, 0.777] | plug-in 0.405 [0.394, 0.415]
+  D {1,2},{1,2},{2}      n    64 | mean T_LOO 0.1114 (exact Delta 0.1043) | T_LOO 0.562 [0.441, 0.677] | plug-in 0.484 [0.366, 0.604]
+  D {1,2},{2},{2}        n  2292 | mean T_LOO 0.0252 (exact Delta 0.0255) | T_LOO 0.114 [0.102, 0.128] | plug-in 0.484 [0.464, 0.505]
+  D {2},{1,2},{2}        n   390 | mean T_LOO 0.0793 (exact Delta 0.0787) | T_LOO 0.441 [0.393, 0.491] | plug-in 0.387 [0.340, 0.436]
+  D {2},{2},{2}          n  4054 | mean T_LOO -0.0003 (exact Delta 0.0000) | T_LOO 0.053 [0.046, 0.060] | plug-in 0.480 [0.465, 0.496]
+
+By type and realized leave-one-out configuration, pi=0.45:
+  A {1,2},{1,2},{2}      n  5000 | mean T_LOO 0.0997 (exact Delta 0.0987) | T_LOO 0.456 [0.442, 0.470] | plug-in 0.404 [0.390, 0.417]
+  D {1,2},{1,2},{2}      n  4080 | mean T_LOO 0.1041 (exact Delta 0.1043) | T_LOO 0.548 [0.533, 0.563] | plug-in 0.464 [0.449, 0.479]
+
+Checks and predictions (as registered):
+  Z_W0_all_tests_le_0.057: False
+  M1_plug_in_nonnegative: True
+  L1_C0_in_ge_38_of_40_at_0.15_and_C2_in_ge_38_of_40_at_0.45: True
+  L2a_01_loo_le_0.08_at_0.15: True
+  L2b_01_plugin_ge_0.35_and_own_ge_0.50_at_0.15: True
+  L2c_WA_loo_ge_0.70_at_0.15: True
+  L3a_01_loo_ge_0.40_at_0.45: True
+  L3b_WA_loo_le_0.62_at_0.45_and_drop_ge_0.15: True
+  L4_01_loo_gt_plugin_at_0.45: True
+  L4_WA_loo_gt_plugin_at_0.45: True
+  L5a_knife_share_origin0_includes_1_in_0.30_0.65: True
+  L5b_crossover_by_config: True
+  decision: void: Z failed; find the bug before concluding anything
+  borderline_primary: {'L2a': False, 'L3a': False}
+  knife_edge_share_origin0_includes_1: 0.37

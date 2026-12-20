@@ -1,0 +1,3 @@
+A: day-start freq [0.2187 0.3597 0.4216] vs START [0.2203 0.3581 0.4216] (max |z| 1.12); origin occupancy [0.2201 0.3572 0.4227]; prompt-1 share 0.5021; next-day start | previous day end, max row spread 0.0056
+D: day-start freq [0.1695 0.5243 0.3062] vs START [0.1702 0.5248 0.305 ] (max |z| 0.76); origin occupancy [0.1701 0.5235 0.3064]; prompt-1 share 0.5010; next-day start | previous day end, max row spread 0.0039
+P: day-start freq [0.2839 0.4273 0.2888] vs START [0.2857 0.4286 0.2857] (max |z| 1.95); origin occupancy [0.2853 0.4292 0.2855]; prompt-1 share 0.5008; next-day start | previous day end, max row spread 0.0035

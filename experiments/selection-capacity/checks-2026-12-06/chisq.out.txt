@@ -1,0 +1,3 @@
+delta=0.00 D=86: plug-in 0.0500 [0.0413, 0.0604] | stratified chi-square 0.0530 [0.044, 0.0637]
+delta=0.15 D=40: plug-in 0.4080 [0.3867, 0.4297] | stratified chi-square 0.3810 [0.36, 0.4025]
+delta=0.15 D=86: plug-in 0.7735 [0.7546, 0.7913] | stratified chi-square 0.7720 [0.7531, 0.7899]
