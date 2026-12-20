@@ -24,3 +24,9 @@ OPENBLAS_NUM_THREADS=1 python3 -I experiments/selection-capacity/r018-contrast-b
 The JSON was byte-identical on a second, concurrent run, and stdout differed only in its timing lines.
 
 **Disclosed.** One smoke run, `--smoke`, ran check C1 and the pipeline with checks C3 and C4 on one 20-person cell per world and a 20-person calibration pass, using non-registered seeds with arbitrary levels. It prints no rates, and none were seen before the registered run. Before registering, the speed of the contrast sort was timed on random arrays, with no world's data.
+
+**Dated note, 2026-12-20 (after GPT-6.2's cross-family review; nothing above is edited).** Row 2 holds. See [the review note](../../../research-log/prediction-register.md#cross-family-review-of-r-018-gpt-62-2026-12-19) and [`gpt1219_checks.py`](gpt1219_checks.py) (17 of 17 checks agree; about 4 seconds).
+
+- **Comparison (a) is matched in order of magnitude, not exactly.** The fit rests on 12–27 rejections per 20,000 persons. In the D = 86 null cells, T had 9 and 11 false positives per 10,000, against G51's 4 and 7.
+- **O3's mechanism is exact.** Policy 000 never visits state 1, so the shared state-1 row moves only policy 100: the contrast's derivative in that row's exit chance is −560/289.
+- **The two-step decomposition holds**, as a union bound with three terms. A validity proof needs all three controlled within the budget.

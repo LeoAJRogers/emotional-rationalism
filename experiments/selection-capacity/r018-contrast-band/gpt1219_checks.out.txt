@@ -1,0 +1,19 @@
+PASS  K1 O3 D=86 T shows a choice for 0.22%: archived 0.0022
+PASS  K1 O3 D=86 G51 shows a choice for 1.19%: archived 0.0119
+PASS  K1 O3 D=86 K51 shows a choice for 21.96%: archived 0.2196
+PASS  K1 O3 D=86 Gm shows a choice for 24.72%: archived 0.2472
+PASS  K1 the low-rate fit rests on 12-27 G51 rejections per 20,000 calibration persons: {20: 12, 40: 27, 86: 22}
+PASS  K1 null D=86: T 9 against G51 4 false positives per 10,000: archived T 9, G51 4 of 10000
+PASS  K1 dyn-null D=86: T 11 against G51 7 false positives per 10,000: archived T 11, G51 7 of 10000
+PASS  K1 these D=86 null counts are R-018's own scoring cells (not new draws): T above G51 in both nulls
+PASS  K2 policy 000 stays at 2/7 for every q (it never visits state 1)
+PASS  K2 policy 100 equals 20q/(30q + 7) exactly at seven rational q
+PASS  K2 at q = 1/20 these are O3's values: 2/7 and 2/17, a contrast of 20/119
+PASS  K2 the shared-row derivative of the contrast v_000 - v_100 at q = 1/20 is -560/289 (closed form): -560/289
+PASS  K2 ... and by the exact fundamental-matrix perturbation (000 contributes 0, since pi_1 = 0): -560/289
+PASS  K3(i) where N is inside S: k_S <= k_N, and every lower bound in N is at or below its N-band bound: 19991 of 20000 persons nested
+PASS  K3(ii) every retained lower bound is at or below that policy's singleton bound at the same level
+PASS  K3(iii) every lower-end miss lies in (N not inside S) or (fixed-N band fails) or (outside-N singleton > U): misses 0.0148; P(E1) 0.0004, P(E2) 0.0279, P(E3) 0.0022; sum 0.0306
+PASS  K3 the toy exercises the bound (misses occur; each of the three events occurs)
+
+17 of 17 checks agree

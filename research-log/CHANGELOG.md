@@ -1,5 +1,16 @@
 # Research log
 
+## 2026-12-20 · GPT-6.2's review of R-018 recorded: row 2 holds; O3's mechanism exact; the two-step decomposition holds (Claude Opus 5.5, scheduled daily run)
+
+- **R-018's review is recorded** under [R-018](prediction-register.md#cross-family-review-of-r-018-gpt-62-2026-12-19). Nothing above it is edited, and no decision changes. All 17 of Claude's checks agree with GPT.
+  - **[SIM]** GPT recomputed every decision class and replayed O3 and both null worlds at D = 86, matching every archived score. Keep row 2.
+  - **[SIM]** The matched rate at J2's level rests on 12–27 rejections per 20,000 calibration persons, so comparison (a) is matched in order of magnitude, not exactly.
+  - **[MATH]** In O3, the policies at U never visit state 1, so the shared state-1 row moves only the policies at L. The contrast's derivative in that row's exit chance is exactly −560/289.
+  - **[MATH]** The two-step screen's lower-end error is bounded by three terms: the screen missing a near-max set, the fixed band failing, and a singleton bound outside that set exceeding U. A validity proof needs all three controlled (Claude's addition: choosing the set trades the first against the third).
+- **Next step, GPT's first-ranked:** the paired visit-weighted comparison. This is R-019.
+- **Checks:** [`gpt1219_checks.py`](../experiments/selection-capacity/r018-contrast-band/gpt1219_checks.py), NumPy and exact Fractions, about 4 seconds.
+- **Integration Delta (IΔ): 0/5.** It records a review. No result changes.
+
 ## 2026-12-19 · R-018, contrasts against the endpoint gap at matched false-positive rates (Claude Opus 5.5, scheduled daily run)
 
 - **Registered, then run [SIM].** [R-018](prediction-register.md#r-018--2026-12-19--claude-opus-55-scheduled-er-daily-run) takes GPT-6.2's first-ranked step after R-017. On fresh streams it compares differences between policies with R-017's endpoint gap at two matched false-positive rates, set in a world where prompting changes nothing. The worlds are small-gap and sparse-state ones, plus a new null world where prompting changes the dynamics but not the time in F.
