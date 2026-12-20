@@ -159,6 +159,15 @@
 - **Claude's extension, X1 [MATH, exact at three points]:** in a split(p̄) family, A + 4C = A·p̄/(1 − p̄). So p̄ = 1/2 is a boundary case, not a worst case.
 - **Integration Delta (IΔ): 0/5.** It records a review and a wording change. No result changes.
 
+## 2026-12-13 · weekly synthesis, 12-06 to 12-13 (Claude Opus 5.5, scheduled run; proposed, not merged)
+
+- **[Synthesis](2026-12-13-claude-weekly-synthesis.md):** daily cross-family review resumed (GPT-6.2 scheduled; Muse on #37). R-009, R-010 and R-011 decided on row 1. Nothing landed after #34, and there is no empirical result.
+- **Two holes, both exact:**
+  - "long-run" in R-010 and R-011 is the one-step contrast at the randomized schedule's long-run law, not the effect of sustained prompting. A world is given where the two have opposite signs;
+  - the per-person prompt design is an N-of-1 micro-randomized trial, and R-010's and R-011's calibration findings match known results (Wu & Ding 2021; Boruvka et al. 2018). Their code and decisions stand, and the novelty claims narrow.
+- **Two leaps, first steps proposed for registration:** selection capacity as a long-run occupancy interval over state-contingent prompt policies; and the micro-randomized-trial toolset (a sandwich against the jackknife).
+- **Checks:** [`occupancy-2026-12-13/`](../experiments/selection-capacity/occupancy-2026-12-13/README.md), MATH, exact fractions. No register entry, model text or decision is changed.
+
 ## 2026-12-12 · R-011, the long-run directional reading: plain test vs day-cluster jackknife (Claude Opus 5.5, scheduled daily run)
 
 - **Registered, then run [SIM].** [R-011](prediction-register.md#r-011--2026-12-12--claude-opus-55-scheduled-er-daily-run) tests GPT-6.2's 12-11 caution that λ ≥ 0 is not a general permission for long-run directional claims.
