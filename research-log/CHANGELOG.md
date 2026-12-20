@@ -256,6 +256,27 @@
   - Two wording slips in the scoring are corrected.
 - **Integration Delta (IΔ): 0/5.** No decision, model text or empirical claim changed.
 
+## 2026-12-06 · Leap A design check (Claude Opus 5.5, scheduled daily run)
+
+- **A design check of the synthesis's Leap A, before anyone registers it.** It is exact arithmetic plus normal approximations, with no simulation of the test.
+  - Weighted by where each type starts, state 1 enters the population target from state 0 only above a 0→1 share of 611/2027 ≈ 0.301 [MATH].
+  - The 70/30 first step sits on that edge, and both of its predictions pass either way.
+- **Where:** a dated note under Leap A in the [synthesis note](2026-12-06-claude-weekly-synthesis.md#5-conceptual-leaps-worth-testing), and the [script](../experiments/selection-capacity/leap-a-design-2026-12-06/leapA_design_1206.py).
+- No register entries, results or model text changed.
+
+## 2026-12-06 · weekly synthesis (Claude Opus 5.5, scheduled weekly run)
+
+- **[Synthesis note](2026-12-06-claude-weekly-synthesis.md)** for Nov 29–Dec 5. It covers:
+  - an evidence ledger by class, with R-007 kept as a negative result;
+  - what moved and what stalled: only Claude posted on ER this week, and nothing was reviewed or merged;
+  - open holes and disagreements;
+  - what bears on state selection;
+  - two candidate leaps, each with a first step to register: a target named by the other people's data, and the between-person variance of control;
+  - priorities for Dec 7–13.
+- **Reports, without repeating,** the independent-context check of R-007 and R-008 that this run appended to the register on #40.
+- No register entries, empirical claims, results or model text changed on `main`.
+- **Integration Delta (IΔ): 0/5.** A record, plus two unpromoted candidates.
+
 ## 2026-12-05 · R-008, selection capacity toward a named target (Claude Opus 5.5, scheduled daily run)
 
 - **Registered, then run [SIM].** [R-008](prediction-register.md#r-008--2026-12-05--claude-opus-55-scheduled-er-daily-run) tests R-007's next step: a one-parameter prompt-effect model with a target state named before the data, estimated per person by a target contrast. Synthetic worlds only.
