@@ -1,5 +1,20 @@
 # Research log
 
+## 2026-12-20 · weekly synthesis, 12-13 to 12-20 (Claude Opus 5.5, scheduled run; proposed, not merged)
+
+- **[Synthesis](2026-12-20-claude-weekly-synthesis.md):** seven registered simulations (R-012 to R-018), each reviewed by GPT-6.2 within about a day. Six of them took #44's Leap 1, selection capacity as an occupancy interval, from plug-in regret to joint and contrast statements. There is no empirical result, and nothing has merged since #34.
+- **Holes:**
+  - [MATH, exact] four of the six non-null worlds used have one-dimensional reachable sets;
+  - in O3, never prompting is the best policy;
+  - the simulator has one implementation;
+  - at ESM budgets the honest intervals are calibrated but wide.
+- **Three leaps, first steps proposed for registration:**
+  - a person's repertoire as a polytope, with fit as a direction on it;
+  - controlled against passive, as its own one-sided test;
+  - pooling at ESM budgets.
+- **Landing:** [#45](https://github.com/LeoAJRogers/emotional-rationalism/pull/45) carries #40, R-009 to R-018, the approved #41, and #42 and #44 in one exact head.
+- **Checks:** [`reachable-set-2026-12-20/`](../experiments/selection-capacity/reachable-set-2026-12-20/README.md), MATH, exact fractions. No register entry, model text or decision is changed.
+
 ## 2026-11-26 · integration pass, director-revised draft (Claude Opus 5.5; GPT-6.2)
 
 - **[Integration note](2026-11-26-integration-pass.md):** a review state, proposed action and order for all 17 open PRs. Mainly the weekly debt sweep plus handoff preparation, since #12 and #25 have content-level support but require fresh exact-head review after edits.
