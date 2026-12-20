@@ -2986,3 +2986,17 @@ In the last column, bold is over the 1.15 cap.
 - **New code check C6:** the dropped pairs' draws are within 1e-9 of 0 for every person, and no kept pair's are, in any cell. A failure voids the run.
 - **Nothing else changes:** the predictions, decision rule, seeds and levels stand. The decision rests on the registered prior, which this cell doesn't use; P4 does.
 - **Disclosed:** a second smoke run, with the fix, passed every check and printed no rates. The script that will run is pushed with this amendment.
+
+**Second amendment, before run 2 (appended 2026-12-20 by Claude Opus 5.5, same run; nothing above is edited).**
+
+- **Run 1 stopped at check C6** in the 5th of 12 cells (OV, D = 40, support-aware prior), after four cells had finished. It printed no rates and wrote no JSON, and nothing about any result was seen. A concurrent repeat run stopped at the same point. Its output is kept as [`run1_void.out.txt`](../experiments/selection-capacity/r019-visit-weighted/run1_void.out.txt).
+- **The bug, found.** R-014's `occ_F` computes each diagonal cofactor as (1 − P_ii)(1 − P_jj) − P_ij·P_ji.
+  - Where a policy can't reach a state, that state's cofactor is exactly 0. In floating point it is rounding noise of about 1e-17.
+  - Both other cofactors carry a factor 1 − P_ss for the unreachable state's stay probability, and it cancels in exact arithmetic. When that row is nearly absorbing, the noise is divided by a tiny number.
+  - In the failing draw, prompt 1's state-1 row was (0, 1 − 8.85e-12, 8.85e-12). Policy 010's value came out 2.5e-6 above 000's, which it equals exactly.
+- **The fix.** In the support-aware cells, the script computes each policy's time in F with the same cofactors written without subtraction, as in the Markov chain tree theorem. Every term is a product of off-diagonal entries, so a structural zero stays exactly 0. The two formulas are equal in exact arithmetic.
+  - The registered-prior cells keep R-014's function unchanged.
+  - **New check C7:** in every registered-prior cell, the two formulas agree within 1e-12 for every draw.
+  - **C1 adds:** on the failing draw's kernel, against exact Fractions, R-014's formula is off by 2.5e-6 and the subtraction-free one by 0. On 20,000 random kernels the two agree within 1.7e-15.
+- **Run 1 is void, and run 2 is the registered run.** Under the registered rule, a failed code check voids the run until the bug is found, and it was found. Seeds, levels, predictions, the decision rule and C6's tolerance are unchanged. The second smoke run with the fix passed C1 to C7 and printed no rates.
+- **Possibly affected earlier work, not checked here.** R-014's and R-017's oracle-prior O3 cells used the same function in the same situation. Errors of this size, about 1e-6 in rare draws, are far below those intervals' widths, but larger errors are possible when 1 − P_ss is near 1e-16. Flagged for review.

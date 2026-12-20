@@ -25,7 +25,13 @@ pairs are dropped from K51 and T in that cell only, by handing R-018's unchanged
 pairs. Check C6: the dropped pairs' draws are within 1e-9 of 0 for every person, and no kept pair's are, in
 any cell.
 
---smoke runs check C1 and the pipeline (with checks C2 to C6) on 20-person non-registered cells and prints
+Second amendment (registered under R-019 after run 1 stopped at C6, with no rates printed): R-014's occ_F
+loses precision where a policy cannot reach a state whose drawn row is nearly absorbing. The support-aware cells
+compute time in F by the same diagonal cofactors written without subtraction (occ_F_stable, the Markov chain
+tree theorem); the registered-prior cells keep R-014's function, and check C7 requires the two to agree within
+1e-12 there, for every draw.
+
+--smoke runs check C1 and the pipeline (with checks C2 to C7) on 20-person non-registered cells and prints
 no rates.
 """
 import argparse
@@ -65,6 +71,29 @@ AT_U = [j for j, p in enumerate(POLICIES) if p[0] == 0]     # prompt 0 in state 
 AT_L = [j for j, p in enumerate(POLICIES) if p[0] == 1]
 EXT_PAIRS = [(a, b) for a in AT_U for b in AT_L]
 GROUPS = ('states 1 and F', 'state 1 only', 'F only', 'none')
+TOL_C7 = 1e-12
+
+
+def occ_F_stable(P):
+    """R-014's diagonal cofactors without subtraction (Markov chain tree theorem): equal to occ_F in exact
+    arithmetic, since 1 - P[i][i] is the sum of row i's other entries, but every term is a product of
+    off-diagonal entries, so a structural zero stays exactly 0 and nothing cancels."""
+    p01, p02, p10, p12, p20, p21 = (P[..., 0, 1], P[..., 0, 2], P[..., 1, 0], P[..., 1, 2], P[..., 2, 0],
+                                    P[..., 2, 1])
+    c0 = p10 * p20 + p10 * p21 + p12 * p20
+    c1 = p01 * p20 + p01 * p21 + p02 * p21
+    c2 = p01 * p12 + p02 * p10 + p02 * p12
+    return c2 / (c0 + c1 + c2)
+
+
+def policy_occ_stable(R):
+    """As R-014's policy_occ, with occ_F_stable."""
+    out = np.empty(R.shape[:-3] + (NPOL,))
+    for j, pol in enumerate(POLICIES):
+        out[..., j] = occ_F_stable(np.stack([R[..., pol[s], s, :] for s in range(3)], axis=-2))
+    return out
+
+
 DEGENERATE = {('OV', 'support-aware'): [((0, 0, 0), (0, 1, 0)), ((0, 0, 1), (0, 1, 1))]}   # the amendment
 TOL_DEGENERATE = 1e-9
 
@@ -99,8 +128,33 @@ def check_c1():
         assert all(x == want[name](p) for x, p in zip(v, POLICIES)), (name, v)
         R = np.stack([s13.floats(rows[0]), s13.floats(rows[1])])
         worst = max(worst, float(np.max(np.abs(s14.policy_occ(R) - np.array([float(x) for x in v])))))
+        worst = max(worst, float(np.max(np.abs(policy_occ_stable(R) - np.array([float(x) for x in v])))))
     assert worst <= 1e-12, worst
-    return worst
+    # C1, second amendment: both formulas against exact Fractions on a constructed kernel whose unreachable
+    # state 1 is nearly absorbing (the failing draw's situation), and on random full-support kernels.
+    Fr = pr.Fr
+
+    def exact_F(P):
+        """Exact time in F of the kernel with P's off-diagonal floats (as exact Fractions) and each diagonal
+        entry set to 1 minus the rest, so that it is exactly stochastic."""
+        rows = [[Fr(float(x)) for x in row] for row in P]
+        for i in range(3):
+            rows[i][i] = 1 - sum(rows[i][j] for j in range(3) if j != i)
+        return float(pe.stationary(rows)[2])
+    eps = 8.85e-12
+    Pf = np.array([[0.6050895818012251, 0.0, 0.394910418198775], [0.0, 1 - eps, eps],
+                   [0.3039464461239205, 0.0, 0.6960535538760795]])
+    exact_c = exact_F(Pf)
+    err_old, err_new = abs(float(s14.occ_F(Pf)) - exact_c), abs(float(occ_F_stable(Pf)) - exact_c)
+    assert err_new <= 1e-15 and err_old > 1e-9, (err_old, err_new)
+    rng = np.random.default_rng([SEED, 9])
+    Pr = rng.dirichlet(np.ones(3), size=(20000, 3))
+    rand_gap = float(np.max(np.abs(s14.occ_F(Pr) - occ_F_stable(Pr))))
+    for P in Pr[:20]:
+        ex = exact_F(P)
+        assert abs(float(occ_F_stable(P)) - ex) <= 1e-14
+    assert rand_gap <= 1e-12, rand_gap
+    return worst, err_old, err_new, rand_gap
 
 
 def simulate(name, D, seq_key, persons=PERSONS):
@@ -124,8 +178,9 @@ def drop_index(world, prior_name):
 
 
 # ---------- one cell
-def run_cell(N, rows, rng, prior, tau, j_m, null_world, check_support=None, block=BLOCK, drop=()):
+def run_cell(N, rows, rng, prior, tau, j_m, null_world, check_support=None, block=BLOCK, drop=(), stable=False):
     _, _, _, vc = r18.exact(rows)
+    gap = 0.0
     keep = np.array([c for c in range(len(r18.PAIRS)) if c not in drop])
     vc = vc[keep]
     parts, corr_parts, sd_parts = [], [], []
@@ -135,7 +190,11 @@ def run_cell(N, rows, rng, prior, tau, j_m, null_world, check_support=None, bloc
         assert float(np.max(np.abs(R.sum(axis=-1) - 1))) <= 1e-12
         if check_support is not None:
             assert np.all(R[:, :, check_support == 0] == 0), 'C2: support-aware draw off the support'
-        occ = s14.policy_occ(R)                                              # (n, B, 8)
+        occ_r14, occ_st = s14.policy_occ(R), policy_occ_stable(R)            # (n, B, 8) each
+        gap = max(gap, float(np.max(np.abs(occ_r14 - occ_st))))
+        if not stable:
+            assert gap <= TOL_C7, ('C7: R-014 and the subtraction-free formula differ', gap)
+        occ = occ_st if stable else occ_r14
         dabs = np.abs(occ[..., r18.IA] - occ[..., r18.IB]).max(axis=1)       # (n, 28) per person, over draws
         assert np.all(dabs[:, list(drop)] <= TOL_DEGENERATE), 'C6: a dropped pair is not degenerate'
         assert np.all(dabs[:, keep] > TOL_DEGENERATE), 'C6: a kept pair is degenerate'
@@ -154,7 +213,8 @@ def run_cell(N, rows, rng, prior, tau, j_m, null_world, check_support=None, bloc
     assert all(len(v) == 4 for v in groups.values())
     audit = {'corr_by_shared_rows': {g: float(corr[:, idx].mean()) for g, idx in groups.items()},
              'post_sd_at_U': float(sd[:, AT_U].mean()), 'post_sd_at_L': float(sd[:, AT_L].mean()),
-             'state0_transitions_per_prompt': [float(N[:, a, 0, :].sum(axis=-1).mean()) for a in (0, 1)]}
+             'state0_transitions_per_prompt': [float(N[:, a, 0, :].sum(axis=-1).mean()) for a in (0, 1)],
+             'max_gap_R014_vs_stable': gap, 'occupancy_formula': 'subtraction-free' if stable else 'R-014'}
     return res, audit
 
 
@@ -193,7 +253,7 @@ def run_all(lv, persons=PERSONS, block=BLOCK, seed=SEED, smoke=False):
                 key = [seed, 1 + p, i] if name in ('BV', 'OV') else [seed, 1 + p, 2 + i]
                 res, audit = run_cell(data[name], rows, np.random.default_rng(key), prior, tau, j_m, name == 'SS',
                                       check_support=(S if p == 1 else None), block=block,
-                                      drop=drop_index(name, prior_name))
+                                      drop=drop_index(name, prior_name), stable=(p == 1))
                 kept[name] = res
                 U, L, W, _ = r18.exact(rows)
                 cells.append({'world': name, 'days': D, 'prior': prior_name, 'persons': int(data[name].shape[0]),
@@ -253,13 +313,15 @@ def main():
               'prereg_r019.py': sha(os.path.join(HERE, 'prereg_r019.py'))}
     for key, v in hashes.items():
         print(f'  sha256 {key}: {v}')
-    c1 = check_c1()
+    c1, c1_old, c1_new, c1_rand = check_c1()
     lv = levels()
+    print(f'C1 (second amendment) nearly absorbing unreachable state: R-014 occ_F off the exact value by {c1_old:.1e}, '
+          f'the subtraction-free formula by {c1_new:.1e}; 20,000 random kernels agree within {c1_rand:.1e}')
     print(f'C1 OV equals O3; BV\'s and SS\'s 8 exact values as registered; floats within {c1:.1e}; R-018 levels '
           + '; '.join(f'D={D}: tau {lv[D][0]:.5f}, j {lv[D][1]}' for D in DAYS))
     if args.smoke:
         run_all(lv, persons=20, block=7, seed=4, smoke=True)
-        print('smoke: 20-person non-registered cells for every world, budget and prior ran with checks C2 to C6; '
+        print('smoke: 20-person non-registered cells for every world, budget and prior ran with checks C2 to C7; '
               'no rates printed')
         return
     cells, deltas, c2_worst = run_all(lv)
@@ -268,7 +330,9 @@ def main():
           'transition; support-aware draws exactly 0 off the support. C3, C4 (R-018\'s, in block_tests) held for '
           'every person. C5 BV and OV paired: same persons, 5D transitions each. C6 (amendment): in OV under the '
           'support-aware prior exactly the pairs 000-010 and 001-011 were within 1e-9 of 0 for every person and '
-          'were dropped from K51 and T; no other pair in any cell was')
+          'were dropped from K51 and T; no other pair in any cell was. C7 (second amendment): in every '
+          'registered-prior cell R-014\'s occ_F and the subtraction-free formula agreed within 1e-12 for every '
+          'draw; the support-aware cells used the subtraction-free formula')
     print(f'\nShare shown a choice ({PERSONS} persons per cell, B = {B}; in SS, the false-positive rate):')
     print(f"{'world':>5} {'D':>3} {'prior':>13} | " + ' '.join(f'{e:>7}' for e in r18.TESTS)
           + ' | K51 cov  T cov | k mean')
@@ -311,7 +375,9 @@ def main():
     if args.json:
         doc = {'entry': 'R-019', 'seed': SEED, 'draws': B, 'python': sys.version.split()[0],
                'numpy': np.__version__, 'sha256': hashes, 'levels': {str(D): lv[D] for D in DAYS},
-               'checks': {'C1_float': c1, 'C2_max_z': c2_worst, 'C3': True, 'C4': True, 'C5': True, 'C6': True},
+               'checks': {'C1_float': c1, 'C1_R014_error_constructed': c1_old, 'C1_stable_error_constructed': c1_new,
+                          'C1_random_gap': c1_rand, 'C2_max_z': c2_worst, 'C3': True, 'C4': True, 'C5': True,
+                          'C6': True, 'C7': True},
                'cells': cells, 'paired': deltas, 'evaluation': ev}
         with open(args.json, 'w') as fh:
             json.dump(doc, fh, indent=1)
