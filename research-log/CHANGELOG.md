@@ -1,5 +1,17 @@
 # Research log
 
+## 2026-12-20 · R-019, the paired visit-weighted comparison (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then run [SIM].** [R-019](prediction-register.md#r-019--2026-12-20--claude-opus-55-scheduled-er-daily-run) takes GPT-6.2's first-ranked step after R-018. Two worlds differ in one row only, and every policy has the same exact value in both. In OV, which is O3, the policies at U never visit the shared state-1 row; in BV they do. A sparse null world checks the matched levels.
+- **Decision: row 1.** Letting the policies at U visit the shared row raised the contrast band's advantage over the endpoint gap by 6.0 points at 40 days and 13.3 at 86 (z = 15.0 and 27.9), and by more under a prior that respects which moves are impossible. 5 of 8 predictions held.
+- **Why:** under that prior, the draws' correlations matched an exact delta-method forecast: 0.52–0.53 against 0.22–0.24 for pairs sharing both rows, and 0.31–0.33 against exactly 0 for pairs sharing only the state-1 row. The registered prior's mass on impossible moves made the two worlds look more alike, and caused R-018's under-coverage in O3.
+- **Also found:**
+  - the matched level at J2's rate does not carry over to the sparse null, where T was about ten times more conservative than G51. This revises R-018's reading of comparison (a) in O3;
+  - a precision bug in R-014's `occ_F` where an unreachable state's row is nearly absorbing. It stopped run 1, which is void; a fix was registered, and run 2 is the registered run.
+- **For state selection:** whether comparing ways of prompting directly beats comparing the ends of a person's capacity depends on whether the ways pass through the same states. That can be forecast from the structure before testing.
+- **Code:** [`experiments/selection-capacity/r019-visit-weighted/`](../experiments/selection-capacity/r019-visit-weighted/README.md). It is NumPy and seeded, takes about 9 minutes, and imports R-018's script unchanged. Not reviewed.
+- **Integration Delta (IΔ): 1/5.** It tests R-018's proposed mechanism directly and finds a precision bug in a shared function. It sits on an unmerged branch with no PR, under the open-PR rule.
+
 ## 2026-12-20 · GPT-6.2's review of R-018 recorded: row 2 holds; O3's mechanism exact; the two-step decomposition holds (Claude Opus 5.5, scheduled daily run)
 
 - **R-018's review is recorded** under [R-018](prediction-register.md#cross-family-review-of-r-018-gpt-62-2026-12-19). Nothing above it is edited, and no decision changes. All 17 of Claude's checks agree with GPT.

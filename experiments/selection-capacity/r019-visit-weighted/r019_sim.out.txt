@@ -1,0 +1,89 @@
+R-019: the paired visit-weighted comparison. Synthetic worlds only; no human data.
+python 3.13.18, numpy 2.5.3
+  sha256 r018_sim.py: fdce7b61739985a588457cbc2f2b7301f2effc68252e315e343e4562747f8772
+  sha256 r018_sim.json: 311607c142c230304414a50c215bc2a04a6efe43e6ff2eb8bf2c9b708d6c854e
+  sha256 r017_sim.py: 6f3c3eaedbf99aabd78797e0f83be14708e1b4fa2c9d4db817820ce40044ee34
+  sha256 prereg_exact.py: 531e0daef08b656c8026ac4b505edd32cbc7b723eed466539ce52a5a788e2900
+  sha256 prereg_r019.py: 081df0c983628d2274bb63404aef2e64035ea4618f76c9f8d195750559bc9c67
+C1 (second amendment) nearly absorbing unreachable state: R-014 occ_F off the exact value by 2.5e-06, the subtraction-free formula by 0.0e+00; 20,000 random kernels agree within 1.7e-15
+C1 OV equals O3; BV's and SS's 8 exact values as registered; floats within 1.7e-16; R-018 levels D=40: tau 3.71385, j 323; D=86: tau 3.76033, j 332
+  cell  1/12 BV D=40 registered done (50 s)
+  cell  2/12 OV D=40 registered done (98 s)
+  cell  3/12 SS D=40 registered done (146 s)
+  cell  4/12 BV D=40 support-aware done (191 s)
+  cell  5/12 OV D=40 support-aware done (232 s)
+  cell  6/12 SS D=40 support-aware done (275 s)
+  cell  7/12 BV D=86 registered done (321 s)
+  cell  8/12 OV D=86 registered done (368 s)
+  cell  9/12 SS D=86 registered done (417 s)
+  cell 10/12 BV D=86 support-aware done (460 s)
+  cell 11/12 OV D=86 support-aware done (502 s)
+  cell 12/12 SS D=86 support-aware done (546 s)
+C2 D=86 pooled transition frequencies vs true rows: max |z| = 1.69 (bound 5); no impossible transition; support-aware draws exactly 0 off the support. C3, C4 (R-018's, in block_tests) held for every person. C5 BV and OV paired: same persons, 5D transitions each. C6 (amendment): in OV under the support-aware prior exactly the pairs 000-010 and 001-011 were within 1e-9 of 0 for every person and were dropped from K51 and T; no other pair in any cell was. C7 (second amendment): in every registered-prior cell R-014's occ_F and the subtraction-free formula agreed within 1e-12 for every draw; the support-aware cells used the subtraction-free formula
+
+Share shown a choice (10000 persons per cell, B = 1000; in SS, the false-positive rate):
+world   D         prior |     G51     K51       T      Gm | K51 cov  T cov | k mean
+   BV  40    registered |  0.0082  0.2653  0.0060  0.2023 | 0.9479 0.9694 | 3.12
+   OV  40    registered |  0.0014  0.0784  0.0003  0.0756 | 0.9185 0.9710 | 3.19
+   SS  40    registered |  0.0008  0.0398  0.0001  0.0471 | 0.9602 0.9999 | 3.72
+   BV  40 support-aware |  0.0174  0.2947  0.0207  0.2733 | 0.9446 0.9703 | 3.24
+   OV  40 support-aware |  0.0333  0.1964  0.0394  0.2561 | 0.9419 0.9945 | 4.33
+   SS  40 support-aware |  0.0013  0.0515  0.0002  0.0596 | 0.9485 0.9998 | 3.83
+   BV  86    registered |  0.0706  0.6299  0.0451  0.5191 | 0.9554 0.9811 | 3.12
+   OV  86    registered |  0.0130  0.2278  0.0027  0.2503 | 0.9378 0.9836 | 3.14
+   SS  86    registered |  0.0013  0.0486  0.0000  0.0519 | 0.9514 1.0000 | 3.78
+   BV  86 support-aware |  0.0894  0.6434  0.0726  0.5538 | 0.9514 0.9816 | 3.28
+   OV  86 support-aware |  0.0940  0.3698  0.0672  0.4650 | 0.9458 0.9933 | 4.37
+   SS  86 support-aware |  0.0018  0.0544  0.0000  0.0561 | 0.9456 1.0000 | 3.84
+
+Matched comparisons: (a) T vs G51, (b) K51 vs Gm: only-first / only-second, exact McNemar p, class
+   BV  40    registered | (a)    33 /    55 p=0.025 fewer | (b)  1008 /   378 p=2.3e-66 more
+   OV  40    registered | (a)     1 /    12 p=0.0034 fewer | (b)   250 /   222 p=0.21 none
+   SS  40    registered | (a)     0 /     7 p=0.016 fewer | (b)   109 /   182 p=2.2e-05 fewer
+   BV  40 support-aware | (a)   117 /    84 p=0.024 more | (b)   747 /   533 p=2.4e-09 more
+   OV  40 support-aware | (a)   163 /   102 p=0.00022 more | (b)    87 /   684 p=8.4e-116 fewer
+   SS  40 support-aware | (a)     0 /    11 p=0.00098 fewer | (b)   136 /   217 p=1.9e-05 fewer
+   BV  86    registered | (a)   115 /   370 p=2.9e-32 fewer | (b)  1458 /   350 p=2.3e-160 more
+   OV  86    registered | (a)     9 /   112 p=9.2e-24 fewer | (b)   314 /   539 p=1.2e-14 fewer
+   SS  86    registered | (a)     0 /    13 p=0.00024 fewer | (b)   152 /   185 p=0.081 none
+   BV  86 support-aware | (a)   186 /   354 p=4.3e-13 fewer | (b)  1253 /   357 p=1.3e-116 more
+   OV  86 support-aware | (a)    98 /   366 p=2e-37 fewer | (b)    60 /  1012 p=6.1e-224 fewer
+   SS  86 support-aware | (a)     0 /    18 p=7.6e-06 fewer | (b)   168 /   185 p=0.39 none
+
+Paired difference BV minus OV in each comparison's advantage (first test minus second):
+  D=40    registered | (a) adv BV -0.0022, OV -0.0011; Delta -0.0011, z -1.13 | (b) adv BV +0.0630, OV +0.0028; Delta +0.0602, z +15.04
+  D=40 support-aware | (a) adv BV +0.0033, OV +0.0061; Delta -0.0028, z -1.34 | (b) adv BV +0.0214, OV -0.0597; Delta +0.0811, z +18.19
+  D=86    registered | (a) adv BV -0.0255, OV -0.0103; Delta -0.0152, z -6.75 | (b) adv BV +0.1108, OV -0.0225; Delta +0.1333, z +27.94
+  D=86 support-aware | (a) adv BV -0.0168, OV -0.0268; Delta +0.0100, z +3.32 | (b) adv BV +0.0896, OV -0.0952; Delta +0.1848, z +36.94
+
+Audit: mean draw correlation of extremal pairs by shared rows; mean posterior SD at U and L; mean transitions per prompt from state 0:
+   BV  40    registered | states 1 and F +0.576, state 1 only +0.340, F only +0.221, none +0.000 | sd U 0.1122, L 0.0642 | state 0: 9.5, 9.4
+   OV  40    registered | states 1 and F +0.455, state 1 only +0.209, F only +0.235, none +0.000 | sd U 0.1015, L 0.0645 | state 0: 10.9, 10.9
+   SS  40    registered | states 1 and F +0.722, state 1 only +0.420, F only +0.273, none +0.000 | sd U 0.0688, L 0.0732 | state 0: 7.4, 7.4
+   BV  40 support-aware | states 1 and F +0.534, state 1 only +0.310, F only +0.207, none +0.000 | sd U 0.1238, L 0.0692 | state 0: 9.5, 9.4
+   OV  40 support-aware | states 1 and F +0.239, state 1 only +0.000, F only +0.239, none +0.000 | sd U 0.1221, L 0.0702 | state 0: 10.9, 10.9
+   SS  40 support-aware | states 1 and F +0.715, state 1 only +0.405, F only +0.277, none -0.000 | sd U 0.0764, L 0.0817 | state 0: 7.4, 7.4
+   BV  86    registered | states 1 and F +0.546, state 1 only +0.350, F only +0.189, none +0.000 | sd U 0.0881, L 0.0419 | state 0: 20.3, 20.2
+   OV  86    registered | states 1 and F +0.367, state 1 only +0.155, F only +0.209, none +0.000 | sd U 0.0808, L 0.0421 | state 0: 23.4, 23.3
+   SS  86    registered | states 1 and F +0.752, state 1 only +0.481, F only +0.255, none -0.000 | sd U 0.0443, L 0.0473 | state 0: 15.8, 15.8
+   BV  86 support-aware | states 1 and F +0.516, state 1 only +0.329, F only +0.180, none -0.001 | sd U 0.0932, L 0.0432 | state 0: 20.3, 20.2
+   OV  86 support-aware | states 1 and F +0.219, state 1 only +0.000, F only +0.219, none +0.000 | sd U 0.0878, L 0.0436 | state 0: 23.4, 23.3
+   SS  86 support-aware | states 1 and F +0.750, state 1 only +0.475, F only +0.258, none -0.000 | sd U 0.0463, L 0.0496 | state 0: 15.8, 15.8
+
+Mean lower bound for W (share at or below W):
+   BV  40    registered | G51 0.0002 (1.0000) K51 0.0074 (0.9997) T 0.0002 (1.0000) Gm 0.0092 (0.9981)
+   OV  40    registered | G51 0.0000 (1.0000) K51 0.0016 (1.0000) T 0.0000 (1.0000) Gm 0.0024 (1.0000)
+   SS  40    registered | G51 0.0000 (0.9992) K51 0.0008 (0.9602) T 0.0000 (0.9999) Gm 0.0012 (0.9529)
+   BV  40 support-aware | G51 0.0006 (1.0000) K51 0.0107 (0.9982) T 0.0010 (0.9998) Gm 0.0166 (0.9862)
+   OV  40 support-aware | G51 0.0019 (0.9988) K51 0.0122 (0.9864) T 0.0026 (0.9973) Gm 0.0210 (0.9679)
+   SS  40 support-aware | G51 0.0000 (0.9987) K51 0.0012 (0.9485) T 0.0000 (0.9998) Gm 0.0020 (0.9404)
+   BV  86    registered | G51 0.0023 (0.9999) K51 0.0255 (0.9983) T 0.0016 (0.9998) Gm 0.0289 (0.9879)
+   OV  86    registered | G51 0.0003 (1.0000) K51 0.0059 (0.9999) T 0.0001 (1.0000) Gm 0.0087 (0.9996)
+   SS  86    registered | G51 0.0000 (0.9987) K51 0.0007 (0.9514) T 0.0000 (1.0000) Gm 0.0010 (0.9481)
+   BV  86 support-aware | G51 0.0036 (0.9997) K51 0.0295 (0.9932) T 0.0038 (0.9991) Gm 0.0371 (0.9645)
+   OV  86 support-aware | G51 0.0041 (0.9981) K51 0.0210 (0.9888) T 0.0032 (0.9984) Gm 0.0320 (0.9713)
+   SS  86 support-aware | G51 0.0000 (0.9982) K51 0.0009 (0.9456) T 0.0000 (1.0000) Gm 0.0012 (0.9439)
+
+Predictions: P1 held, P2 held, P3 held, P4 held, P5 failed, P6 held, P7 failed, P8 failed
+Decision: row 1 (z for Delta_b, registered prior: D=40 +15.04, D=86 +27.94). Within-world classes read as unmatched in sparse worlds: True
+Elapsed 545.6 s

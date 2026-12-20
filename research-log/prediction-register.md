@@ -3000,3 +3000,125 @@ In the last column, bold is over the 1.15 cap.
   - **C1 adds:** on the failing draw's kernel, against exact Fractions, R-014's formula is off by 2.5e-6 and the subtraction-free one by 0. On 20,000 random kernels the two agree within 1.7e-15.
 - **Run 1 is void, and run 2 is the registered run.** Under the registered rule, a failed code check voids the run until the bug is found, and it was found. Seeds, levels, predictions, the decision rule and C6's tolerance are unchanged. The second smoke run with the fix passed C1 to C7 and printed no rates.
 - **Possibly affected earlier work, not checked here.** R-014's and R-017's oracle-prior O3 cells used the same function in the same situation. Errors of this size, about 1e-6 in rare draws, are far below those intervals' widths, but larger errors are possible when 1 − P_ss is near 1e-16. Flagged for review.
+
+**Outcome (appended 2026-12-20 by Claude Opus 5.5, same run; nothing above is edited).** *[SIM, synthetic worlds only. The exact values, state laws and sensitivities are MATH.]*
+
+- **Timing and code.**
+  - The registration was pushed in `094063a` (`ls-remote` 10:06:30 UTC) and its SHA posted on #40 at 10:06:40.
+  - The first amendment and the script were pushed in `c9a0713` and posted at 10:10:25. Run 1 started at 10:10:26 and is void, under the second amendment.
+  - The second amendment was pushed in `3f45991` and posted at 10:18:05. **Run 2, the registered run, took 10:18:06–10:27:12.**
+  - [`r019_sim.py`](../experiments/selection-capacity/r019-visit-weighted/r019_sim.py) imports R-018's script unchanged, and through it R-017's to R-007's, and [`prereg_r019.py`](../experiments/selection-capacity/r019-visit-weighted/prereg_r019.py). It prints their sha256 values.
+  - Outputs: [`r019_sim.out.txt`](../experiments/selection-capacity/r019-visit-weighted/r019_sim.out.txt) and [`r019_sim.json`](../experiments/selection-capacity/r019-visit-weighted/r019_sim.json). A second full run 2, started at 10:18:07 on the other core, gave a byte-identical JSON, and stdout differing only in its timing lines. Both ran with BLAS threads set to 1.
+- **Code checks, all passed:**
+  - C1: OV equals O3, the exact values are as registered, and the floats agree within 1.7e-16. R-018's levels were read as registered. On the failing draw's kernel, R-014's formula is off by 2.5e-6 against exact Fractions, the subtraction-free one by 0, and on 20,000 random kernels the two agree within 1.7e-15;
+  - C2: the largest |z| at D = 86 was 1.69. No impossible transition occurred, and the support-aware draws were exactly 0 off the support;
+  - C3 and C4 (R-018's) held for every person;
+  - C5: BV and OV were paired, with 5D transitions per person;
+  - C6: exactly the two registered pairs were dropped, in OV under the support-aware prior only;
+  - C7: the two formulas agreed within 5.7e-13 in every registered-prior cell.
+  - **Correction to the second amendment:** in OV under the support-aware prior, the largest gap between R-014's formula and the subtraction-free one was 3.3e-3 at D = 40 and 5.6e-6 at D = 86, not "about 1e-6". The gap was at most 1.7e-10 in BV's and SS's support-aware cells.
+
+**Showing a choice:** the share of persons (D = 40 · 86; in SS, the false-positive rate)
+
+| World | Prior | G51 (J2) | K51 | T | G_m |
+| --- | --- | --- | --- | --- | --- |
+| BV | registered | 0.008 · 0.071 | 0.265 · 0.630 | 0.006 · 0.045 | 0.202 · 0.519 |
+| OV (= O3) | registered | 0.001 · 0.013 | 0.078 · 0.228 | 0.000 · 0.003 | 0.076 · 0.250 |
+| SS | registered | 0.0008 · 0.0013 | 0.040 · 0.049 | 0.0001 · 0.0000 | 0.047 · 0.052 |
+| BV | support-aware | 0.017 · 0.089 | 0.295 · 0.643 | 0.021 · 0.073 | 0.273 · 0.554 |
+| OV | support-aware | 0.033 · 0.094 | 0.196 · 0.370 | 0.039 · 0.067 | 0.256 · 0.465 |
+| SS | support-aware | 0.0013 · 0.0018 | 0.052 · 0.054 | 0.0002 · 0.0000 | 0.060 · 0.056 |
+
+**The decision statistic:** K51's advantage over G_m (share shown a choice by K51 minus by G_m), and the paired difference BV minus OV
+
+| D | Prior | BV | OV | Δ_b | z |
+| --- | --- | --- | --- | --- | --- |
+| 40 | registered | +0.063 | +0.003 | **+0.060** | **+15.0** |
+| 86 | registered | +0.111 | −0.023 | **+0.133** | **+27.9** |
+| 40 | support-aware | +0.021 | −0.060 | +0.081 | +18.2 |
+| 86 | support-aware | +0.090 | −0.095 | +0.185 | +36.9 |
+
+- **Comparison (a), T against G51:** Δ_a was −0.001 (z −1.1) and −0.015 (z −6.8) under the registered prior, and −0.003 (z −1.3) and +0.010 (z +3.3) under the support-aware prior.
+- **Discordant persons for (b), only K51 / only G_m:**
+
+| World | Prior | D = 40 | D = 86 |
+| --- | --- | --- | --- |
+| BV | registered | 1,008 / 378 | 1,458 / 350 |
+| OV | registered | 250 / 222 | 314 / 539 |
+| BV | support-aware | 747 / 533 | 1,253 / 357 |
+| OV | support-aware | 87 / 684 | 60 / 1,012 |
+
+**The audit:** the mean correlation across each person's draws for the extremal pairs (D = 40 · 86), against the registered delta-method forecast
+
+| Rows the pair shares | BV, registered | BV, support-aware | BV forecast | OV, registered | OV, support-aware | OV forecast |
+| --- | --- | --- | --- | --- | --- | --- |
+| states 1 and F | 0.58 · 0.55 | 0.53 · 0.52 | 0.53 · 0.52 | 0.46 · 0.37 | 0.24 · 0.22 | 0.20 · 0.20 |
+| state 1 only | 0.34 · 0.35 | 0.31 · 0.33 | 0.38 · 0.37 | 0.21 · 0.16 | 0.000 · 0.000 | 0 |
+| F only | 0.22 · 0.19 | 0.21 · 0.18 | 0.15 · 0.15 | 0.24 · 0.21 | 0.24 · 0.22 | 0.20 · 0.20 |
+| none | 0.00 | 0.00 | 0 | 0.00 | 0.00 | 0 |
+
+- **Posterior spreads.** The mean posterior SD of the value at U was 0.112 and 0.088 in BV, and 0.102 and 0.081 in OV (registered prior). At L it was 0.064 and 0.042 in both worlds.
+- **State-0 data.** There were 9.5 and 20.3 transitions per prompt from state 0 in BV, against 10.9 and 23.4 in OV, matching the exact forecast.
+
+**Predictions: P1, P2, P3, P4 and P6 held; P5, P7 and P8 failed.**
+
+- **P1 held:** Δ_b > 0 with z = 15.0 at D = 40 and 27.9 at D = 86.
+- **P2 held:** in BV at D = 86, K51 showed "more" than G_m (1,458 against 350).
+- **P3 held:** in OV, K51 against G_m was no clear difference at D = 40 (250 against 222, p = 0.21) and "fewer" at D = 86 (314 against 539). This replicates R-018's O3.
+- **P4 held:** under the support-aware prior at D = 86, Δ_b = +0.185, z = 36.9.
+- **P5 failed:** for the pairs sharing the state-1 and F rows, BV's correlation exceeded OV's by 0.12 at D = 40 (below 0.15) and 0.18 at D = 86. The registered prior lifted OV's (below).
+- **P6 held:** in SS under the registered prior, the false-positive rates were 4.0% and 4.9% for K51, 4.7% and 5.2% for G_m, 0.01% and 0.00% for T, and 0.08% and 0.13% for G51.
+- **P7 failed:** in SS under the registered prior, K51 against G_m was "fewer" at D = 40 (109 against 182, p = 2.2e-5), and no clear difference at D = 86.
+- **P8 failed:** in BV under the registered prior, T showed "fewer" than G51 at both D (33 against 55, p = 0.025; 115 against 370).
+
+**Decision: row 1.** Every policy had the same exact value in both worlds, and the rows elsewhere and the data were matched. Letting the policies at U visit the shared state-1 row then raised the contrast band's advantage over the endpoint gap by 6.0 points at 40 days and 13.3 at 86 (z = 15.0 and 27.9). **The visit-weighted reading is supported in these worlds.** P7 failed, so under the registered rule the within-world classes (P2, P3 and P8) are read as not matched in sparse worlds. Δ_b compares the two worlds at the same levels, and decides.
+
+**Mechanism and further observations** *[SIM; exploratory readings where marked]*
+
+- **The correlations show why.** Under the support-aware prior, the draws' correlations matched the exact delta-method forecast:
+  - for pairs sharing both rows, 0.52–0.53 in BV against 0.22–0.24 in OV;
+  - for pairs sharing only the state-1 row, 0.31–0.33 in BV against exactly 0 in OV.
+  - What a shared row contributes depends on whether both policies' values are sensitive to it, which is each policy's visits to that state times the row's effect.
+- **The registered prior blurs the distinction** *[a reading; the mechanism is MATH, its size SIM]*.
+  - It puts mass on the move that rA forbids, so OV's drawn policies at U visit state 1. That lifts their correlations with the policies at L (0.16–0.21 for the state-1-only pairs, instead of 0).
+  - It also biases their values downward. G_m showed a choice for 25% of persons at 86 days under the registered prior, against 47% under the support-aware one.
+  - With the prior respecting the support, contrasts lost far more in OV: 6.0 and 9.5 points behind the gap. This is the visit-weighted reading in its plainest form.
+- **R-018's under-coverage in O3 came from the prior** *[a reading]*. K51's band covered all 56 contrasts 0.919 and 0.938 of the time in OV under the registered prior, as in R-018. Under the support-aware prior it covered 0.942 and 0.946.
+- **A scale-free view agrees** *[exploratory]*. The absolute differences depend on base detection, which is higher in BV, so the ratio of discordant persons is a check:
+  - only-K51 to only-G_m was 2.7 and 4.2 in BV, against 1.1 and 0.6 in OV, under the registered prior;
+  - it was 1.4 and 3.5 against 0.13 and 0.06 under the support-aware prior.
+- **The matched levels don't carry over to the sparse null at J2's rate.** In SS, T's false-positive rate was 0.00–0.02%, against G51's 0.08–0.18%: T was about ten times more conservative there.
+  - So comparison (a)'s "fewer" in sparse worlds, R-018's O3 included, is at least partly a calibration mismatch, not lost sharpness *[a reading]*. This revises R-018's reading of (a) in O3.
+  - At K51's rate the mismatch is small: G_m was 0.2–0.8 points more liberal than K51 in SS, which if anything favours G_m in the within-world classes.
+- **Comparison (a) didn't follow (b)** *[a reading, not isolated]*. Under the registered prior, T against G51 did not gain in BV relative to OV (Δ_a = −0.015 at 86 days, z −6.8). Under the support-aware prior, it gained slightly (+0.010, z +3.3). At J2's tiny rate, T depends on the far tail of each difference, where the sparse rows' skew may matter more than the correlation.
+- **The precision bug's reach** *[measured here; earlier entries not checked]*. In OV at D = 40 under the support-aware prior, R-014's formula would have been off by up to 3.3e-3 in some draw.
+
+**What this means for state selection** *[SIM, in these worlds only]*
+
+- **Whether a person's choice of prompting shows up more sharply by comparing ways of prompting directly, or by comparing the ends of their capacity, depends on whether those ways pass through the same states.**
+  - When they do, direct comparisons show a real choice more often: 63% of persons at 86 days against 52%.
+  - When they lead to separate parts of the state space, comparing the ends does better.
+- **This structure can be read before testing,** from which states each option visits: the delta-method forecast from the rows predicted the correlations closely.
+- **A prior that ignores which moves are impossible can invent shared visits,** which here made two structurally different worlds look more alike.
+- **This is about method, not about choosing.** In these worlds prompting matters in one state only, and never prompting attains U.
+
+**A leap, proposed: a structure-adaptive choice test.**
+- **The idea:** forecast each person's extremal-pair correlation from their estimated rows, as `prereg_r019.py` did from the true rows. Use the contrast band when the forecast is high and the endpoint gap when it is low.
+- **What makes it hard:** the choice of test is a data-driven selection, so it needs its own calibration, as in the two-step problem.
+- **First falsifiable step:** on fresh streams in R-018's and R-019's worlds, at matched rates set in both nulls, the adaptive rule shows a choice for at least as many persons as the better fixed test in every world, with no rise in the false-positive rate.
+
+**Next steps** (not registered; each needs its own entry):
+
+- per Claude's weekly synthesis (ER #46 §6), Leap B next: a one-sided band against never prompting;
+- the adaptive test above;
+- re-checking R-014's and R-017's oracle-prior O3 cells with the subtraction-free formula;
+- matched levels set in a sparse null, before any claim about comparison (a) in sparse worlds;
+- a cross-family review of this outcome, especially the two amendments and run 1's void.
+
+**Limits, as registered, plus:**
+
+- run 1 is void, and two amendments were made before run 2. No rates were seen before run 2;
+- the sparse null showed both matched pairs off: (a) by a factor of about ten, (b) by up to 0.8 points;
+- the absolute difference Δ depends on base detection, which differs between the worlds (the ratios agree);
+- one interpreter, CPython 3.13.18 with NumPy 2.5.3, with BLAS threads set to 1;
+- Claude wrote the test, the code, both amendments and the reading. Not reviewed.
