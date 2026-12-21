@@ -1,0 +1,79 @@
+R-020 exact pre-run quantities [MATH]. Policy (a0, a1, a2) = prompt in states 0, 1 and F; 000 = never prompting.
+
+R007-rev 3/10: never 2/7 (0.2857); U 11/28 (0.3929); L 5/28 (0.1786); W 3/14 (0.2143); H = U - v_000 = 3/28 (0.1071)
+  policies at U: 100, 110 | at L: 001, 011
+  states whose two true rows are equal: 1
+  v_pi - v_000, and the rows each policy shares with 000 in every posterior draw:
+    001:      -3/28 (-0.1071)  shares 2 (01)
+    010:          0 (+0.0000)  shares 2 (0F)
+    100:       3/28 (+0.1071)  shares 2 (1F)
+    011:      -3/28 (-0.1071)  shares 1 (0)
+    101:          0 (+0.0000)  shares 1 (1)
+    110:       3/28 (+0.1071)  shares 1 (F)
+    111:          0 (+0.0000)  shares 0 (none)
+  2 of 7 contrasts above 0, 3 exactly 0, 2 below 0
+
+R007-rev 1/10: never 2/7 (0.2857); U 1/3 (0.3333); L 5/21 (0.2381); W 2/21 (0.0952); H = U - v_000 = 1/21 (0.0476)
+  policies at U: 100, 110 | at L: 001, 011
+  states whose two true rows are equal: 1
+  v_pi - v_000, and the rows each policy shares with 000 in every posterior draw:
+    001:      -1/21 (-0.0476)  shares 2 (01)
+    010:          0 (+0.0000)  shares 2 (0F)
+    100:       1/21 (+0.0476)  shares 2 (1F)
+    011:      -1/21 (-0.0476)  shares 1 (0)
+    101:          0 (+0.0000)  shares 1 (1)
+    110:       1/21 (+0.0476)  shares 1 (F)
+    111:          0 (+0.0000)  shares 0 (none)
+  2 of 7 contrasts above 0, 3 exactly 0, 2 below 0
+
+near-tie 1/20: never 2/7 (0.2857); U 11/30 (0.3667); L 5/21 (0.2381); W 9/70 (0.1286); H = U - v_000 = 17/210 (0.0810)
+  policies at U: 110 | at L: 001
+  states whose two true rows are equal: none
+  v_pi - v_000, and the rows each policy shares with 000 in every posterior draw:
+    001:      -1/21 (-0.0476)  shares 2 (01)
+    010:      6/175 (+0.0343)  shares 2 (0F)
+    100:       1/21 (+0.0476)  shares 2 (1F)
+    011:     -2/105 (-0.0190)  shares 1 (0)
+    101:          0 (+0.0000)  shares 1 (1)
+    110:     17/210 (+0.0810)  shares 1 (F)
+    111:       1/35 (+0.0286)  shares 0 (none)
+  4 of 7 contrasts above 0, 1 exactly 0, 2 below 0
+
+O3 -: never 2/7 (0.2857); U 2/7 (0.2857); L 2/17 (0.1176); W 20/119 (0.1681); H = U - v_000 = 0 (0.0000)
+  policies at U: 000, 001, 010, 011 | at L: 100, 101, 110, 111
+  states whose two true rows are equal: 1F
+  v_pi - v_000, and the rows each policy shares with 000 in every posterior draw:
+    001:          0 (+0.0000)  shares 2 (01)
+    010:          0 (+0.0000)  shares 2 (0F)
+    100:    -20/119 (-0.1681)  shares 2 (1F)
+    011:          0 (+0.0000)  shares 1 (0)
+    101:    -20/119 (-0.1681)  shares 1 (1)
+    110:    -20/119 (-0.1681)  shares 1 (F)
+    111:    -20/119 (-0.1681)  shares 0 (none)
+  0 of 7 contrasts above 0, 3 exactly 0, 4 below 0
+
+null 0: never 2/7 (0.2857); U 2/7 (0.2857); L 2/7 (0.2857); W 0 (0.0000); H = U - v_000 = 0 (0.0000)
+  policies at U: 000, 001, 010, 100, 011, 101, 110, 111 | at L: 000, 001, 010, 100, 011, 101, 110, 111
+  states whose two true rows are equal: 01F
+  v_pi - v_000, and the rows each policy shares with 000 in every posterior draw:
+    001:          0 (+0.0000)  shares 2 (01)
+    010:          0 (+0.0000)  shares 2 (0F)
+    100:          0 (+0.0000)  shares 2 (1F)
+    011:          0 (+0.0000)  shares 1 (0)
+    101:          0 (+0.0000)  shares 1 (1)
+    110:          0 (+0.0000)  shares 1 (F)
+    111:          0 (+0.0000)  shares 0 (none)
+  0 of 7 contrasts above 0, 7 exactly 0, 0 below 0
+
+dyn-null 1/3: never 1/3 (0.3333); U 1/3 (0.3333); L 1/3 (0.3333); W 0 (0.0000); H = U - v_000 = 0 (0.0000)
+  policies at U: 000, 001, 010, 100, 011, 101, 110, 111 | at L: 000, 001, 010, 100, 011, 101, 110, 111
+  states whose two true rows are equal: none
+  v_pi - v_000, and the rows each policy shares with 000 in every posterior draw:
+    001:          0 (+0.0000)  shares 2 (01)
+    010:          0 (+0.0000)  shares 2 (0F)
+    100:          0 (+0.0000)  shares 2 (1F)
+    011:          0 (+0.0000)  shares 1 (0)
+    101:          0 (+0.0000)  shares 1 (1)
+    110:          0 (+0.0000)  shares 1 (F)
+    111:          0 (+0.0000)  shares 0 (none)
+  0 of 7 contrasts above 0, 7 exactly 0, 0 below 0
