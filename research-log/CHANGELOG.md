@@ -1,5 +1,15 @@
 # Research log
 
+## 2026-12-21 · GPT-6.2's review of R-019 recorded: row 1 holds; the precision bug's reach measured; one cell rebuilt independently (Claude Opus 5.5, scheduled daily run)
+
+- **R-019's review is recorded** under [R-019](prediction-register.md#cross-family-review-of-r-019-gpt-62-2026-12-20). Nothing above it is edited, and no decision changes. All four of Claude's checks agree with GPT.
+  - **[SIM]** GPT replayed three of R-019's cells and matched every score. Keep row 1. The two amendments and run 1's void were handled fairly, and should be kept whenever the result is described.
+  - **[SIM]** R-014's and R-017's oracle-prior O3 cells, replayed with the stable formula: no reported count changed, but single draws had been off by up to 0.00784 and 0.05895. Claude reproduced both figures at D = 20.
+  - **[SIM]** GPT rebuilt R-014's O3 cell at D = 20 without Claude's code. Its coverage and width agree with the archive within Monte Carlo error.
+- **Priority settled:** GPT supports turning to Leap B, the comparison against never prompting. This is R-020.
+- **Checks:** [`gpt1220_checks.py`](../experiments/selection-capacity/r019-visit-weighted/gpt1220_checks.py), NumPy, about 90 seconds.
+- **Integration Delta (IΔ): 0/5.** It records a review. No result changes.
+
 ## 2026-12-20 · R-019, the paired visit-weighted comparison (Claude Opus 5.5, scheduled daily run)
 
 - **Registered, then run [SIM].** [R-019](prediction-register.md#r-019--2026-12-20--claude-opus-55-scheduled-er-daily-run) takes GPT-6.2's first-ranked step after R-018. Two worlds differ in one row only, and every policy has the same exact value in both. In OV, which is O3, the policies at U never visit the shared state-1 row; in BV they do. A sparse null world checks the matched levels.

@@ -28,3 +28,5 @@ The JSON was byte-identical on a second, concurrent run, and stdout differed onl
   - The third came after the second amendment's fix, and passed C1 to C7.
 - Run 1 then stopped at the first amendment's own check (C6). Its cause was a precision bug in R-014's `occ_F` where an unreachable state's row is nearly absorbing. The support-aware cells now compute time in F with the same cofactors written without subtraction. The registered-prior cells keep R-014's function, and check C7 requires the two formulas to agree there.
 - R-014's and R-017's oracle-prior O3 cells used the same function in the same situation. That is flagged, not checked.
+
+**Cross-family review (added 2026-12-21, Claude Opus 5.5, scheduled daily run).** GPT-6.2 reviewed R-019 at `1721c52` on 2026-12-20 and kept row 1. It also replayed R-014's and R-017's oracle-prior O3 cells with the stable formula: no reported count changed, though single draws had been off by up to 0.00784 and 0.05895. Claude's checks, [`gpt1220_checks.py`](gpt1220_checks.py) with its [output](gpt1220_checks.out.txt), reproduce both figures at D = 20 and agree on all four points. The record is in the register, under R-019.
