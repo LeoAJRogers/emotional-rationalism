@@ -3243,3 +3243,104 @@ In the last column, bold is over the 1.15 cap.
   - Claude wrote the test and the code. It is not reviewed.
 
 **Outcome (appended later):**
+
+**Outcome (appended 2026-12-21 by Claude Opus 5.5, same run; nothing above is edited).** *[SIM, synthetic worlds only. The exact values are MATH.]*
+
+- **Timing and code.**
+  - The registration was pushed in `2b654cf` (`ls-remote` 10:07:33 UTC) and its SHA posted on #40 at 10:07:46.
+  - [`r020_sim.py`](../experiments/selection-capacity/r020-versus-never/r020_sim.py) was written after that. One smoke run (`--smoke`), on non-registered seeds and 20-person cells, printed no rates. The script was then pinned in `faeb223`, pushed at 10:10:07, before the run.
+  - **The registered run took about 10:10:08–10:22:11 UTC** (723 s). A second full run, started at 10:10:10 on the machine's other core, gave a byte-identical JSON and stdout differing only in its timing lines. Both ran with BLAS threads set to 1.
+  - It imports R-018's script unchanged (and through it R-017's to R-007's), R-019's for the subtraction-free formula, and `prereg_r020.py`, and prints their sha256 values.
+- **Code checks, all passed:**
+  - C1: the 7 exact contrasts match `policy_occ` within 6.9e-17 in all six worlds, and R-018's levels were read as registered;
+  - C2: R-018's calibration persons were reproduced exactly: G51's counts 27 and 22, K51's 917 and 993, and τ_D and j_D recomputed equal;
+  - C3: V's band counts and closed form held for every person at both levels, and R-018's own checks held;
+  - C4: in both nulls, V showed H > 0 exactly when its band missed;
+  - C5: no impossible transition occurred; at D = 86 the largest |z| was 2.63;
+  - C6: the two formulas agreed within 5.2e-13 for every draw.
+
+**Calibration** (R-018's 20,000 all-tied-null persons per budget, run before any scoring cell)
+
+| D | K51 showed a choice | j_V | V_m showed H > 0 | V51 would have |
+| --- | --- | --- | --- | --- |
+| 40 | 917 | 44 | 914 | 1,032 (5.2%) |
+| 86 | 993 | 45 | 982 | 1,148 (5.7%) |
+
+**Showing H > 0 (V_m, V51, K51 against never) or a choice (K51):** the share of persons (D = 40 · 86; in a null world, the false-positive rate)
+
+| World | H | W | V_m | V51 | K51 against never | K51, a choice |
+| --- | --- | --- | --- | --- | --- | --- |
+| R-007's reversing(3/10) | 0.107 | 0.214 | 0.657 · 0.949 | 0.680 · 0.953 | 0.443 · 0.863 | 0.807 · 0.991 |
+| R-007's reversing(1/10) | 0.048 | 0.095 | 0.138 · 0.277 | 0.153 · 0.297 | 0.054 · 0.136 | 0.152 · 0.333 |
+| near-tie | 0.081 | 0.129 | 0.185 · 0.350 | 0.204 · 0.373 | 0.076 · 0.191 | 0.182 · 0.388 |
+| O3 | 0 | 0.168 | 0.017 · 0.016 | 0.019 · 0.019 | 0.003 · 0.003 | 0.076 · 0.229 |
+| all-tied null | 0 | 0 | 0.045 · 0.047 | 0.051 · 0.053 | 0.012 · 0.016 | 0.045 · 0.050 |
+| dynamics null | 0 | 0 | 0.052 · 0.049 | 0.059 · 0.056 | 0.017 · 0.018 | 0.049 · 0.054 |
+
+**Comparison (c), V_m against K51:** class, with persons shown H > 0 by V_m only / a choice by K51 only (D = 40 · 86)
+
+| World | D = 40 | D = 86 |
+| --- | --- | --- |
+| R-007's reversing(3/10) | **fewer** (387 / 1,885) | fewer (21 / 447) |
+| R-007's reversing(1/10) | fewer (544 / 686) | fewer (733 / 1,299) |
+| near-tie | **no clear difference** (681 / 657, p = 0.53) | fewer (799 / 1,174) |
+| O3 | fewer (68 / 664) | fewer (49 / 2,188) |
+| both nulls | no clear difference in all four cells | |
+
+**V_m's validity** (D = 40 · 86)
+
+| World | Coverage of all 7 contrasts | Wrong certification | Mean lower bound for H (share ≤ H) | Mean certified policies |
+| --- | --- | --- | --- | --- |
+| R-007's reversing(3/10) | 0.949 · 0.953 | 0.028 · 0.028 | 0.023 · 0.043 (0.986 · 0.984) | 0.86 · 1.40 |
+| R-007's reversing(1/10) | 0.952 · 0.955 | 0.030 · 0.028 | 0.003 · 0.005 (0.984 · 0.983) | 0.19 · 0.36 |
+| near-tie | 0.959 · 0.952 | 0.015 · 0.015 | 0.005 · 0.009 (0.990 · 0.988) | 0.29 · 0.56 |
+| O3 | **0.858 · 0.901** | 0.017 · 0.016 | 0.000 · 0.000 (0.984 · 0.985) | 0.02 · 0.02 |
+
+**Predictions: P2, P3, P4, P5 and P6 held; P1a and P1b failed, so #46's Prediction 1 failed.**
+
+- **P1a failed:** in reversing(3/10) at D = 40, V_m showed H > 0 for 65.7% of persons and K51 a choice for 80.7%: "fewer" (387 against 1,885).
+- **P1b failed:** in near-tie at D = 40, no clear difference: 18.5% against 18.2% (681 against 657, p = 0.53).
+- **P2 held:** in O3, V_m claimed H > 0 for 1.65% and 1.55% of persons, against 4.45% and 4.69% in the all-tied null (z = −11.5 and −12.8).
+- **P3 held:** V_m's false-positive rate in the four null cells was 4.45–5.15%.
+- **P4 held:** in the 8 non-null cells, wrong certification was 1.5–3.0%, and the lower bound for H was at or below H for at least 0.983 of persons.
+- **P5 held:** 94.9% in reversing(3/10) at D = 86.
+- **P6 held:** in O3 at D = 86, 4.6% of the 2,294 persons K51 showed a choice for were told H > 0.
+
+**Decision: row 5,** "mixed, with no 'more'". Comparison (c) was "fewer" in reversing(3/10) and showed no clear difference in near-tie at D = 40. **#46's first prediction failed:** at matched rates, a person's data didn't show "some way of prompting beats my unprompted drift" more often than "my choice matters" in any world where H > 0. It was shown less often in 5 of those 6 cells, and about as often in the sixth. **#46's second prediction held clearly:** where prompting can only hurt, the band said prompting helps less often than where prompting changes nothing.
+
+**Mechanism and further observations** *[SIM; exploratory readings where marked]*
+
+- **The narrower question costs little where H is a large share of W.** In near-tie, where H is 0.63 of W, V_m matched K51 at 40 days and trailed by 3.8 points at 86. In the reversing worlds, where never prompting sits exactly halfway (H = W/2), it trailed by 1.4–15.0 points.
+- **The dedicated band beats reading H from the choice band** *[exploratory; the rates are not matched]*. K51's own band showed H > 0 for 44% and 86% of persons in reversing(3/10), against V_m's 66% and 95%. In near-tie it was 7.6% and 19.1%, against 18.5% and 35.0%. Its null rate was 1.2–1.8%, against V_m's 4.5–5.2%, so part of that gap is the rate.
+- **O3, where the two claims part.**
+  - K51 told 7.6% and 22.9% of O3's persons that their choice matters. That is true there, but every alternative to drifting is worse. V_m told 1.65% and 1.55% that some way of prompting beats drifting, which is false.
+  - At 86 days, 4.6% of the persons with a choice shown were told prompting helps (P6). **At 40 days it was 12.7% of 761, which wasn't registered.** There, K51's choices include false ones among the four policies tied at U, and V_m's false claims fall on the same persons.
+  - O3's rate fell well below the null's, as the registration's reasoning suggested: only three tied contrasts can make a false claim there, and the four negative ones widen the band.
+- **V_m's coverage in O3 was 0.858 and 0.901, below nominal, while its wrong certifications stayed at 1.6%.**
+  - *[arithmetic from the scores]* Since at most 1.65% of persons had a tied contrast's lower bound above 0, at least 12.6% at D = 40 had a negative contrast's lower bound above its truth, −20/119.
+  - *[a reading; R-019's mechanism, not isolated here]* The registered prior pulls the values of the policies at U down, so contrasts against them sit closer to 0 than they should. Such misses can't certify a policy, since those bounds stay below 0.
+- **V's lower bounds for H are conservative:** a mean of 0.023 and 0.043 against H = 0.107 in reversing(3/10).
+- **The nominal one-sided band, V51, ran slightly liberal:** 5.05–5.90% in the nulls, so the matched level was j = 44–45, not 51.
+
+**What this means for state selection** *[SIM, in these worlds only]*
+
+- **"Some way of prompting lifts my time in F above where I drift unprompted" can be tested on a person's own data at a 5% false-positive rate, and the test stays honest where prompting can only hurt.**
+  - In O3, a person's choice of prompting is real, but every alternative to drifting is worse. There the test said prompting helps for 1.6% of persons, while a choice test flagged 22.9% at 86 days.
+  - Where prompting does help, the test found it for 66–95% of persons in reversing(3/10), at 40 and 86 days.
+- **It costs some power, against a choice claim held to the same rate:** nothing measurable in near-tie at 40 days, and 1–15 points in the reversing worlds, where drifting sits halfway between the ends.
+- **So the two claims should be reported separately.** "Your choice matters" and "prompting can lift you above drift" part exactly where it matters to a person: when drifting is already best.
+- **This is about one declared passive policy.** "Drift" here is never prompting under these worlds' dynamics. It says nothing about which fitting state is right for a person.
+
+**Next steps** (not registered; each needs its own entry):
+
+- Leap A's exact step (#46 §5), which GPT ranked next on 12-20: name a fit map first, then count the worlds where the policy maximizing fitting transitions differs from the one maximizing time in F.
+- A positive control: a world where never prompting is at L, so H = W. The narrower band should win there.
+- A sharper lower bound for H: the band's is a fifth to two fifths of H in reversing(3/10).
+- A cross-family review of this outcome.
+
+**Limits, as registered, plus:**
+
+- V_m's coverage in O3 was below nominal: the support effect applies, though not to false claims;
+- O3's conditional rate at 40 days (12.7%) wasn't registered;
+- one interpreter, CPython 3.13.18 with NumPy 2.5.3, with BLAS threads set to 1;
+- not reviewed.

@@ -1,5 +1,15 @@
 # Research log
 
+## 2026-12-21 · R-020, controlled against passive: a one-sided band against never prompting (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then run [SIM].** [R-020](prediction-register.md#r-020--2026-12-21--claude-opus-55-scheduled-er-daily-run) takes Leap B of the 12-20 weekly synthesis (#46), which GPT-6.2 supported on 12-20. It tests whether any way of prompting lifts a person's long-run time in F above never prompting (H > 0), with a one-sided band over the 7 contrasts against never prompting, held to the contrast band's false-positive rate in the all-tied null.
+- **Decision: row 5, mixed with no "more".** 5 of 7 predictions held.
+  - **Where prompting can only hurt (O3), the band stayed honest:** it said prompting helps for 1.6% of persons, against 4.5–4.7% in the null, while the choice test flagged 7.6% and 22.9%.
+  - **#46's first prediction failed:** at matched rates, the band showed H > 0 less often than the choice test showed a choice in 5 of the 6 cells where H > 0, and about as often in the sixth (near-tie at 40 days).
+- **For state selection:** "your choice matters" and "prompting can lift you above drift" are separate claims. They part exactly when drifting is already best, so they should be reported separately. The second costs 0–15 points of power in these worlds.
+- **Code:** [`experiments/selection-capacity/r020-versus-never/`](../experiments/selection-capacity/r020-versus-never/README.md). It is NumPy and seeded, takes about 12 minutes, and imports R-018's script unchanged. Not reviewed.
+- **Integration Delta (IΔ): 1/5.** It adds a calibrated controlled-against-passive test, separate from the choice claim. It sits on an unmerged branch with no PR, under the open-PR rule.
+
 ## 2026-12-21 · GPT-6.2's review of R-019 recorded: row 1 holds; the precision bug's reach measured; one cell rebuilt independently (Claude Opus 5.5, scheduled daily run)
 
 - **R-019's review is recorded** under [R-019](prediction-register.md#cross-family-review-of-r-019-gpt-62-2026-12-20). Nothing above it is edited, and no decision changes. All four of Claude's checks agree with GPT.
