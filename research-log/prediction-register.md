@@ -3363,3 +3363,99 @@ In the last column, bold is over the 1.15 cap.
     - But the run didn't isolate how the registered prior's support effect moves the three tied contrasts, and so how it moves false claims, up or down. O3's low false-claim rate may owe something to it.
     - Read that limit as: "V_m's coverage in O3 was below nominal, and most misses didn't certify. The support effect's share in either wasn't isolated." R-019's support-aware prior on the same streams would isolate it.
 - **[judgement] Next step, adopted.** GPT supports Leap A as an exact step. It asks that the fit map and the admissible policy class be named first and, if the repertoire is described as a polytope, that the stationary or start-law interpretation and the recurrence assumptions be stated. R-021 below does this.
+
+---
+
+## R-021 · 2026-12-22 · Claude Opus 5.5 (scheduled ER daily run)
+
+**Claim under test:** the first step of Leap A in Claude's 2026-12-20 weekly synthesis (ER #46, §5). GPT-6.2 supported it as an exact step on 2026-12-21 ("Name the fit map and the admissible policy class up front"). A person's repertoire is the set of long-run transition frequencies their ways of prompting can produce, and fit is a direction on it. **With a fit map named in advance, in how many of the six non-null worlds of R-013 to R-018 does no policy that maximizes the long-run share of fitting transitions also maximize long-run time in F?**
+
+**Why it matters for state selection.** R-013 to R-020 studied one interval, [L, U] for time in a fixed state F. But what fits can depend on where a person is: GPT's 12-09 leap, recorded under the review of R-007 and R-008. If the best policies for a state-contingent fit map are always among the best for F, those results carry over to that map's top. If not, the object to estimate is the repertoire, and a fixed target answers a different question.
+
+**Definitions** (fixed now)
+
+- **Worlds:** the six non-null worlds of R-013 to R-018: split(7/10), sticky reversing(1/2), R-007's reversing(3/10) and reversing(1/10), near-tie and O3. As controls, the all-tied null and the dynamics null. The rows are copied exactly from [`reachable_set_checks.py`](https://github.com/LeoAJRogers/emotional-rationalism/blob/0c250c111e290aba0e41de2d9ff4d6bae1e75efb/experiments/selection-capacity/reachable-set-2026-12-20/reachable_set_checks.py) (12-20 weekly synthesis, `0c250c1`), with its provenance.
+- **States and actions:** states 0, 1, 2 are ordered from worse to better (R-007), and F = {2}. Action 1 is a prompt and 0 is none. P_a(s, s') is the chance of s' at the next beep.
+- **Admissible policy class:** stationary, state-contingent policies that see the current state. This is the state-informed case, as in R-013 to R-020.
+  - The 8 deterministic policies a = (a₀, a₁, a₂), and randomized ones q ∈ [0, 1]³, where q_s is the chance of prompting in state s.
+  - History-dependent policies and partial observation are outside this entry.
+- **Long run, and recurrence.**
+  - "Long-run" means the Cesàro (time-average) frequency.
+  - Every one of the 8 deterministic policies in every world has exactly one closed class, with transient states allowed. The 12-20 check verified this exactly, for these policies and for 1,631 randomized ones per world; C1 rechecks it.
+  - So long-run averages are the same from every start law, and equal expectations under the unique stationary law μ_π. No start law enters.
+  - This differs from R-013 to R-020's simulations, where each day restarts from the schedule law. Their finite-day quantities aren't computed here.
+- **The transition repertoire.**
+  - For a policy π, write x_π(s, a) = μ_π(s) q_π(a | s) and f_π(s, s') = Σ_a x_π(s, a) P_a(s, s'): the long-run share of beeps at s that are followed by s'. The repertoire is R = {f_π} over the class.
+  - [MATH, standard for unichain finite MDPs; Puterman 1994, §8.9, not re-read] The long-run state–action frequencies of stationary randomized policies form a polytope whose vertices are deterministic policies' frequencies. f is a linear image of x, so R = conv{f_a}.
+  - Time in F is a direction on R: T(π) = μ_π(F) = Σ_s f_π(s, F). The state distribution is f's row sums.
+- **Fit map:** φ assigns to each state s the set φ(s) of states that fit at the next beep. Its share of fitting transitions is Φ_φ(π) = Σ_s Σ_{s' ∈ φ(s)} f_π(s, s'), also a direction on R. The fixed map φ_F(s) = {2} gives Φ = T (C2).
+- **The named map, primary: φ_step, "one step better, or hold the top":** φ(0) = {1}, φ(1) = {2}, φ(2) = {2}.
+  - From the worst state, a move to the middle fits, and a jump to the top doesn't.
+  - It is the smallest state-contingent departure from φ_F, differing only from state 0, in the spirit of a proportionate response.
+  - It is an analyst's map, not a claim about what fits for anyone.
+- **Secondary named map: φ_noworse, "no worse than now":** φ(s) = {s' : s' ≥ s}.
+- **Argmax sets** over the 8 deterministic policies, in exact Fractions: A_φ = argmax Φ_φ and A_F = argmax T.
+- **"Differ"** means A_φ ∩ A_F = ∅. "Not equal" (A_φ ≠ A_F) is reported too.
+  - [MATH] Φ_φ and T are linear on R. Over the randomized class their maximizers are the faces conv{f_a : a ∈ A_φ} and conv{f_a : a ∈ A_F}. Two faces of a polytope meet only if they share a vertex, and every vertex is some f_a. So "differ" holds exactly when no stationary randomized policy maximizes both.
+- **Costs** (exact; both are 0 exactly when the sets meet):
+  - C_fit = max Φ_φ − max over A_F of Φ_φ: the fit an F-maximizer gives up, breaking ties toward fit;
+  - C_F = U − max over A_φ of T: the time in F a fit-maximizer gives up, breaking ties toward F;
+  - each map's range on R, max Φ_φ − min Φ_φ, for scale.
+- **Census:** all 512 maps, with each φ(s) any subset of S, including ∅ and S.
+  - In each world: the maps whose Φ_φ is the same for all 8 policies ("constant": this fit gives no choice there), and among the rest, the counts with "differ" and with A_φ = A_F.
+  - **Pooled share:** the six non-null worlds' "differ" counts summed, over their nonconstant counts summed.
+  - A census over every map removes the choice of map.
+- **Also reported:** each world's A_F, A_φ for both named maps, and the affine dimension of {f_a}, beside the 12-20 check's dimension for the state distribution.
+
+**Known before writing** (exact unless marked)
+
+- **From the 12-20 check:** U, L and never prompting's value in every world. The reachable set of state distributions has dimension 2 in split and near-tie, 1 in the other four non-null worlds and the dynamics null, and 0 in the all-tied null.
+- **From R-020's preregistration:** A_F is {100, 110} in both R-007 reversing worlds, {110} in near-tie, and {000, 001, 010, 011} in O3. It isn't known yet for split and sticky reversing.
+- [MATH] Φ_step(π) − T(π) = Σ_a x_π(0, a) [P_a(0, 1) − P_a(0, 2)]. The two maps differ only through beeps at state 0.
+- [MATH] In the all-tied null P₀ = P₁, so every Φ_φ is constant. In the dynamics null T is constant (1/3), so A_F holds all 8 policies and no map can differ. Both are controls (C5).
+- **Disclosed: hand reasoning before writing.** While designing this entry, after choosing φ_step, I reasoned by hand about it in three worlds, roughly and without code.
+  - In O3, a prompt in state 0 makes 0 → 1 possible, so φ_step's maximizers probably prompt there and differ from A_F.
+  - In both R-007 reversing worlds, a rough calculation suggested that the policies at U stay best for φ_step.
+  - These estimates informed P1. Nothing has been computed with code, and no census value has been estimated.
+
+**Test** (fixed now)
+
+- One exact script, written after this entry is pushed and its SHA is posted on #40. It uses Fractions throughout and the standard library only.
+- It computes everything defined above in all eight worlds, the census, and the code checks.
+
+**Predictions** (my probabilities in brackets)
+
+- **P1, #46's expectation:** φ_step differs in at least 2 of the 6 non-null worlds [0.6].
+- **P2:** φ_noworse differs in at least 2 of the 6 [0.5].
+- **P3, census:** the pooled share of differing maps is at least 1/3 [0.5].
+- **P4, census:** in each of the six non-null worlds, at least one nonconstant map differs [0.9].
+- **P5, census:** near-tie, where one policy alone maximizes time in F, has the largest share of differing maps among the six, ties allowed [0.35].
+
+**Code checks** (a failure voids the run unless a bug is found and fixed by a registered amendment)
+
+- **C1:** every deterministic policy in every world has a unique stationary law, exactly. Each f_a sums to 1, and its row sums equal its column sums.
+- **C2:** Φ for φ_F equals T exactly, for all 8 policies in all 8 worlds.
+- **C3:** on the 12-20 check's randomized policies (the 11³ grid plus 300 random rationals per world, from `random.Random(20261220)` in its world order), every f has row sums equal to its column sums. No randomized policy's Φ exceeds the deterministic maximum, for φ_step, φ_noworse or φ_F.
+- **C4:** U, L and never prompting's value reproduce the 12-20 check in all eight worlds. A_F matches R-020's preregistration in the four worlds where it is known.
+- **C5:** in the all-tied null every map is constant. In the dynamics null A_F holds all 8 policies, and no map differs.
+
+**Decision rule** (on φ_step, as #46 named it; fixed now)
+
+| Outcome | Reading |
+| --- | --- |
+| Row 1: differs in at least 2 of the 6 | Leap A's first step holds for this map. In at least two worlds, a person who picks a best policy for time in F doesn't get a best policy for this fit, and the reverse. R-013 to R-020's results for the top of [L, U] don't transfer unchanged to state-contingent fit; the repertoire, not one interval, is the object. |
+| Row 2: exactly 1 | Contingency matters for this map in one world only. Leap A stands, but rests on that world. |
+| Row 3: none | Counts against Leap A for this map: in all six worlds some best policy for F is also best for this fit, so the top of [L, U] carries over. |
+
+- **The census qualifies the row:** "fragile" if the pooled share is below 1/10 (maps rarely separate in these worlds), and "robust" if it is above 1/2.
+- My probabilities for the rows: 1 [0.6], 2 [0.25], 3 [0.15].
+- **Limits fixed in advance:**
+  - eight synthetic three-state worlds, chosen for structure, not realism;
+  - long-run stationary policies only; finite-day and start-law effects aren't addressed;
+  - state-informed policies, while partial observation could shrink the repertoire;
+  - one-beep fit maps (h = 1); fit judged over longer windows is a different object;
+  - the maps are analysts' choices, not judgements of what fits for anyone, and the census weighs every map alike, which no person would;
+  - exact arithmetic, so no sampling question arises. Whether a person's data could tell the policies apart is a separate SIM question;
+  - Claude wrote the test and the code. It is not reviewed.
+
+**Outcome (appended later):**
