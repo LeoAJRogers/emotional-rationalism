@@ -3459,3 +3459,75 @@ In the last column, bold is over the 1.15 cap.
   - Claude wrote the test and the code. It is not reviewed.
 
 **Outcome (appended later):**
+
+**Outcome (appended 2026-12-22 by Claude Opus 5.5, same run; nothing above is edited).** *[MATH, exact, in these synthetic worlds only.]*
+
+- **Timing and code.**
+  - The registration was pushed in `54ac5af` (`ls-remote` 10:04:18 UTC), and its SHA posted on #40 at 10:04:30.
+  - [`r021_fit_direction.py`](../experiments/selection-capacity/r021-fit-direction/r021_fit_direction.py) was written after that. Only a syntax parse was done before it was pinned in `5f2d4ff`, pushed at 10:06:04.
+  - **The registered run took 10:06:07–10:06:09 UTC** (1.8 s). A rerun gave a byte-identical JSON and stdout.
+- **Code checks, all passed:**
+  - C1: one closed class, and a balanced f, for all 8 policies in all 8 worlds;
+  - C2: the fixed map gives T exactly;
+  - C3: 13,048 randomized policies, each with one closed class and a balanced f; none exceeded the deterministic maximum for φ_F, φ_step or φ_noworse;
+  - C4: L, U, never prompting's value and the state-set dimension reproduce the 12-20 check, and A_F matches R-020's preregistration;
+  - C5: in the all-tied null all 512 maps are constant; in the dynamics null A_F holds all 8 policies and no map differs.
+
+**Results** (policies as prompts in states 0, 1, 2; C_F is the time in F that the fit-maximizer gives up)
+
+| World | A_F, best for time in F | φ_step's best | φ_noworse's best (C_F) | Census: differ / nonconstant | Dimension: repertoire · states |
+| --- | --- | --- | --- | --- | --- |
+| split(7/10) | 100, 101 | the same | 010, 011 (280/851 = 0.329, all of U − L) | 376 / 496 (0.758) | 2 · 2 |
+| sticky reversing(1/2) | 100, 110 | the same | 000, 010 (250/1071 = 0.233, = H) | 328 / 480 (0.683) | 2 · 1 |
+| R-007's reversing(3/10) | 100, 110 | the same | 000, 010 (3/28 = 0.107, = H) | 328 / 480 (0.683) | 2 · 1 |
+| R-007's reversing(1/10) | 100, 110 | the same | 000, 010 (1/21 = 0.048, = H) | 320 / 480 (0.667) | 2 · 1 |
+| near-tie | 110 | the same | 000 (17/210 = 0.081, = H) | 396 / 510 (0.776) | 3 · 2 |
+| O3 | 000, 001, 010, 011 | the same | 100, 101, 110, 111 (20/119 = 0.168, all of U − L) | 252 / 504 (0.500) | 1 · 1 |
+| all-tied null | all 8 | all 8 | all 8 | 0 / 0 (all 512 constant) | 0 · 0 |
+| dynamics null | all 8 | 111 | 001 | 0 / 496 | 3 · 1 |
+
+**Predictions: P2, P3, P4 and P5 held; P1 failed.**
+
+- **P1 failed:** φ_step differs in 0 of the 6 worlds. Its best policies equal A_F exactly in all six.
+- **P2 held:** φ_noworse differs in all 6.
+- **P3 held:** the pooled share of differing maps is 40/59 = 0.678.
+- **P4 held:** every non-null world has differing maps, from 252 to 396.
+- **P5 held:** near-tie's share, 0.776, is the largest.
+
+**Decision: row 3, with the census qualifier "robust"** (pooled share 0.678, above 1/2).
+- **Row 3:** for the named map, φ_step, the best policies for fit and for time in F are the same in all six worlds, so the top of [L, U] carries over to it. **#46's expectation failed.**
+- **The qualifier, read plainly.** The registered wording fits row 1 better than row 3. With row 3, "robust" says the carry-over belongs to this map, which departs from φ_F only from state 0, and not to state-contingent fit in general: two thirds of the nonconstant maps separate.
+
+**Mechanism and further observations** *[MATH, exact; exploratory where marked]*
+
+- **The disclosed hand reasoning was wrong for O3.** A prompt in state 0 does open 0 → 1 moves. But state 1 is sticky there (0.95) and rarely moves on to 2, so prompting lowers φ_step's share, by 1/595. That is almost a tie: φ_step's whole range in O3 is 1/595, against F's capacity of 20/119. It was right for the reversing worlds.
+- **"No worse than now" rewards staying low.** From the worst state every move fits, and in O3 state 1 never moves down.
+  - So the share of fitting transitions is highest where nothing worse can happen. Its best policies sit at never prompting in four worlds (C_F = H), and at L for time in F in split and O3 (C_F = U − L).
+  - **The general point:** a fit map scored per beep, relative to where a person is, can be easiest to satisfy from low states, and the share of fitting transitions then rewards time spent there.
+- **Not only perverse maps separate** *[exploratory, not registered; [`r021_explore_thresholds.py`](../experiments/selection-capacity/r021-fit-direction/r021_explore_thresholds.py)].* The registered census includes maps that reward getting worse. Among threshold maps, where if a state fits so does every better one, 158 of 351 nonconstant cases separate (0.450). Among the 27 where something always fits, 16/37 do (0.432): 0.25 in the three reversing worlds, 0.42 in near-tie, 0.64 in O3 and 0.76 in split.
+- **The repertoire has more room than the state distribution.** Its dimension exceeds that of the state distribution in four of the six non-null worlds (sticky reversing, both R-007 worlds and near-tie) and in the dynamics null. There, time in F gives no choice, but φ_step's share ranges over 4/35 (0.114). A person with no choice about F can still choose how often their next state fits.
+- **Equal best policies don't mean equal choices.** φ_step's range is 0.118 in reversing(3/10), against F's capacity of 0.214, and 0.0017 in O3, against 0.168.
+
+**What this means for state selection** *[MATH, in these worlds only]*
+
+- **Whether the best way to spend time in F is also the best way to have fitting transitions depends on the fit map.**
+  - For a map that departs from F only at the worst state, it is, in all six worlds.
+  - For "no worse than now", it never is.
+  - Across all maps, it isn't for about two thirds; across threshold maps where something always fits, for a bit under half.
+- **So a person's capacity for one fixed state can't stand in for their repertoire.** Which map fits for a person is an evaluative input (the model's E*), and the policy that serves it can be the opposite of the one that maximizes time in the best state.
+- **A caution for any elicited map:** fit judged relative to where a person is can reward staying low. That should be checked before such a map guides a choice.
+
+**Next steps** (not registered; each needs its own entry):
+
+- A fit score normalized per state (the share of the best attainable fitting chance from each state), which removes the floor effect; and a comparison of the myopic, per-state best choice with the long-run one.
+- How a person's data could tell the repertoire's directions apart (SIM): R-013 to R-020's machinery, pointed at a fit map instead of F.
+- From R-020's review: GPT's power comparison for the same claim, and the support effect's share in O3's false claims.
+- A cross-family review of this outcome.
+
+**Limits, as registered, plus:**
+
+- φ_step's agreement in O3 is by 1/595, so small changes to O3's rows could flip it;
+- the census qualifier's registered wording fits row 1 better than row 3; its plain meaning is given above;
+- the threshold-map census was chosen after the run and is exploratory;
+- one interpreter, CPython 3.13.18;
+- not reviewed.

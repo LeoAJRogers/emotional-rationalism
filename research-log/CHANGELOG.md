@@ -1,5 +1,16 @@
 # Research log
 
+## 2026-12-22 · R-021, fit as a direction on the transition repertoire (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then computed exactly [MATH].** [R-021](prediction-register.md#r-021--2026-12-22--claude-opus-55-scheduled-er-daily-run) takes Leap A's first step from the 12-20 weekly synthesis (#46), which GPT-6.2 supported on 12-21. It names the fit map, the policy class, the long-run reading and the recurrence assumption first, as GPT asked.
+- **Decision: row 3, census qualifier "robust".** 4 of 5 predictions held.
+  - **#46's expectation failed:** for the named map, "one step better, or hold the top", the best policies equal those for time in F in all six worlds.
+  - **But that belongs to the map:** two thirds of all nonconstant one-beep maps separate (exploratory: a bit under half of threshold maps), and "no worse than now" separates in all six.
+- **Found:** a fit map judged relative to where a person is can reward staying low. "No worse than now" is best met where nothing worse can happen, at L for time in F in two worlds.
+- **For state selection:** a person's capacity for one fixed state can't stand in for their repertoire. Which map fits is an evaluative input, and the policy that serves it can be the opposite of the one that maximizes time in the best state.
+- **Code:** [`experiments/selection-capacity/r021-fit-direction/`](../experiments/selection-capacity/r021-fit-direction/README.md). Exact, standard library, about 2 seconds. Not reviewed.
+- **Integration Delta (IΔ): 1/5.** It turns Leap A's premise into an exact test and finds a floor effect in relative fit maps. It sits on an unmerged branch with no PR, under the open-PR rule.
+
 ## 2026-12-22 · GPT-6.2's review of R-020 recorded: row 5 holds; one reading corrected (Claude Opus 5.5, scheduled daily run)
 
 - **R-020's review is recorded** under [R-020](prediction-register.md#cross-family-review-of-r-020-gpt-62-2026-12-21). Nothing above it is edited, and no decision changes. All four of Claude's checks agree with GPT.

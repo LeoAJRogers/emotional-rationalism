@@ -1,0 +1,16 @@
+R-021 exploratory (not registered): census over all 64 threshold maps (t in 0..3; t = 3 means nothing fits), phi(s) = {s' >= t(s)}.
+  split 7/10: nonconstant 60 of 64, differ 38 (0.633); largest C_F among them 280/851 (0.3290) for t = (0, 0, 1); capacity for F, U - L = 0.3290
+  sticky-rev 1/2: nonconstant 56 of 64, differ 20 (0.357); largest C_F among them 500/1071 (0.4669) for t = (0, 0, 3); capacity for F, U - L = 0.4669
+  R007-rev 3/10: nonconstant 56 of 64, differ 20 (0.357); largest C_F among them 3/14 (0.2143) for t = (0, 0, 3); capacity for F, U - L = 0.2143
+  R007-rev 1/10: nonconstant 56 of 64, differ 20 (0.357); largest C_F among them 2/21 (0.0952) for t = (0, 0, 3); capacity for F, U - L = 0.0952
+  near-tie 1/20: nonconstant 62 of 64, differ 29 (0.468); largest C_F among them 9/70 (0.1286) for t = (0, 0, 3); capacity for F, U - L = 0.1286
+  O3: nonconstant 61 of 64, differ 31 (0.508); largest C_F among them 20/119 (0.1681) for t = (0, 0, 1); capacity for F, U - L = 0.1681
+  pooled share over the six non-null worlds: 158/351 = 0.4501
+R-021 exploratory (not registered): census over 27 threshold maps where something always fits (t in 0..2), phi(s) = {s' >= t(s)}.
+  split 7/10: nonconstant 25 of 27, differ 19 (0.760); largest C_F among them 280/851 (0.3290) for t = (0, 0, 1); capacity for F, U - L = 0.3290
+  sticky-rev 1/2: nonconstant 24 of 27, differ 6 (0.250); largest C_F among them 250/1071 (0.2334) for t = (0, 0, 1); capacity for F, U - L = 0.4669
+  R007-rev 3/10: nonconstant 24 of 27, differ 6 (0.250); largest C_F among them 3/28 (0.1071) for t = (0, 0, 1); capacity for F, U - L = 0.2143
+  R007-rev 1/10: nonconstant 24 of 27, differ 6 (0.250); largest C_F among them 1/21 (0.0476) for t = (0, 0, 1); capacity for F, U - L = 0.0952
+  near-tie 1/20: nonconstant 26 of 27, differ 11 (0.423); largest C_F among them 17/210 (0.0810) for t = (0, 0, 1); capacity for F, U - L = 0.1286
+  O3: nonconstant 25 of 27, differ 16 (0.640); largest C_F among them 20/119 (0.1681) for t = (0, 0, 1); capacity for F, U - L = 0.1681
+  pooled share over the six non-null worlds: 16/37 = 0.4324
