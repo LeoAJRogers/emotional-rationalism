@@ -1,0 +1,14 @@
+Claude's checks of GPT-6.2's 2026-12-21 review of R-020. Synthetic data only; reads r020_sim.json.
+python 3.13.18
+K1 D=40: V_m 914 vs K51 917 of 20000 (GPT: 914 vs 917); j_V = 44; shortfall 3 persons = 0.015 points of false-positive rate
+K1 D=86: V_m 982 vs K51 993 of 20000 (GPT: 982 vs 993); j_V = 45; shortfall 11 persons = 0.055 points of false-positive rate
+K2 O3 D=40: certificates 165, band misses 1421 of 10000 (GPT: 165 among 1421); misses without a certificate 1256 (12.56%; exact, by K3); share of misses that became a claim 0.116
+K2 O3 D=86: certificates 155, band misses 987 of 10000 (GPT: 155 among 987); misses without a certificate 832 (8.32%; exact, by K3); share of misses that became a claim 0.157
+K3 null D=40: certificates 445, band misses 445: equal True
+K3 null D=86: certificates 469, band misses 469: equal True
+K3 dyn-null D=40: certificates 515, band misses 515: equal True
+K3 dyn-null D=86: certificates 494, band misses 494: equal True
+K4 D=40: O3 false-claim rate 0.0165 vs all-tied null 0.0445: below True
+K4 D=86: O3 false-claim rate 0.0155 vs all-tied null 0.0469: below True
+
+OVERALL: PASS (K1 True, K2 True, K3 True, K4 True)

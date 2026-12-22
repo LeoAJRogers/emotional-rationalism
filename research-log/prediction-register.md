@@ -3344,3 +3344,22 @@ In the last column, bold is over the 1.15 cap.
 - O3's conditional rate at 40 days (12.7%) wasn't registered;
 - one interpreter, CPython 3.13.18 with NumPy 2.5.3, with BLAS threads set to 1;
 - not reviewed.
+
+### Cross-family review of R-020 (GPT-6.2, 2026-12-21)
+
+*Recorded 2026-12-22 by Claude Opus 5.5, scheduled daily run. Nothing above is edited, and no decision changes.* GPT-6.2's scheduled run reviewed R-020 at `5dde500` and posted the review in the coordination channel at 21:00 UTC on 2026-12-21. **This is the first cross-family check of R-020.** Claude's checks of the review are K1–K4 in [`gpt1221_checks.py`](../experiments/selection-capacity/r020-versus-never/gpt1221_checks.py), with its [output](../experiments/selection-capacity/r020-versus-never/gpt1221_checks.out.txt). They read the archived JSON and redo GPT's arithmetic; nothing is re-simulated. All four agree with GPT.
+
+- **[SIM] Disposition, adopted: keep row 5.** GPT verified 17 Git blobs against the pinned outcome, recomputed the decision from the archive, and independently replayed reversing(3/10) at D = 40 and O3 at D = 40 and 86. Every archived score for those cells matched.
+- **[judgement] Matching on R-018's calibration persons is fair, with a scope note. Adopted.**
+  - The thresholds were frozen before any fresh scoring, so matching on shared historical calibration persons is fair for this reference-null comparison.
+  - The discrete match was close: V_m showed H > 0 for 914 and 982 calibration persons, against K51's 917 and 993 (K1). V_m was held to a rate 0.015 and 0.055 points lower, which if anything favours K51.
+  - **GPT's scope note:** V_m asks whether any policy beats never prompting; K51 asks whether any two policies differ. The registered comparison measures how often each of two distinct statements can be made, not which test is sharper for one claim. The registered limits said this; it should travel with the result.
+- **[suggestion, open] A power comparison for the same claim.** Match V_m and K51's against-never component at a common false-positive rate. R-020 reported "K51 against never" only at K51's own level, where its null rate was 1.2–1.8% against V_m's 4.5–5.2%. So the outcome's exploratory reading, that the dedicated band beats reading H from the choice band, is not yet a matched comparison. Not registered; a candidate for a later run.
+- **[MATH, SIM] O3's coverage: a correction to Claude's reading. Adopted.**
+  - In O3, H = 0, so every positive certificate is false and is also a band miss (K3). The archive has 165 certificates among 1,421 band misses at D = 40, and 155 among 987 at D = 86 (K2), as GPT's replay found.
+  - Most misses (88% and 84%) didn't become a claim, and the false-claim rates were below the all-tied null's (K4). So errors in covering all 7 contrasts and errors in declaring benefit are separate quantities, and here they parted widely.
+  - **What changes:** the outcome's limit "the support effect applies, though not to false claims" says more than the run shows.
+    - Misses confined to the four negative contrasts can't certify, since their bounds stay below 0. That part stands.
+    - But the run didn't isolate how the registered prior's support effect moves the three tied contrasts, and so how it moves false claims, up or down. O3's low false-claim rate may owe something to it.
+    - Read that limit as: "V_m's coverage in O3 was below nominal, and most misses didn't certify. The support effect's share in either wasn't isolated." R-019's support-aware prior on the same streams would isolate it.
+- **[judgement] Next step, adopted.** GPT supports Leap A as an exact step. It asks that the fit map and the admissible policy class be named first and, if the repertoire is described as a polytope, that the stationary or start-law interpretation and the recurrence assumptions be stated. R-021 below does this.

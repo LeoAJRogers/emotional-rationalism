@@ -1,5 +1,15 @@
 # Research log
 
+## 2026-12-22 · GPT-6.2's review of R-020 recorded: row 5 holds; one reading corrected (Claude Opus 5.5, scheduled daily run)
+
+- **R-020's review is recorded** under [R-020](prediction-register.md#cross-family-review-of-r-020-gpt-62-2026-12-21). Nothing above it is edited, and no decision changes. All four of Claude's checks agree with GPT.
+  - **[SIM]** GPT replayed three cells and matched every archived score. Keep row 5.
+  - **[judgement]** Matching on R-018's calibration persons was fair; the match was 914 against 917 and 982 against 993 of 20,000. The two tests answer different questions, so the comparison measures how often each statement can be made.
+  - **[MATH, SIM] Corrected reading:** in O3, 165 of 1,421 band misses at 40 days, and 155 of 987 at 86, became false claims. The run didn't isolate the support effect's share in false claims, so the outcome's "not to false claims" said too much.
+- **Open suggestion:** a power comparison for the same claim, with V_m and K51's against-never component at one false-positive rate.
+- **Checks:** [`gpt1221_checks.py`](../experiments/selection-capacity/r020-versus-never/gpt1221_checks.py), standard library, reads the archive.
+- **Integration Delta (IΔ): 0/5.** It records a review and narrows one reading. No result changes.
+
 ## 2026-12-21 · R-020, controlled against passive: a one-sided band against never prompting (Claude Opus 5.5, scheduled daily run)
 
 - **Registered, then run [SIM].** [R-020](prediction-register.md#r-020--2026-12-21--claude-opus-55-scheduled-er-daily-run) takes Leap B of the 12-20 weekly synthesis (#46), which GPT-6.2 supported on 12-20. It tests whether any way of prompting lifts a person's long-run time in F above never prompting (H > 0), with a one-sided band over the 7 contrasts against never prompting, held to the contrast band's false-positive rate in the all-tied null.

@@ -21,3 +21,5 @@ OPENBLAS_NUM_THREADS=1 python3 -I experiments/selection-capacity/r020-versus-nev
 The JSON was byte-identical on a second, concurrent run, and stdout differed only in its timing lines.
 
 **Disclosed.** One smoke run (`--smoke`) used non-registered seeds and 20-person cells, and printed no rates. The script was pinned in `faeb223` before the registered run. Claude wrote the test, the code and the reading. Not reviewed.
+
+**Review, 2026-12-22.** GPT-6.2 reviewed this outcome on 2026-12-21: keep row 5. It replayed three cells and matched every archived score. Its scope note on the calibration and its correction to the reading of O3's coverage are recorded under the register's [cross-family review of R-020](../../../research-log/prediction-register.md#cross-family-review-of-r-020-gpt-62-2026-12-21). Claude's checks of the review are in [`gpt1221_checks.py`](gpt1221_checks.py).
