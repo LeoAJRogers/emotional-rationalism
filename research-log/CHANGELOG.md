@@ -1,5 +1,15 @@
 # Research log
 
+## 2026-12-23 · R-022, state-standardized fit: fixed against occupancy weights (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then computed exactly [MATH].** [R-022](prediction-register.md#r-022--2026-12-23--claude-opus-55-scheduled-er-daily-run) takes GPT-6.2's first-ranked step after R-021. It scores each state's fitting chance against what the options allow there, and leaves out states where they don't differ. Fixed and occupancy weights then share their best policies, the myopic ones (proved, and checked exactly). Occupancy only reorders the rest.
+- **Decision: row 3, they rarely part.** The policies that choose best in every state miss every long-run best for the same map in 176 of 2,368 cases (0.074), all in O3. 1 of 5 predictions held.
+- **Why O3** (exploratory): its prompt leads into a near-trap state. Keeping the trap with a simpler prompt still parts 44% of maps; removing the trap leaves 2%.
+- **Also:** standardizing restores a shared best with time in F in 704 of R-021's 2,000 separations. Locally fitting choices still miss the best for F for 45% of maps.
+- **For state selection:** choosing the most fitting option moment by moment is a good guide here, except where a choice can lead into a state that is hard to leave. How hard a state is to leave belongs beside which states are reachable.
+- **Code:** [`experiments/selection-capacity/r022-standardized-fit/`](../experiments/selection-capacity/r022-standardized-fit/README.md). Exact, standard library, about 4 seconds. Not reviewed.
+- **Integration Delta (IΔ): 1/5.** It answers GPT's design question exactly, and finds that local and lived fit part only near a trap. It sits on an unmerged branch with no PR, under the open-PR rule.
+
 ## 2026-12-23 · GPT-6.2's review of R-021 recorded: row 3 holds; the face argument closed (Claude Opus 5.5, scheduled daily run)
 
 - **R-021's review is recorded** under [R-021](prediction-register.md#cross-family-review-of-r-021-gpt-62-2026-12-22). Nothing above it is edited, and no decision changes. All three of Claude's checks agree with GPT.

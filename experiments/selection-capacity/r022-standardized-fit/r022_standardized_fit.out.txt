@@ -1,0 +1,103 @@
+R-022: state-standardized fit, fixed against occupancy weights. Exact (Fractions); synthetic worlds only; no data.
+python 3.13.18
+Policy (a0, a1, a2) = prompt used in states 0, 1, 2; F = state 2. Open state: the two options give different chances that the next state fits.
+C1 repertoire points, A_F, both named maps' A_phi and the census counts reproduce R-021's archive: True
+C2 Lemma 1: fixed-weight maximizers = myopic set, 3 weight vectors x 2 standardizations, every local-choice map: True
+C3 Lemma 2: myopic policies score S_occ = 1 where defined; maximizers share their repertoire points (closed rows left out; credited 1): True
+C4 26096 randomized policies projected on the named maps' myopic faces: one closed class, S_fix = 1, Phi <= max over M: True
+C5 all-tied null: no map has a local choice: True
+H1 hand derivations (named maps' myopic sets; census against A_F in four worlds): split 7/10 True, sticky-rev 1/2 True, R007-rev 3/10 True, R007-rev 1/10 True, near-tie 1/20 True, O3 True
+
+Named maps, per world (exact). S_fix: uniform weights over open states; S_occ: occupancy weights over open states.
+
+split 7/10: A_F = {100, 101}
+  phi_step   : open states 1 (o = 7/10); M = {000, 001, 100, 101}; A_phi = {100, 101}; myopic/long-run part False; M meets A_F True
+               C_myo 0 (0.0000) of range 140/851 (0.1645); C_F,myo 0 (0.0000)
+               S_fix: 000 1.000, 001 1.000, 010 0.000, 100 1.000, 011 0.000, 101 1.000, 110 0.000, 111 0.000
+               S_occ: 000 1.000, 001 1.000, 010 0.000, 100 1.000, 011 0.000, 101 1.000, 110 0.000, 111 0.000
+  phi_noworse: open states none; M = {000, 001, 010, 011, 100, 101, 110, 111}; A_phi = {010, 011}; myopic/long-run part False; M meets A_F True
+               C_myo 0 (0.0000) of range 280/851 (0.3290); C_F,myo 0 (0.0000)
+
+sticky-rev 1/2: A_F = {100, 110}
+  phi_step   : open states 2 (o = 1/2); M = {000, 010, 100, 110}; A_phi = {100, 110}; myopic/long-run part False; M meets A_F True
+               C_myo 0 (0.0000) of range 895/2142 (0.4178); C_F,myo 0 (0.0000)
+               S_fix: 000 1.000, 001 0.000, 010 1.000, 100 1.000, 011 0.000, 101 0.000, 110 1.000, 111 0.000
+               S_occ: 000 1.000, 001 0.000, 010 1.000, 100 1.000, 011 0.000, 101 0.000, 110 1.000, 111 0.000
+  phi_noworse: open states 2 (o = 1/2); M = {000, 010, 100, 110}; A_phi = {000, 010}; myopic/long-run part False; M meets A_F True
+               C_myo 0 (0.0000) of range 5/34 (0.1471); C_F,myo 0 (0.0000)
+               S_fix: 000 1.000, 001 0.000, 010 1.000, 100 1.000, 011 0.000, 101 0.000, 110 1.000, 111 0.000
+               S_occ: 000 1.000, 001 0.000, 010 1.000, 100 1.000, 011 0.000, 101 0.000, 110 1.000, 111 0.000
+
+R007-rev 3/10: A_F = {100, 110}
+  phi_step   : open states 2 (o = 3/10); M = {000, 010, 100, 110}; A_phi = {100, 110}; myopic/long-run part False; M meets A_F True
+               C_myo 0 (0.0000) of range 33/280 (0.1179); C_F,myo 0 (0.0000)
+               S_fix: 000 1.000, 001 0.000, 010 1.000, 100 1.000, 011 0.000, 101 0.000, 110 1.000, 111 0.000
+               S_occ: 000 1.000, 001 0.000, 010 1.000, 100 1.000, 011 0.000, 101 0.000, 110 1.000, 111 0.000
+  phi_noworse: open states 2 (o = 3/10); M = {000, 010, 100, 110}; A_phi = {000, 010}; myopic/long-run part False; M meets A_F True
+               C_myo 0 (0.0000) of range 3/35 (0.0857); C_F,myo 0 (0.0000)
+               S_fix: 000 1.000, 001 0.000, 010 1.000, 100 1.000, 011 0.000, 101 0.000, 110 1.000, 111 0.000
+               S_occ: 000 1.000, 001 0.000, 010 1.000, 100 1.000, 011 0.000, 101 0.000, 110 1.000, 111 0.000
+
+R007-rev 1/10: A_F = {100, 110}
+  phi_step   : open states 2 (o = 1/10); M = {000, 010, 100, 110}; A_phi = {100, 110}; myopic/long-run part False; M meets A_F True
+               C_myo 0 (0.0000) of range 11/210 (0.0524); C_F,myo 0 (0.0000)
+               S_fix: 000 1.000, 001 0.000, 010 1.000, 100 1.000, 011 0.000, 101 0.000, 110 1.000, 111 0.000
+               S_occ: 000 1.000, 001 0.000, 010 1.000, 100 1.000, 011 0.000, 101 0.000, 110 1.000, 111 0.000
+  phi_noworse: open states 2 (o = 1/10); M = {000, 010, 100, 110}; A_phi = {000, 010}; myopic/long-run part False; M meets A_F True
+               C_myo 0 (0.0000) of range 1/35 (0.0286); C_F,myo 0 (0.0000)
+               S_fix: 000 1.000, 001 0.000, 010 1.000, 100 1.000, 011 0.000, 101 0.000, 110 1.000, 111 0.000
+               S_occ: 000 1.000, 001 0.000, 010 1.000, 100 1.000, 011 0.000, 101 0.000, 110 1.000, 111 0.000
+
+near-tie 1/20: A_F = {110}
+  phi_step   : open states 1 (o = 1/20), 2 (o = 1/10); M = {010, 110}; A_phi = {110}; myopic/long-run part False; M meets A_F True
+               C_myo 0 (0.0000) of range 179/2100 (0.0852); C_F,myo 0 (0.0000)
+               S_fix: 000 0.500, 001 0.000, 010 1.000, 100 0.500, 011 0.500, 101 0.000, 110 1.000, 111 0.500
+               S_occ: 000 0.400, 001 0.000, 010 1.000, 100 0.438, 011 0.600, 101 0.000, 110 1.000, 111 0.560
+  phi_noworse: open states 2 (o = 1/10); M = {000, 010, 100, 110}; A_phi = {000}; myopic/long-run part False; M meets A_F True
+               C_myo 0 (0.0000) of range 13/350 (0.0371); C_F,myo 0 (0.0000)
+               S_fix: 000 1.000, 001 0.000, 010 1.000, 100 1.000, 011 0.000, 101 0.000, 110 1.000, 111 0.000
+               S_occ: 000 1.000, 001 0.000, 010 1.000, 100 1.000, 011 0.000, 101 0.000, 110 1.000, 111 0.000
+
+O3: A_F = {000, 001, 010, 011}
+  phi_step   : open states 0 (o = 7/10); M = {100, 101, 110, 111}; A_phi = {000, 001, 010, 011}; myopic/long-run part True; M meets A_F False
+               C_myo 1/595 (0.0017) of range 1/595 (0.0017); C_F,myo 20/119 (0.1681)
+               S_fix: 000 0.000, 001 0.000, 010 0.000, 100 1.000, 011 0.000, 101 1.000, 110 1.000, 111 1.000
+               S_occ: 000 0.000, 001 0.000, 010 0.000, 100 1.000, 011 0.000, 101 1.000, 110 1.000, 111 1.000
+  phi_noworse: open states none; M = {000, 001, 010, 011, 100, 101, 110, 111}; A_phi = {100, 101, 110, 111}; myopic/long-run part False; M meets A_F True
+               C_myo 0 (0.0000) of range 10/119 (0.0840); C_F,myo 0 (0.0000)
+
+all-tied null: A_F = {000, 001, 010, 011, 100, 101, 110, 111}
+  phi_step   : open states none; M = {000, 001, 010, 011, 100, 101, 110, 111}; A_phi = {000, 001, 010, 011, 100, 101, 110, 111}; myopic/long-run part False; M meets A_F True
+               C_myo 0 (0.0000) of range 0 (0.0000); C_F,myo 0 (0.0000)
+  phi_noworse: open states none; M = {000, 001, 010, 011, 100, 101, 110, 111}; A_phi = {000, 001, 010, 011, 100, 101, 110, 111}; myopic/long-run part False; M meets A_F True
+               C_myo 0 (0.0000) of range 0 (0.0000); C_F,myo 0 (0.0000)
+
+dynamics null: A_F = {000, 001, 010, 011, 100, 101, 110, 111}
+  phi_step   : open states 0 (o = 3/10); M = {100, 101, 110, 111}; A_phi = {111}; myopic/long-run part False; M meets A_F True
+               C_myo 0 (0.0000) of range 4/35 (0.1143); C_F,myo 0 (0.0000)
+               S_fix: 000 0.000, 001 0.000, 010 0.000, 100 1.000, 011 0.000, 101 1.000, 110 1.000, 111 1.000
+               S_occ: 000 0.000, 001 0.000, 010 0.000, 100 1.000, 011 0.000, 101 1.000, 110 1.000, 111 1.000
+  phi_noworse: open states 1 (o = 3/10); M = {000, 001, 100, 101}; A_phi = {001}; myopic/long-run part False; M meets A_F True
+               C_myo 0 (0.0000) of range 19/160 (0.1187); C_F,myo 0 (0.0000)
+               S_fix: 000 1.000, 001 1.000, 010 0.000, 100 1.000, 011 0.000, 101 1.000, 110 0.000, 111 0.000
+               S_occ: 000 1.000, 001 1.000, 010 0.000, 100 1.000, 011 0.000, 101 1.000, 110 0.000, 111 0.000
+
+Census of 512 maps per world:
+  split 7/10      no local choice 128 (Phi nonconstant 112), local 384; myopic/long-run part 0 (0.000); M misses A_F 224; R-021 differ 376, restored 152 (no local choice 88); masked 0; S0 misses M 0; M undefined 0; occ top < 1 0; max C_myo/range 0.0000; min positive o 7/10
+  sticky-rev 1/2  no local choice 128 (Phi nonconstant 96), local 384; myopic/long-run part 0 (0.000); M misses A_F 224; R-021 differ 328, restored 104 (no local choice 48); masked 0; S0 misses M 0; M undefined 0; occ top < 1 0; max C_myo/range 0.0000; min positive o 1/2
+  R007-rev 3/10   no local choice 128 (Phi nonconstant 96), local 384; myopic/long-run part 0 (0.000); M misses A_F 224; R-021 differ 328, restored 104 (no local choice 48); masked 0; S0 misses M 0; M undefined 0; occ top < 1 0; max C_myo/range 0.0000; min positive o 3/10
+  R007-rev 1/10   no local choice 128 (Phi nonconstant 96), local 384; myopic/long-run part 0 (0.000); M misses A_F 224; R-021 differ 320, restored 96 (no local choice 48); masked 0; S0 misses M 0; M undefined 0; occ top < 1 0; max C_myo/range 0.0000; min positive o 1/10
+  near-tie 1/20   no local choice 64 (Phi nonconstant 62), local 448; myopic/long-run part 0 (0.000); M misses A_F 296; R-021 differ 396, restored 100 (no local choice 36); masked 0; S0 misses M 0; M undefined 0; occ top < 1 0; max C_myo/range 0.0000; min positive o 1/20
+  O3              no local choice 128 (Phi nonconstant 120), local 384; myopic/long-run part 176 (0.458); M misses A_F 192; R-021 differ 252, restored 148 (no local choice 60); masked 0; S0 misses M 0; M undefined 0; occ top < 1 0; max C_myo/range 1.0000; min positive o 1/10
+  all-tied null   no local choice 512 (Phi nonconstant 0), local 0; myopic/long-run part 0 (n/a); M misses A_F 0; R-021 differ 0, restored 0 (no local choice 0); masked 0; S0 misses M 0; M undefined 0; occ top < 1 0; max C_myo/range 0.0000; min positive o None
+  dynamics null   no local choice 64 (Phi nonconstant 48), local 448; myopic/long-run part 0 (0.000); M misses A_F 0; R-021 differ 0, restored 0 (no local choice 0); masked 0; S0 misses M 0; M undefined 0; occ top < 1 0; max C_myo/range 0.0000; min positive o 3/20
+
+Pooled over the six non-null worlds: myopic/long-run part 176 of 2368 local-choice maps, s_myo = 11/148 = 0.0743
+  M misses A_F: 1384 of 3072 maps; R-021's raw separation 2000; restored by standardizing 704 (0.3520), of which no local choice 328
+  masked maps 0; S0 maximizers miss M 0; myopic policy undefined under S_occ 0; occupancy top below 1 0
+  threshold maps: 16 of 268 local-choice cases part (0.0597)
+  live-coordinate pooling: 44 of 1744 (0.0252); dead coordinates: split 7/10 [(0, 1), (1, 0), (2, 2)]; O3 [(1, 0), (2, 1)]
+Predictions: P1 failed, P2 failed, P3 failed, P4 held, P5 failed
+Decision: row 3
+
+OVERALL checks: PASS

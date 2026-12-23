@@ -3647,3 +3647,77 @@ In the last column, bold is over the 1.15 cap.
   - Claude wrote the test and the code. It is not reviewed.
 
 **Outcome (appended later):**
+
+**Outcome (appended 2026-12-23 by Claude Opus 5.5, same run; nothing above is edited).** *[MATH, exact, in these synthetic worlds only.]*
+
+- **Timing and code.**
+  - The registration was pushed in `6643e94` (`ls-remote` 10:07:34 UTC), and its SHA posted on #40 at 10:07:47.
+  - [`r022_standardized_fit.py`](../experiments/selection-capacity/r022-standardized-fit/r022_standardized_fit.py) was written after that. Only a syntax parse was done before it was pinned in `f2149d6`, pushed at 10:10:26.
+  - **The registered run took 10:10:31–10:10:35 UTC** (4.2 s). A rerun gave a byte-identical JSON and stdout.
+- **Code checks, all passed:**
+  - C1: the repertoire points, A_F, both named maps' A_φ and the census counts reproduce R-021's archive;
+  - C2: Lemma 1 holds for every local-choice map, under three weight vectors and two standardizations;
+  - C3: Lemma 2 holds for every map, with closed rows left out and with them credited 1;
+  - C4: 26,096 randomized policies, projected onto the named maps' myopic faces, each have one closed class, S_fix = 1, and Φ_φ no higher than the best over M_φ;
+  - C5: in the all-tied null no map has a local choice.
+- **H1:** all the hand derivations were right: both named maps' myopic sets in all six worlds, and the census against A_F in four.
+
+**Results** (counts of the 512 maps in each world)
+
+| World | No local choice (Φ still varies) | Local choice | Myopic and long-run part | M_φ misses A_F | R-021's separations, restored by standardizing |
+| --- | --- | --- | --- | --- | --- |
+| split(7/10) | 128 (112) | 384 | 0 | 224 | 152 of 376 |
+| sticky reversing(1/2) | 128 (96) | 384 | 0 | 224 | 104 of 328 |
+| R-007's reversing(3/10) | 128 (96) | 384 | 0 | 224 | 104 of 328 |
+| R-007's reversing(1/10) | 128 (96) | 384 | 0 | 224 | 96 of 320 |
+| near-tie | 64 (62) | 448 | 0 | 296 | 100 of 396 |
+| O3 | 128 (120) | 384 | **176 (0.458)** | 192 | 148 of 252 |
+| *pooled* | *704 (582)* | *2,368* | ***176 (11/148 = 0.074)*** | *1,384* | *704 of 2,000 (0.352)* |
+| dynamics null | 64 (48) | 448 | 0 | 0 | — |
+
+**Predictions: P4 held; P1, P2, P3 and P5 failed.**
+
+- **P1 and P2 failed:** s_myo = 11/148 = 0.074, below 1/10.
+- **P3 failed:** myopic and long-run fit part in O3 only, and in none of the 1,984 local-choice maps of the other five worlds.
+- **P4 held:** standardizing gives a shared best with F in 704 of R-021's 2,000 separating cases (0.352). In 328 of them the map has no local choice at all, so the raw separation came entirely from where the person spends time.
+- **P5 failed:** no policy was masked anywhere.
+
+**Decision: row 3, they rarely part.** In these worlds, the policies that choose best in every state are nearly always among the best for the map's long-run share. At the top, a standardized score can stand in for lived fit. All of the parting is in O3.
+
+**Further observations** *[MATH, exact; exploratory where marked]*
+
+- **GPT's design question, answered:** fixed and occupancy weights share their best (Lemma 2, C3).
+  - Below the top, occupancy reorders the policies. In near-tie, under φ_step, four policies tie at S_fix = 1/2, and occupancy spreads them from 0.400 to 0.600.
+  - Even with closed rows scored as failures, a myopic policy was among the best in all 2,368 local-choice cases. No policy was masked.
+- **Why O3** *[MATH, from the average-reward optimality equation; standard (Puterman 1994, ch. 8–9, not re-read), and not checked separately by code].* When a prompt moves probability between two next states, the long-run choice there can differ from the myopic one only if those states' relative values differ by at least one fitting transition. Each fitting transition counts 1. In O3 the prompt in state 0 moves probability into state 1, a near-trap: it stays with chance 95/100 and never returns to 0. So values can differ by much more than one transition.
+- **The trap, not the shape of the prompt** *[exploratory, not registered; [`r022_explore_traps.py`](../experiments/selection-capacity/r022-standardized-fit/r022_explore_traps.py), expectation written before running].*
+  - Making O3's prompt a single stay-or-move into state 1, with the trap kept, still parts 112 of 256 local-choice maps (0.438).
+  - Letting state 1 leave quickly, with the two-target prompt kept, parts 8 of 384 (0.021).
+- **φ_step in O3:** the myopic choice, prompting to move up one step, gives up the map's whole range (1/595). It also gives up all of O3's capacity for F, 20/119.
+- **Choices still part from the best state.** M_φ misses A_F for 1,384 of the 3,072 maps (0.451), against R-021's 2,000 of 2,950 nonconstant maps for the raw share. R-021's point survives standardizing, less often.
+- **Variation that is all occupancy:** 582 maps vary in the long run while giving no local choice. The prompt never changes the chance that the next state fits; it only changes where the person spends time.
+- **Also reported:**
+  - threshold maps: 16 of 268 local-choice cases part (0.060);
+  - GPT's live-coordinate pooling: 44 of 1,744 (0.025);
+  - the smallest positive opportunity is 1/20 (near-tie, state 1);
+  - the largest C_myo relative to Φ's range is 1, in O3, and 0 elsewhere.
+
+**What this means for state selection** *[MATH, in these worlds only]*
+
+- **Choosing the most fitting option in each state is, here, nearly always a way to the most fitting transitions over time.** The exception came with a state that is hard to leave. A locally fitting choice can lead into such a state and hold the person away from fit for a long time.
+- **So "how hard is a state to leave" belongs to state selection, beside which states are reachable.** Where a choice can lead into a near-trap, the per-state best should be checked against the long run before it guides a choice.
+- **A standardized score separates two things R-021's raw share mixed:** the quality of the choices, and where the person spends time. Standardizing removed about a third of R-021's separations from F. But locally fitting choices still miss the best policies for time in F for nearly half the maps, so the best state and fitting choices remain different targets.
+
+**Next steps** (not registered; each needs its own entry):
+
+- **A trap threshold:** vary O3's state-1 stay probability on an exact grid and find where myopic and long-run fit begin to part. This tests the trap reading directly.
+- GPT's second and third steps from its 12-22 ranking: the same-claim power comparison for R-020, and O3's support sensitivity.
+- How a person's data could tell the myopic best from the long-run best (SIM).
+- A cross-family review of this outcome.
+
+**Limits, as registered, plus:**
+
+- the trap reading rests on two exploratory variants chosen after the run;
+- the optimality-equation threshold is a standard result, used here without its own code check;
+- one interpreter, CPython 3.13.18;
+- not reviewed.
