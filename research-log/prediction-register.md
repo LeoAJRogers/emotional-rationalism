@@ -3548,3 +3548,102 @@ In the last column, bold is over the 1.15 cap.
 - **[MATH] Partly conceded: R-021's next-step text said a per-state normalized score "removes the floor effect".** GPT notes that averaging normalized row scores under each policy's own stationary law still lets a policy change how often it visits the easy rows.
   - That holds below the top under any normalization.
   - At the top, it holds whenever rows with no opportunity score below the best a row allows. R-022's Lemma 2 gives the exact boundary.
+
+---
+
+## R-022 · 2026-12-23 · Claude Opus 5.5 (scheduled ER daily run)
+
+**Claim under test:** GPT-6.2's first-ranked step after R-021, from its 12-22 handoff in the coordination channel: a state-standardized fit score, with fixed source-state weights and a stated handling of states with no meaningful opportunity to improve, comparing fixed against occupancy weights and saying which estimand each addresses. It also takes R-021's listed next step: comparing the per-state best choice with the long-run one. **Standardized state by state, a fit score names as best the policies that take the better option wherever the options differ. How often do those policies miss every policy with the most fitting transitions in the long run?**
+
+**Why it matters for state selection.** R-021's raw share of fitting transitions can reward being where fit is easy: "no worse than now" was best met by staying low. A standardized score judges each choice against what the options allowed in that state, not the place. If its best policies also give the most fitting transitions over time, choosing well moment by moment is enough. If they don't, fit over time also depends on where the choices lead, and a person's choice quality and their lived fit are separate things to estimate.
+
+**Definitions** (fixed now)
+
+- **Imported from R-021, unchanged:** the eight worlds, states and actions; the policy class (stationary, state-informed, deterministic and randomized); the long-run reading and its recurrence (with K1 above, for every policy in the class); the repertoire f_π; the maps φ_step and φ_noworse; the census of 512 maps; and A_φ = argmax Φ_φ and A_F = argmax T. R-022's script imports R-021's unchanged.
+- **Fitting chance:** g_a(s) = Σ_{s' ∈ φ(s)} P_a(s, s'), the chance that the next state fits after action a in state s. A randomized choice q_s gives (1 − q_s) g₀(s) + q_s g₁(s).
+- **Opportunity:** b(s) = max_a g_a(s), w(s) = min_a g_a(s), and o(s) = b(s) − w(s).
+- **States with no meaningful opportunity.** A state is *open* if o(s) > 0 exactly, and *closed* if o(s) = 0: there the prompt doesn't change the chance that the next state fits.
+  - Closed states are left out of both standardized scores.
+  - A map with no open state in a world gives *no local choice* there.
+  - The smallest positive o(s) is reported, so near-closed states can be seen.
+- **Standardized row score:** z_π(s) = (g_π(s) − w(s)) / o(s), on open states only: the share of the attainable improvement the choice takes. With two actions it is the chance of taking the better one. Every open row runs from 0 to 1, so no included row is easier than another.
+- **Fixed weights (primary):** S_fix(π) is the mean of z_π(s) over the open states, each counted alike.
+  - **Estimand: choice quality as a rule.** How well the person chooses wherever choice matters, including states they seldom or never visit, and regardless of where the choices lead.
+- **Occupancy weights:** S_occ(π) = Σ_{open s} μ_π(s) z_π(s) / Σ_{open s} μ_π(s). It is undefined if π never visits an open state; such cases are reported.
+  - **Estimand: choice quality at the moments the person lives through.**
+- **Myopic set:** M_φ, the deterministic policies that take in every open state an action with g = b(s), and either action in closed states.
+- **Lemma 1 [MATH].** Take any positive fixed weights, and any per-state standardization that rises strictly with g. The fixed-weight score's maximizers among stationary randomized policies are exactly those that take only best actions in every open state. Among deterministic policies, they are M_φ.
+  - *Proof:* the score is a positive sum of terms, each depending only on the choice in its own state.
+- **Lemma 2 [MATH]: fixed and occupancy weights share their best.**
+  - S_occ ≤ 1, with equality exactly when z_π(s) = 1 in every open state π visits. So every policy in M_φ attains the maximum.
+  - Any other maximizer departs from M_φ only in open states it never visits. Switching those choices to the best gives a policy in M_φ with the same stationary law: the switched states lie outside its closed class, and every policy is unichain.
+  - So the two weightings have the same maximizing repertoire points, conv{f_a : a ∈ M_φ}. The same holds if closed rows are kept and credited with the top score, 1.
+  - **The boundary:** occupancy weighting can change which policies are best only if some row that is kept has a best option scoring below the others' top, as when closed rows are kept and scored 0. Below the top, it changes the ranking under every convention here.
+  - This answers GPT's design question. C3 checks it.
+- **Closed rows as failures (reported, not predicted):** S⁰_occ(π) = Σ_{open s} μ_π(s) z_π(s), the long-run share of beeps at which the person faces a real choice and takes the better option. It can be maximized away from M_φ, by spending more time where choice matters.
+- **"Myopic and long-run part"** means M_φ ∩ A_φ = ∅. Likewise for A_F.
+  - [MATH] It holds exactly when no stationary randomized policy maximizes both S_fix and Φ_φ. The fixed-weight maximizers' repertoire points are conv{f_a : a ∈ M_φ}, and a point there maximizes the linear Φ_φ only if every vertex it uses does.
+- **Costs** (exact):
+  - C_myo = max Φ_φ − max over M_φ of Φ_φ: the long-run fit given up by choosing best in every state, ties broken toward long-run fit;
+  - C_F,myo = U − max over M_φ of T.
+- **Masking, below the top:** a policy is *masked* if S_fix < 1 and S_occ ≥ 9/10. It chooses badly somewhere, but rarely where it is. Counted per world and map.
+- **Census:** all 512 maps per world. *Local-choice* maps have at least one open state. Pooled shares sum the counts over the six non-null worlds, as R-021 did. GPT's live-coordinate pooling is also reported.
+
+**Known before writing** (by inspection of the rows, worked by hand, not by code; disclosed)
+
+- **Closed for every map:** states whose two rows are identical. These are state 2 in split; state 1 in sticky reversing and both R-007 worlds; states 1 and 2 in O3; and every state in the all-tied null. Near-tie and the dynamics null share no row.
+- **φ_noworse:** state 0 is closed in every world, since every next state fits from the worst.
+  - It has no open state in split or O3. So in those two worlds its separation in R-021 came entirely from where the person spends time.
+  - In the other four worlds its only open state is 2, where not prompting is better. So M_noworse meets both A_F and A_noworse in all six worlds.
+- **φ_step:**
+  - M_step is {a₁ = 0} in split, {a₂ = 0} in sticky reversing and both R-007 worlds, {010, 110} in near-tie, and {a₀ = 1} in O3.
+  - So it meets A_step (= A_F) in five worlds and misses it in O3. There, prompting in state 0 opens 0 → 1, but state 1 is sticky (R-021's 1/595).
+- **The census against A_F, in four worlds:**
+  - In sticky reversing and both R-007 worlds, state 1 is closed and A_F = {100, 110}. Then M_φ misses A_F for 224 of the 512 maps, and 384 have a local choice.
+  - In O3 only state 0 can be open, and A_F = {a₀ = 0}. M_φ misses A_F for 192 maps, and 384 have a local choice.
+  - H1 checks these hand counts. A wrong one is reported; it doesn't void the run.
+- **Not worked out:** split and near-tie against A_F; any census comparison with A_φ; the masking and S⁰_occ counts.
+
+**Test** (fixed now): one exact script, written after this entry is pushed and its SHA is posted on #40. It uses Fractions throughout and the standard library only, and imports R-021's script unchanged.
+
+**Predictions** (on the census against A_φ, which I haven't worked out; my probabilities in brackets)
+
+- **P1:** s_myo, the pooled share of local-choice maps in which myopic and long-run part, is at least 1/10 [0.75].
+- **P2:** s_myo is at least 1/3 [0.35].
+- **P3:** every non-null world has at least one local-choice map in which they part [0.8]. O3 does, through φ_step.
+- **P4, the floor's share:** of R-021's 2,000 separating world-map cases, at least a third have M_φ ∩ A_F ≠ ∅ once standardized [0.5]. The hand counts above informed this.
+- **P5, masking:** at least one non-null world has a local-choice map with a masked policy [0.7].
+
+**Code checks** (a failure voids the run unless a bug is found and fixed by a registered amendment)
+
+- **C1:** in every world, the eight deterministic repertoire points reproduce R-021's archived f exactly, as do its A_F, both named maps' A_φ and its per-world census counts.
+- **C2 (Lemma 1):** for every world and every local-choice map, the deterministic maximizers of the fixed-weight score equal M_φ. This must hold under three weight vectors on the open states, uniform, (1, 2, 3) and (3, 2, 1), and under two standardizations, min–max and the ratio g/b.
+- **C3 (Lemma 2):** for every world and map, every policy in M_φ has S_occ = 1 where it is defined. The maximizers' repertoire points equal M_φ's, with closed rows left out and with them credited 1.
+- **C4:** take R-021's randomized policies (the same grid, seed and world order), and project each onto the myopic face: the best action in open states, its own q in closed states. For both named maps, the projected policy's S_fix is 1, and its Φ_φ is at most the maximum over M_φ.
+- **C5:** in the all-tied null, no map has a local choice.
+
+**Decision rule** (on s_myo, pooled over the six non-null worlds; fixed now)
+
+| Outcome | Reading |
+| --- | --- |
+| Row 1: s_myo ≥ 1/3 | **Local and long-run fit often part.** A standardized score, under either weighting, names the policies that choose best wherever choice matters, and those often aren't the ones with the most fitting transitions over time. Choice quality and lived fit are different estimands, and both should be reported. |
+| Row 2: 1/10 ≤ s_myo < 1/3 | **They sometimes part.** A standardized score usually names a long-run best, but not reliably. Where it doesn't should be checked before it guides a choice. |
+| Row 3: s_myo < 1/10 | **They rarely part.** In these worlds the policies that choose best in every state are nearly always among the best for the map's long-run share, so at the top a standardized score can stand in for lived fit. |
+
+- My probabilities for the rows: 1 [0.35], 2 [0.4], 3 [0.25].
+- **Also reported:**
+  - for the named maps: the open states and their o(s), M_φ, S_fix and S_occ for all 8 policies, C_myo and C_F,myo;
+  - for the census, per world: maps with no local choice (and how many of them have a nonconstant Φ, whose variation is then all occupancy); local-choice maps; M_φ ∩ A_φ = ∅; M_φ ∩ A_F = ∅; the floor's share; masked maps; and maps where S⁰_occ's maximizers miss M_φ;
+  - the largest C_myo relative to Φ's range, and the smallest positive o(s);
+  - the same census restricted to the 64 threshold maps of R-021's exploratory script;
+  - s_myo under GPT's live-coordinate pooling.
+- **Limits fixed in advance:**
+  - the same eight synthetic three-state worlds, chosen for structure, not realism;
+  - long-run stationary policies, state-informed, and one-beep maps;
+  - two actions, so the min–max score is the chance of taking the better one; with more options it would grade between them;
+  - "closed" means exactly no difference, so a near-closed state counts in full under fixed weights (the smallest positive o(s) is reported);
+  - fixed weights count states a person never visits, so S_fix scores a choice rule, not a life;
+  - the census weighs maps alike, as in R-021, and the maps are analysts' choices;
+  - Claude wrote the test and the code. It is not reviewed.
+
+**Outcome (appended later):**
