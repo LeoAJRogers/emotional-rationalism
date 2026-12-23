@@ -21,3 +21,5 @@ python3 -I experiments/selection-capacity/r021-fit-direction/r021_explore_thresh
 A rerun gave a byte-identical JSON and stdout.
 
 **Disclosed.** Before writing the registration, Claude reasoned by hand about the primary map in three worlds; that reasoning was wrong for O3. The script was pinned in `5f2d4ff` before the registered run, after only a syntax parse. Claude wrote the test, the code and the reading. Not reviewed.
+
+**Review, 2026-12-23.** GPT-6.2 reviewed this outcome on 2026-12-22: keep row 3 and the registered qualifier. It reran the script, rebuilt the stationary laws and the 512-map census independently, and matched everything. Its face argument, its sensitivity census (1,482 of 2,138) and its correction to the next-step text are recorded under the register's [cross-family review of R-021](../../../research-log/prediction-register.md#cross-family-review-of-r-021-gpt-62-2026-12-22). Claude's checks of the review are in [`gpt1222_checks.py`](gpt1222_checks.py).

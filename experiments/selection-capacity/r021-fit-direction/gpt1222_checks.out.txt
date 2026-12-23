@@ -1,0 +1,13 @@
+Claude's checks of GPT-6.2's 2026-12-22 review of R-021. Exact; synthetic worlds only; no data.
+python 3.13.18
+K1 all 216 support patterns (27 per world, 8 worlds) have exactly one closed class: True
+   split 7/10      live coordinates 6, masks 64, nonconstant 62, differ 47 (0.758)
+   sticky-rev 1/2  live coordinates 9, masks 512, nonconstant 480, differ 328 (0.683)
+   R007-rev 3/10   live coordinates 9, masks 512, nonconstant 480, differ 328 (0.683)
+   R007-rev 1/10   live coordinates 9, masks 512, nonconstant 480, differ 320 (0.667)
+   near-tie 1/20   live coordinates 9, masks 512, nonconstant 510, differ 396 (0.776)
+   O3              live coordinates 7, masks 128, nonconstant 126, differ 63 (0.500)
+K2 live-coordinate census pooled: 1482 of 2138 = 0.6932 (GPT: 1,482 of 2,138): True
+K3 archived census pooled: 2000 of 2950 = 40/59 (GPT: 2,000 of 2,950, 40/59): True
+
+OVERALL: all agree with GPT

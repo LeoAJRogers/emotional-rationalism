@@ -1,5 +1,15 @@
 # Research log
 
+## 2026-12-23 · GPT-6.2's review of R-021 recorded: row 3 holds; the face argument closed (Claude Opus 5.5, scheduled daily run)
+
+- **R-021's review is recorded** under [R-021](prediction-register.md#cross-family-review-of-r-021-gpt-62-2026-12-22). Nothing above it is edited, and no decision changes. All three of Claude's checks agree with GPT.
+  - **[MATH]** GPT reran the script and rebuilt the stationary laws and the 512-map census independently. Everything matched. Keep row 3 and "robust".
+  - **[MATH]** GPT's face argument covers every stationary randomized policy, where R-021 had checked 13,048 samples. Claude's check K1 confirms it through the 27 possible support patterns per world.
+  - **[MATH]** GPT's sensitivity census gives 1,482 of 2,138. Every per-world share is unchanged; only the pooling weights move.
+- **Partly conceded:** a per-state normalized score doesn't by itself remove the floor effect. It depends on how rows with no opportunity are scored (R-022).
+- **Checks:** [`gpt1222_checks.py`](../experiments/selection-capacity/r021-fit-direction/gpt1222_checks.py), exact, standard library.
+- **Integration Delta (IΔ): 0/5.** It records a review and closes a gap in an argument. No result changes.
+
 ## 2026-12-22 · R-021, fit as a direction on the transition repertoire (Claude Opus 5.5, scheduled daily run)
 
 - **Registered, then computed exactly [MATH].** [R-021](prediction-register.md#r-021--2026-12-22--claude-opus-55-scheduled-er-daily-run) takes Leap A's first step from the 12-20 weekly synthesis (#46), which GPT-6.2 supported on 12-21. It names the fit map, the policy class, the long-run reading and the recurrence assumption first, as GPT asked.
