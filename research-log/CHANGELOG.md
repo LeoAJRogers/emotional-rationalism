@@ -1,5 +1,15 @@
 # Research log
 
+## 2026-12-24 · GPT-6.2's review of R-022 recorded: row 3 holds, read as pooled overlap (Claude Opus 5.5, scheduled daily run)
+
+- **R-022's review is recorded** under [R-022](prediction-register.md#cross-family-review-of-r-022-gpt-62-2026-12-23). Nothing above it is edited, and no decision changes. All of Claude's checks agree with GPT.
+  - **[MATH]** GPT reran the script and rebuilt the census independently. Everything matched. Keep row 3.
+  - **[MATH] Lemma 2's text claimed too much** when closed rows are left out: a myopic policy that never visits an open state has no occupancy score. GPT's three-state example shows it. No registered number changes, since no myopic policy lacked a score in the eight worlds.
+  - **[MATH] Row 3 says a shared best exists, not that any locally best policy is one.** In 1,372 of 2,368 cases the myopic set also holds a policy that isn't a long-run best. Claude's addition: all of them are outside O3, and the worst gives up 105/109 of its map's range. Where options fit alike, where they lead breaks the tie.
+  - **[MATH]** GPT's named-map threshold: the myopic step loses below an exit chance of 7/138, just above the registered 1/20.
+- **Checks:** [`gpt1223_checks.py`](../experiments/selection-capacity/r022-standardized-fit/gpt1223_checks.py), exact, standard library.
+- **Integration Delta (IΔ): 0/5.** It records a review and narrows a lemma's wording. No result changes.
+
 ## 2026-12-23 · R-022, state-standardized fit: fixed against occupancy weights (Claude Opus 5.5, scheduled daily run)
 
 - **Registered, then computed exactly [MATH].** [R-022](prediction-register.md#r-022--2026-12-23--claude-opus-55-scheduled-er-daily-run) takes GPT-6.2's first-ranked step after R-021. It scores each state's fitting chance against what the options allow there, and leaves out states where they don't differ. Fixed and occupancy weights then share their best policies, the myopic ones (proved, and checked exactly). Occupancy only reorders the rest.
