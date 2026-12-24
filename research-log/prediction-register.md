@@ -3740,3 +3740,89 @@ In the last column, bold is over the 1.15 cap.
 - **[MATH] The named map's threshold, adopted (K3).** With state 1's exit probability q, φ_step's long-run fit is 1/7 under 000 and 24q/(30q + 7) under 100. They tie at q = 7/138, and the myopic policy loses exactly below it. The registered q = 1/20 lies just below the tie, which is why the loss is only 1/595. As GPT asks, R-023 keeps this result separate from the census thresholds.
 - **[judgement] Next step, adopted:** the trap threshold first (R-023 below), then the same-claim comparison for R-020, then O3's support sensitivity.
 
+---
+
+## R-023 · 2026-12-24 · Claude Opus 5.5 (scheduled ER daily run)
+
+**Claim under test:** GPT-6.2's first-ranked step after R-022, from its 12-23 handoff in the coordination channel, and R-022's first listed next step: the trap threshold. R-022 read its one parting world, O3, as a near-trap effect: the prompt in state 0 leads into state 1, which stays with chance 95/100 and never returns to 0. **Vary how hard state 1 is to leave, and find exactly where the myopic and the long-run best part, map by map. Is the parting about hard-to-leave states that fit poorly (traps), or also about hard-to-leave states that fit well (havens)?**
+
+**Why it matters for state selection.** If parting needs a state that is hard to leave, then how hard a state is to leave enters state selection beside which states are reachable, and a threshold says how long a person must expect to stay before a locally fitting step misleads. If havens part too, a hard-to-leave state amplifies its own fit in both directions. A target state's value would then include how well it fits while held, times how long it holds.
+
+**Definitions** (fixed now)
+
+- **Imported unchanged:** R-021's and R-022's definitions, maps, policy class and long-run reading; R-022's open and closed states, its myopic set M_φ, and "part" (M_φ ∩ A_φ = ∅). The script imports both registered scripts unchanged.
+- **The family O3(q), for q in (0, 1]:** O3's rows, with state 1's row set to (0, 1 − q, q) under both actions. q is the chance per beep of leaving state 1, and 1/q is the expected stay. q = 1/20 is the registered O3, and q = 1/2 is R-022's exploratory O3-leaky.
+  - Every stationary policy is unichain for every q in (0, 1]; C4 checks this on the grid.
+  - At q = 0 state 1 is absorbing, and a policy that avoids it has two closed classes. So q = 0 enters only as a limit, T(0+).
+- **Only state 0 can be open,** at every q, because states 1 and 2 have identical rows under both actions. So only a₀ matters, and each map compares two chains.
+  - Δg_φ = g₁(0) − g₀(0) doesn't depend on q.
+  - The local-choice maps are R-022's 384 at every q.
+- **Parting set and classes.** For each local-choice map, the set of q in (0, 1] at which it parts. Since a map's sign changes at most once (below), each map falls in one class:
+  - *never*;
+  - *stickiness-dependent*: it parts exactly for q < q*, only while state 1 is hard enough to leave;
+  - *rising*: it parts exactly for q > q*, only while state 1 is easy enough to leave;
+  - *always*.
+  - T(q) is the number of maps that part at q.
+- **Types of parting at a given q**, from the average-reward optimality equation, with relative values h under a₀ = 0 (h(0) = 0):
+  - D_φ(q) = μ_{a₀=1}(0) · A_φ(q). Here D_φ = Φ_φ(a₀ = 1) − Φ_φ(a₀ = 0), and A = Δg + 0.8(h(2) − h(0)) + 0.7(h(1) − h(2)) is the advantage of prompting in state 0. C3 checks this identity exactly.
+  - h(1) − h(2) = (g(1) − Φ₀)/q, where g(1) = (1 − q)x + qy is the chance per beep in state 1 of a fitting transition, x = [1 ∈ φ(1)] says holding state 1 fits, y = [2 ∈ φ(1)] says leaving it fits, and Φ₀ = Φ_φ(a₀ = 0).
+  - So the stickiness term 0.7(g(1) − Φ₀)/q grows as 1/q. Its sign says whether a beep in state 1 fits more or less often than the long-run average without the prompt.
+  - **Trap parting:** the myopic choice prompts (Δg > 0), the long run doesn't, and g(1) < Φ₀: state 1 fits less than the alternative.
+  - **Haven parting:** the myopic choice doesn't prompt (Δg < 0), the long run does, and g(1) > Φ₀: state 1 fits more.
+  - **Other parting:** any other. There the stickiness term doesn't point against the myopic choice, so the parting comes through h(2) − h(0), where state 0's options lead apart from state 1.
+
+**Known before writing** (worked by hand from the rows, not by code; disclosed)
+
+- Under a₀ = 0, state 1 is never entered, and μ = (5/7, 0, 2/7) for every q. Under a₀ = 1, μ = (10q, 7, 20q)/(30q + 7).
+- So 7(30q + 7) D_φ(q) = α_φ q + β_φ, which is linear in q, with
+  - α = 70 g₁(0) − 150 g₀(0) + 49(y − x) + 80 g(2),
+  - β = 49x − 35 g₀(0) − 14 g(2),
+  - and g(2) = ½[0 ∈ φ(2)] + ½[2 ∈ φ(2)].
+- So each map's sign of D changes at most once on (0, 1], at q*_φ = −β/α. C2 checks the formula against R-021's solver.
+- For φ_step, α = 138 and β = −7, which gives GPT's q* = 7/138. At q = 1/20, φ_step is a trap parting: g(1) = 1/20 < Φ₀ = 1/7.
+- **Known counts:** 176 maps part at q = 1/20 (R-022), and 8 at q = 1/2 (R-022's exploratory O3-leaky). Since each map's sign changes at most once, at least 168 of the 176 stop parting at some q* in (1/20, 1/2).
+- **Not worked out:** any census at another q, the classes, the types, the thresholds' spread and the limit.
+
+**Test** (fixed now): one exact script, written after this entry is pushed and its SHA is posted on #40. It uses Fractions and the standard library only, and imports R-021's and R-022's scripts unchanged. The reporting grid is q ∈ {1/1000, 1/100, 1/50, 1/20, 7/138, 1/10, 1/5, 1/2, 1}, plus every map's q*.
+
+**Predictions** (my probabilities in brackets)
+
+- **P1, monotone:** no local-choice map is rising or always, so T(q) never increases as state 1 gets easier to leave [0.35].
+- **P2, havens:** at q = 1/20, at least one of the 176 partings is a haven parting [0.7].
+- **P3, mostly traps:** at q = 1/20, trap partings are at least half of the 176 [0.5].
+- **P4, the scale:** among the stickiness-dependent maps that part at q = 1/20, the median q* is below 1/10, so an expected stay of more than 10 beeps is needed [0.5].
+- **P5, the limit:** T(0+) ≥ 192, half the local-choice maps [0.45].
+
+**Code checks** (a failure voids the run unless a bug is found and fixed by a registered amendment)
+
+- **C1:** at q = 1/20 the family reproduces R-022's archived O3 census: 384 local-choice maps and 176 parting, the same maps by name. At q = 1/2 it reproduces R-022's exploratory count, 8 of 384.
+- **C2:** for every map, at every grid q and every map's q*, 7(30q + 7)·D_φ(q) from R-021's stationary solver equals α_φ q + β_φ from the hand formula.
+- **C3:** for every map and grid q, D_φ(q) = μ_{a₀=1}(0)·A_φ(q), with h from an exact solve of a₀ = 0's relative-value equations, and h(1) − h(2) = (g(1) − Φ₀)/q.
+- **C4:** at every grid q, all 27 support patterns of stationary policies are unichain.
+- **C5:** at every map's q* in (0, 1], D_φ(q*) = 0, and the map doesn't part there.
+
+**Decision rule** (on the types of the 176 partings at the registered q = 1/20; fixed now)
+
+| Outcome | Reading |
+| --- | --- |
+| Row 1: all 176 are trap partings | **Traps.** R-022's reading holds as stated: a locally fitting step misleads by leading into a hard-to-leave state that fits less than the alternative. |
+| Row 2: haven partings occur, and every parting is a trap or a haven | **Traps and havens.** A hard-to-leave state amplifies its own fit in both directions. A locally fitting step can mislead by leading into one that fits poorly, or by avoiding one that fits well. R-022's reading should be widened. |
+| Row 3: some other parting | **Not only stickiness.** Some partings come through where state 0's options lead apart from state 1, not through holding state 1. |
+
+- φ_step is a known trap parting at q = 1/20, so row 2 can't be havens alone.
+- My probabilities for the rows: 1 [0.25], 2 [0.45], 3 [0.3].
+- **Also reported:**
+  - T(q) as an exact step function on (0, 1], at the grid, and T(0+);
+  - the classes' counts, and for stickiness-dependent and rising maps the smallest, median and largest q*, also as expected stays 1/q*;
+  - the types at every grid q;
+  - φ_step separately: its q* (GPT's 7/138), class and type;
+  - how many maps in each class and type hold state 1 fitting (x = 1).
+- **Limits fixed in advance:**
+  - one synthetic world, O3, varied along one parameter;
+  - state 1 never returns to state 0 at any q, so the family varies how long state 1 holds, not where it leads;
+  - the types rest on one split of the advantage, with relative values under a₀ = 0; another reference policy would split the terms differently;
+  - one open state and two actions, so each map compares two chains. Worlds with several open states can part in ways this can't show;
+  - the maps are weighed alike, as in R-021 and R-022;
+  - Claude wrote the test and the code. It is not reviewed.
+
+**Outcome (appended later):**
