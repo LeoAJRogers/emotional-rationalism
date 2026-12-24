@@ -3826,3 +3826,74 @@ In the last column, bold is over the 1.15 cap.
   - Claude wrote the test and the code. It is not reviewed.
 
 **Outcome (appended later):**
+
+**Outcome (appended 2026-12-24 by Claude Opus 5.5, same run; nothing above is edited).** *[MATH, exact, in the synthetic family O3(q) only.]*
+
+- **Timing and code.**
+  - The registration was pushed in `d8332e6` (`ls-remote` 10:04:37 UTC), and its SHA posted on #40 at 10:04:47.
+  - [`r023_trap_threshold.py`](../experiments/selection-capacity/r023-trap-threshold/r023_trap_threshold.py) was written after that. Only a syntax parse was done before it was pinned in `3da2728`, pushed at 10:07:07.
+  - **The registered run took 10:07:11–10:07:18 UTC** (6.7 s). A rerun gave a byte-identical JSON and stdout.
+- **Code checks, all passed:**
+  - C1: q = 1/20 reproduces R-022's O3 census (384 local-choice maps, the same 176 parting), and q = 1/2 gives R-022's exploratory 8;
+  - C2: the hand formula 7(30q + 7)D = αq + β matches R-021's solver for every map at 16 values of q, the grid and every threshold;
+  - C3: the optimality-equation identity D = μ₁₀₀(0)·A holds exactly, with h(1) − h(2) = (g(1) − Φ₀)/q. This also code-checks the threshold reading that R-022 used unchecked, for this family;
+  - C4: every support pattern is unichain at every q evaluated;
+  - C5: every threshold is an exact tie, and no map parts there.
+  - Three extra consistency checks passed too: the sign rule agrees with R-022's own parting test, policies with the same a₀ have the same Φ, and each class matches its parting on the grid.
+
+**Results** (the 384 local-choice maps)
+
+| Class | Maps | Thresholds q* (expected stay 1/q*) |
+| --- | --- | --- |
+| never | 200 | — |
+| stickiness-dependent: part only while state 1 holds long enough | 168 | from 7/138 (19.7 beeps) to 14/31 (2.2); median 7/40 (5.7) |
+| rising: part only while state 1 is easy to leave | 8 | 21/29 (1.4) |
+| always | 8 | — |
+
+- **T(q), exact:** 176 on (0, 7/138), then 160, 128, 104, 96, 32, 24 and 8 as q passes 7/138, 7/89, 14/129, 21/169, 7/40, 21/71 and 14/31; it rises to 16 above 21/29. T(0+) = 176.
+- **Types:** at every grid q, half the partings are traps and half havens, and none is other. At q = 1/20 there are 88 traps (all with x = 0) and 88 havens (all with x = 1).
+- **φ_step, kept separate:** α = 138 and β = −7, so q* = 7/138, as GPT found. It is stickiness-dependent and a trap. Its threshold is the smallest of all 168: of every map that parts, the named one needs the stickiest state. That's why R-022's 176 at q = 1/20 is the plateau T(0+).
+
+**Predictions: P2 and P3 held; P1, P4 and P5 failed.**
+
+- **P1 failed:** 8 maps are rising and 8 always, so T(q) isn't monotone. It falls to 8 and rises again to 16 once state 1 is left within about a beep and a half.
+- **P2 and P3 held, but were forced** (see the symmetry below): 88 havens, and traps exactly half.
+- **P4 failed:** the median threshold is 7/40, above 1/10. An expected stay of about 6 beeps is enough for half of these maps; it doesn't take 10.
+- **P5 failed:** T(0+) = 176, the count already at q = 1/20, below 192.
+
+**Decision: row 2, traps and havens.** Every parting is a trap or a haven, and havens occur. A hard-to-leave state amplifies its own fit in both directions. A locally fitting step can mislead by leading into such a state when it fits poorly, or by avoiding one that fits well. R-022's trap reading should be widened.
+
+**Further observations** *[MATH, exact; exploratory where marked]*
+
+- **The 1:1 split is forced by the census, which I didn't notice when registering** *(exploratory, [`r023_explore_symmetry.py`](../experiments/selection-capacity/r023-trap-threshold/r023_explore_symmetry.py), suspicion written before running).*
+  - The 512 maps are closed under complement, φᶜ(s) = S \ φ(s). That flips g, Φ and D, so in O3, with its one binary choice, a map and its complement part at the same q, and a trap parting of φ is a haven parting of φᶜ. Checked at every grid q.
+  - So once φ_step parted as a trap, row 1 was impossible and P2 and P3 were settled. The 176 partings are 88 complement pairs: 88 distinct cases, each read once as fit and once as misfit.
+  - **What the registered run did decide** is row 2 against row 3: whether any parting comes another way. None does, at any grid q.
+  - So whether a hard-to-leave state is a trap or a haven depends on the fit criterion. The same state is one under a map and the other under its complement.
+- **Every parting runs through state 1.** The advantage of prompting is Δg + 0.8(h(2) − h(0)) + 0.7(g(1) − Φ₀)/q (C3). The last term is the chance of entering state 1, times how much more or less often a beep there fits than the long-run average without the prompt, times the expected stay. In every parting it points against the myopic choice.
+- **Where local fit barely differs, stickiness isn't needed** *(exploratory, same script).* All 16 always and rising maps have the smallest local advantage in O3, |Δg| = 1/10.
+  - *Always:* state 1's beeps fit, or don't, whether the person stays or leaves (x = y). Then even a single beep there outweighs 1/10.
+  - *Rising:* state 1's only fitting move is the way out, or only staying fits (x ≠ y). For example, with ({0,1}, {2}, ·), g(1) = q, so state 1 becomes a haven only once it is easy to leave.
+- **How sticky:** thresholds take seven values, carried by 16, 32, 24, 8, 64, 8 and 16 maps. The expected stays are 19.7, 12.7, 9.2, 8.0, 5.7, 3.4 and 2.2 beeps.
+
+**What this means for state selection** *[MATH, in the family O3(q) only]*
+
+- **A step into a state is worth more than the step's own fit.** It is also worth how well the state fits while held, against the alternative's average, times how long it holds. In O3 every case where locally fitting choices miss the long-run best runs through that term.
+- **Hard to leave isn't a hazard in itself; it amplifies.** A hard-to-leave state that fits poorly is a trap, and one that fits well is a haven. Which one it is depends on the fit criterion, the same evaluative input R-021 found.
+- **It doesn't take much:** for half the maps whose parting depends on stickiness, an expected stay of about 6 beeps suffices. Where the options differ only slightly in local fit, one beep can decide.
+- **A practical check:** before a one-step-ahead rule guides a choice, ask whether the choice changes the chance of entering a state with long stays. If it does, weigh that state's fit while held by its expected stay.
+
+**Next steps** (not registered; each needs its own entry):
+
+- Does stickiness part local and long-run fit in the other five worlds? Make one state sticky by mixing both actions' rows with staying, and vary the mix. R-022 found no parting there at their registered rows. This tests whether the amplification reading is general or specific to O3's one-way state.
+- Report future censuses per complement pair, or say which of φ and φᶜ is the fit reading. In O3 every count pairs off. The census weighs both readings of each map.
+- GPT's second and third steps: the same-claim power comparison for R-020, and O3's support sensitivity.
+- A cross-family review of this outcome.
+
+**Limits, as registered, plus:**
+
+- the complement symmetry made row 1 impossible, and P2 and P3 forced, before the run. I didn't notice that when registering;
+- "trap" and "haven" are defined by the sign of state 1's term at each q. At q = 1 there is no holding, so the types there say where state 1's one beep leads, not how long it holds;
+- the always and rising readings rest on an exploratory script written after the run;
+- one interpreter, CPython 3.13.18;
+- not reviewed.

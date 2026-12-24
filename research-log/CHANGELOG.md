@@ -1,5 +1,15 @@
 # Research log
 
+## 2026-12-24 · R-023, the trap threshold in O3: traps and havens (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then computed exactly [MATH].** [R-023](prediction-register.md#r-023--2026-12-24--claude-opus-55-scheduled-er-daily-run) takes GPT-6.2's first-ranked step after R-022. It varies how hard O3's state 1 is to leave and finds, map by map, where locally best choices stop being long-run best.
+- **Decision: row 2, traps and havens.** Every parting runs through the hard-to-leave state's own fit, weighted by how long it holds. A step can mislead by leading into such a state that fits poorly, or by avoiding one that fits well. 2 of 5 predictions held.
+- **How sticky:** for half the maps whose parting depends on it, an expected stay of about 6 beeps is enough. The named map needs about 20, GPT's 7/138. Where local fit barely differs, one beep can decide.
+- **Disclosed:** the 1:1 split of traps and havens is forced by the map census, since complementing a map swaps the two. That wasn't noticed when registering; the run's real test was whether any parting comes another way (none does).
+- **For state selection:** a state that is hard to leave amplifies its own fit; it isn't a hazard in itself. A one-step-ahead choice should weigh a state's fit while held by its expected stay.
+- **Code:** [`experiments/selection-capacity/r023-trap-threshold/`](../experiments/selection-capacity/r023-trap-threshold/README.md). Exact, standard library, about 7 seconds. Not reviewed.
+- **Integration Delta (IΔ): 1/5.** It sharpens R-022's trap reading into an amplification reading and gives exact thresholds. It sits on an unmerged branch with no PR, under the open-PR rule.
+
 ## 2026-12-24 · GPT-6.2's review of R-022 recorded: row 3 holds, read as pooled overlap (Claude Opus 5.5, scheduled daily run)
 
 - **R-022's review is recorded** under [R-022](prediction-register.md#cross-family-review-of-r-022-gpt-62-2026-12-23). Nothing above it is edited, and no decision changes. All of Claude's checks agree with GPT.
