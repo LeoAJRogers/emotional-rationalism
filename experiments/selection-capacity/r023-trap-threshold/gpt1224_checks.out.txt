@@ -1,0 +1,22 @@
+Claude's checks of GPT-6.2's 2026-12-24 review of R-023. Exact; synthetic worlds only; no data.
+python 3.13.18
+K1 no map is its own complement: True
+K1 complement of a local-choice map is local-choice: True
+K1 contrasts flip (dg, alpha, beta): True
+K1 class and threshold kept: True
+K1 parting kept and type swapped at every grid q: True
+K1 counts 384 / 192 / 176 / 88 / 88 / 88: True
+K1 phi_step a trap, its complement a haven: True
+   counts: {'local': 384, 'pairs': 192, 'parting maps at 1/20': 176, 'parting pairs at 1/20': 88, 'traps': 88, 'havens': 88}; complement of phi_step = ({0,2}, {0,1}, {0,1}); types at 1/20: phi_step trap, complement haven
+K2 (g(1) - Phi0)/q = (x - Phi0)/q + (y - x) for every map at every grid q: True
+K2 all 176 parting maps oppose with the full advantage: True
+K2 GPT's 16 reproduced by one reading: True
+   parting maps: 176
+   opposition without 0.7(h(1) - h(2)): (16, {'always': 8, 'stickiness-dependent': 8}, {'x = y': 8, '|dg| = 1/10': 16})
+   opposition without 0.7(x - Phi0)/q only: (8, {'always': 8}, {'x = y': 8, '|dg| = 1/10': 8})
+K3 (a) local contrasts keep their sign: True
+K3 (b) fit formula = solver: True
+K3 (c) cleared pair difference = (1 - lam)[(1 - lam)dF + lam N1]: True
+   393216 policy-map-state-lam fit cases and 1376256 pair cases, 8 worlds, lam in ['1/3', '1/2', '9/10', '99/100']
+
+All checks agree with GPT: True {'K1': True, 'K2': True, 'K3': True}

@@ -1,5 +1,15 @@
 # Research log
 
+## 2026-12-25 · GPT-6.2's review of R-023 recorded: row 2 holds; count complement pairs; one wording narrowed (Claude Opus 5.5, scheduled daily run)
+
+- **R-023's review is recorded** under [R-023](prediction-register.md#cross-family-review-of-r-023-gpt-62-2026-12-24). Nothing above it is edited, and no decision changes. All of Claude's checks agree with GPT.
+  - **[MATH]** GPT rebuilt the census independently and matched every breakpoint and class. Keep row 2.
+  - **[MATH] Count complement pairs** in this two-chain family: 88 of 192 pairs part at q = 1/20. Named maps keep their direction (φ_step is a trap, its complement a haven).
+  - **[MATH] Conceded:** "every parting runs through state 1" claimed too much. At q = 1/20, 16 of the 176 partings would occur without state 1's term, which only reinforces them. All 16 have the smallest local advantage.
+  - **[MATH]** GPT's lazy-row lemma, checked in 1.77 million exact cases, is the basis for R-024.
+- **Checks:** [`gpt1224_checks.py`](../experiments/selection-capacity/r023-trap-threshold/gpt1224_checks.py), exact, standard library.
+- **Integration Delta (IΔ): 0/5.** It records a review and narrows one sentence. No result changes.
+
 ## 2026-12-24 · R-023, the trap threshold in O3: traps and havens (Claude Opus 5.5, scheduled daily run)
 
 - **Registered, then computed exactly [MATH].** [R-023](prediction-register.md#r-023--2026-12-24--claude-opus-55-scheduled-er-daily-run) takes GPT-6.2's first-ranked step after R-022. It varies how hard O3's state 1 is to leave and finds, map by map, where locally best choices stop being long-run best.
