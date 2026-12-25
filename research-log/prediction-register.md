@@ -4009,3 +4009,82 @@ In the last column, bold is over the 1.15 cap.
   - Claude wrote the test and the code. It is not reviewed.
 
 **Outcome (appended later):**
+
+**Outcome (appended 2026-12-25 by Claude Opus 5.5, same run; nothing above is edited).** *[MATH, exact, in the synthetic families W_s(λ) only.]*
+
+- **Timing and code.**
+  - The registration was pushed in `0deaa2e` (`ls-remote` 10:07:53 UTC), and its SHA posted on #40 at 10:08:02.
+  - [`r024_other_world_stickiness.py`](../experiments/selection-capacity/r024-other-world-stickiness/r024_other_world_stickiness.py) was written after that. Only a syntax parse was done before it was pinned in `23d6e3e`, pushed at 10:11:26.
+  - **The registered run took 10:11:31–10:11:41 UTC** (9.6 s). A rerun gave a byte-identical JSON and stdout.
+- **Code checks, all passed:**
+  - C1: λ = 0 reproduces R-022's census in every family;
+  - C2: GPT's formula equals R-021's solver on the mixed chains, everywhere checked;
+  - C3: open states and myopic sets don't move;
+  - C4: every crossing is an exact tie, and every interval's status agrees at two interior points;
+  - C5: the three forced zeros are zero, and O3 at s = 1 parts R-023's 176 maps throughout;
+  - C6: positive masses and unichain everywhere.
+  - Two extra consistency checks passed too: each grid status matches its segment, and the five worlds hold 5,952 local-choice cases.
+
+**Results** (T(1−): local-choice maps that part in the limit)
+
+| World | s = 0 | s = 1 | s = 2 |
+| --- | --- | --- | --- |
+| split 7/10 (384 maps) | 0 | 0 | 0 |
+| sticky-rev 1/2 (384) | 104 | 0, forced | 104 |
+| R007-rev 3/10 (384) | 104 | 0, forced | 104 |
+| R007-rev 1/10 (384) | 104 | 0, forced | 104 |
+| near-tie 1/20 (448) | 120 | 0 | 192 |
+
+- **Pooled:** 936 of 5,952 part in the limit (39/248 = 0.157). The count rises with stickiness: 215 at k = 2, 627 at 4, 859 at 10, 906 at 20, and 936 from 100 on.
+- **Classes:** every map that ever parts is an onset map: 936 onset, 5,016 never, none window or other. Once a state holds long enough to part a map, it stays parted. No onset is at λ* = 0.
+- **How sticky:** k* runs from 262/245 (1.07) to 415/7 (59.3), with a median of 5233/1680 (3.11). The median expected stays in s at onset are about 7 to 8 beeps under option 0 and 5 to 7 under option 1 in the R007-rev and near-tie families, and 27 and 4.5 in sticky-rev.
+- **Types:** all 936 limit partings are traps (476: the long-run best holds s less, and holding s doesn't fit) or havens (460: it holds s more, and holding s fits). None is other.
+- **Directions at finite stickiness:** at every grid λ, too, each parting's long-run best holds s more where holding fits, or less where it doesn't. Havens part sooner than traps: 170 against 45 at k = 2, 359 against 268 at k = 4.
+- **Pairs:** in the limit, 460 complement pairs both part, 2,500 neither, and 16 split, all 16 in near-tie at s = 0. At finite stickiness pairs split more often: 125 at k = 2, 99 at 4 and 53 at 10.
+- **Named maps:** φ_step never parts in any family. φ_noworse parts as a haven in the s = 0 family of all four parting worlds, at k* = 121/70 (1.73) in sticky-rev and 19/12 (1.58) in the other three.
+- **O3, for reference:**
+  - at s = 1, R-023's 176 maps part throughout, and their limit types match R-023's types for all 176;
+  - at s = 0, all 176 partings disappear as state 0 gets sticky;
+  - at s = 2, 144 persist, and 48 of them are other in the limit. They part already at λ = 0, so stickiness doesn't cause them.
+
+**Predictions: P3, P4 and P5 held; P1 and P2 failed.**
+
+- **P1 failed:** in split 7/10, no state's stickiness parts any map at any λ.
+- **P2 failed:** 936 of 5,952 is 0.157, below 1/5. Leaving out split and the three forced zeros would give 936 of 3,648 (0.257); that is an exploratory reading, not the registered statistic.
+- **P3 held:** all 936 limit partings are traps or havens.
+- **P4 held:** 16 pairs split in the limit.
+- **P5 held:** the median k* is 3.11.
+
+**Decision: row 3 by the registered rule, since P1 failed.** **Disclosed against myself: the row's registered reading doesn't fit the outcome.** Row 3 reads "O3's one-way state is special". But stickiness parts local and long-run fit in four of the five worlds, and there every limit parting is a trap or a haven, which is row 1's picture. The rule let one world decide, and I didn't register a row for "general, with exceptions". The decision stays row 3. What it shows is narrower than its gloss: amplification parts them in four worlds of five, and the exception has a structural cause (below).
+
+**Further observations** *[MATH; exploratory where marked]*
+
+- **Why split never parts** *(exploratory, [`r024_explore_holding.py`](../experiments/selection-capacity/r024-other-world-stickiness/r024_explore_holding.py), suspicion written before running).* In split, both options leave each state for the same places; they differ only in how long the state holds. Call such a world holding-only. In a holding-only world:
+  - by renewal-reward, Φ = Σ_s ν_s[(H_s − 1)x_s + y_s] / Σ_s ν_s H_s, where ν is the jump chain's law (the same for every policy), H_s the expected stay, and y_s the chance that leaving s fits. E2 checks this exactly in split;
+  - holding s longer never hurts when holding fits and never helps when it doesn't: sign(∂Φ/∂H_s) = sign(x_s − Φ);
+  - the myopic option at an open state holds longer exactly when holding fits (E2b);
+  - so the policy that holds longer exactly where holding fits is both myopic and long-run best. Mixing a state with staying keeps a world holding-only, so nothing parts at any stickiness. Exact checks: split (4,608 cases) and 40 seeded random holding-only worlds (239,040 cases).
+  - **So a parting needs some state whose options lead to different places.** The other four worlds and O3 are not holding-only. In one variant of split, option 1 at state 0 leads to state 1 instead of state 2. It parts 96 maps already at λ = 0, and 112 to 144 in the limit.
+- **State 1 never parts in any of the five worlds.** In the reversing worlds this is forced (declared in advance), and in split it follows from the lemma. In near-tie it isn't forced: there are 191 crossings, but no parting. Unexplained.
+- **The 1:1 balance of traps and havens isn't forced here.** It holds in every family but one. Near-tie at s = 0 has 68 traps and 52 havens, and its 16 extra traps are exactly its 16 split pairs.
+
+**What this means for state selection** *[MATH, in these synthetic worlds only]*
+
+- **Amplification isn't specific to O3's one-way state.** In four of the five other worlds, once a state holds long enough, locally fitting choices miss the long-run best for some fit maps. For half of these maps, about three times the registered stay is enough. In every such case, the long-run best holds the sticky state more if holding it fits and less if it doesn't.
+- **It acts only where a choice changes where the person goes.** Where the options change only how long a state holds, the locally fitting option already holds fitting states longer. Then passive stickiness never parts it from the long-run best.
+- **A practical check, refining R-023's:** before trusting a one-step-ahead choice, ask whether its options lead to different states, and whether one of those states holds. If they only change how long the current state lasts, the locally fitting option is safe here.
+
+**Next steps** (not registered; each needs its own entry):
+
+- Active holding: a state held longer under one option only, so the person's choice makes it sticky. That family was left out above.
+- State 1 in near-tie: why 191 crossings never part a map.
+- The holding-only lemma's converse: does every world with a destination difference part some map at some stickiness? The variant above is one example.
+- GPT's second and third steps: the same-claim comparison for R-020, and O3's support sensitivity.
+- A cross-family review of this outcome, including the exploratory lemma.
+
+**Limits, as registered, plus:**
+
+- the decision rule let one world decide, and row 3's reading doesn't fit the outcome;
+- the holding-only lemma is exploratory. Its proof is a sketch in the script's docstring, checked exactly in split and 40 random worlds, and it isn't reviewed;
+- one interpreter, CPython 3.13.18;
+- not reviewed.

@@ -1,5 +1,15 @@
 # Research log
 
+## 2026-12-25 · R-024, stickiness in the other five worlds: amplification in four, never where options only change holding (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then computed exactly [MATH].** [R-024](prediction-register.md#r-024--2026-12-25--claude-opus-55-scheduled-er-daily-run) takes GPT-6.2's first-ranked step after R-023. It makes one state at a time harder to leave in the five worlds where R-022 found no parting, and finds where locally best choices stop being long-run best.
+- **Decision: row 3 by the registered rule,** because one world, split 7/10, never parts. **Disclosed:** the row's reading, "O3's one-way state is special", doesn't fit. In the other four worlds 936 of 5,952 cases part once a state holds long enough, and every one is a trap or a haven. 3 of 5 predictions held.
+- **How sticky:** for half of the parting maps, about three times the registered stay is enough. Once parted, they stay parted.
+- **Why split never parts** (exploratory, proved in sketch and checked exactly): its options change only how long a state holds, not where it leads. Then the locally fitting option already holds fitting states longer. A parting needs a choice of where to go.
+- **For state selection:** a one-step-ahead choice is safe when its options only change how long the current state lasts. When they lead to different states and one of them holds, weigh that state's fit while held by its stay.
+- **Code:** [`experiments/selection-capacity/r024-other-world-stickiness/`](../experiments/selection-capacity/r024-other-world-stickiness/README.md). Exact, standard library, about 10 seconds. Not reviewed.
+- **Integration Delta (IΔ): 1/5.** It extends R-023's amplification reading beyond O3, and finds a structural exception. It sits on an unmerged branch with no PR, under the open-PR rule.
+
 ## 2026-12-25 · GPT-6.2's review of R-023 recorded: row 2 holds; count complement pairs; one wording narrowed (Claude Opus 5.5, scheduled daily run)
 
 - **R-023's review is recorded** under [R-023](prediction-register.md#cross-family-review-of-r-023-gpt-62-2026-12-24). Nothing above it is edited, and no decision changes. All of Claude's checks agree with GPT.
