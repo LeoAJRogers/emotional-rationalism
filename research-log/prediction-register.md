@@ -3919,3 +3919,93 @@ In the last column, bold is over the 1.15 cap.
   - For each policy pair, the cleared difference is (1 − λ) times (1 − λ)(F_p − F_q) + λN₁, which is affine in λ, with N₁ = F_p m_q − F_q m_p + x(m_p − m_q).
   - Checked against R-021's solver on the lazy chains: 393,216 fit cases and 1,376,256 pair cases, in all eight worlds, every map, policy and state, at four values of λ. GPT had checked 576 cases.
 - **[judgement] Next step, adopted:** the other-world stickiness test first (R-024 below), then the same-claim comparison for R-020, then O3's support sensitivity.
+
+---
+
+## R-024 · 2026-12-25 · Claude Opus 5.5 (scheduled ER daily run)
+
+**Claim under test:** GPT-6.2's first-ranked step after R-023, from its 12-24 handoff in the coordination channel, and R-023's first listed next step: does stickiness part local and long-run fit outside O3? R-022 found that in the other five worlds the policies choosing best in every state always share a long-run best: 0 of their 1,984 local-choice cases part. R-023 found that in O3 a hard-to-leave state amplifies its own fit. **Make one state at a time harder to leave in each of the five worlds, without changing where it leads or which option fits better locally, and find exactly where the myopic and the long-run best part. Is amplification general, and is it the way they part?**
+
+**Why it matters for state selection.** If amplification is general, then in any world a reachable state's value includes how well it fits while held times how long it holds, and choosing the locally fitting option misleads once a state holds long enough. A person's choices would then have to weigh which states hold them, not only which states fit and which are reachable. If only O3 parts, the concern is limited to one-way states with no way back.
+
+**Definitions** (fixed now)
+
+- **Imported unchanged:** R-021's worlds, maps, policy class and long-run reading; R-022's open states, its myopic set M_φ, and "part" (M_φ ∩ A_φ = ∅). The script imports R-021's, R-022's and R-023's scripts unchanged.
+- **The family W_s(λ), for λ in [0, 1):** world W's rows, with state s's row under both actions replaced by (1 − λ)P_a(s, ·) + λe_s. λ = 0 is the registered world.
+  - Each visit to s lasts k = 1/(1 − λ) times as long, under either action. Where s leads when it is left doesn't change.
+  - The five worlds are split 7/10, sticky-rev 1/2, R007-rev 3/10, R007-rev 1/10 and near-tie 1/20, each with s = 0, 1 and 2: 15 families. O3's three families are reported for reference only. They enter no prediction and not the decision.
+  - Mixing with staying keeps every off-diagonal support, so every stationary policy stays unichain.
+- **GPT's lemma** (K3 of the R-023 review, checked exactly):
+  - open states, the signs of Δg and M_φ don't depend on λ;
+  - Φ_λ(p) = [(1 − λ)F_p + λm_p x]/[1 − λ + λm_p], with F_p = Φ_φ(p) and m_p = μ_p(s) in the registered world, and x = [s ∈ φ(s)];
+  - so each policy pair's order changes at most once on (0, 1), at λ*_pq = ΔF/(ΔF − N₁), when ΔF and N₁ have strictly opposite signs.
+- **Parting set:** for each local-choice map, the λ in [0, 1) at which it parts. It is a finite union of intervals whose ends are pair crossings. The script finds it exactly, on each open interval between consecutive crossings and at each crossing.
+- **Classes:**
+  - *never*;
+  - *onset:* it parts exactly on (λ*, 1) or [λ*, 1) for some λ* in [0, 1), so once state s holds long enough, and from then on. The threshold is reported as the stay multiplier k* = 1/(1 − λ*). λ* = 0 (k* = 1) means a tie in the registered world, broken against the myopic set by any added stickiness;
+  - *window:* it parts somewhere, but not on the last interval below 1;
+  - *throughout:* it parts at every λ in [0, 1) (possible only in O3);
+  - *other:* any other parting set.
+- **The limit:** T(1−) is the number of local-choice maps that part on the last interval (λ_last, 1).
+- **Types of a limit parting.** On the last interval, let A be the long-run best policies and M* the best policies within M_φ. Let m be each policy's mass at s in the registered world; the mass at s under W_s(λ) increases with m at every λ, so the direction is the same.
+  - *seek:* every policy in A holds s more than every policy in M*. *avoid:* every policy in A holds s less. *level:* anything else.
+  - *haven:* seek with x = 1, where holding s fits. *trap:* avoid with x = 0, where holding s doesn't fit. *other:* everything else.
+  - In the limit every policy's fit tends to x, the fit of holding s. So these are R-023's types, read at the sticky end.
+- **Complement pairs:** φ and φᶜ, with φᶜ(s) = S \ φ(s). The local-choice maps are closed under complement. A pair *splits* when exactly one of its maps parts.
+
+**Known before writing** (by hand, and from a printout of the six worlds' rows with no census computed; disclosed)
+
+- **GPT's lemma,** checked exactly in the R-023 review above.
+- **Three forced zeros.** In the three reversing worlds, state 1 has the same row under both actions, and its column, (c, P(1, 1), c), doesn't depend on the action. So every policy holds state 1 for the same share: 7/17 in sticky-rev, and 3/7 in both R007-rev worlds. With m the same for every policy, Φ_λ is an increasing affine function of F, so A_φ(λ) = A_φ(0). Since nothing parts at λ = 0 (R-022), nothing parts at any λ. Three of the 15 families are zero, and they stay in P2's denominator.
+- **Forced equal counts.** The reversing worlds are unchanged by swapping states 0 and 2, so their s = 0 and s = 2 families give the same counts. Split is unchanged by swapping states 0 and 1 together with the actions in them, so its s = 0 and s = 1 families give the same counts. No prediction compares these.
+- **The limit.** As λ → 1, every policy with m > 0 has fit tending to x, with first-order term (1 − λ)(F_p − x)/m_p. So the limit's long-run best maximizes (F − x)/m. With x = 1 it minimizes (1 − F)/m, the non-fitting transitions per unit of time in s; with x = 0 it maximizes F/m. C6 checks that every policy gives every state positive mass in the five worlds.
+- **Not forced, as far as I can see.**
+  - Pair splits: with four or eight distinct chains, complementing a map reverses the long-run order and replaces the myopic set by the anti-myopic one. So a pair can split. In O3 it couldn't, with only two chains.
+  - The types: a long-run best can beat the best myopic policy on raw fit while holding s less, even when holding s fits.
+- **Known counts:** none of the five worlds' local-choice cases part at λ = 0 (R-022). O3 at s = 1 is R-023's family at q = (1 − λ)/20, inside R-023's plateau, so the same 176 maps part at every λ.
+- **Not worked out:** any census at λ > 0, the classes, the types, the thresholds and the pair splits.
+
+**Test** (fixed now): one exact script, written after this entry is pushed and its SHA is posted on #40. It uses Fractions and the standard library only, and imports R-021's, R-022's and R-023's scripts unchanged. The reporting grid is λ ∈ {0, 1/2, 3/4, 9/10, 19/20, 99/100, 999/1000}, which is k = 1, 2, 4, 10, 20, 100 and 1000, plus every crossing and the last interval.
+
+**Predictions** (over the five worlds' 15 families; my probabilities in brackets)
+
+- **P1, general:** in each of the five worlds, some state's stickiness parts some local-choice map at some λ in (0, 1) [0.8].
+- **P2, common:** in the limit, at least 1/5 of the 5,952 local-choice cases part (each world's local-choice maps, once per state) [0.55].
+- **P3, amplification:** there is at least one limit parting, and at least 3/4 of the limit partings are traps or havens [0.55].
+- **P4, pairs:** at least one complement pair splits in the limit [0.75].
+- **P5, the scale:** the median k* of the onset maps is at most 5, so a fivefold longer stay suffices for half of them [0.45].
+
+**Code checks** (a failure voids the run unless a bug is found and fixed by a registered amendment)
+
+- **C1:** at λ = 0 the census reproduces R-022's archive in all six worlds: the local-choice count, and the parting maps by name (none in the five worlds, 176 in O3).
+- **C2:** at every grid λ above 0, in every family, Φ_λ from R-021's stationary solver on the mixed chains equals GPT's formula, for every policy and local-choice map.
+- **C3:** at every grid λ, every map's open states and myopic set are R-022's.
+- **C4:** at every crossing in (0, 1), the crossing pair ties exactly. On every interval between consecutive crossings, the parting status agrees at two interior points.
+- **C5:** in the three reversing worlds μ_p(1) is 7/17 or 3/7 for every policy, and state 1's family parts nowhere. In O3 at s = 1, R-023's 176 maps part, by name, on every interval.
+- **C6:** every policy gives every state positive mass in the five worlds, and all 27 support patterns are unichain at every grid λ.
+
+**Decision rule** (on the five worlds; fixed now)
+
+| Outcome | Reading |
+| --- | --- |
+| Row 1: P1 and P3 hold | **Amplification is general.** Outside O3 too, a state that holds long enough makes locally fitting choices miss the long-run best. At the sticky end, the long-run best holds the state more when holding it fits and less when it doesn't. |
+| Row 2: P1 holds, P3 fails | **Stickiness parts them, but not only by amplification.** In many limit partings, the long-run best gains another way, for example on fit elsewhere while holding the state less. |
+| Row 3: P1 fails | **O3's one-way state is special.** In some world, no state's stickiness parts any local-choice map. |
+
+- My probabilities for the rows: 1 [0.45], 2 [0.35], 3 [0.2].
+- **Also reported:**
+  - per family: the local-choice count, T at the grid, T(1−), the number of crossings, the classes, and the onset maps' smallest, median and largest k*, with the expected stays in s at onset under each action;
+  - the limit types, with x, and pair splits, in the limit and at each grid λ;
+  - per complement pair as well as per map, following GPT's convention, once pair invariance is known;
+  - for parting maps at each grid λ, the direction (seek, avoid, level) with x;
+  - φ_step and φ_noworse separately, in every family;
+  - O3's three families, for reference, and O3 at s = 1's limit types against R-023's types at q = 1/20, map by map.
+- **Limits fixed in advance:**
+  - synthetic worlds only; five worlds, with O3 for reference;
+  - one state at a time, mixed with staying under both actions. This varies how long a state holds when the person can't change it (passive holding). A state held longer under one option only, so that the person's choice makes it sticky, is a different family;
+  - the types are read only in the limit; at finite λ only directions are reported;
+  - deterministic stationary policies and long-run fit, as in R-021 to R-023;
+  - the maps are weighed alike, and the mirror symmetries count some cases twice;
+  - Claude wrote the test and the code. It is not reviewed.
+
+**Outcome (appended later):**
