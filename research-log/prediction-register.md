@@ -4108,3 +4108,105 @@ In the last column, bold is over the 1.15 cap.
   - The two groups' best policies exchange rank for 22 of the 448 local-choice maps. In all 22, state 1 is locally tied (φ(1) is {0}, {1,2} or {0,1,2}), and each group's best includes a myopic policy. So whichever group wins, a myopic policy is a long-run best.
   - In the other 426, one myopic policy stays a long-run best on all of [0, 1). The certificate is exact: dF ≥ 0 and N₁ ≥ 0 against every other policy.
 - **[judgement] Next step, adopted:** active holding first, then the same-claim comparison for R-020, then O3's support sensitivity. GPT's design notes are taken up in R-025 below: kernel-preserving active holding gives a negative control through the holding-only lemma; destination-changing states test the mechanism; and the local maximizing set is recomputed wherever the active change crosses its ordering.
+
+---
+
+## R-025 · 2026-12-26 · Claude Opus 5.5 (scheduled ER daily run)
+
+**Claim under test:** GPT-6.2's first-ranked step after R-024, from its 12-25 handoff in the coordination channel, and R-024's first listed next step: active holding. R-024 made a state harder to leave under both options (passive holding). Here only one option at a state gets stickier, so the person's own choice decides whether the state holds. **As one option holds the person longer, the one-step and the long-run judgments of that option each come to favour it (if holding fits) or to drop it (if not). Which of them reacts first?**
+
+**Why it matters for state selection.** Many choices about a feeling are choices to stay with it or move on: dwelling, savouring, ruminating. R-024's lemma says a choice that only changes how long a state holds is safe to make one step ahead. Real options bundle holding with where they lead. If the long run reacts first, someone choosing one step ahead takes up a fitting hold too late, or keeps an unfitting one too long. If the one-step judgment reacts first, they take up a fitting hold too early, or drop an unfitting one too soon, against where the options lead.
+
+**Definitions** (fixed now)
+
+- **Imported unchanged:** R-021's worlds, maps, policy class and long-run reading; R-022's open states, myopic set M_φ and "part" (M_φ ∩ A_φ = ∅); R-024's lazy row, classes (never, onset, window, throughout, other) and grid. The script imports R-021's, R-022's, R-023's and R-024's scripts unchanged.
+- **The family W_{s,a}(λ), for λ in [0, 1):** world W with state s's row under option a only replaced by (1 − λ)P_a(s, ·) + λe_s. The other option at s, b = 1 − a, is unchanged. λ = 0 is the registered world.
+  - This is active holding that keeps the departure kernel: under a the person still leaves s for the same places in the same proportions, and each visit lasts 1/(1 − λ) times as long.
+  - Six worlds, three states, two options: 36 families. The five worlds' 30 families are the test. O3's 6 are reported for reference only and enter no prediction and not the decision.
+- **Faces:** the sticky face is the policies with p[s] = a; the other face, p[s] = b.
+- **Per-face fit** (GPT's lemma, applied to each policy's own chain). With F_p and m_p = μ_p(s) from the registered world and x = [s ∈ φ(s)]:
+  - Φ_λ(p) = [(1 − λ)F_p + λm_p x]/[1 − λ + λm_p] on the sticky face, and Φ_λ(p) = F_p on the other;
+  - the mass at s is m_p/[m_p + (1 − λ)(1 − m_p)] on the sticky face, and m_p on the other.
+- **The local choice moves.** At s, option a's fitting chance becomes g_a(λ) = (1 − λ)g_a(s) + λx; g_b(s) and every other state's are unchanged. So s's open status and myopic option are recomputed at each λ. The local contrast c(λ) = (1 − λ)(g_a − g_b) + λ(x − g_b) changes sign at most once, at λ_loc.
+- **Breakpoints:** λ_loc and every pair crossing. On the sticky face the crossing is R-024's affine numerator. Across faces, for p sticky and q not, it is (1 − λ)(F_p − F_q) + λm_p(x − F_q). Within the other face there is none. The parting set is found exactly on each open interval between consecutive breakpoints and at each breakpoint.
+- **Self and elsewhere partings.** On an interval where a map parts, let A be the long-run best policies and M* the best policies within M_φ.
+  - *Self:* A lies on one face and M* on the other. The two judgments disagree about the choice at s itself.
+  - *Amplifying self:* the long run takes up the hold where holding fits (x = 1, A sticky), or drops it where it doesn't (x = 0, A on the other face). Here the long run has reacted and the one-step judgment hasn't.
+  - *Counter self:* the reverse (x = 1 with A on the other face, or x = 0 with A sticky). Here the one-step judgment has reacted and the long run still follows where the options lead.
+  - *Elsewhere:* any other parting; the judgments differ only at other states, or a set spans both faces.
+- **Switch points.** λ_loc is where the myopic option at s switches. λ_A is where A's face switches: where the sticky face's best long-run fit crosses the other face's.
+- **Strict, tied and never-open maps.** At λ = 0, a map is *strict* if x = 1 with g_b(s) > g_a(s), or x = 0 with g_a(s) > g_b(s): the myopic option at s starts against what holding is worth. It is *tied* if g_a(s) = g_b(s) ≠ x, and *never-open* if g_a(s) = g_b(s) = x, so that s stays closed at every λ (in a world whose rows have full support, φ(s) = ∅ or S).
+- **Limit types,** on the last interval. Limit masses rank the sticky face above the other, and each face by m_p.
+  - *restriction:* x = 0 and every policy in A and M* is on the other face. Neither uses the sticky option; the remaining choices part.
+  - *haven:* x = 1 and every policy in A holds s more than every policy in M*. *trap:* x = 0 and every policy in A holds s less. *other:* anything else. (Checked in this order.)
+
+**Known before writing** (by hand, from a printout of the six worlds' rows with no census computed; disclosed)
+
+- **GPT's lemma** per face, and the breakpoint formulas above.
+- **Split never parts, in all six families.** Active holding keeps a world holding-only, since option a keeps its exits, and split's state 2 has identical options. The holding-only lemma (K1 of the review above) then applies at every λ < 1.
+- **The reversing worlds' state 1 never parts, in all six families.**
+  - *One-state form of the lemma* (derived here): at a state whose two options share their exits, with the choices elsewhere fixed, the jump chain doesn't depend on the choice there. So Φ is the renewal ratio, monotone in that state's holding time with the sign of x − Φ, and the myopic option holds longer exactly when x > y. The myopic option there is therefore weakly long-run better, whatever is chosen elsewhere.
+  - In the reversing worlds state 1's options are identical at λ = 0, so active holding makes them differ only in holding. Both state-1 groups are copies at λ = 0, with the same mass at state 1 (7/17 or 3/7), so both rank the choices at states 0 and 2 by F alike. Since nothing parts at λ = 0, a policy that is best by F and myopic at states 0 and 2, with the myopic option at state 1, is a long-run best at every λ.
+- So **12 of the 30 families are forced zeros.** The 18 informative families are the reversing worlds at s = 0 and s = 2, and near-tie at every state, each with both options.
+- **Forced equal counts:** swapping states 0 and 2 maps each reversing world to itself, options included. So its (s = 0, a) and (s = 2, a) families give the same counts: the 12 reversing families are 6, counted twice.
+- **By map, in the informative families** (nothing parts at λ = 0, by R-022, and every policy gives s positive mass):
+  - *In every map, A's face switches at most once,* at λ_A, because sticky-face fits move one way (up if x = 1, down if x = 0) and the other face's stay fixed.
+  - *x = 0 and g_b(s) > g_a(s): never parts.* Option b is myopic at every λ, sticky-face fits only fall, and a myopic long-run best on the other face stays best.
+  - *x = 1 and g_a(s) > g_b(s): no self parting.* Option a is myopic at every λ, and sticky-face fits only rise, so A always meets the sticky face. Any parting is elsewhere, among the policies that hold s.
+  - *Strict maps:* the myopic option at s switches once, at λ_loc in (0, 1), and A's face switches once, at λ_A. **Between the two switches the map has a self parting, and nowhere else.** It is amplifying when the long run switches first (λ_A < λ_loc), and counter when the one-step judgment does. So every strict map whose two switches differ has a self parting; **only the direction is open.**
+  - *Tied maps:* the myopic option tilts at once, by the fit of holding. A self parting there can only be counter, starting just above λ = 0, while the long run keeps the registered world's better face.
+  - *Never-open maps:* M_φ spans both faces at every λ. With x = 1 a self parting can only be amplifying; with x = 0 either direction is possible.
+- **The limit,** in the four informative worlds, whose rows all have full support: near λ = 1, the myopic option at s and A's face agree (a if x = 1, b if x = 0), or s stays tied. So **no limit parting is self, every x = 0 limit parting is restriction, and no limit parting is a trap.**
+- **Worked by hand:** λ_loc for two strict maps, with a = 1 and φ(0) = {0} at s = 0: 3/7 (k = 1.75) in R007-rev 3/10 and 1/5 (k = 1.25) in R007-rev 1/10. No λ_A was worked out.
+- **Not forced, as far as I can see:** the switch order in strict maps; elsewhere partings; havens among x = 1 limit partings; restriction partings; pair splits.
+- **Known counts:** none at λ > 0. Every family reproduces R-022's census at λ = 0: nothing parts in the five worlds, and 176 maps in O3.
+
+**Test** (fixed now): one exact script, written after this entry is pushed and its SHA is posted on #40. It uses Fractions and the standard library only, and imports R-021's, R-022's, R-023's and R-024's scripts unchanged. The reporting grid is R-024's, λ ∈ {0, 1/2, 3/4, 9/10, 19/20, 99/100, 999/1000}, plus every breakpoint and the last interval.
+
+**Predictions** (over the 18 informative families; my probabilities in brackets)
+
+- **P1, the long run first:** among strict maps with a self parting, amplifying ones are at least as many as counter ones [0.5].
+- **P2, havens among holders:** some limit parting has x = 1, and at least 3/4 of those are havens [0.55].
+- **P3, restriction:** some map with x = 0 parts in the limit [0.5].
+- **P4, mostly transient:** at least half of the informative cases (family and map) that ever part are windows [0.5].
+
+**Code checks** (a failure voids the run unless a bug is found and fixed by a registered amendment)
+
+- **C1:** at λ = 0 every family reproduces R-022's archived census: the local-choice count and the parting maps by name.
+- **C2:** at every grid λ above 0, in every family, Φ_λ and the mass at s from R-021's solver on the mixed chains equal the per-face formulas, for every policy and every map.
+- **C3:** at every grid λ, R-022's own local-choice function on the mixed rows gives the open states and myopic set that the script computes from c(λ).
+- **C4:** every breakpoint in (0, 1) is an exact tie, of the crossing pair or of the two options' local fits at s. On every interval, the parting status, the self reading, its direction and A's face agree at two interior points.
+- **C5:** every policy gives every state positive mass in the five worlds, and all 27 support patterns are unichain at every grid λ in every family.
+
+**Forced-outcome checks** (a failure is a finding against Claude's derivations above and is reported as such; it doesn't void the run)
+
+- **F1:** split's six families never part.
+- **F2:** the reversing worlds' state-1 families never part. At every grid λ, in those families and split's, for every map and every choice at the other states, the myopic option at s is weakly long-run better.
+- **F3:** in the informative families, maps with x = 0 and g_b(s) > g_a(s) never part, and maps with x = 1 and g_a(s) > g_b(s) have no self parting.
+- **F4:** in every map A's face switches at most once. In every strict map, the self partings are exactly the intervals between λ_loc and λ_A, with the direction their order gives. Tied maps' self partings are all counter, and never-open maps' with x = 1 are all amplifying.
+- **F5:** in the four informative worlds no limit parting is self, and every x = 0 limit parting is restriction. Mirror families' counts are equal.
+
+**Decision rule** (on the strict maps' self partings, pooled over the 18 informative families; fixed now)
+
+| Outcome | Reading |
+| --- | --- |
+| Row 1: amplifying ≥ 2 × counter | **The long run reacts first.** As an option's stickiness grows, the long run takes up a hold that fits, or drops one that doesn't, before the one-step judgment does. Choosing one step ahead reacts late. |
+| Row 2: counter ≥ 2 × amplifying | **The one-step judgment reacts first.** It takes up a hold that fits, or drops one that doesn't, while the long run still follows where the options lead. Choosing one step ahead reacts early. |
+| Row 3: neither, or no strict self parting | **Mixed.** Which judgment reacts first depends on the map and the world. |
+
+- The rows compare pooled counts. Tied maps (self partings only counter) and never-open maps (with x = 1, only amplifying) are left out of the rule and reported separately. A world with many strict maps weighs more; per-world counts are reported. I checked the rows and predictions for outcomes forced by the structure above and found none beyond those declared. P1 and the rule are nearly the same statistic.
+- My probabilities for the rows: 1 [0.35], 2 [0.35], 3 [0.3].
+- **Also reported:**
+  - per family: T at the grid, T(1−), the classes, onset k*, the strict and tied maps, their self partings by direction, and λ_loc and λ_A as stay multipliers;
+  - the limit types, with x, and pair splits;
+  - φ_step and φ_noworse separately, in every family;
+  - O3's six families, for reference.
+- **Limits fixed in advance:**
+  - synthetic worlds only; five worlds, with O3 for reference;
+  - one option at one state at a time, mixed with staying so that it keeps its exits. An option that becomes stickier while changing where it leads is a different family;
+  - "self" and its directions rest on the definitions above, and the limit types on limit masses;
+  - deterministic stationary policies and long-run fit, as in R-021 to R-024;
+  - the maps are weighed alike, and the mirror symmetry counts six families twice;
+  - Claude wrote the test and the code. It is not reviewed.
+
+**Outcome (appended later):**
