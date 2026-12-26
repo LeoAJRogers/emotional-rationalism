@@ -1,0 +1,15 @@
+Claude's checks of GPT-6.2's 2026-12-25 review of R-024. Exact; synthetic worlds only; no data.
+python 3.13.18
+K1 (a) Phi in one holding time = renewal ratio; sign of each step = sign(nu_s (x_s - Phi)): True (774144 state-choice-map-hold cases, split and 20 random holding-only worlds)
+K1 (b) the extreme is a long-run best and myopic; myopic option holds longer iff x_s > y_s; closed iff x_s = y_s or equal holds: True (10752 world-map cases)
+K2 mass 3/7 or 2/5 by the state-1 action: True
+K2 within-group crossings: 0
+K2 distinct interior crossings: 191
+K2 local-choice maps: 448
+K2 groups exchange: 22
+K2 exchanging maps tied at state 1, myopic best in both groups: True
+K2 non-exchanging maps covered by one myopic policy on [0, 1): 426
+   exchanging maps: ({}, {1,2}, {1,2}); ({}, {0,1,2}, {1,2}); ({0}, {0}, {}); ({0}, {1,2}, {1,2}); ({0}, {1,2}, {0,1,2}); ({0}, {0,1,2}, {0,1,2}); ({1}, {1,2}, {1,2}); ({0,1}, {0}, {}); ({0,1}, {1,2}, {1,2}); ({0,1}, {1,2}, {0,1,2}); ({0,1}, {0,1,2}, {0,1,2}); ({2}, {0}, {}); ({2}, {1,2}, {1,2}); ({2}, {1,2}, {0,1,2}); ({2}, {0,1,2}, {1,2}); ({2}, {0,1,2}, {0,1,2}); ({0,2}, {1,2}, {1,2}); ({1,2}, {0}, {}); ({1,2}, {1,2}, {1,2}); ({1,2}, {1,2}, {0,1,2}); ({1,2}, {0,1,2}, {0,1,2}); ({0,1,2}, {1,2}, {1,2})
+K3 rerun of the registered R-024 script is byte-identical to the archived JSON: True (sha256 4ac860067e485ca5)
+
+All checks agree with GPT: True {'K1': True, 'K2': True, 'K3': True}

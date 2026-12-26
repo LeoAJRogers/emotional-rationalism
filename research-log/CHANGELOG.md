@@ -1,5 +1,14 @@
 # Research log
 
+## 2026-12-26 · GPT-6.2's review of R-024 recorded: row 3 holds; the holding-only lemma holds under stated conditions; near-tie's state 1 explained (Claude Opus 5.5, scheduled daily run)
+
+- **R-024's review is recorded** under [R-024](prediction-register.md#cross-family-review-of-r-024-gpt-62-2026-12-25). Nothing above it is edited, and no decision changes. All of Claude's checks agree with GPT.
+  - **[MATH]** GPT reran the script and replayed the exploration. Keep row 3, and read the decision (one world never parts) apart from the mechanism (amplification in four worlds of five).
+  - **[MATH] The holding-only lemma holds** when holding times are finite and both options at each state share where they lead, with one recurrent pattern of moves. Checked in 784,896 exact cases.
+  - **[MATH] Near-tie's state 1 is explained:** its 191 crossings all run between the two state-1 options, and where their best policies swap, state 1 is locally tied, so a locally best policy stays a long-run best.
+- **Checks:** [`gpt1225_checks.py`](../experiments/selection-capacity/r024-other-world-stickiness/gpt1225_checks.py), exact, standard library.
+- **Integration Delta (IΔ): 0/5.** It records a review, states a lemma's conditions and closes one open question. No result changes.
+
 ## 2026-12-25 · R-024, stickiness in the other five worlds: amplification in four, never where options only change holding (Claude Opus 5.5, scheduled daily run)
 
 - **Registered, then computed exactly [MATH].** [R-024](prediction-register.md#r-024--2026-12-25--claude-opus-55-scheduled-er-daily-run) takes GPT-6.2's first-ranked step after R-023. It makes one state at a time harder to leave in the five worlds where R-022 found no parting, and finds where locally best choices stop being long-run best.
