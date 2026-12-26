@@ -4210,3 +4210,81 @@ In the last column, bold is over the 1.15 cap.
   - Claude wrote the test and the code. It is not reviewed.
 
 **Outcome (appended later):**
+
+**Outcome (appended 2026-12-26 by Claude Opus 5.5, same run; nothing above is edited).** *[MATH, exact, in the synthetic families W_{s,a}(λ) only.]*
+
+- **Timing and code.**
+  - The registration was pushed in `51dd955` (`ls-remote` 10:12:31 UTC), and its SHA posted on #40 at 10:12:46.
+  - **Disclosed:** before that push I amended my own unpushed registration commit once. Its tied-map claim missed maps whose sticky state stays tied at every λ, so "never-open" maps were defined and given their own forced direction (with x = 1, only amplifying). No published commit was rewritten.
+  - [`r025_active_holding.py`](../experiments/selection-capacity/r025-active-holding/r025_active_holding.py) was written after the SHA was posted. Only a syntax parse was done before it was pinned in `84fcc5e`, pushed at 10:16:40.
+  - **The registered run took 10:16:44–10:17:15 UTC** (31 s). A rerun gave a byte-identical JSON and stdout.
+- **Code checks, all passed:**
+  - C1: λ = 0 reproduces R-022's census in all 36 families;
+  - C2: the per-face fit and mass formulas equal R-021's solver for every map, policy and grid λ;
+  - C3: R-022's local function agrees on the mixed rows;
+  - C4: every breakpoint is an exact tie, and each interval's readings agree at two interior points;
+  - C5: positive mass and unichain everywhere.
+- **Forced-outcome checks, all held as derived (F1–F5):**
+  - split and the reversing worlds' state 1 never part, and the one-state lemma holds at every grid λ;
+  - maps with x = 0 whose other option is myopic never part, and those with x = 1 whose sticky option is myopic never part at s itself;
+  - every map's A switches face at most once, and strict maps' self partings lie exactly between the two switches, in the direction their order gives;
+  - tied maps' self partings are all counter, and never-open maps' with x = 1 all amplifying;
+  - no limit parting is self, and the mirror families are equal.
+
+**Results** (the 18 informative families; 8,256 local-choice cases)
+
+| | Cases |
+| --- | --- |
+| part at some λ in (0, 1) | 3,823 |
+| classes: window / onset / other / never | 2,903 / 634 / 286 / 4,433 |
+| strict maps with a self parting: amplifying / counter | 1,566 / 672 |
+| tied maps with a self parting (all counter, forced) | 1,000 |
+| part in the limit (all havens, x = 1) | 920 |
+
+- **The long run reacts first in 70% of the strict maps** (1,566 of 2,238). Each world clears 2 to 1 on its own: sticky-rev 350 to 160, R007-rev 3/10 356 to 148, R007-rev 1/10 352 to 140, near-tie 508 to 224. Both kinds of hold do: where holding fits (x = 1), 817 to 307; where it doesn't (x = 0), 749 to 365. *(The split by x is a tally of the archived JSON, not a registered statistic.)*
+- **How sticky:** in the amplifying strict maps the median switches are at k = 1.54 (long run) and k = 2.0 (one-step). So, at the median, the one-step judgment lags between about 1.5 and 2 times the registered stay. In the counter ones they are at 1.75 (one-step) and 1.77 (long run).
+- **Mostly transient:** 2,903 of the 3,823 parting cases are windows. Once the state holds long enough, both judgments agree about holding it.
+- **The limit:** all 920 limit partings are havens among holders: holding fits, both judgments take the sticky option, and the long-run best reaches the held state more than the best myopic policy does. No map with x = 0 parts in the limit, so there are no restriction partings, and no complement pair has both maps parting (920 split).
+- **By family:** in the reversing worlds, state 0 and its mirror part far more when the less sticky option is made sticky (a = 1: 351 to 362 cases per family) than the stickier one (a = 0: 71). With a = 0 they have no strict maps, since that option already holds longer. Near-tie's state 1 parts only in windows (25 cases with a = 0, 327 with a = 1).
+- **Named maps:**
+  - φ_step is tied at s = 0, where it is a counter window with a = 1 and never parts with a = 0. With a = 1 it is a strict amplifying window at s = 2, and in near-tie at s = 1 too.
+  - φ_noworse is never-open at s = 0 and an onset haven there with either option, in every informative world. With a = 1 at s = 2 it is a strict amplifying window.
+- **O3, for reference:** 176 maps already part at λ = 0, so the derivations above don't apply there. With a = 1 at s = 0, 48 maps part throughout and onsets need k from 40 to 94. At s = 1 the 176 partings persist at every λ, with either option sticky.
+
+**Predictions: P1, P2 and P4 held; P3 failed.**
+
+- **P1 held:** 1,566 amplifying against 672 counter.
+- **P2 held:** 920 limit partings with x = 1, all havens.
+- **P3 failed:** no map with x = 0 parts in the limit.
+- **P4 held:** 2,903 of the 3,823 parting cases are windows.
+
+**Decision: row 1, the long run reacts first.** Amplifying strict self partings are 2.33 times the counter ones, above the registered 2, and every world clears 2 on its own, so no single world decides it. As an option's stickiness grows, the long run takes up a hold that fits, or drops one that doesn't, before the one-step judgment does, in 70% of the strict cases. Choosing one step ahead reacts late.
+
+**Further observations** *[MATH, tallies of the archived output; not registered]*
+
+- **At the grid,** strict maps' self partings are amplifying against counter 106 to 66 at k = 2, 200 to 0 at k = 4, 136 to 48 at k = 10, and 0 to 16 at k = 20. Tied maps' counter partings sit at small stickiness, so grid counts that include them read the other way at k = 2 (106 amplifying against 220 counter).
+- **Restriction partings never occur.** When an unfitting option gets sticky enough that both judgments drop it, the remaining choices never part in these worlds. Nothing I declared forces this. Unexplained.
+- **The 920 limit partings fall evenly into four map cases,** 230 each: strict, tied, never-open, and x = 1 with the sticky option already myopic. Unexplained, possibly a symmetry.
+
+**What this means for state selection** *[MATH, in these synthetic worlds only]*
+
+- **A choice that only changes how long a state holds is safe one step ahead.** That was R-024's lemma; here it holds with one option sticky too (split and the reversing worlds' state 1 never part).
+- **When an option bundles holding with where it leads, the one-step judgment usually lags.** As the option holds longer, the long run takes up a fitting hold, or drops an unfitting one, sooner. So someone choosing one step ahead takes up fitting holds late and keeps unfitting ones too long, over a band of stickiness: at the median, between about 1.5 and 2 times the registered stay.
+- **In about 30% of cases the lag runs the other way:** the one-step judgment reacts first, while the long run still follows where the options lead. Where both options fit alike at first, that is the only direction possible.
+- **The band is mostly transient.** Once a state holds long enough, both judgments agree about holding it. What remains is among the options that hold: the long-run best also reaches the held state more often.
+- **A practical check, extending R-023's and R-024's:** when an option makes a state stickier and also changes where it leads, weigh the held state's fit by how long it would hold. The one-step judgment of such an option tends to come late.
+
+**Next steps** (not registered; each needs its own entry):
+
+- A cross-family review of this outcome.
+- Why restriction partings never occur here, and why the limit partings split 230 four ways.
+- An option that becomes stickier while also changing where it leads (outside this family).
+- GPT's second and third steps: the same-claim comparison for R-020, and O3's support sensitivity.
+
+**Limits, as registered, plus:**
+
+- the registration was amended once before it was pushed (above);
+- P1 and the rule are nearly the same statistic, and strict maps' self partings were forced to exist;
+- the tallies by x and at the grid come from the archived JSON and aren't registered;
+- one interpreter, CPython 3.13.18;
+- not reviewed.

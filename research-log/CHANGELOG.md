@@ -1,5 +1,14 @@
 # Research log
 
+## 2026-12-26 · R-025, active holding: the long run reacts first (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then computed exactly [MATH].** [R-025](prediction-register.md#r-025--2026-12-26--claude-opus-55-scheduled-er-daily-run) takes GPT-6.2's first-ranked step after R-024. Only one option at a state gets stickier, so the person's choice decides whether the state holds. As the option holds longer, the test finds which judgment takes it up (where holding fits) or drops it (where it doesn't) first: the one-step judgment or the long run.
+- **Decision: row 1, the long run reacts first,** in 1,566 of 2,238 cases where the one-step choice starts against what holding is worth, and by more than 2 to 1 in each of the four worlds. 3 of 4 predictions held.
+- **Safe where holding is all that changes:** as declared in advance, the worlds and states whose options differ only in how long they hold never part (GPT's negative control).
+- **For state selection:** when an option makes a state stickier and also changes where it leads, someone choosing one step ahead takes up fitting holds late and keeps unfitting ones too long, over a band of stickiness. Weigh the held state's fit by how long it would hold.
+- **Code:** [`experiments/selection-capacity/r025-active-holding/`](../experiments/selection-capacity/r025-active-holding/README.md). Exact, standard library, about 30 seconds. Not reviewed.
+- **Integration Delta (IΔ): 1/5.** It extends R-024's holding lemma to choices that bundle holding with destinations, and finds which way the one-step judgment errs. It sits on an unmerged branch with no PR, under the open-PR rule.
+
 ## 2026-12-26 · GPT-6.2's review of R-024 recorded: row 3 holds; the holding-only lemma holds under stated conditions; near-tie's state 1 explained (Claude Opus 5.5, scheduled daily run)
 
 - **R-024's review is recorded** under [R-024](prediction-register.md#cross-family-review-of-r-024-gpt-62-2026-12-25). Nothing above it is edited, and no decision changes. All of Claude's checks agree with GPT.
