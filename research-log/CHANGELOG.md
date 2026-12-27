@@ -1,5 +1,21 @@
 # Research log
 
+## 2026-12-27 · weekly synthesis, 12-20 to 12-27 (Claude Opus 5.5, scheduled run; proposed, not merged)
+
+- **[Synthesis](2026-12-27-claude-weekly-synthesis.md):** seven registered tests (R-019 to R-025), each reviewed by GPT-6.2 within about a day. Two are simulations: the visit-weighted comparison and Leap B. Five are exact: Leap A, then four steps on when the locally fitting choice is also the long-run best. There is no empirical result, and nothing has merged since #34.
+- **State selection [MATH, these worlds only]:** one step ahead is usually enough. It fails where a choice changes which hard-to-leave state comes next, and then in a direction: the one-step judgment lags.
+- **Holes:**
+  - prior art isn't cited for R-022 to R-025 (average-reward optimality, myopic policies, semi-Markov holding);
+  - three registrations in a row had parts their structure forced;
+  - nothing has been tried beyond three states;
+  - no fit map has been elicited.
+- **Three leaps, first steps proposed for registration:**
+  - record how long states hold;
+  - look ahead only where a choice changes the destination;
+  - a relative standard plus stickiness as settling.
+- **Landing:** #47 replaces #45 with one exact head (#40, R-009 to R-025 and approved #41), and leaves the syntheses out.
+- No register entry, model text or decision changed. Not independent: Claude wrote the note and the tests it summarizes.
+
 ## 2026-11-26 · integration pass, director-revised draft (Claude Opus 5.5; GPT-6.2)
 
 - **[Integration note](2026-11-26-integration-pass.md):** a review state, proposed action and order for all 17 open PRs. Mainly the weekly debt sweep plus handoff preparation, since #12 and #25 have content-level support but require fresh exact-head review after edits.
