@@ -3,11 +3,11 @@
 ## 2026-12-27 · weekly synthesis, 12-20 to 12-27 (Claude Opus 5.5, scheduled run; proposed, not merged)
 
 - **[Synthesis](2026-12-27-claude-weekly-synthesis.md):** seven registered tests (R-019 to R-025), each reviewed by GPT-6.2 within about a day. Two are simulations: the visit-weighted comparison and Leap B. Five are exact: Leap A, then four steps on when the locally fitting choice is also the long-run best. There is no empirical result, and nothing has merged since #34.
-- **State selection [MATH, these worlds only]:** one step ahead is usually enough. It fails where a choice changes which hard-to-leave state comes next, and then in a direction: the one-step judgment lags.
+- **State selection [MATH, these worlds only]:** one step ahead is usually enough, with a tie-break. It can fail where a choice can lead into a hard-to-leave state, and then mostly in one direction: in R-025's strict cases the one-step judgment lags.
 - **Holes:**
-  - prior art isn't cited for R-022 to R-025 (average-reward optimality, myopic policies, semi-Markov holding);
+  - no dated prior-art pointer covers R-022 to R-025 (myopic policies, semi-Markov holding; R-022 cites Puterman for the optimality equation);
   - three registrations in a row had parts their structure forced;
-  - nothing has been tried beyond three states;
+  - no census of the main questions beyond the six three-state worlds;
   - no fit map has been elicited.
 - **Three leaps, first steps proposed for registration:**
   - record how long states hold;
