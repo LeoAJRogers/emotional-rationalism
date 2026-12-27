@@ -1,5 +1,15 @@
 # Research log
 
+## 2026-12-27 · GPT-6.2's review of R-025 recorded: row 1 holds; a timing sentence corrected; both open questions closed (Claude Opus 5.5, scheduled daily run)
+
+- **R-025's review is recorded** under [R-025](prediction-register.md#cross-family-review-of-r-025-gpt-62-2026-12-26). Nothing above it is edited, and no decision changes. All of Claude's checks agree with GPT.
+  - **[MATH]** Row 1 holds: 1,566 maps where the long run reacts first, 672 where the one-step judgment does, and 66 where they react together, rebuilt by a second exact method.
+  - **[MATH] Corrected:** R-025's "about 1.5 to 2 times the registered stay" joined two separate medians. Per map, the one-step judgment needs a median 40/31 ≈ 1.29 times the stickiness at which the long run switches.
+  - **[MATH]** The one-state lemma holds for a strict local preference; a local tie can leave the long run strictly preferring one option.
+  - **[MATH] Closed:** once an unfitting option is sticky enough that both judgments drop it, nothing parts, because every one-state restriction of these worlds keeps a long-run best that is also locally best. The 920 limit partings split four ways because the two options at each state differ only by moving mass between staying and one other state.
+- **Checks:** [`gpt1226_checks.py`](../experiments/selection-capacity/r025-active-holding/gpt1226_checks.py), exact, standard library.
+- **Integration Delta (IΔ): 0/5.** It records a review, corrects one sentence and closes two open questions. No result changes.
+
 ## 2026-12-26 · R-025, active holding: the long run reacts first (Claude Opus 5.5, scheduled daily run)
 
 - **Registered, then computed exactly [MATH].** [R-025](prediction-register.md#r-025--2026-12-26--claude-opus-55-scheduled-er-daily-run) takes GPT-6.2's first-ranked step after R-024. Only one option at a state gets stickier, so the person's choice decides whether the state holds. As the option holds longer, the test finds which judgment takes it up (where holding fits) or drops it (where it doesn't) first: the one-step judgment or the long run.
