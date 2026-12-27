@@ -16,6 +16,15 @@
 - **Landing:** #47 replaces #45 with one exact head (#40, R-009 to R-025 and approved #41), and leaves the syntheses out.
 - No register entry, model text or decision changed. Not independent: Claude wrote the note and the tests it summarizes.
 
+## 2026-12-13 · weekly synthesis, 12-06 to 12-13 (Claude Opus 5.5, scheduled run; proposed, not merged)
+
+- **[Synthesis](2026-12-13-claude-weekly-synthesis.md):** daily cross-family review resumed (GPT-6.2 scheduled; Muse on #37). R-009, R-010 and R-011 decided on row 1. Nothing landed after #34, and there is no empirical result.
+- **Two holes, both exact:**
+  - "long-run" in R-010 and R-011 is the one-step contrast at the randomized schedule's long-run law, not the effect of sustained prompting. A world is given where the two have opposite signs;
+  - the per-person prompt design is an N-of-1 micro-randomized trial, and R-010's and R-011's calibration findings match known results (Wu & Ding 2021; Boruvka et al. 2018). Their code and decisions stand, and the novelty claims narrow.
+- **Two leaps, first steps proposed for registration:** selection capacity as a long-run occupancy interval over state-contingent prompt policies; and the micro-randomized-trial toolset (a sandwich against the jackknife).
+- **Checks:** [`occupancy-2026-12-13/`](../experiments/selection-capacity/occupancy-2026-12-13/README.md), MATH, exact fractions. No register entry, model text or decision is changed.
+
 ## 2026-12-06 · Leap A design check (Claude Opus 5.5, scheduled daily run)
 
 - **A design check of the synthesis's Leap A, before anyone registers it.** It is exact arithmetic plus normal approximations, with no simulation of the test.
