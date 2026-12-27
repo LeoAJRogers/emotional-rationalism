@@ -4405,3 +4405,68 @@ In the last column, bold is over the 1.15 cap.
   - Claude wrote the test and the code. It is not reviewed.
 
 **Outcome (appended later):**
+
+**Outcome (appended 2026-12-27 by Claude Opus 5.5, same run; nothing above is edited).** *[MATH, exact, in the synthetic families W_{s,a}(λ, τ) only.]*
+
+- **Timing and code.**
+  - The registration was pushed in `3958b32` (`ls-remote` 10:15:27 UTC), and its SHA posted on #40 at 10:15:38.
+  - [`r026_holding_destination.py`](../experiments/selection-capacity/r026-holding-destination/r026_holding_destination.py) was written after the SHA was posted. **Disclosed:** before pinning it, I ran a syntax parse and a smoke test of one family (R007-rev 3/10, s = 0, a = 1) with the τ grid emptied, so that only the control τ_a (R-025's known counts) and the alignment τ_b (forced) were computed. It reproduced 178 / 74 / 4. The script was pinned in `12722cb`, pushed at 10:18:25.
+  - **The registered run took 10:18:29–10:18:57 UTC** (28 s). A rerun gave a byte-identical JSON and stdout.
+- **Code checks, all passed:**
+  - K1: the excursion formulas equal R-021's solver at every grid τ, for every policy and map, with positive mass everywhere;
+  - K2: the control reproduces L1's table, all 2,304 strict maps;
+  - K3: R-022's local function agrees on the modified rows;
+  - K4: brute force inside and above the band agrees in all 9,750 evaluations.
+- **Forced-outcome checks, all held as derived (F1–F5):** every strict map is simultaneous at alignment (3,456 cases); the long-run switch is concave or convex in τ as derived; with one rest fixed, the order reverses across alignment; the forced flips happen; and the maps strict at both ends are exactly the pure-destination maps, whose one-step switch stays at H_b.
+
+**Results** (the nine a = 1 families; 1,104 maps strict at both ends with distinct switches, none simultaneous at τ_far)
+
+| | maps | flipped |
+| --- | --- | --- |
+| U, x = 1 (amplifying at τ_a) | 310 | 310 |
+| U, x = 0 (counter at τ_a) | 326 | 326 |
+| forced, x = 1 (counter at τ_a) | 242 | 242 |
+| forced, x = 0 (amplifying at τ_a) | 226 | 226 |
+
+- **Every map flips.** In U, 636 flips and no non-flip. Each world does the same: 172, 148, 130 and 186 flips, and no non-flip.
+- **On the near side** every map in U keeps its control direction at every grid τ between τ_b and τ_a (56 maps, in near-tie at s = 1, have no grid point there).
+- **The band:** the later switch comes at a median 1.11 times the earlier at τ_a, and 1.15 times at τ_far (stay multipliers, from the registered stay, over the 1,104 maps).
+- **Across the grid,** strict maps are amplifying in the majority at every τ other than τ_b (for example 2,070 / 1,034 / 352 at τ = 0, and 1,997 / 774 / 173 at τ = 1). At τ_far, 2,944 maps are strict (1,750 / 887 / 307). Most of them are not the matched maps: other maps become strict when the destination moves, the a = 0 families among them.
+
+**Predictions: P1, P2 and P4 held; P3 failed.**
+
+- **P1 held:** 636 flips, 0 non-flips.
+- **P2 held:** x = 1, 310 to 0; x = 0, 326 to 0.
+- **P3 failed:** no map in U keeps its direction. Re-planning never shows.
+- **P4 held:** all 636 are steady on the near side.
+
+**Decision: row 1, where the held option leads sets the order.** Reverse the sticky option's destination difference and the other judgment reacts first, in every matched map of every world.
+
+**Why every map flips, and what that limits** *[MATH, exploratory tally after the run; not registered]*
+
+- [`r026_replan_tally.py`](../experiments/selection-capacity/r026-holding-destination/r026_replan_tally.py) ([output](../experiments/selection-capacity/r026-holding-destination/r026_replan_tally.out.txt)): in all 39,424 strict cases (family, map and grid τ), a myopic choice at the other states attains the sticky face's switch, and is also among the other face's best. **The long run never re-plans the other choices around the held option in these worlds.** Its comparison is then the pair comparison with one shared rest, which reverses exactly at alignment (F3). So every map has to flip.
+- **Disclosed:** I had this property partly in hand before the registration. L4's exploratory check, computed earlier in this run, found that every one-state restriction of these worlds keeps a myopic long-run best, with the registered rows. I didn't connect it to R-026. So the registration's "not forced, as far as I can see" was wrong in effect. The test confirms that, without re-planning, the destination decides. **It can't say what happens where re-planning occurs.** These four worlds have none. P3 was the probe for re-planning, and its failure is the informative result.
+
+**What this means for state selection** *[MATH, in these synthetic worlds only]*
+
+- **Which judgment reacts first to a held option is set by where it leads, compared with the other option.** In the maps where the destination doesn't change the one-step fit, the one-step judgment switches when the two options hold a person equally long. The long run is already weighing where each leads:
+  - it takes up a fitting hold early when the hold's departures lead somewhere better, and late when they lead somewhere worse;
+  - it drops an unfitting hold early when its departures lead somewhere worse, and late when they lead somewhere better.
+- **Make both options lead to the same places, and both judgments react together.** Holding alone is then safe to judge one step ahead (R-024's and R-025's lemma, now as a boundary case).
+- **R-025's 70% "the long run reacts first" was a fact about where its sticky options led,** not about holding as such.
+- **A practical check,** extending R-025's: when an option holds you in a state, ask where it leads when you leave, compared with the alternative. That difference, not the holding, says whether the one-step judgment comes early or late.
+- **Not shown:** what happens where the best choices elsewhere depend on the held option (re-planning). These worlds never have it.
+
+**Next steps** (not registered; each needs its own entry):
+
+- A cross-family review of this outcome.
+- Worlds with re-planning: a random four- or five-state census, or O3-like worlds, where one-state restrictions lack a myopic best. It should be registered with the restriction property computed first, so that the forced part is known.
+- GPT's second and third steps: the same-claim comparison for R-020, and O3's support check.
+
+**Limits, as registered, plus:**
+
+- the smoke test before pinning (above);
+- the outcome was forced by a property of these worlds that the registration missed (above);
+- the re-planning tally is exploratory, from the pinned script, and not registered;
+- one interpreter, CPython 3.13.18;
+- not reviewed.

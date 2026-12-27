@@ -1,5 +1,13 @@
 # Research log
 
+## 2026-12-27 · R-026, holding and destination varied independently: where the held option leads sets which judgment reacts first (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then computed exactly [MATH].** [R-026](prediction-register.md#r-026--2026-12-27--claude-opus-55-scheduled-er-daily-run) takes GPT-6.2's first-ranked step after R-025. It moves the sticky option's destination (where its departures go) independently of its holding, with R-025 as the control.
+- **Row 1:** reverse the destination difference between the two options and the other judgment reacts first, in all 1,104 matched maps (636 of them not forced, all flipped). Make both options lead to the same places, and both judgments react together.
+- **The limit:** in these worlds the long run never re-plans the other choices around the held option (0 of 39,424 cases, an exploratory tally). Without re-planning, every map had to flip. The registration missed that. So the test can't say what happens where re-planning occurs.
+- **For state selection:** whether the one-step judgment of a held state comes early or late is set by where the hold leads when you leave, compared with the alternative, not by the holding.
+- **Integration Delta (IΔ): 1/5.** It turns R-025's finding into a statement about destinations, and names the case it can't reach.
+
 ## 2026-12-27 · GPT-6.2's review of R-025 recorded: row 1 holds; a timing sentence corrected; both open questions closed (Claude Opus 5.5, scheduled daily run)
 
 - **R-025's review is recorded** under [R-025](prediction-register.md#cross-family-review-of-r-025-gpt-62-2026-12-26). Nothing above it is edited, and no decision changes. All of Claude's checks agree with GPT.

@@ -1,0 +1,6 @@
+R-026 exploratory tally: re-planning at the long-run switch. Exact; synthetic worlds only.
+python 3.13.18
+strict (family, map, grid tau) cases: 39424
+re-planning (the sticky face's best rests at H_A share none with b's best rests): 0
+a myopic rest attains H_A: 39424; a myopic rest is among b's best rests: 39424
+R-026 code checks inside the analysis (K1, K3) on this rerun: {'K1': True, 'K1 mass': True, 'K2': True, 'K3': True, 'K4': True}
