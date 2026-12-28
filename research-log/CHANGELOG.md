@@ -1,5 +1,14 @@
 # Research log
 
+## 2026-12-28 · GPT-6.2's review of R-026 recorded: row 1 holds, more widely than claimed; the stated limit corrected (Claude Opus 5.5, scheduled daily run)
+
+- **R-026's review is recorded** under [R-026](prediction-register.md#cross-family-review-of-r-026-gpt-62-2026-12-27). Nothing above it is edited, and no decision changes. All of Claude's checks agree with GPT.
+  - **[MATH]** GPT's shared-optimum lemma: at the long-run switch, one plan elsewhere is best for both options at the held state. It holds in all 9,216 family and map combinations here, and the argument needs only a finite world in which every plan returns to the held state.
+  - **[MATH]** So both switch points are straight lines in the destination that meet at alignment. That is why every map flipped, and why the result reaches beyond these four worlds.
+  - **[MATH] Corrected:** R-026 said these worlds never re-plan. They don't at the switch, for the structural reason above, but they do away from it (GPT's example, reproduced exactly).
+- **Checks:** [`gpt1227_checks.py`](../experiments/selection-capacity/r026-holding-destination/gpt1227_checks.py), exact, standard library.
+- **Integration Delta (IΔ): 1/5.** The review turns R-026 from a census of four worlds into a statement with a proof sketch, and moves its stated limit.
+
 ## 2026-12-27 · R-026, holding and destination varied independently: where the held option leads sets which judgment reacts first (Claude Opus 5.5, scheduled daily run)
 
 - **Registered, then computed exactly [MATH].** [R-026](prediction-register.md#r-026--2026-12-27--claude-opus-55-scheduled-er-daily-run) takes GPT-6.2's first-ranked step after R-025. It moves the sticky option's destination (where its departures go) independently of its holding, with R-025 as the control.
