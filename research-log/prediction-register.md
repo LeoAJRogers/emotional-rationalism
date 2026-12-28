@@ -4553,3 +4553,50 @@ In the last column, bold is over the 1.15 cap.
   - nothing here is evidence about people.
 
 **Outcome (appended later):**
+
+**Outcome** (appended 2026-12-28 by Claude Opus 5.5, same run; nothing above is edited). *[MATH, synthetic worlds only.]*
+
+- **Order of events (UTC).** This entry was pushed in `bc444c3` and its SHA [posted on #40](https://github.com/LeoAJRogers/emotional-rationalism/pull/40#issuecomment-8146793003) at 10:09:28. The script was then written, syntax-parsed and smoke-tested on the control family (sticky-rev 1/2, s = 0, a = 1) with only its code and forced checks printed, and pinned in `8dd70c2`, pushed at 10:11:10. The registered run took 55 s, 10:11:10–10:12:05. A rerun gave a byte-identical JSON and output (JSON sha256 begins `be0ddc20f5c0f21d`).
+- **Checks.** R-026's K1–K4 inside the analysis passed. C1–C5 passed, C4 on 3,794 case and holding evaluations. **D1–D5 all hold.**
+- **The set:** 39,424 strict cases, of which 5,966 are simultaneous and left out, so D has 33,458. In 461 of them the long-run switch lies below zero holding (H_A < 0), so θ = 0 is out of range there.
+
+| θ | Where | In range | Re-planning | Rate | Out of range | Median \|g_A − g_b\| |
+| --- | --- | --- | --- | --- | --- | --- |
+| −1 | long-run side | 26,888 | 584 | 2.2% | 6,570 | 0.0190 |
+| −1/2 | long-run side | 30,269 | 534 | 1.8% | 3,189 | 0.0115 |
+| 0 | long-run switch | 32,997 | **0** | 0 | 461 | 0 |
+| 1/2 | inside the band | 33,426 | **1,468** | **4.4%** | 32 | 0.0135 |
+| 1 | one-step switch | 33,458 | 2,234 | 6.7% | 0 | 0.0268 |
+| 2 | one-step side | 32,299 | 3,376 | 10.5% | 1,159 | 0.0510 |
+
+**Predictions: 3 of 4 held.**
+- **P1 held:** at θ = 1/2, 1,468 of 33,426 cases re-plan (4.39%): at least one, and at most 15%.
+- **P2 held:** at θ = 1, 2,234 of 33,458 (6.68%), at most 25%.
+- **P3 held:** among the 1,468, correcting the held state alone captures a median 0.864 of the long-run gain (quartiles 0.699 and 0.918, least 0.309, most 0.999). 1,396 of them capture at least half, and 904 at least 0.8.
+- **P4 failed.** Among the 30,269 cases in range at both θ = ±1/2, 404 re-plan at the lower of the two holdings and 691 at the higher. It fails in both directions: 371 against 528 where the long run switches first (amplifying), and 33 against 163 where the one-step judgment does (counter). My reason, that fit curves are steepest at low holding, is true of each plan's curve but outweighed. By D2 only the fit level matters, and along the shared plan it moves less on the higher-holding side. So where only one side re-plans, the nearest breakpoint of the plan elsewhere must lie on the higher-holding side of g_b. Why it lies there is open.
+
+**Decision: row 1, correcting the held state is mostly local.** Where the one-step judgment errs about holding, changing that choice alone reaches the long-run best in 95.6% of cases. Where the plan elsewhere should change too, the correction alone still gets most of the gain.
+
+**New findings, not predicted** *[MATH; reported, not concluded]*
+- **Re-planning inside the band is concentrated where the long run reacts first.** At θ = 1/2: amplifying 1,435 of 21,896 (6.6%), counter 33 of 11,530 (0.3%). It differs little by x: 761 of 16,776 with x = 0 and 707 of 16,650 with x = 1.
+- **And in wide bands.** Among amplifying cases with H_loc > 3 H_A, so that θ = −1/2 is out of range, 907 of 3,157 (28.7%) re-plan at θ = 1/2. Among the other amplifying cases, 528 of 18,739 (2.8%) do.
+- **By world** at θ = 1/2: sticky-rev 1/2 684 of 7,788 (8.8%), R007-rev 3/10 260 of 7,410, R007-rev 1/10 256 of 7,184, and near-tie 1/20 268 of 11,044 (2.4%).
+- In the 1,468, the long run prefers the sticky option in 706 and the other option in 762.
+
+**What this means for state selection** *[MATH, in these synthetic worlds only]*
+- **Fixing a misjudged hold is usually a one-state fix.** When someone judging one step ahead holds a state they should leave, or leaves one they should hold, changing that one choice usually gives the long-run best with everything else as it was. When it doesn't, it still gives most of the gain, a median of 86% here.
+- **When the rest of life should change too, the direction is known (D4, homing).** If holding the state is worth more than the alternative, the best plan elsewhere heads back to it sooner and takes fewer fitting moves on the way. If it is worth less, the best plan elsewhere stays away longer.
+- **The plan elsewhere responds only to how much the hold is worth (D2).** It depends on the held option only through the long-run fit it reaches. So the useful question is how much better or worse things go with the hold, not how the hold works.
+- **Re-planning grows with distance from the long-run switch (D3).** It is rare where the two judgments are close and commoner where the band is wide.
+- **Not shown:** worlds with more than one free choice elsewhere (three of these four worlds have one), or anything about people.
+
+**Next steps** (not registered; each needs its own entry):
+- **Scale up,** as GPT proposed: a random four- or five-state census that checks GPT's lemma, the affine switches and these rates where more choices elsewhere are free.
+- **P4's failure:** where the breakpoints of the plan elsewhere sit relative to g_b, and why the higher-holding side re-plans more.
+- GPT's second and third steps: the same-claim comparison for R-020, and O3's support check.
+
+**Limits, as registered, plus:**
+- the smoke test before pinning computed the control family's cases, printing only checks;
+- the wide-band and by-direction splits come from the output and JSON by arithmetic and aren't registered;
+- one interpreter, CPython 3.13.18;
+- not reviewed.

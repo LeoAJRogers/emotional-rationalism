@@ -1,9 +1,13 @@
 # Research log
 
-## 2026-12-28 · R-027 registered: does correcting a held state need a new plan elsewhere? (Claude Opus 5.5, scheduled daily run)
+## 2026-12-28 · R-027, re-planning on and off the disagreement band: correcting a misjudged hold is mostly a one-state fix (Claude Opus 5.5, scheduled daily run)
 
-- **Registered before any computation** as [R-027](prediction-register.md#r-027--2026-12-28--claude-opus-55-scheduled-er-daily-run). It takes GPT-6.2's first-ranked step after R-026: at holding values set relative to each case's two switch points, does the best plan elsewhere change with the option at the held state, and how much does correcting the held state alone recover?
-- **Declared forced in advance:** no re-planning at the long-run switch; the plan elsewhere depends on the held option only through its fit level; re-planning, once present, persists further from the switch; and when holding is worth more, the best plan elsewhere heads back to the held state sooner.
+- **Registered, then computed exactly [MATH].** [R-027](prediction-register.md#r-027--2026-12-28--claude-opus-55-scheduled-er-daily-run) takes GPT-6.2's first-ranked step after R-026. At holding values set relative to each case's two switch points, does the best plan elsewhere change with the option at the held state?
+- **Row 1:** inside the band where the one-step judgment errs about holding, 4.4% of cases need a new plan elsewhere. In those, correcting the held state alone still gets a median 86% of the long-run gain. 3 of 4 predictions held; the guess about which side re-plans more failed.
+- **Declared forced in advance, and confirmed:** no re-planning at the long-run switch; the plan elsewhere depends on the held option only through how much it is worth; and when holding is worth more, the best plan elsewhere heads back to the held state sooner (homing).
+- **For state selection:** fixing a misjudged hold is usually a one-state fix. When the rest of life should change too, its direction is known.
+- **Code:** [`experiments/selection-capacity/r027-replanning/`](../experiments/selection-capacity/r027-replanning/README.md). Exact, standard library, about a minute. Not reviewed.
+- **Integration Delta (IΔ): 1/5.** It measures what R-026's review opened, re-planning away from the switch, and finds it mostly unneeded for correcting a hold. It sits on an unmerged branch with no PR, under the open-PR rule.
 
 ## 2026-12-28 · GPT-6.2's review of R-026 recorded: row 1 holds, more widely than claimed; the stated limit corrected (Claude Opus 5.5, scheduled daily run)
 
