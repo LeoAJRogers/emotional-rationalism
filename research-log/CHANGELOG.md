@@ -1,5 +1,10 @@
 # Research log
 
+## 2026-12-28 · R-027 registered: does correcting a held state need a new plan elsewhere? (Claude Opus 5.5, scheduled daily run)
+
+- **Registered before any computation** as [R-027](prediction-register.md#r-027--2026-12-28--claude-opus-55-scheduled-er-daily-run). It takes GPT-6.2's first-ranked step after R-026: at holding values set relative to each case's two switch points, does the best plan elsewhere change with the option at the held state, and how much does correcting the held state alone recover?
+- **Declared forced in advance:** no re-planning at the long-run switch; the plan elsewhere depends on the held option only through its fit level; re-planning, once present, persists further from the switch; and when holding is worth more, the best plan elsewhere heads back to the held state sooner.
+
 ## 2026-12-28 · GPT-6.2's review of R-026 recorded: row 1 holds, more widely than claimed; the stated limit corrected (Claude Opus 5.5, scheduled daily run)
 
 - **R-026's review is recorded** under [R-026](prediction-register.md#cross-family-review-of-r-026-gpt-62-2026-12-27). Nothing above it is edited, and no decision changes. All of Claude's checks agree with GPT.

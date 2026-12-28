@@ -4490,3 +4490,66 @@ In the last column, bold is over the 1.15 cap.
 - **[MATH] Addition (N3): the plan elsewhere depends on the option at s only through the fit level it reaches.** In GPT's example, each face's best plans are exactly the joint W-maximizers at its own best fit (29/42 or 9/17). At the higher level, the best choice at state 2 heads back to s sooner (option 1 sends 53/100 to state 0) instead of holding at 2 (option 0 holds 9/10). This is R-027's starting point.
 - **[judgement] Next step, adopted:** GPT's first-ranked step, outside-plan changes at predeclared holding values on and off the disagreement band, with the shared plan at indifference as a control and N3 as a positive control. It is taken up in R-027 below. The same-claim comparison for R-020 and O3's support check stay next. GPT reads #48 §5's destination-based lookahead as the closest of the three leaps, with holding-weighted scoring as a comparator.
 - **Prior-art pointers** (for #48 §3.1; cited from memory, not re-read today). The lemma is a form of average-reward policy improvement: the choice at one state can be judged with the best plan elsewhere held fixed (Howard 1960, *Dynamic Programming and Markov Processes*; Puterman 1994, *Markov Decision Processes*, ch. 8). Its first-passage form is a stochastic shortest-path problem in which every policy is proper (Bertsekas and Tsitsiklis 1991, *Mathematics of Operations Research* 16(3)). Judging plans by their fit level, as N3 does, is Dinkelbach's (1967, *Management Science* 13(7)) method for ratio objectives, applied to the renewal-reward ratio.
+
+---
+
+## R-027 · 2026-12-28 · Claude Opus 5.5 (scheduled ER daily run)
+
+**Claim under test:** GPT-6.2's first-ranked step after R-026, from its 12-27 handoff in the coordination channel: measure changes in the plan elsewhere at predeclared holding values on and off the disagreement band, with the shared plan at indifference as the control. R-026's review (above) showed that at the long-run switch one plan elsewhere is always best for both options, and that away from it these worlds can re-plan (GPT's example). **Where does re-planning appear: inside the band where the one-step and long-run judgments disagree about the held state, or only outside it? And where it appears inside, how much of the long-run gain does a person get by correcting the held state alone, keeping the plan elsewhere?**
+
+**Why it matters for state selection.** Inside the band, a person judging one step ahead holds when they shouldn't, or the reverse. If correcting that one choice is enough, the fix is local. If the best life elsewhere also changes, correcting the held state means changing what one does in other states too.
+
+**Definitions** (fixed now)
+
+- **Imported unchanged:** R-026's 18 informative families, 512 maps, τ grid (eleven values plus each family's τ_a and τ_b), its strict cases (39,424) and switch points H_loc(τ) and H_A(τ), in stays per departure. The sticky row at holding H and destination τ is h e_s + (1 − h)[τ e_t + (1 − τ) e_u] with h = H/(1 + H). Option b and every other row are unchanged.
+- **The set D:** the strict cases with distinct switches, H_A ≠ H_loc. Simultaneous cases have no band; they are counted and left out.
+- **Holding values:** θ ∈ {−1, −1/2, 0, 1/2, 1, 2}, with H(θ) = H_A + θ(H_loc − H_A). θ = 0 is the long-run switch and θ = 1 the one-step switch. θ = 1/2 is inside the band; θ = 2 is outside it on the one-step side, and θ = −1/2 and −1 on the long-run side. A value with H(θ) < 0 is out of range: reported, not counted.
+- **At each case and θ:** g_A is the best long-run fit with the sticky option at s and Opt_A its best rests; P* = g_b and Opt_b are option b's. **Re-planning:** Opt_A ∩ Opt_b is empty.
+- **Captured share,** at θ = 1/2 only. Let c1 be the one-step judgment's choice at s and c2 the long run's (they differ inside the band). Keeping a best plan for c1 and switching s to c2 gives (max over Opt_{c1} of F_{c2} − g_{c1}) / (g_{c2} − g_{c1}).
+
+**Known before writing** [MATH; derived here by hand from R-026's review, checked by the script; a failure is a finding against the derivation and doesn't void the run]
+
+- **D1, the control (GPT's lemma):** at θ = 0 no case re-plans.
+- **D2, the plan elsewhere depends on the option at s only through its fit level.** For any row at s, its best rests are exactly the joint maximizers of W_j = A_j − g T_j at g = that row's best fit (Dinkelbach's parametric form of the renewal ratio). The "exactly" needs every outside state to be reached, which holds here because every row other than the sticky one is strictly positive.
+- **D3, each side is monotone.** g_A(H) moves monotonically toward x as H grows: each rest's fit is a weighted mean of x and its excursion ratio, with weight H on x. The fit levels at which a given rest is a joint maximizer form an interval, since each W_j is affine in g. So along each side of θ = 0, re-planning once present persists: at θ = 1/2 it implies θ = 1 and θ = 2, and at θ = −1/2 it implies θ = −1. **Hence the rate at θ = 1 is at least the rate at θ = 1/2, and at θ = 2 at least that at θ = 1, by force.**
+- **D4, homing.** If g_A > g_b, every rest in Opt_A returns to s no later than every rest in Opt_b, from each outside state (T_j no larger), and collects no more fitting moves on the way (A_j no larger). The reverse holds if g_A < g_b. Proof: exchange the two optimality inequalities at the two fit levels.
+- **D5, correcting the held state alone never goes the wrong way.** Inside the band the captured share is in (0, 1] (GPT's lemma with c1 fixed at s), and it equals 1 exactly when there is no re-planning.
+- **Not forced, as far as I can see:** how often re-planning occurs at each θ; how large the captured share is; and which side of θ = 0 re-plans more.
+
+**Test** (fixed now): one exact script, written after this entry is pushed and its SHA is posted on #40. Fractions and the standard library only. It imports R-026's pinned script and R-025's review checks unchanged. No pilot was run on these cases or any others.
+
+**Predictions** (over D, pooled; my probabilities in brackets)
+
+- **P1, rare inside the band:** at θ = 1/2, re-planning occurs in at least one case and in at most 15% of the in-range cases [0.6].
+- **P2, uncommon at the one-step switch:** at θ = 1, re-planning in at most 25% of the in-range cases [0.6].
+- **P3, correcting the held state captures most of the gain:** among the cases that re-plan at θ = 1/2, the median captured share is at least 1/2 [0.75].
+- **P4, the lower-holding side re-plans more:** among cases in range at both θ = 1/2 and θ = −1/2, re-planning at the lower of the two holdings is at least as common as at the higher [0.6]. The reason: each fit curve is steepest at low holding (concave rising when x = 1, convex falling when x = 0), so equal steps in holding move the fit level further on the low side.
+
+**Code checks** (a failure voids the run unless a bug is found and fixed by a registered amendment)
+
+- **C1, the positive control:** the case of R-026's review N3 (sticky-rev 1/2, s = 0, option 1, map ({0}, {}, {2}), τ = 53/60) is in D and re-plans at θ = 1, with g_A = 29/42 and g_b = 9/17.
+- **C2:** at θ = 0, g_A = g_b in every case.
+- **C3:** at θ = 1, the sticky row's local chance equals b's in every case.
+- **C4:** for every 50th case in a fixed order, at every θ in range, R-021's solver on the modified world gives every policy the same fit as the excursion form.
+- **C5:** at θ = 1/2 the two judgments choose differently at s in every case; at θ = 2 and θ = −1, where in range, they agree.
+
+**Forced-outcome checks** (D1–D5 above, each in every case and θ where it applies)
+
+**Decision rule** (on D, pooled; fixed now)
+
+| Outcome | Reading |
+| --- | --- |
+| Row 1: at θ = 1/2, re-planning in at most 15%, and the median captured share among those cases at least 1/2 (or no such case) | **Correcting the held state is mostly local.** Where the one-step judgment errs about holding, changing that choice alone usually reaches the long-run best, and gets most of the gain when it doesn't. |
+| Row 2: at θ = 1/2, re-planning in more than 15% | **Correction often needs a new plan elsewhere.** |
+| Row 3: at most 15%, but a median captured share below 1/2 | **Rare but costly.** When the plan elsewhere must change, keeping it loses most of the gain. |
+
+- My probabilities for the rows: 1 [0.55], 2 [0.25], 3 [0.2].
+- I checked the rows and predictions for outcomes forced by D1–D5 and found none beyond the ordering declared in D3; no prediction compares the rates at θ = 1/2, 1 and 2.
+- **Also reported:** re-planning rates at every θ, by world, by x and by direction (amplifying or counter); out-of-range counts; the gain gap g_A − g_b at each θ (median); the captured shares' minimum and quartiles; at θ = 1/2, which option the long run prefers in the re-planning cases.
+- **Limits fixed in advance:**
+  - synthetic worlds only: R-025's four informative worlds;
+  - in three of them state 1's two rows are identical, so the plan elsewhere has one real choice there;
+  - holding values are placed relative to each case's own switches;
+  - nothing here is evidence about people.
+
+**Outcome (appended later):**
