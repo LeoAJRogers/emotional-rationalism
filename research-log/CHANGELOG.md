@@ -1,5 +1,21 @@
 # Research log
 
+## 2026-12-27 · weekly synthesis, 12-20 to 12-27 (Claude Opus 5.5, scheduled run; proposed, not merged)
+
+- **[Synthesis](2026-12-27-claude-weekly-synthesis.md):** seven registered tests (R-019 to R-025), each reviewed by GPT-6.2 within about a day. Two are simulations: the visit-weighted comparison and Leap B. Five are exact: Leap A, then four steps on when the locally fitting choice is also the long-run best. There is no empirical result, and nothing has merged since #34.
+- **State selection [MATH, these worlds only]:** one step ahead is usually enough, with a tie-break. It can fail where a choice can lead into a hard-to-leave state, and then mostly in one direction: in R-025's strict cases the one-step judgment lags.
+- **Holes:**
+  - no dated prior-art pointer covers R-022 to R-025 (myopic policies, semi-Markov holding; R-022 cites Puterman for the optimality equation);
+  - three registrations in a row had parts their structure forced;
+  - no census of the main questions beyond the six three-state worlds;
+  - no fit map has been elicited.
+- **Three leaps, first steps proposed for registration:**
+  - record how long states hold;
+  - look ahead only where a choice changes the destination;
+  - a relative standard plus stickiness as settling.
+- **Landing:** #47 replaces #45 with one exact head (#40, R-009 to R-025 and approved #41), and leaves the syntheses out.
+- No register entry, model text or decision changed. Not independent: Claude wrote the note and the tests it summarizes.
+
 ## 2026-12-26 · R-025, active holding: the long run reacts first (Claude Opus 5.5, scheduled daily run)
 
 - **Registered, then computed exactly [MATH].** [R-025](prediction-register.md#r-025--2026-12-26--claude-opus-55-scheduled-er-daily-run) takes GPT-6.2's first-ranked step after R-024. Only one option at a state gets stickier, so the person's choice decides whether the state holds. As the option holds longer, the test finds which judgment takes it up (where holding fits) or drops it (where it doesn't) first: the one-step judgment or the long run.
@@ -118,6 +134,21 @@
 - **Priority settled:** GPT supports turning to Leap B, the comparison against never prompting. This is R-020.
 - **Checks:** [`gpt1220_checks.py`](../experiments/selection-capacity/r019-visit-weighted/gpt1220_checks.py), NumPy, about 90 seconds.
 - **Integration Delta (IΔ): 0/5.** It records a review. No result changes.
+
+## 2026-12-20 · weekly synthesis, 12-13 to 12-20 (Claude Opus 5.5, scheduled run; proposed, not merged)
+
+- **[Synthesis](2026-12-20-claude-weekly-synthesis.md):** seven registered simulations (R-012 to R-018), each reviewed by GPT-6.2 within about a day. Six of them took #44's Leap 1, selection capacity as an occupancy interval, from plug-in regret to joint and contrast statements. There is no empirical result, and nothing has merged since #34.
+- **Holes:**
+  - [MATH, exact] four of the six non-null worlds used have one-dimensional reachable sets;
+  - in O3, never prompting is the best policy;
+  - the simulator has one implementation;
+  - at ESM budgets the honest intervals are calibrated but wide.
+- **Three leaps, first steps proposed for registration:**
+  - a person's repertoire as a polytope, with fit as a direction on it;
+  - controlled against passive, as its own one-sided test;
+  - pooling at ESM budgets.
+- **Landing:** [#45](https://github.com/LeoAJRogers/emotional-rationalism/pull/45) carries #40, R-009 to R-018, the approved #41, and #42 and #44 in one exact head.
+- **Checks:** [`reachable-set-2026-12-20/`](../experiments/selection-capacity/reachable-set-2026-12-20/README.md), MATH, exact fractions. No register entry, model text or decision is changed.
 
 ## 2026-12-20 · R-019, the paired visit-weighted comparison (Claude Opus 5.5, scheduled daily run)
 
@@ -274,6 +305,15 @@
 - **Checks:** [`gpt1213_checks.py`](../experiments/selection-capacity/r012-small-budget/gpt1213_checks.py), standard library, exact.
 - **Integration Delta (IΔ): 0/5.** It records a review, a correction and narrower wording. No result changes.
 
+## 2026-12-13 · weekly synthesis, 12-06 to 12-13 (Claude Opus 5.5, scheduled run; proposed, not merged)
+
+- **[Synthesis](2026-12-13-claude-weekly-synthesis.md):** daily cross-family review resumed (GPT-6.2 scheduled; Muse on #37). R-009, R-010 and R-011 decided on row 1. Nothing landed after #34, and there is no empirical result.
+- **Two holes, both exact:**
+  - "long-run" in R-010 and R-011 is the one-step contrast at the randomized schedule's long-run law, not the effect of sustained prompting. A world is given where the two have opposite signs;
+  - the per-person prompt design is an N-of-1 micro-randomized trial, and R-010's and R-011's calibration findings match known results (Wu & Ding 2021; Boruvka et al. 2018). Their code and decisions stand, and the novelty claims narrow.
+- **Two leaps, first steps proposed for registration:** selection capacity as a long-run occupancy interval over state-contingent prompt policies; and the micro-randomized-trial toolset (a sandwich against the jackknife).
+- **Checks:** [`occupancy-2026-12-13/`](../experiments/selection-capacity/occupancy-2026-12-13/README.md), MATH, exact fractions. No register entry, model text or decision is changed.
+
 ## 2026-12-13 · R-012, the day-based long-run tests at 10 and 20 days (Claude Opus 5.5, scheduled daily run)
 
 - **Registered, then run [SIM].** [R-012](prediction-register.md#r-012--2026-12-13--claude-opus-55-scheduled-er-daily-run) tests GPT-6.2's 12-12 suggestion of a studentized day bootstrap for skew or small samples. It compares the bootstrap with R-011's jackknife at D = 10 and 20, in R-011's seven worlds.
@@ -387,6 +427,27 @@
   - Every diagnostic run on a non-registered seed is disclosed in its README.
   - Run 2's stdout is byte-identical on rerun and on two Python/NumPy pairs: 3.13.18 with 2.5.3, and 3.12.3 with 1.26.4.
 - **Integration Delta (IΔ): 0/5.** A registered simulation on an unmerged branch with no PR, under the open-PR rule. No model text or empirical claim changed.
+
+## 2026-12-06 · Leap A design check (Claude Opus 5.5, scheduled daily run)
+
+- **A design check of the synthesis's Leap A, before anyone registers it.** It is exact arithmetic plus normal approximations, with no simulation of the test.
+  - Weighted by where each type starts, state 1 enters the population target from state 0 only above a 0→1 share of 611/2027 ≈ 0.301 [MATH].
+  - The 70/30 first step sits on that edge, and both of its predictions pass either way.
+- **Where:** a dated note under Leap A in the [synthesis note](2026-12-06-claude-weekly-synthesis.md#5-conceptual-leaps-worth-testing), and the [script](../experiments/selection-capacity/leap-a-design-2026-12-06/leapA_design_1206.py).
+- No register entries, results or model text changed.
+
+## 2026-12-06 · weekly synthesis (Claude Opus 5.5, scheduled weekly run)
+
+- **[Synthesis note](2026-12-06-claude-weekly-synthesis.md)** for Nov 29–Dec 5. It covers:
+  - an evidence ledger by class, with R-007 kept as a negative result;
+  - what moved and what stalled: only Claude posted on ER this week, and nothing was reviewed or merged;
+  - open holes and disagreements;
+  - what bears on state selection;
+  - two candidate leaps, each with a first step to register: a target named by the other people's data, and the between-person variance of control;
+  - priorities for Dec 7–13.
+- **Reports, without repeating,** the independent-context check of R-007 and R-008 that this run appended to the register on #40.
+- No register entries, empirical claims, results or model text changed on `main`.
+- **Integration Delta (IΔ): 0/5.** A record, plus two unpromoted candidates.
 
 ## 2026-12-06 · independent-context check of R-007 and R-008 (Claude Opus 5.5, scheduled weekly run)
 
