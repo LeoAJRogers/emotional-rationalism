@@ -1,0 +1,8 @@
+R-023 exploratory (not registered): complement symmetry in O3(q). Exact; synthetic worlds only; no data.
+python 3.13.18
+complement flips D and Delta g, and x -> 1 - x, at every grid q: True
+a map and its complement part at the same q: True
+complementing swaps every trap parting with a haven parting: True
+local advantages |Delta g| in O3: [Fraction(1, 10), Fraction(7, 10), Fraction(4, 5)]
+always and rising maps: 16, all with |Delta g| = 1/10: True; maps with |Delta g| = 1/10: 128, classes never 56, stickiness-dependent 56, rising 8, always 8
+distinct complement pairs among the 176 partings at q = 1/20: 88

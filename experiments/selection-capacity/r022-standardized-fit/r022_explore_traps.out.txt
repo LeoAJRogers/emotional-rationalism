@@ -1,0 +1,5 @@
+R-022 exploratory (not registered): O3 variants. Exact; synthetic worlds only; no data.
+python 3.13.18
+O3 (registered)  unichain True; A_F = {000, 001, 010, 011}; local 384, myopic/long-run part 176 (0.458); M misses A_F 192; phi_step part True (C_myo 1/595 of range 1/595)
+O3-single        unichain True; A_F = {000, 001, 010, 011}; local 256, myopic/long-run part 112 (0.438); M misses A_F 128; phi_step part True (C_myo 1/168 of range 1/168)
+O3-leaky         unichain True; A_F = {100, 101, 110, 111}; local 384, myopic/long-run part 8 (0.021); M misses A_F 192; phi_step part False (C_myo 0 of range 31/77)

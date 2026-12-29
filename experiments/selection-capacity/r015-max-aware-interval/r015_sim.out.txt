@@ -1,0 +1,102 @@
+R-015: an interval for the top of a person's capacity that accounts for the max. Synthetic worlds only; no human data.
+python 3.13.18, numpy 2.5.3
+  sha256 r014_sim.py: e15a31451cb9f20c328e8cad2de1435707e099fd5774997ee1cfce965600069f
+  sha256 r013_sim.py: 6c1ec01fbabab3d16323615ff2969cfeb72c1621e748ff1137daae3f4509a334
+  sha256 prereg_exact.py: 531e0daef08b656c8026ac4b505edd32cbc7b723eed466539ce52a5a788e2900
+  sha256 r011_sim.py: aef35e39104d90d47b0d058eb8ff5349ee1ed2ec6715ee5946fda5b16c23f1a9
+  sha256 estimation_sim.py: f2692f2d5f320ea3bfa4f73092fa2cb557c7ba1e6105c53268d6538259ad5303
+C1 R-014 C1 rerun: 2.11e-15 (random kernels), 1.67e-16 (exact, five worlds); near-tie world, 8 policies vs exact fractions: 8.33e-17
+  cell  1/18 split 7/10 D=20 done (24 s)
+  cell  2/18 split 7/10 D=40 done (48 s)
+  cell  3/18 split 7/10 D=86 done (73 s)
+  cell  4/18 sticky-rev 1/2 D=20 done (97 s)
+  cell  5/18 sticky-rev 1/2 D=40 done (121 s)
+  cell  6/18 sticky-rev 1/2 D=86 done (145 s)
+  cell  7/18 R007-rev 3/10 D=20 done (168 s)
+  cell  8/18 R007-rev 3/10 D=40 done (192 s)
+  cell  9/18 R007-rev 3/10 D=86 done (212 s)
+  cell 10/18 R007-rev 1/10 D=20 done (235 s)
+  cell 11/18 R007-rev 1/10 D=40 done (257 s)
+  cell 12/18 R007-rev 1/10 D=86 done (280 s)
+  cell 13/18 near-tie 1/20 D=20 done (303 s)
+  cell 14/18 near-tie 1/20 D=40 done (325 s)
+  cell 15/18 near-tie 1/20 D=86 done (345 s)
+  cell 16/18 O3 - D=20 done (388 s)
+  cell 17/18 O3 - D=40 done (428 s)
+  cell 18/18 O3 - D=86 done (467 s)
+C2 D=86 pooled transition frequencies vs true rows: max |z| = 2.64 (bound 5); no impossible transition in any cell
+C3 band properties held for every person in every cell; C4 bound orderings held for every person
+
+Results (10000 persons per cell, B = 1000 draws). U coverage (wholly above / wholly below), and mean length / capacity width:
+          world   D |       M0 registered       M1 Bonferroni     M2 simultaneous | M0 len M1 len M2 len M2/M0 |  k mean [min,max]
+     split 7/10  20 | 0.991 (0.007/0.001) 0.996 (0.000/0.004) 0.996 (0.000/0.004) |   0.30   0.38   0.36  1.22 |   6.3 [ 4, 8]
+     split 7/10  40 | 0.976 (0.016/0.008) 0.987 (0.001/0.012) 0.986 (0.002/0.012) |   0.18   0.23   0.22  1.20 |   6.3 [ 4, 8]
+     split 7/10  86 | 0.962 (0.023/0.015) 0.978 (0.002/0.020) 0.976 (0.004/0.020) |   0.11   0.14   0.13  1.19 |   6.2 [ 5, 8]
+ sticky-rev 1/2  20 | 0.958 (0.038/0.004) 0.990 (0.002/0.008) 0.990 (0.003/0.008) |   1.22   1.53   1.51  1.24 |   5.4 [ 4,10]
+ sticky-rev 1/2  40 | 0.933 (0.061/0.005) 0.987 (0.004/0.008) 0.986 (0.006/0.008) |   1.04   1.31   1.29  1.24 |   5.1 [ 4, 8]
+ sticky-rev 1/2  86 | 0.926 (0.069/0.005) 0.985 (0.009/0.007) 0.983 (0.011/0.007) |   0.83   1.03   1.02  1.23 |   4.8 [ 4, 7]
+  R007-rev 3/10  20 | 0.931 (0.066/0.003) 0.986 (0.006/0.008) 0.985 (0.007/0.008) |   1.66   1.99   1.97  1.19 |   5.1 [ 4, 8]
+  R007-rev 3/10  40 | 0.935 (0.060/0.005) 0.985 (0.006/0.009) 0.984 (0.007/0.009) |   1.22   1.47   1.45  1.19 |   4.9 [ 4, 7]
+  R007-rev 3/10  86 | 0.929 (0.065/0.007) 0.983 (0.007/0.010) 0.982 (0.008/0.010) |   0.85   1.03   1.02  1.19 |   4.8 [ 4, 7]
+  R007-rev 1/10  20 | 0.876 (0.123/0.001) 0.992 (0.006/0.002) 0.990 (0.007/0.002) |   3.93   4.74   4.69  1.19 |   5.2 [ 4, 8]
+  R007-rev 1/10  40 | 0.900 (0.100/0.000) 0.993 (0.006/0.002) 0.991 (0.007/0.002) |   2.81   3.43   3.39  1.21 |   5.0 [ 4, 7]
+  R007-rev 1/10  86 | 0.916 (0.083/0.001) 0.990 (0.007/0.003) 0.990 (0.008/0.003) |   1.91   2.36   2.33  1.22 |   4.9 [ 4, 7]
+  near-tie 1/20  20 | 0.913 (0.087/0.000) 0.993 (0.004/0.003) 0.993 (0.004/0.003) |   2.85   3.46   3.42  1.20 |   5.2 [ 4, 8]
+  near-tie 1/20  40 | 0.938 (0.061/0.001) 0.993 (0.004/0.003) 0.993 (0.004/0.003) |   2.05   2.52   2.49  1.21 |   5.0 [ 4, 7]
+  near-tie 1/20  86 | 0.951 (0.045/0.004) 0.987 (0.004/0.009) 0.986 (0.005/0.009) |   1.41   1.74   1.72  1.22 |   4.9 [ 4, 7]
+           O3 -  20 | 0.991 (0.007/0.002) 0.989 (0.000/0.011) 0.989 (0.000/0.011) |   3.13   3.35   3.32  1.06 |   6.2 [ 4, 9]
+    O3 - oracle  20 | 0.890 (0.110/0.000) 0.989 (0.010/0.000) 0.984 (0.015/0.000) |   3.57   4.10   4.04  1.13 |   6.8 [ 5, 9]
+           O3 -  40 | 0.986 (0.004/0.009) 0.979 (0.000/0.021) 0.979 (0.000/0.021) |   2.40   2.67   2.64  1.10 |   5.9 [ 4,11]
+    O3 - oracle  40 | 0.924 (0.074/0.002) 0.988 (0.008/0.004) 0.984 (0.012/0.004) |   2.73   3.17   3.12  1.14 |   6.6 [ 5, 9]
+           O3 -  86 | 0.980 (0.003/0.017) 0.970 (0.000/0.030) 0.970 (0.000/0.030) |   1.82   2.11   2.08  1.14 |   5.6 [ 4, 8]
+    O3 - oracle  86 | 0.937 (0.057/0.005) 0.983 (0.008/0.009) 0.978 (0.012/0.009) |   1.99   2.35   2.30  1.16 |   6.3 [ 5, 8]
+
+Chosen policy (reported separately): theta_sel coverage (wholly above / below), S0 and S2; S2 length / width
+     split 7/10  20 | S0 0.992 (0.003/0.006)  S2 1.000 (0.000/0.000) | S0 len  0.30  S2 len  0.44
+     split 7/10  40 | S0 0.977 (0.010/0.013)  S2 0.998 (0.001/0.001) | S0 len  0.18  S2 len  0.26
+     split 7/10  86 | S0 0.961 (0.018/0.021)  S2 0.993 (0.003/0.004) | S0 len  0.11  S2 len  0.15
+ sticky-rev 1/2  20 | S0 0.975 (0.021/0.004)  S2 0.997 (0.003/0.000) | S0 len  1.34  S2 len  1.62
+ sticky-rev 1/2  40 | S0 0.947 (0.048/0.005)  S2 0.993 (0.007/0.001) | S0 len  1.13  S2 len  1.41
+ sticky-rev 1/2  86 | S0 0.943 (0.052/0.005)  S2 0.989 (0.011/0.000) | S0 len  0.88  S2 len  1.14
+  R007-rev 3/10  20 | S0 0.951 (0.044/0.005)  S2 0.989 (0.011/0.000) | S0 len  1.75  S2 len  2.30
+  R007-rev 3/10  40 | S0 0.950 (0.043/0.007)  S2 0.992 (0.008/0.001) | S0 len  1.28  S2 len  1.70
+  R007-rev 3/10  86 | S0 0.946 (0.044/0.010)  S2 0.990 (0.009/0.001) | S0 len  0.89  S2 len  1.19
+  R007-rev 1/10  20 | S0 0.918 (0.081/0.001)  S2 0.982 (0.018/0.000) | S0 len  4.21  S2 len  5.49
+  R007-rev 1/10  40 | S0 0.921 (0.078/0.001)  S2 0.983 (0.017/0.000) | S0 len  3.01  S2 len  4.00
+  R007-rev 1/10  86 | S0 0.937 (0.061/0.002)  S2 0.986 (0.014/0.000) | S0 len  2.05  S2 len  2.74
+  near-tie 1/20  20 | S0 0.924 (0.075/0.001)  S2 0.983 (0.017/0.000) | S0 len  3.06  S2 len  3.99
+  near-tie 1/20  40 | S0 0.925 (0.074/0.001)  S2 0.984 (0.016/0.000) | S0 len  2.20  S2 len  2.92
+  near-tie 1/20  86 | S0 0.935 (0.061/0.003)  S2 0.985 (0.015/0.000) | S0 len  1.50  S2 len  2.01
+           O3 -  20 | S0 0.945 (0.048/0.007)  S2 0.987 (0.013/0.000) | S0 len  3.13  S2 len  3.94
+    O3 - oracle  20 | S0 0.898 (0.102/0.000)  S2 0.966 (0.034/0.000) | S0 len  3.83  S2 len  4.54
+           O3 -  40 | S0 0.962 (0.032/0.006)  S2 0.991 (0.009/0.000) | S0 len  2.48  S2 len  3.19
+    O3 - oracle  40 | S0 0.923 (0.076/0.001)  S2 0.978 (0.022/0.000) | S0 len  2.92  S2 len  3.62
+           O3 -  86 | S0 0.976 (0.012/0.012)  S2 0.996 (0.004/0.001) | S0 len  1.92  S2 len  2.48
+    O3 - oracle  86 | S0 0.944 (0.054/0.002)  S2 0.984 (0.016/0.000) | S0 len  2.12  S2 len  2.68
+
+Paired moves M0 -> M2 (persons):
+     split 7/10  20 | M0_above_M2_covers 74, M0_above_M2_above 1, M0_covers_M2_below 29, M0_covers_M2_above 0, M0_below_M2_covers 0, M0_below_M2_below 14
+     split 7/10  40 | M0_above_M2_covers 139, M0_above_M2_above 20, M0_covers_M2_below 39, M0_covers_M2_above 0, M0_below_M2_covers 0, M0_below_M2_below 77
+     split 7/10  86 | M0_above_M2_covers 191, M0_above_M2_above 39, M0_covers_M2_below 44, M0_covers_M2_above 0, M0_below_M2_covers 0, M0_below_M2_below 155
+ sticky-rev 1/2  20 | M0_above_M2_covers 354, M0_above_M2_above 26, M0_covers_M2_below 38, M0_covers_M2_above 0, M0_below_M2_covers 0, M0_below_M2_below 41
+ sticky-rev 1/2  40 | M0_above_M2_covers 558, M0_above_M2_above 56, M0_covers_M2_below 30, M0_covers_M2_above 0, M0_below_M2_covers 0, M0_below_M2_below 52
+ sticky-rev 1/2  86 | M0_above_M2_covers 587, M0_above_M2_above 106, M0_covers_M2_below 20, M0_covers_M2_above 0, M0_below_M2_covers 0, M0_below_M2_below 49
+  R007-rev 3/10  20 | M0_above_M2_covers 589, M0_above_M2_above 67, M0_covers_M2_below 49, M0_covers_M2_above 0, M0_below_M2_covers 0, M0_below_M2_below 32
+  R007-rev 3/10  40 | M0_above_M2_covers 530, M0_above_M2_above 69, M0_covers_M2_below 42, M0_covers_M2_above 0, M0_below_M2_covers 0, M0_below_M2_below 46
+  R007-rev 3/10  86 | M0_above_M2_covers 563, M0_above_M2_above 84, M0_covers_M2_below 33, M0_covers_M2_above 0, M0_below_M2_covers 0, M0_below_M2_below 66
+  R007-rev 1/10  20 | M0_above_M2_covers 1159, M0_above_M2_above 75, M0_covers_M2_below 13, M0_covers_M2_above 0, M0_below_M2_covers 0, M0_below_M2_below 8
+  R007-rev 1/10  40 | M0_above_M2_covers 931, M0_above_M2_above 69, M0_covers_M2_below 14, M0_covers_M2_above 0, M0_below_M2_covers 0, M0_below_M2_below 4
+  R007-rev 1/10  86 | M0_above_M2_covers 747, M0_above_M2_above 78, M0_covers_M2_below 16, M0_covers_M2_above 0, M0_below_M2_covers 0, M0_below_M2_below 11
+  near-tie 1/20  20 | M0_above_M2_covers 822, M0_above_M2_above 45, M0_covers_M2_below 25, M0_covers_M2_above 0, M0_below_M2_covers 0, M0_below_M2_below 4
+  near-tie 1/20  40 | M0_above_M2_covers 572, M0_above_M2_above 40, M0_covers_M2_below 20, M0_covers_M2_above 0, M0_below_M2_covers 0, M0_below_M2_below 13
+  near-tie 1/20  86 | M0_above_M2_covers 398, M0_above_M2_above 50, M0_covers_M2_below 45, M0_covers_M2_above 0, M0_below_M2_covers 0, M0_below_M2_below 44
+           O3 -  20 | M0_above_M2_covers 71, M0_above_M2_above 3, M0_covers_M2_below 91, M0_covers_M2_above 0, M0_below_M2_covers 0, M0_below_M2_below 21
+    O3 - oracle  20 | M0_above_M2_covers 946, M0_above_M2_above 154, M0_covers_M2_below 4, M0_covers_M2_above 0, M0_below_M2_covers 0, M0_below_M2_below 0
+           O3 -  40 | M0_above_M2_covers 43, M0_above_M2_above 1, M0_covers_M2_below 121, M0_covers_M2_above 0, M0_below_M2_covers 0, M0_below_M2_below 92
+    O3 - oracle  40 | M0_above_M2_covers 621, M0_above_M2_above 121, M0_covers_M2_below 21, M0_covers_M2_above 0, M0_below_M2_covers 0, M0_below_M2_below 18
+           O3 -  86 | M0_above_M2_covers 31, M0_above_M2_above 1, M0_covers_M2_below 130, M0_covers_M2_above 0, M0_below_M2_covers 0, M0_below_M2_below 171
+    O3 - oracle  86 | M0_above_M2_covers 451, M0_above_M2_above 123, M0_covers_M2_below 39, M0_covers_M2_above 0, M0_below_M2_covers 0, M0_below_M2_below 54
+
+Predictions: P1 held, P2a held, P2b held, P3 held, P4 held, P5 failed, P6a failed, P6b held, P7a failed, P7b held, P8a held, P8b held
+Decision: row 2. M2 below 0.925: none; M1 below 0.925: none; M2 longer than 1.15 x M0: split 7/10 D=20, split 7/10 D=40, split 7/10 D=86, sticky-rev 1/2 D=20, sticky-rev 1/2 D=40, sticky-rev 1/2 D=86, R007-rev 3/10 D=20, R007-rev 3/10 D=40, R007-rev 3/10 D=86, R007-rev 1/10 D=20, R007-rev 1/10 D=40, R007-rev 1/10 D=86, near-tie 1/20 D=20, near-tie 1/20 D=40, near-tie 1/20 D=86
+Elapsed 466.7 s

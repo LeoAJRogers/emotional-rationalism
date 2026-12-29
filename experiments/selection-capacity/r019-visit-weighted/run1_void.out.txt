@@ -1,0 +1,30 @@
+R-019: the paired visit-weighted comparison. Synthetic worlds only; no human data.
+python 3.13.18, numpy 2.5.3
+  sha256 r018_sim.py: fdce7b61739985a588457cbc2f2b7301f2effc68252e315e343e4562747f8772
+  sha256 r018_sim.json: 311607c142c230304414a50c215bc2a04a6efe43e6ff2eb8bf2c9b708d6c854e
+  sha256 r017_sim.py: 6f3c3eaedbf99aabd78797e0f83be14708e1b4fa2c9d4db817820ce40044ee34
+  sha256 prereg_exact.py: 531e0daef08b656c8026ac4b505edd32cbc7b723eed466539ce52a5a788e2900
+  sha256 prereg_r019.py: 081df0c983628d2274bb63404aef2e64035ea4618f76c9f8d195750559bc9c67
+C1 OV equals O3; BV's and SS's 8 exact values as registered; floats within 1.7e-16; R-018 levels D=40: tau 3.71385, j 323; D=86: tau 3.76033, j 332
+  cell  1/12 BV D=40 registered done (39 s)
+  cell  2/12 OV D=40 registered done (77 s)
+  cell  3/12 SS D=40 registered done (113 s)
+  cell  4/12 BV D=40 support-aware done (150 s)
+Traceback (most recent call last):
+  File "/home/claude/emotional-rationalism/experiments/selection-capacity/r019-visit-weighted/r019_sim.py", line 322, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/emotional-rationalism/experiments/selection-capacity/r019-visit-weighted/r019_sim.py", line 265, in main
+    cells, deltas, c2_worst = run_all(lv)
+                              ~~~~~~~^^^^
+  File "/home/claude/emotional-rationalism/experiments/selection-capacity/r019-visit-weighted/r019_sim.py", line 194, in run_all
+    res, audit = run_cell(data[name], rows, np.random.default_rng(key), prior, tau, j_m, name == 'SS',
+                 ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          check_support=(S if p == 1 else None), block=block,
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          drop=drop_index(name, prior_name))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/emotional-rationalism/experiments/selection-capacity/r019-visit-weighted/r019_sim.py", line 140, in run_cell
+    assert np.all(dabs[:, list(drop)] <= TOL_DEGENERATE), 'C6: a dropped pair is not degenerate'
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: C6: a dropped pair is not degenerate

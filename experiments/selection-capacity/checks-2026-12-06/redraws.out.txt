@@ -1,0 +1,2 @@
+redraws=199: R-007 plug-in d=.15 D=86 {'rate': np.float64(0.7735), 'wilson95': [np.float64(0.7546), np.float64(0.7913)]} | R-008 WA D=40 T_F one-sided {'rate': 0.7715, 'wilson95': [0.7526, 0.7894]}
+redraws=999: R-007 plug-in d=.15 D=86 {'rate': np.float64(0.7775), 'wilson95': [np.float64(0.7587), np.float64(0.7952)]} | R-008 WA D=40 T_F one-sided {'rate': 0.7835, 'wilson95': [0.7649, 0.801]}

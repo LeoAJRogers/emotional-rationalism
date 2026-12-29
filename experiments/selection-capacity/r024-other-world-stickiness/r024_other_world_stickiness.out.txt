@@ -1,0 +1,168 @@
+R-024: stickiness in the other five worlds. Exact (Fractions); synthetic worlds only; no data.
+python 3.13.18
+State s's row under both actions becomes (1 - lam)P(s, .) + lam e_s; each visit to s lasts k = 1/(1 - lam) times as long. Grid lam: 0, 1/2, 3/4, 9/10, 19/20, 99/100, 999/1000
+
+Checks:
+C1 lam = 0 reproduces R-022's census in every family (local-choice count, parting maps by name): True
+C2 GPT's formula = R-021's solver on the mixed chains, every family, policy, local-choice map, grid lam > 0: True
+C3 open states and myopic sets unchanged at every grid lam: True
+C4 every crossing is an exact tie; status agrees at two interior points of every interval: True
+C5 reversing worlds hold state 1 at 7/17 or 3/7 under every policy and its family never parts; O3 at s = 1 parts R-023's 176 maps throughout: True
+C6 positive mass everywhere in the five worlds; all support patterns unichain at every grid lam: True
+Extra consistency: grid status = segment status True, local-choice cases = 5,952 True
+
+Per family (world, sticky state s). T = local-choice maps that part.
+
+split 7/10, s = 0: local 384; base stays in s (a = 0, 1): 6.67, 1.18; 0 distinct crossings
+  T at grid: 0: 0, 1/2: 0, 3/4: 0, 9/10: 0, 19/20: 0, 99/100: 0, 999/1000: 0; T(1-) = 0
+  classes: never 384
+  complement pairs 192; in the limit: both 0, neither 192, split 0
+  phi_step: class never; limit no parting
+  phi_noworse: no local choice
+
+split 7/10, s = 1: local 384; base stays in s (a = 0, 1): 1.18, 6.67; 0 distinct crossings
+  T at grid: 0: 0, 1/2: 0, 3/4: 0, 9/10: 0, 19/20: 0, 99/100: 0, 999/1000: 0; T(1-) = 0
+  classes: never 384
+  complement pairs 192; in the limit: both 0, neither 192, split 0
+  phi_step: class never; limit no parting
+  phi_noworse: no local choice
+
+split 7/10, s = 2: local 384; base stays in s (a = 0, 1): 1.00, 1.00; 2 distinct crossings
+  T at grid: 0: 0, 1/2: 0, 3/4: 0, 9/10: 0, 19/20: 0, 99/100: 0, 999/1000: 0; T(1-) = 0
+  classes: never 384
+  complement pairs 192; in the limit: both 0, neither 192, split 0
+  phi_step: class never; limit no parting
+  phi_noworse: no local choice
+
+sticky-rev 1/2, s = 0: local 384; base stays in s (a = 0, 1): 10.00, 1.67; 105 distinct crossings
+  T at grid: 0: 0, 1/2: 36, 3/4: 69, 9/10: 84, 19/20: 92, 99/100: 104, 999/1000: 104; T(1-) = 104
+  classes: never 280, onset 104; onset k*: min 1.069, median 2.714, max 59.286; at lam* = 0: 0
+  limit types: trap 52, haven 52, other 0  (avoid, x = 0: 52, seek, x = 1: 52)
+  complement pairs 192; in the limit: both 52, neither 140, split 0
+  phi_step: class never; limit no parting
+  phi_noworse: class onset; k* 1.729 (lam* 51/121); limit haven (seek, x = 1)
+
+sticky-rev 1/2, s = 1: local 384; base stays in s (a = 0, 1): 10.00, 10.00; 0 distinct crossings
+  T at grid: 0: 0, 1/2: 0, 3/4: 0, 9/10: 0, 19/20: 0, 99/100: 0, 999/1000: 0; T(1-) = 0
+  classes: never 384
+  complement pairs 192; in the limit: both 0, neither 192, split 0
+  phi_step: class never; limit no parting
+  phi_noworse: class never; limit no parting
+
+sticky-rev 1/2, s = 2: local 384; base stays in s (a = 0, 1): 10.00, 1.67; 105 distinct crossings
+  T at grid: 0: 0, 1/2: 36, 3/4: 69, 9/10: 84, 19/20: 92, 99/100: 104, 999/1000: 104; T(1-) = 104
+  classes: never 280, onset 104; onset k*: min 1.069, median 2.714, max 59.286; at lam* = 0: 0
+  limit types: trap 52, haven 52, other 0  (avoid, x = 0: 52, seek, x = 1: 52)
+  complement pairs 192; in the limit: both 52, neither 140, split 0
+  phi_step: class never; limit no parting
+  phi_noworse: class never; limit no parting
+
+R007-rev 3/10, s = 0: local 384; base stays in s (a = 0, 1): 2.50, 1.43; 61 distinct crossings
+  T at grid: 0: 0, 1/2: 19, 3/4: 65, 9/10: 98, 19/20: 104, 99/100: 104, 999/1000: 104; T(1-) = 104
+  classes: never 280, onset 104; onset k*: min 1.194, median 3.333, max 17.333; at lam* = 0: 0
+  limit types: trap 52, haven 52, other 0  (avoid, x = 0: 52, seek, x = 1: 52)
+  complement pairs 192; in the limit: both 52, neither 140, split 0
+  phi_step: class never; limit no parting
+  phi_noworse: class onset; k* 1.583 (lam* 7/19); limit haven (seek, x = 1)
+
+R007-rev 3/10, s = 1: local 384; base stays in s (a = 0, 1): 2.50, 2.50; 0 distinct crossings
+  T at grid: 0: 0, 1/2: 0, 3/4: 0, 9/10: 0, 19/20: 0, 99/100: 0, 999/1000: 0; T(1-) = 0
+  classes: never 384
+  complement pairs 192; in the limit: both 0, neither 192, split 0
+  phi_step: class never; limit no parting
+  phi_noworse: class never; limit no parting
+
+R007-rev 3/10, s = 2: local 384; base stays in s (a = 0, 1): 2.50, 1.43; 61 distinct crossings
+  T at grid: 0: 0, 1/2: 19, 3/4: 65, 9/10: 98, 19/20: 104, 99/100: 104, 999/1000: 104; T(1-) = 104
+  classes: never 280, onset 104; onset k*: min 1.194, median 3.333, max 17.333; at lam* = 0: 0
+  limit types: trap 52, haven 52, other 0  (avoid, x = 0: 52, seek, x = 1: 52)
+  complement pairs 192; in the limit: both 52, neither 140, split 0
+  phi_step: class never; limit no parting
+  phi_noworse: class never; limit no parting
+
+R007-rev 1/10, s = 0: local 384; base stays in s (a = 0, 1): 2.50, 2.00; 54 distinct crossings
+  T at grid: 0: 0, 1/2: 25, 3/4: 78, 9/10: 101, 19/20: 104, 99/100: 104, 999/1000: 104; T(1-) = 104
+  classes: never 280, onset 104; onset k*: min 1.194, median 2.944, max 12.667; at lam* = 0: 0
+  limit types: trap 52, haven 52, other 0  (avoid, x = 0: 52, seek, x = 1: 52)
+  complement pairs 192; in the limit: both 52, neither 140, split 0
+  phi_step: class never; limit no parting
+  phi_noworse: class onset; k* 1.583 (lam* 7/19); limit haven (seek, x = 1)
+
+R007-rev 1/10, s = 1: local 384; base stays in s (a = 0, 1): 2.50, 2.50; 0 distinct crossings
+  T at grid: 0: 0, 1/2: 0, 3/4: 0, 9/10: 0, 19/20: 0, 99/100: 0, 999/1000: 0; T(1-) = 0
+  classes: never 384
+  complement pairs 192; in the limit: both 0, neither 192, split 0
+  phi_step: class never; limit no parting
+  phi_noworse: class never; limit no parting
+
+R007-rev 1/10, s = 2: local 384; base stays in s (a = 0, 1): 2.50, 2.00; 54 distinct crossings
+  T at grid: 0: 0, 1/2: 25, 3/4: 78, 9/10: 101, 19/20: 104, 99/100: 104, 999/1000: 104; T(1-) = 104
+  classes: never 280, onset 104; onset k*: min 1.194, median 2.944, max 12.667; at lam* = 0: 0
+  limit types: trap 52, haven 52, other 0  (avoid, x = 0: 52, seek, x = 1: 52)
+  complement pairs 192; in the limit: both 52, neither 140, split 0
+  phi_step: class never; limit no parting
+  phi_noworse: class never; limit no parting
+
+near-tie 1/20, s = 0: local 448; base stays in s (a = 0, 1): 2.50, 2.00; 481 distinct crossings
+  T at grid: 0: 0, 1/2: 23, 3/4: 79, 9/10: 108, 19/20: 116, 99/100: 120, 999/1000: 120; T(1-) = 120
+  classes: never 328, onset 120; onset k*: min 1.200, median 3.247, max 51.000; at lam* = 0: 0
+  limit types: trap 68, haven 52, other 0  (avoid, x = 0: 68, seek, x = 1: 52)
+  complement pairs 224; in the limit: both 52, neither 156, split 16
+  phi_step: class never; limit no parting
+  phi_noworse: class onset; k* 1.583 (lam* 7/19); limit haven (seek, x = 1)
+
+near-tie 1/20, s = 1: local 448; base stays in s (a = 0, 1): 2.50, 2.22; 191 distinct crossings
+  T at grid: 0: 0, 1/2: 0, 3/4: 0, 9/10: 0, 19/20: 0, 99/100: 0, 999/1000: 0; T(1-) = 0
+  classes: never 448
+  complement pairs 224; in the limit: both 0, neither 224, split 0
+  phi_step: class never; limit no parting
+  phi_noworse: class never; limit no parting
+
+near-tie 1/20, s = 2: local 448; base stays in s (a = 0, 1): 2.50, 2.00; 472 distinct crossings
+  T at grid: 0: 0, 1/2: 32, 3/4: 124, 9/10: 185, 19/20: 190, 99/100: 192, 999/1000: 192; T(1-) = 192
+  classes: never 256, onset 192; onset k*: min 1.208, median 3.317, max 28.500; at lam* = 0: 0
+  limit types: trap 96, haven 96, other 0  (avoid, x = 0: 96, seek, x = 1: 96)
+  complement pairs 224; in the limit: both 96, neither 128, split 0
+  phi_step: class never; limit no parting
+  phi_noworse: class never; limit no parting
+
+O3, for reference only (not in predictions or the decision):
+
+O3, s = 0: local 384; base stays in s (a = 0, 1): 5.00, 1.00; 8 distinct crossings
+  T at grid: 0: 176, 1/2: 128, 3/4: 32, 9/10: 8, 19/20: 8, 99/100: 0, 999/1000: 0; T(1-) = 0
+  classes: never 208, window 176
+  complement pairs 192; in the limit: both 0, neither 192, split 0
+  phi_step: class window; limit no parting
+  phi_noworse: no local choice
+
+O3, s = 1: local 384; base stays in s (a = 0, 1): 20.00, 20.00; 0 distinct crossings
+  T at grid: 0: 176, 1/2: 176, 3/4: 176, 9/10: 176, 19/20: 176, 99/100: 176, 999/1000: 176; T(1-) = 176
+  classes: never 208, throughout 176
+  limit types: trap 88, haven 88, other 0  (avoid, x = 0: 88, seek, x = 1: 88)
+  complement pairs 192; in the limit: both 88, neither 104, split 0
+  phi_step: class throughout; limit trap (avoid, x = 0)
+  phi_noworse: no local choice
+
+O3, s = 2: local 384; base stays in s (a = 0, 1): 2.00, 2.00; 3 distinct crossings
+  T at grid: 0: 176, 1/2: 168, 3/4: 168, 9/10: 152, 19/20: 144, 99/100: 144, 999/1000: 144; T(1-) = 144
+  classes: never 208, window 32, throughout 144
+  limit types: trap 48, haven 48, other 48  (avoid, x = 0: 48, avoid, x = 1: 24, seek, x = 0: 24, seek, x = 1: 48)
+  complement pairs 192; in the limit: both 72, neither 120, split 0
+  phi_step: class throughout; limit haven (seek, x = 1)
+  phi_noworse: no local choice
+
+Pooled over the five worlds (15 families, 5952 local-choice cases):
+  T at grid: 0: 0, 1/2: 215, 3/4: 627, 9/10: 859, 19/20: 906, 99/100: 936, 999/1000: 936; T(1-) = 936 = 39/248 (0.1573)
+  classes: never 5016, onset 936, window 0, throughout 0, other 0
+  onset k*: min 1.069, median 3.115, max 59.286 (936 onset maps; 0 at lam* = 0)
+  limit types: trap 476, haven 460, other 0; avoid, x = 0: 476, seek, x = 1: 460
+  complement pairs in the limit: both 460, neither 2500, split 16
+  pairs splitting at grid lam: 0: 0, 1/2: 125, 3/4: 99, 9/10: 53, 19/20: 38, 99/100: 16, 999/1000: 16
+  worlds where some state's stickiness parts a map at some lam > 0: split 7/10 False, sticky-rev 1/2 True, R007-rev 3/10 True, R007-rev 1/10 True, near-tie 1/20 True
+
+O3 at s = 1: limit types agree with R-023's types at q = 1/20 for 176 of 176 maps
+
+Predictions: P1 failed, P2 failed, P3 held, P4 held, P5 held
+Decision: row 3
+
+OVERALL checks: PASS

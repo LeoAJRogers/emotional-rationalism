@@ -1,0 +1,13 @@
+R-024 exploratory (not registered): holding-only worlds. Exact; synthetic worlds only; no data.
+python 3.13.18
+E1 split 7/10 is holding-only (both options leave each state for the same places): True
+   the other four non-null worlds and O3 holding-only: sticky-rev 1/2 False, R007-rev 3/10 False, R007-rev 1/10 False, near-tie 1/20 False, O3 False
+E2 renewal formula = R-021 Phi in split, all 512 maps x 8 policies: True
+E2b in split, the myopic option at every open state holds longer exactly when holding fits: True
+   split itself, by the same test: no parting True (4608 map-state-lam cases)
+E3 40 seeded random holding-only worlds: no parting at lam in ['0', '1/2', '9/10', '99/100'] for any state: True (239040 map-state-lam cases)
+E4 split with option 1 at state 0 leading to state 1: holding-only False
+   s = 0: local 448; part at lam = 0: 96; T(1-) 120; classes never 312, onset 40, window 16, throughout 80; limit types {'trap': 60, 'haven': 60, 'other': 0}
+   s = 1: local 448; part at lam = 0: 96; T(1-) 144; classes never 284, onset 68, window 20, throughout 76; limit types {'trap': 72, 'haven': 72, 'other': 0}
+   s = 2: local 448; part at lam = 0: 96; T(1-) 112; classes never 328, onset 24, window 8, throughout 88; limit types {'trap': 56, 'haven': 16, 'other': 40}
+   R-024's own checks on the variant (C2-C4, C6 and the segment check): True

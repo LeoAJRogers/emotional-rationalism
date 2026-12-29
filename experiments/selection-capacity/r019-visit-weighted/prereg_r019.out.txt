@@ -1,0 +1,37 @@
+R-019 exact pre-run quantities [MATH]. Policy (a0, a1, a2) = prompt used in states 0, 1, F.
+
+BV: time in F 000:2/7  001:2/7  010:2/7  100:2/17  011:2/7  101:2/17  110:2/17  111:2/17
+  U = 2/7, L = 2/17, W = 20/119 (0.1681)
+  state law of 000: (5/21, 10/21, 2/7)
+  state law of 100: (1/17, 14/17, 2/17)
+  schedule law (every beep): (5/53, 40/53, 8/53) = (0.0943, 0.7547, 0.1509)
+  D=40: expected transitions per (prompt, state): state 0 9.4, state 1 75.5, state 2 15.1
+  D=86: expected transitions per (prompt, state): state 0 20.3, state 1 162.3, state 2 32.5
+  sensitivity of v_000: row (prompt 0, state 0) Z-column x visits = (470/1029, -580/1029, 820/1029); row (prompt 0, state 1) Z-column x visits = (940/1029, -1160/1029, 1640/1029); row (prompt 0, state 2) Z-column x visits = (188/343, -232/343, 328/343)
+    moving mass from stay to F in the state-1 row: d v / d q = 400/147 (2.7211)
+  sensitivity of v_100: row (prompt 0, state 1) Z-column x visits = (1596/4913, -784/4913, 8736/4913); row (prompt 0, state 2) Z-column x visits = (228/4913, -112/4913, 1248/4913); row (prompt 1, state 0) Z-column x visits = (114/4913, -56/4913, 624/4913)
+    moving mass from stay to F in the state-1 row: d v / d q = 560/289 (1.9377)
+  D=40 delta-method forecast, extremal pairs: shared F only: corr +0.152, sd ratio contrast/(sum) 0.947 (4 pairs); shared none: corr +0.000, sd ratio contrast/(sum) 1.000 (4 pairs); shared state 1 only: corr +0.377, sd ratio contrast/(sum) 0.863 (4 pairs); shared states 1 and F: corr +0.529, sd ratio contrast/(sum) 0.801 (4 pairs)
+  D=86 delta-method forecast, extremal pairs: shared F only: corr +0.152, sd ratio contrast/(sum) 0.948 (4 pairs); shared none: corr +0.000, sd ratio contrast/(sum) 1.000 (4 pairs); shared state 1 only: corr +0.369, sd ratio contrast/(sum) 0.867 (4 pairs); shared states 1 and F: corr +0.521, sd ratio contrast/(sum) 0.806 (4 pairs)
+
+OV: time in F 000:2/7  001:2/7  010:2/7  100:2/17  011:2/7  101:2/17  110:2/17  111:2/17
+  U = 2/7, L = 2/17, W = 20/119 (0.1681)
+  state law of 000: (5/7, 0, 2/7)
+  state law of 100: (1/17, 14/17, 2/17)
+  schedule law (every beep): (5/46, 35/46, 3/23) = (0.1087, 0.7609, 0.1304)
+  D=40: expected transitions per (prompt, state): state 0 10.9, state 1 76.1, state 2 13.0
+  D=86: expected transitions per (prompt, state): state 0 23.4, state 1 163.6, state 2 28.0
+  sensitivity of v_000: row (prompt 0, state 0) Z-column x visits = (-30/343, -1080/343, 320/343); row (prompt 0, state 1) Z-column x visits = (0, 0, 0); row (prompt 0, state 2) Z-column x visits = (-12/343, -432/343, 128/343)
+    moving mass from stay to F in the state-1 row: d v / d q = 0 (0.0000)
+  sensitivity of v_100: row (prompt 0, state 1) Z-column x visits = (1596/4913, -784/4913, 8736/4913); row (prompt 0, state 2) Z-column x visits = (228/4913, -112/4913, 1248/4913); row (prompt 1, state 0) Z-column x visits = (114/4913, -56/4913, 624/4913)
+    moving mass from stay to F in the state-1 row: d v / d q = 560/289 (1.9377)
+  D=40 delta-method forecast, extremal pairs: shared F only: corr +0.198, sd ratio contrast/(sum) 0.923 (4 pairs); shared none: corr +0.000, sd ratio contrast/(sum) 1.000 (4 pairs); shared state 1 only: corr +0.000, sd ratio contrast/(sum) 1.000 (4 pairs); shared states 1 and F: corr +0.198, sd ratio contrast/(sum) 0.923 (4 pairs)
+  D=86 delta-method forecast, extremal pairs: shared F only: corr +0.199, sd ratio contrast/(sum) 0.923 (4 pairs); shared none: corr +0.000, sd ratio contrast/(sum) 1.000 (4 pairs); shared state 1 only: corr +0.000, sd ratio contrast/(sum) 1.000 (4 pairs); shared states 1 and F: corr +0.199, sd ratio contrast/(sum) 0.923 (4 pairs)
+
+SS: time in F 000:2/17  001:2/17  010:2/17  100:2/17  011:2/17  101:2/17  110:2/17  111:2/17
+  U = 2/17, L = 2/17, W = 0 (0.0000)
+  state law of 000: (1/17, 14/17, 2/17)
+  state law of 100: (5/51, 40/51, 2/17)
+  schedule law (every beep): (5/68, 55/68, 2/17) = (0.0735, 0.8088, 0.1176)
+  D=40: expected transitions per (prompt, state): state 0 7.4, state 1 80.9, state 2 11.8
+  D=86: expected transitions per (prompt, state): state 0 15.8, state 1 173.9, state 2 25.3

@@ -1,0 +1,32 @@
+R-008 target-contrast simulation (synthetic only). R-007 simulator estimation_sim.py sha256 f2692f2d5f320ea3bfa4f73092fa2cb557c7ba1e6105c53268d6538259ad5303.
+Y1 exact: WC rows are laws with G_1(s) = 3/20; F = {2} contrast is 3/20 in every state in WA and -3/140, -3/40, -9/70 in WC (best target {1}: 3/20).
+Y2 exact: G_1 = max_F |P(F) - Q(F)| on 2000 random pairs; every target range <= G_1 on 1000 random triples, strictly on 513; deterministic three-prompt example G_1 = 2, widest range = 1.
+Y3: vectorized T_F equals an exact-fraction loop on 1200 label sets (547 with an empty cell); largest difference 1.1e-16; label swap negates T_F (largest residual 0.0e+00).
+Y4: pooled simulator frequencies match WC's rows; 215000 transitions, largest absolute difference 0.0088.
+persons per cell = 2000, redraws = 199, seed = 20261205
+world    G   D    n |  E[T_F] T_F mean T_F sd | PI mean  PI sd |    T_F one-sided [95%] |    T_F two-sided [95%] |          plug-in [95%]
+-----------------------------------------------------------------------------------------------------------------------------------------
+   W0 0.00  10   50 |  0.0000  -0.0007 0.1196 |  0.2507 0.0804 | 0.0550 [0.0458, 0.0659] | 0.0545 [0.0454, 0.0653] | 0.0435 [0.0354, 0.0533]
+   W0 0.00  40  200 |  0.0000  -0.0019 0.0582 |  0.1236 0.0392 | 0.0440 [0.0359, 0.0539] | 0.0540 [0.0449, 0.0648] | 0.0480 [0.0395, 0.0583]
+   W0 0.00  86  430 |  0.0000  -0.0008 0.0391 |  0.0845 0.0270 | 0.0460 [0.0377, 0.0561] | 0.0480 [0.0395, 0.0583] | 0.0460 [0.0377, 0.0561]
+   WA 0.15  10   50 |  0.1500   0.1521 0.1317 |  0.2838 0.0905 | 0.3185 [0.2984, 0.3392] | 0.2185 [0.2009, 0.2371] | 0.1185 [0.1051, 0.1334]
+   WA 0.15  40  200 |  0.1500   0.1507 0.0635 |  0.1849 0.0536 | 0.7715 [0.7526, 0.7894] | 0.6545 [0.6334, 0.6750] | 0.4100 [0.3886, 0.4317]
+   WA 0.15  86  430 |  0.1500   0.1509 0.0413 |  0.1636 0.0382 | 0.9740 [0.9661, 0.9801] | 0.9375 [0.9260, 0.9473] | 0.7840 [0.7654, 0.8015]
+   WC 0.15  10   50 | -0.0750  -0.0715 0.1138 |  0.2710 0.0921 | 0.0110 [0.0073, 0.0166] | 0.1015 [0.0890, 0.1155] | 0.1130 [0.0999, 0.1276]
+   WC 0.15  40  200 | -0.0750  -0.0753 0.0561 |  0.1788 0.0550 | 0.0025 [0.0011, 0.0058] | 0.2775 [0.2583, 0.2975] | 0.3990 [0.3778, 0.4206]
+   WC 0.15  86  430 | -0.0750  -0.0760 0.0379 |  0.1618 0.0421 | 0.0005 [0.0001, 0.0028] | 0.5180 [0.4961, 0.5398] | 0.7715 [0.7526, 0.7894]
+E[T_F] is the F = {2} contrast at the expected start-state shares (descriptive).
+Checks and predictions (as registered):
+  Z1_size_le_0.065_all: True
+  Z2_tf_null_mean_within_3se_all: True
+  Q1_tf_one_power_ge_0.80_WA_D10: False
+  Q1_tf_one_power_ge_0.80_WA_D40: False
+  Q1_tf_one_power_ge_0.80_WA_D86: True
+  Q2_tf_one_beats_plug_in_by_0.10_WA_all: True
+  Q3_tf_one_power_le_0.05_WC_all: True
+  Q4_plug_in_WC_within_0.10_of_WA_all: True
+  Q5a_two_sided_0.05_to_0.15_below_one_sided_WA_D10_D40: True
+  Q5b_two_sided_below_plug_in_WC_D40_D86: True
+  decision: row 2: refine R-007's narrowing, don't reverse it; direction-free per-person G stays model-level, target-specific capacity is testable per person from D = 86 if the target is named before the data
+  borderline_D_for_primary_power: []
+  reporting_rule_applies: True
