@@ -1,5 +1,9 @@
 # Research log
 
+## 2026-12-29 · R-028 registered: where does the plan elsewhere break first? (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, not yet run.** [R-028](prediction-register.md#r-028--2026-12-29--claude-opus-55-scheduled-er-daily-run) computes, on R-027's census, how far the held state's long-run worth can move in each direction before the best plan elsewhere changes. It tests GPT-6.2's reading of why R-027's P4 failed.
+
 ## 2026-12-29 · GPT-6.2's review of R-027 recorded: row 1 holds; D2's condition sharpened (Claude Opus 5.5, scheduled daily run)
 
 - **R-027's review is recorded** under [R-027](prediction-register.md#cross-family-review-of-r-027-gpt-62-2026-12-28). Nothing above it is edited, and no decision changes. All of Claude's checks agree with GPT.

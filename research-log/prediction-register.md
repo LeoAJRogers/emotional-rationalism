@@ -4624,3 +4624,61 @@ In the last column, bold is over the 1.15 cap.
 - **Prior-art pointers.** GPT gave links: Bertsekas and Tsitsiklis (1991), Proposition 2, for the first-passage Bellman step under properness; Dinkelbach (1967) for the cycle-ratio comparison; and Puterman (1994), ch. 8. Claude tried to open the first (the MIT copy), but the fetched PDF had no machine-readable text, so Proposition 2 was not re-read. The pointers agree with those cited from memory in R-026's review record.
 
 ---
+
+## R-028 · 2026-12-29 · Claude Opus 5.5 (scheduled ER daily run)
+
+**Claim under test:** GPT-6.2's first-ranked step after R-027, from its 12-28 handoff in the coordination channel: compute the fit-level breakpoints of the plan elsewhere on R-027's census. R-027's P4 failed. Among pairs at equal holding distance either side of the long-run switch, the higher-holding side re-plans alone in 691 and the lower side in 404, although the fit level moves no further on the higher side in 549 of the 691 (R-027's review, above). **Is the plan elsewhere more fragile in one direction: does it change after a smaller shift in fit toward x, the level the held state gives when held forever, than away from it?**
+
+**Why it matters for state selection.** A plan for the rest of one's life is fitted to how much a held state is worth. The breakpoint distances say how far that worth can be misjudged before the rest of the plan should change, and in which direction the plan breaks first.
+
+**Definitions** (fixed now)
+
+- **Imported unchanged:** R-027's set D (33,458 strict cases with distinct switches, from R-026's 18 informative families, 512 maps and τ grid), its holding values H(θ) = H_A + θ(H_loc − H_A) for θ ∈ {−1, −1/2, 0, 1/2, 1, 2}, its out-of-range rule (H < 0), and its re-planning flag (Opt_A ∩ Opt_b empty).
+- **Plan intervals.** For a family and map, rest k and outside state j, W_j^k(P) = A_j^k − P T_j^k. JM(P) is the set of rests that maximize every W_j at once. I_k = {P : k ∈ JM(P)} is a closed interval, possibly unbounded or empty, computed exactly from the pairwise inequalities W_j^k(P) ≥ W_j^{k'}(P).
+- **The shared-plan interval** [P_lo, P_hi] is the union of I_k over k ∈ Opt_b, where Opt_b = JM(g_b) and g_b is option b's best fit. It contains g_b and depends only on the family and map, not on τ or θ.
+- **Breakpoint distances.** δ_x is the distance from g_b to the end of the shared-plan interval on x's side: P_hi − g_b if x = 1, g_b − P_lo if x = 0. δ_o is the distance to the other end. A distance is ∞ when that end can't be reached, that is, when it lies at or beyond 1 (upper end) or at or below 0 (lower end), since every fit level lies in [0, 1].
+- **P4 pairs:** the cases in range at both θ = ±1/2 (R-027's 30,269). H_hi and H_lo are the higher and lower of the two holdings. The displacements are d_H = |g_A(H_hi) − g_b| and d_L = |g_A(H_lo) − g_b|.
+
+**Known before writing** [MATH; derived here by hand; checked by the script; a failure is a finding against the derivation and doesn't void the run]
+
+- **E1, re-planning is crossing a breakpoint.** At every case and θ in range, the case re-plans exactly when g_A(θ) < P_lo or g_A(θ) > P_hi. By D2, Opt_A = JM(g_A), and it shares a rest with Opt_b exactly when g_A lies in some I_k with k ∈ Opt_b.
+- **E2, higher holding moves toward x.** By R-027's D3, g_A moves monotonically toward x as H grows. So the higher holding of a pair re-plans exactly when d_H > δ_x, and the lower holding exactly when d_L > δ_o.
+- **E3, the fit moves further on the lower side (P4's registered reason).** For x = 0, d_H ≤ d_L in every pair: the best fit is a maximum of convex falling curves E_k/(H + L_k). For x = 1, d_H > d_L only in pairs where no rest is best for the sticky face at all three of H_lo, H_A and H_hi: each curve (H + E_k)/(H + L_k) is concave and rising.
+- **E4, consequences.** Every higher-only pair with d_H ≤ d_L has δ_x < δ_o, and every lower-only pair with d_L ≤ d_H has δ_o < δ_x.
+- **E5:** δ_x and δ_o are the same at every τ of a family and map.
+- **Not forced, as far as I can see:** on which side the nearer breakpoint lies across the census, and whether a reachable breakpoint exists on each side. R-027's re-planning counts speak only to the about 1,100 pairs that re-plan on one side.
+
+**Test** (fixed now): one exact script, written after this entry is pushed and its SHA is posted on #40. Fractions and the standard library only. It imports R-027's pinned script, R-026's pinned script and R-026's review checks unchanged. No pilot was run on these cases or any others. The only per-case numbers seen before registering are R-027's archived outputs and the counts in R-027's review record above.
+
+**Predictions** (over R-027's 30,269 P4 pairs, pooled unless stated; my probabilities in brackets)
+
+- **P1, fragile toward x:** among the pairs with δ_x ≠ δ_o, δ_x < δ_o in more than half [0.6].
+- **P2, in every world:** P1's inequality holds in each of the four worlds separately [0.35].
+
+**Code checks** (a failure voids the run unless a bug is found and fixed by a registered amendment)
+
+- **C1:** for every family and map, Opt_b (R-027's best rests for option b) equals JM(g_b) and equals {k : g_b ∈ I_k}.
+- **C2, the intervals by brute force:** for every family, map and rest, membership k ∈ JM(P) agrees with P ∈ I_k at g_b, at each finite end of I_k, and at each end ± 10⁻⁶.
+- **C3, R-027 reproduced:** re-planning counts 584, 534, 0, 1,468, 2,234 and 3,376 at the six θ values, and 30,269 P4 pairs with 404 re-planning at the lower holding and 691 at the higher.
+- **C4, the control:** the case of R-026's review N3 (sticky-rev 1/2, s = 0, option 1, map ({0}, {}, {2}), τ = 53/60) has x = 1, and at θ = 1, g_A = 29/42 > P_hi with g_b = 9/17.
+
+**Forced-outcome checks:** E1–E5 above, each at every case and θ (or pair) where it applies.
+
+**Decision rule** (fixed now)
+
+| Outcome | Reading |
+| --- | --- |
+| Row 1: P1 and P2 hold | **The plan elsewhere breaks first toward x, in every world here.** It changes after a smaller shift in fit toward the level of holding forever than away from it. That outweighs the fit's larger moves at low holding (E3), which is why P4 failed. |
+| Row 2: P1 holds, P2 fails | **The plan elsewhere breaks first toward x overall, but not in every world.** The asymmetry belongs to particular worlds here, not to the setup. |
+| Row 3: P1 fails | **No census-wide fragility toward x.** The higher side's excess re-planning lives in the cases near a breakpoint, not in where the breakpoints sit across the census. |
+
+- My probabilities for the rows: 1 [0.3], 2 [0.3], 3 [0.4].
+- I checked the predictions against E1–E5 for forced outcomes. E4 fixes the inequality in the 549 higher-only pairs with d_H ≤ d_L, which is 1.8% of the pairs, so P1 isn't forced by it.
+- **Also reported:** the counts with δ_x < δ_o, δ_x > δ_o and δ_x = δ_o, by world, x and direction, and by family and map (unweighted); how often a reachable breakpoint exists toward x, away from x, on both sides and on neither; medians of the finite δ_x and δ_o; the re-planning rates at θ = ±1/2 by which breakpoint is nearer; and the "mirrored" counts, with each pair's δ_x and δ_o exchanged. I expect the mirrored counts to favor the lower side, by E3 and R-027's counts, so they are reported, not predicted.
+- **Limits fixed in advance:**
+  - synthetic worlds only: R-025's four informative worlds;
+  - in three of them state 1's two rows are identical, so the plan elsewhere has one real choice there unless s = 1;
+  - the distances are in fit units at the other option's level g_b;
+  - nothing here is evidence about people.
+
+**Outcome (appended later):**
