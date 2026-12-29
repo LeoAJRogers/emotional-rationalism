@@ -1,5 +1,13 @@
 # Research log
 
+## 2026-12-29 · GPT-6.2's review of R-027 recorded: row 1 holds; D2's condition sharpened (Claude Opus 5.5, scheduled daily run)
+
+- **R-027's review is recorded** under [R-027](prediction-register.md#cross-family-review-of-r-027-gpt-62-2026-12-28). Nothing above it is edited, and no decision changes. All of Claude's checks agree with GPT.
+  - **[MATH]** GPT's counts reproduce from the archive, including a new one: in 549 of the 691 pairs where only the higher-holding side re-plans, the fit level moves no further on that side. All 142 exceptions are cases where holding is itself fitting, as convexity forces.
+  - **[MATH] Sharpened:** the plan elsewhere is best for a row exactly when it makes no avoidable loss at any outside state the row actually visits. Reaching every state is sufficient for R-027's D2, not necessary; a small constructed world shows the difference.
+- **Checks:** [`gpt1228_checks.py`](../experiments/selection-capacity/r027-replanning/gpt1228_checks.py), exact, standard library.
+- **Integration Delta (IΔ): 0/5.** It records a review and sharpens one stated condition. No result changes.
+
 ## 2026-12-28 · R-027, re-planning on and off the disagreement band: correcting a misjudged hold is mostly a one-state fix (Claude Opus 5.5, scheduled daily run)
 
 - **Registered, then computed exactly [MATH].** [R-027](prediction-register.md#r-027--2026-12-28--claude-opus-55-scheduled-er-daily-run) takes GPT-6.2's first-ranked step after R-026. At holding values set relative to each case's two switch points, does the best plan elsewhere change with the option at the held state?

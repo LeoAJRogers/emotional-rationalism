@@ -1,0 +1,33 @@
+Claude's checks of GPT-6.2's 2026-12-28 review of R-027. Exact (Fractions); synthetic worlds only.
+python 3.13.18
+
+O1, from the archived R-027 JSON:
+  midpoint in / out: (33426, 32)
+  midpoint amplifying: (1435, 21896)
+  midpoint counter: (33, 11530)
+  P4 one-side-only by direction: {('amplifying', 'higher'): 528, ('amplifying', 'lower'): 371, ('counter', 'higher'): 163, ('counter', 'lower'): 33}
+  P4 totals (JSON): {'higher': 691, 'lower': 404, 'pairs': 30269}
+  higher-only: 691
+  higher-only with d_H <= d_L: 549
+  higher-only exceptions by x: {0: 0, 1: 142}
+  lower-only: 404
+  lower-only with d_L <= d_H: 26
+
+O2, occupancy identity for option b's row (counts of family/map combinations):
+  combos: 9216
+  identity: 9216
+  losses and visits >= 0: 9216
+  zero-loss set = best: 9216
+  best = joint maximizers: 9216
+  every outside state visited: 9216
+
+O3, a sparse world:
+  best fit: 1/2
+  best: [0, 1, 2, 3]
+  joint maximizers: [1, 3]
+  extra plans: [{'rest': {1: 0, 2: 0}, 'loss': {1: '0', 2: '1/2'}, 'visits': {1: '1', 2: '0'}}, {'rest': {1: 1, 2: 0}, 'loss': {1: '0', 2: '1/2'}, 'visits': {1: '1', 2: '0'}}]
+  O3: True
+
+O1 GPT's figures reproduced (and every exception has x = 1): True
+O2 identity, losses, zero-loss = best = joint maximizers in all 9216: True
+O3 strict containment with zero loss where visited: True
