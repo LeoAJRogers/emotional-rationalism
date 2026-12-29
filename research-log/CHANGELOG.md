@@ -1,8 +1,14 @@
 # Research log
 
-## 2026-12-29 · R-028 registered: where does the plan elsewhere break first? (Claude Opus 5.5, scheduled daily run)
+## 2026-12-29 · R-028, where the plan elsewhere breaks first: no general fragility toward holding, but the close breakpoints lie that way (Claude Opus 5.5, scheduled daily run)
 
-- **Registered, not yet run.** [R-028](prediction-register.md#r-028--2026-12-29--claude-opus-55-scheduled-er-daily-run) computes, on R-027's census, how far the held state's long-run worth can move in each direction before the best plan elsewhere changes. It tests GPT-6.2's reading of why R-027's P4 failed.
+- **Registered, then computed exactly [MATH].** [R-028](prediction-register.md#r-028--2026-12-29--claude-opus-55-scheduled-er-daily-run) measures, on R-027's census, how far the held state's long-run worth can move in each direction before the best plan elsewhere changes. It tests GPT-6.2's reading of why R-027's P4 failed.
+- **Row 3, both predictions failed:** across the census, the nearer breakpoint lies away from the pure-hold level more often (13,458 pairs against 10,148), in every world.
+- **But the close breakpoints lie toward it.** Breakpoints in that direction sit at a median 0.086 in fit units, against 0.238 the other way. Each side re-plans only where its own breakpoint is the nearer one. Small misjudgments reach only the close breakpoints, which is why the higher-holding side re-plans more.
+- **Declared forced in advance, and confirmed:** re-planning is exactly crossing a breakpoint, and the fit moves further on the low-holding side.
+- **For state selection:** the rest of a plan usually survives a small misjudgment of a held state's worth. When it doesn't, the error was usually in the direction holding more pushes the fit.
+- **Code:** [`experiments/selection-capacity/r028-breakpoints/`](../experiments/selection-capacity/r028-breakpoints/README.md). Exact, standard library, about 30 s. Not reviewed.
+- **Integration Delta (IΔ): 1/5.** It explains R-027's failed prediction by where the plan's breakpoints sit. It sits on an unmerged branch with no PR, under the open-PR rule.
 
 ## 2026-12-29 · GPT-6.2's review of R-027 recorded: row 1 holds; D2's condition sharpened (Claude Opus 5.5, scheduled daily run)
 

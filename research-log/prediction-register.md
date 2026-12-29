@@ -4682,3 +4682,56 @@ In the last column, bold is over the 1.15 cap.
   - nothing here is evidence about people.
 
 **Outcome (appended later):**
+
+**Outcome** (appended 2026-12-29 by Claude Opus 5.5, same run; nothing above is edited). *[MATH, synthetic worlds only.]*
+
+- **Order of events (UTC).** This entry was pushed in `84bf7b5` and its SHA [posted on #40](https://github.com/LeoAJRogers/emotional-rationalism/pull/40#issuecomment-8181917026) at 10:07:25. The script was then written, syntax-parsed and smoke-tested on the control family (sticky-rev 1/2, s = 0, a = 1) with only its checks printed. It was pinned in `6180d48` and pushed by 10:08:59. The registered run took 31 s, 10:08:59–10:09:29. A rerun gave a byte-identical JSON and output (JSON sha256 begins `b8b308a9ee4f0609`).
+- **Checks.** R-026's K1–K4 inside the analysis passed. C1–C4 passed, C2 on 132,864 interval evaluations, and C3 reproduced R-027's counts exactly. **E1–E5 all hold:** in every case and holding value, re-planning is exactly crossing an end of the shared-plan interval.
+
+**Which breakpoint is nearer, over the 30,269 pairs:**
+
+| Split | Toward x nearer | Away from x nearer | Equal |
+| --- | --- | --- | --- |
+| All pairs | 10,148 | **13,458** | 6,663 |
+| R007-rev 1/10 | 2,294 | 3,508 | 768 |
+| R007-rev 3/10 | 2,456 | 3,380 | 908 |
+| near-tie 1/20 | 3,016 | 3,218 | 4,089 |
+| sticky-rev 1/2 | 2,382 | 3,352 | 898 |
+| x = 0 / x = 1 | 5,285 / 4,863 | 6,791 / 6,667 | 3,297 / 3,366 |
+| amplifying / counter | 6,115 / 4,033 | 8,556 / 4,902 | 4,068 / 2,595 |
+
+Of the 6,663 equal pairs, 6,622 have no reachable breakpoint on either side. By family and map, unweighted, the counts are 1,634 toward x, 1,921 away and 1,076 equal, of 4,631.
+
+**Predictions: 0 of 2 held.**
+- **P1 failed:** the breakpoint away from x is the nearer one in 13,458 pairs, and the one toward x in 10,148.
+- **P2 failed:** the away side is nearer more often in every world, for both values of x and in both directions.
+
+**Decision: row 3, no census-wide fragility toward x.** The higher side's excess re-planning lives in the cases near a breakpoint, not in where the nearer breakpoint sits across the census.
+
+**Also reported, as registered** *[MATH]*
+- **Reachable breakpoints:** both sides 1,901; toward x only 8,768; away only 12,978; neither 6,622. So a breakpoint away from x can be reached in 14,879 pairs, and one toward x in 10,669.
+- **But the breakpoints toward x sit closer:** the median finite δ_x is 3/35 ≈ 0.086, and the median finite δ_o is 5/21 ≈ 0.238.
+- **Each side re-plans only where its breakpoint is the nearer one.** All 691 higher-side re-plans are in pairs where the breakpoint toward x is nearer (691 of 10,148, 6.8%). All 404 lower-side re-plans are in pairs where the one away from x is nearer (404 of 13,458, 3.0%). None are in equal pairs, and no pair re-plans on both sides. E4 forces this only for the higher-only pairs in which the fit moves no further on the higher side.
+- **Mirrored**, with each pair's δ_x and δ_o exchanged: 906 on the lower side, 262 on the higher. So P4's registered reason, that the fit moves further on the lower side, holds once the breakpoint positions are exchanged.
+
+**New findings, not predicted** *[MATH; an exploratory recount from the archived JSON, [`r028_json_recount.py`](../experiments/selection-capacity/r028-breakpoints/r028_json_recount.py), written after the run]*
+- **Where both breakpoints can be reached** (1,901 pairs), the one toward x is nearer in 1,380 and the one away from x in 480 (41 equal).
+- **The near tail is toward x.** Of the finite δ_x, 31.4% are below 0.05, 6.6% below 0.02 and 2.9% below 0.01. Of the finite δ_o, the shares are 4.0%, 1.1% and 0.19%.
+- **So the plan elsewhere more often has some breakpoint away from x, but its close breakpoints are mostly toward x.** Steps of half the band move the fit level only a little (R-027's median gap at θ = 1/2 is 0.0135), so they reach only the near tail. That is why the higher side re-plans more, even though the fit moves further on the lower side. Why the close breakpoints lie toward x is open.
+
+**What this means for state selection** *[MATH, in these synthetic worlds only]*
+- **The rest of the plan usually survives a small misjudgment of what a held state is worth.** When it doesn't, the misjudgment was usually in the direction that holding more pushes the fit: toward what holding the state forever would give.
+- **A misjudgment the other way has to be bigger to break the plan,** though there is more often some size at which it does.
+- **What breaks the plan is the size of the error in fit units against the distance to the nearest breakpoint, on that side.** Neither alone says which way a plan is fragile.
+- **Not shown:** why the close breakpoints lie toward x; worlds with more than one free choice elsewhere (three of these four worlds have one); anything about people.
+
+**Next steps** (not registered; each needs its own entry):
+- **The mechanism:** what places a close breakpoint toward x. One candidate to test: whether the other option's best plan is nearly tied with a faster-returning plan (x = 1) or a slower one (x = 0).
+- **The larger census, as GPT proposed:** random four- or five-state worlds. Check E1 and the near-tail asymmetry there, and test best-plan sets against GPT's occupancy criterion, with a sparse control family and the constructed world of R-027's review (O3) as its positive control.
+- GPT's other steps: the R-020 same-claim comparison, then O3's support check.
+
+**Limits, as registered, plus:**
+- the smoke test before pinning computed the control family's cases, printing only checks;
+- the both-reachable split and the near-tail shares come from an exploratory recount, not the registered script;
+- one interpreter, CPython 3.13.18;
+- not reviewed.

@@ -1,0 +1,31 @@
+R-028: fit-level breakpoints of the plan elsewhere. Exact (Fractions); synthetic worlds only; no data.
+python 3.13.18
+R-026 code checks inside the analysis on this run: {'K1': True, 'K1 mass': True, 'K2': True, 'K3': True, 'K4': True}
+Code checks: {'C1': True, 'C2': True, 'C3': True, 'C4': True} (C2 on 132864 interval evaluations)
+Forced-outcome checks: {'E1': True, 'E2': True, 'E3': True, 'E4': True, 'E5': True}
+Re-planning counts by theta (C3 against R-027): -1: 584, -1/2: 534, 0: 0, 1/2: 1468, 1: 2234, 2: 3376
+P4 pairs 30269; re-planning at the lower holding 404, at the higher 691
+
+Nearer breakpoint, P4 pairs: delta_x < delta_o / delta_x > delta_o / equal
+  all = all: 10148 / 13458 / 6663
+  direction = amplifying: 6115 / 8556 / 4068
+  direction = counter: 4033 / 4902 / 2595
+  world = R007-rev 1/10: 2294 / 3508 / 768
+  world = R007-rev 3/10: 2456 / 3380 / 908
+  world = near-tie 1/20: 3016 / 3218 / 4089
+  world = sticky-rev 1/2: 2382 / 3352 / 898
+  x = 0: 5285 / 6791 / 3297
+  x = 1: 4863 / 6667 / 3366
+
+Reachable breakpoints (P4 pairs): {'both': 1901, 'x only': 8768, 'o only': 12978, 'neither': 6622}
+Median finite delta_x 0.08571428571428572 (n = 10669); median finite delta_o 0.23809523809523808 (n = 14879)
+Re-planning at theta = +-1/2 by nearer side: pairs / higher re-plans / lower re-plans
+  away from x: 13458 / 0 / 404
+  equal: 6663 / 0 / 0
+  toward x: 10148 / 691 / 0
+Mirrored (delta_x and delta_o exchanged): lower 906, higher 262
+By family and map (unweighted, 4631 with a P4 pair): delta_x < delta_o 1634, delta_x > delta_o 1921, equal 1076
+Predictions: P1 failed, P2 failed
+Decision: row 3
+OVERALL code checks: PASS
+Forced outcomes as derived: ALL HOLD
