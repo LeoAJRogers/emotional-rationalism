@@ -1,0 +1,6 @@
+1. ROWS and START match rows rebuilt here and power-iteration stationary laws (atol 1e-14).
+2. strict ">" in integers (ties excluded), empty pooled arm -> empty set, empty person cell -> 0, empty target -> 0, and p <= 0.05 iff at most 9 of 199 redraws reach T_obs: all as registered.
+3. seed 2026120811, n_01 = 68: 227 persons, 0 mismatches in target/type/rejections; |T_LOO obs| diff vs re-implementation 5.6e-17, vs exact fractions 5.6e-17; LOO configs ['{1,2},{2},{2}']; rejections {'loo': 116, 'f2': 122, 'pi': 107, 'own': 162}
+3. seed 2026120812, n_01 = None: 227 persons, 0 mismatches in target/type/rejections; |T_LOO obs| diff vs re-implementation 5.6e-17, vs exact fractions 5.6e-17; LOO configs ['{0,2},{0,2},{1}', '{0},{0,2},{0,1}', '{0},{0,2},{1}']; rejections {'loo': 14, 'f2': 11, 'pi': 10}
+3. seed 2026120813, n_01 = 102: 227 persons, 0 mismatches in target/type/rejections; |T_LOO obs| diff vs re-implementation 5.6e-17, vs exact fractions 8.3e-17; LOO configs ['{1,2},{1,2},{2}']; rejections {'loo': 110, 'f2': 99, 'pi': 97, 'own': 162}
+4. F_i unchanged for 33 persons x 3 replacement datasets (incl. an extreme one); the full-pool target changed in 19 of 99 replacements, so own data would have moved a non-LOO target.

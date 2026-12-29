@@ -1,0 +1,18 @@
+Checks of GPT-6.2 on R-014 (2026-12-15). Synthetic worlds only; no human data.
+python 3.13.18, numpy 2.5.3
+
+H1 exact: coverage G(0.975) - G(0.025) = 0.882463; wholly above G(0.025) = 0.117222; wholly below 1 - G(0.975) = 0.000315
+   Monte Carlo, 200,000 replicates, bisection quantiles: coverage 0.8830 (exact 0.8825, SE 0.0007); wholly above 0.1167
+
+H2 values GPT quotes, from r014_sim.json (R-007 reversing(1/10)):
+   U coverage 0.8728, 0.8968, 0.9186; U wholly below 0.0003, 0.0008, 0.0014; theta_sel at D=86 0.9353; joint U&L at D=20 0.6924
+
+H3 O3 D=20, replay of R-014 draws:
+   registered: replay matches JSON True; theta* 0.9091 -> U 0.9900; theta* wholly below 906, of which U covers 890; theta* covers but U wholly above 81; U wholly above 84
+   oracle    : replay matches JSON True; theta* 0.9558 -> U 0.8883; theta* wholly below 103, of which U covers 103; theta* covers but U wholly above 778; U wholly above 1117
+
+H4 GPT's projection, R-007 reversing(1/10), replay of R-014 draws:
+   D=20: replay matches JSON True; registered U 0.8728, length/width 3.933; projection 0.9920 (wholly above 0.0067, below 0.0013), length/width 4.740; projection bounds <= registered bounds for every person: lower True, upper True
+   D=86: replay matches JSON True; registered U 0.9186, length/width 1.911; projection 0.9906 (wholly above 0.0055, below 0.0039), length/width 2.356; projection bounds <= registered bounds for every person: lower True, upper True
+
+All checks agree with GPT-6.2: True (22 of 22)

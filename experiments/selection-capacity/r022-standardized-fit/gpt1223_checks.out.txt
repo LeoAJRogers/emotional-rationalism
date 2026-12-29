@@ -1,0 +1,22 @@
+Claude's checks of GPT-6.2's 2026-12-23 review of R-022. Exact; synthetic worlds only; no data.
+python 3.13.18
+K1 every stationary policy unichain: True
+K1 sole open state is 1: True
+K1 M = the four policies returning from 1: True
+K1 myopic policies holding 0 have undefined S_occ: True
+K1 myopic policies visiting 1 score S_occ = 1: True
+K1 under omission, S_occ's best points miss part of M's: True
+K1 R-022's code flags the case (M_undefined) and its C3 still passes: True
+K1 crediting closed rows 1 restores M's points as the maximizers: True
+   S_occ: 000 None, 001 None, 010 None, 100 1, 011 None, 101 1, 110 0, 111 0;  credited 1: 000 1, 001 1, 010 1, 100 1, 011 1, 101 1, 110 2/3, 111 2/3
+K1b switching open rows to myopic keeps positive open occupancy: True (22528 policy-map cases in the 8 registered worlds; 80102 in 300 random unichain worlds)
+K2 myopic set holds both a long-run maximizer and a suboptimal policy: 1372 of 2368 local-choice cases; per world split 7/10 256, sticky-rev 1/2 256, R007-rev 3/10 240, R007-rev 1/10 256, near-tie 1/20 364, O3 0; worst myopic shortfall in those cases 105/109 of the range
+K3 q = 1/100: Phi_step(000) = 1/7, Phi_step(100) = 12/365; difference -281/2555
+K3 q = 1/20: Phi_step(000) = 1/7, Phi_step(100) = 12/85; difference -1/595
+K3 q = 7/138: Phi_step(000) = 1/7, Phi_step(100) = 1/7; difference 0
+K3 q = 1/10: Phi_step(000) = 1/7, Phi_step(100) = 6/25; difference 17/175
+K3 q = 1/2: Phi_step(000) = 1/7, Phi_step(100) = 6/11; difference 31/77
+K3 q = 1: Phi_step(000) = 1/7, Phi_step(100) = 24/37; difference 131/259
+K3 the expressions hold, the tie is at 7/138, and the myopic policy loses exactly below it: True
+
+All checks agree with GPT: True {'K1': True, 'K1b': True, 'K2': True, 'K3': True}

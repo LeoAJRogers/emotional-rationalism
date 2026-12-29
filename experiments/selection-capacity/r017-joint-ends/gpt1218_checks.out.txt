@@ -1,0 +1,24 @@
+Claude's checks of GPT-6.2's 2026-12-18 review of R-017. Synthetic worlds only; no human data.
+python 3.13.18, numpy 2.5.3
+K1 [data] GPT's quoted figures, from r017_sim.json
+  [ok] cap cell ratio: 1.1503701; excess over 1.15 0.000370
+  [ok] null D=40 J2: joint coverage 0.9417, Wilson upper 0.94613, shows a choice 0.0019
+  [ok] null D=86 J2: joint coverage 0.9426, Wilson upper 0.94699, shows a choice 0.001
+  [ok] added width vs J1 over the 15 decision cells: 1.0602-1.1504, i.e. 6.0%-15.0%
+  [ok] null outside the decision rule: EXCLUDED = ('O3', 'null'); recorded row 2
+K2 [SIM] replays of R-017's draws (R-017's run_cell, unchanged)
+  [ok] cell 8 R007-rev 3/10 D=86: every statistic equals the JSON
+  [ok] cell 19 null 0 D=40: every statistic equals the JSON
+  [ok] cell 20 null 0 D=86: every statistic equals the JSON
+K3 [SIM] the cap cell's ratio: paired per-person summed lengths, J2 over J1
+  [ok] ratio recomputed per person: 1.1503701
+  [ok] delta-method SE about 0.000285: 0.0002853
+  [ok] interval 1.14981-1.15093: [1.149811, 1.150929]
+  [ok] person-level bootstrap SE agrees within 10%: 0.0002923 (4,000 resamples, seed 20261219)
+  [ok] "weak evidence" that the population ratio exceeds 1.15: z = 1.30, one-sided p = 0.097; bootstrap share at or below 1.15 = 0.103
+K4 [MATH] the contrast sketch, then the registered J2 bound in the null replays
+  [ok] a covering contrast band's floored max lower bound never exceeds W: 20,000 random instances (an illustration of a one-line proof); largest (lower - W) 0.00e+00
+  [ok] null D=40: every J2 choice claim is a joint miss: 19 claims, 583 joint misses, 0 claims with the joint statement covering
+  [ok] null D=86: every J2 choice claim is a joint miss: 10 claims, 574 joint misses, 0 claims with the joint statement covering
+
+16 of 16 checks agree

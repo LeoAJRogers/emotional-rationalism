@@ -1,0 +1,42 @@
+R-014: per-person uncertainty for selection-capacity endpoints. Synthetic worlds only; no human data.
+python 3.13.18, numpy 2.5.3
+  sha256 r013_sim.py: 6c1ec01fbabab3d16323615ff2969cfeb72c1621e748ff1137daae3f4509a334
+  sha256 r013_sim.json: 4f0c17c5ef97303af8785ed9ad11a875e77f28040e1274ad185a4fdd3156f929
+  sha256 r011_sim.py: aef35e39104d90d47b0d058eb8ff5349ee1ed2ec6715ee5946fda5b16c23f1a9
+  sha256 estimation_sim.py: f2692f2d5f320ea3bfa4f73092fa2cb557c7ba1e6105c53268d6538259ad5303
+C1 closed-form time in F vs stationary_batch on 20,000 random kernels: max |diff| = 2.11e-15; vs exact fractions, 5 worlds x 8 policies: 1.67e-16
+C2 posterior draws, O3 D=20, 200 persons x 4,000 draws, both priors: max |z| of draw means = 4.35 (bound 5); max row-sum error 4.4e-16; oracle draws exactly 0 off the support
+C0 R-013 data reproduced in all 15 cells: policy counts equal; max |mean rho diff| = 0.0e+00
+C3 closed form at the posterior-mean rows vs R-013 plug-in occupancies: max |diff| = 1.2e-15
+
+Results (10000 persons per cell, B = 1000 draws; equal-tailed 95% posterior intervals).
+Coverage, registered prior (miss above / below in brackets); length is the mean interval length / width.
+          world   D |              theta*           theta_sel                   U                   L  never    U&L | len U/w len sel/w
+     split 7/10  20 | 0.986 (0.003/0.011) 0.990 (0.003/0.006) 0.988 (0.009/0.003) 0.939 (0.007/0.054)  0.945  0.927 |   0.298     0.299
+     split 7/10  40 | 0.977 (0.007/0.016) 0.979 (0.009/0.013) 0.978 (0.015/0.007) 0.939 (0.008/0.053)  0.943  0.918 |   0.182     0.182
+     split 7/10  86 | 0.963 (0.013/0.024) 0.964 (0.014/0.021) 0.968 (0.018/0.014) 0.943 (0.009/0.048)  0.946  0.913 |   0.113     0.113
+ sticky-rev 1/2  20 | 0.959 (0.011/0.030) 0.972 (0.024/0.004) 0.956 (0.037/0.007) 0.994 (0.004/0.002)  0.974  0.951 |   1.213     1.334
+ sticky-rev 1/2  40 | 0.947 (0.025/0.028) 0.951 (0.044/0.005) 0.931 (0.064/0.006) 0.975 (0.004/0.022)  0.962  0.907 |   1.040     1.128
+ sticky-rev 1/2  86 | 0.944 (0.030/0.025) 0.946 (0.048/0.006) 0.929 (0.066/0.005) 0.942 (0.006/0.052)  0.947  0.875 |   0.830     0.883
+  R007-rev 3/10  20 | 0.944 (0.019/0.037) 0.952 (0.043/0.004) 0.938 (0.059/0.003) 0.924 (0.002/0.074)  0.949  0.866 |   1.653     1.753
+  R007-rev 3/10  40 | 0.943 (0.023/0.034) 0.949 (0.043/0.008) 0.936 (0.058/0.006) 0.931 (0.004/0.066)  0.948  0.871 |   1.220     1.282
+  R007-rev 3/10  86 | 0.949 (0.021/0.030) 0.952 (0.038/0.010) 0.936 (0.056/0.008) 0.927 (0.004/0.068)  0.949  0.867 |   0.852     0.887
+  R007-rev 1/10  20 | 0.949 (0.020/0.031) 0.917 (0.082/0.001) 0.873 (0.127/0.000) 0.816 (0.000/0.183)  0.951  0.692 |   3.933     4.210
+  R007-rev 1/10  40 | 0.951 (0.020/0.029) 0.925 (0.074/0.001) 0.897 (0.102/0.001) 0.858 (0.000/0.142)  0.949  0.758 |   2.811     3.014
+  R007-rev 1/10  86 | 0.949 (0.021/0.030) 0.935 (0.062/0.002) 0.919 (0.080/0.001) 0.899 (0.001/0.100)  0.951  0.822 |   1.911     2.047
+           O3 -  20 | 0.909 (0.000/0.091) 0.953 (0.043/0.004) 0.990 (0.008/0.002) 0.745 (0.000/0.255)  0.909  0.737 |   3.126     3.135
+           O3 -  40 | 0.901 (0.000/0.099) 0.965 (0.029/0.006) 0.990 (0.003/0.007) 0.754 (0.000/0.245)  0.901  0.751 |   2.400     2.484
+           O3 -  86 | 0.920 (0.000/0.080) 0.973 (0.015/0.012) 0.982 (0.002/0.016) 0.784 (0.000/0.216)  0.920  0.779 |   1.816     1.914
+
+Oracle sensitivity (prior only on the true support; split and O3):
+     split 7/10  20 | theta* 0.954 (0.010/0.036)  theta_sel 0.960  U 0.957  L 0.923  U&L 0.884 | oracle plug-in mean rho 0.0000
+     split 7/10  40 | theta* 0.957 (0.013/0.029)  theta_sel 0.957  U 0.957  L 0.934  U&L 0.894 | oracle plug-in mean rho 0.0000
+     split 7/10  86 | theta* 0.951 (0.015/0.033)  theta_sel 0.953  U 0.952  L 0.941  U&L 0.896 | oracle plug-in mean rho 0.0000
+           O3 -  20 | theta* 0.956 (0.034/0.010)  theta_sel 0.903  U 0.888  L 0.801  U&L 0.695 | oracle plug-in mean rho 0.1770
+           O3 -  40 | theta* 0.947 (0.029/0.024)  theta_sel 0.927  U 0.928  L 0.790  U&L 0.728 | oracle plug-in mean rho 0.1241
+           O3 -  86 | theta* 0.945 (0.028/0.028)  theta_sel 0.945  U 0.942  L 0.806  U&L 0.760 | oracle plug-in mean rho 0.0480
+
+Predictions: P1 held, P2a held, P2b held, P2c held, P3 held, P4a held, P4b held, P5 failed, P6a held, P6b held, P7 held
+Decision: row 3. Worlds where U or theta_sel undercovers (< 0.925): D=20: R007-rev 1/10; D=40: R007-rev 1/10; D=86: R007-rev 1/10
+Cells where L undercovers: R007-rev 3/10 D=20, R007-rev 1/10 D=20, R007-rev 1/10 D=40, R007-rev 1/10 D=86, O3 - D=20, O3 - D=40, O3 - D=86
+Elapsed 267.5 s

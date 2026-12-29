@@ -1,0 +1,356 @@
+R-025: active holding. Exact (Fractions); synthetic worlds only; no data.
+python 3.13.18
+State s's row under option a only becomes (1 - lam)P_a(s, .) + lam e_s; option b is unchanged. Grid lam: 0, 1/2, 3/4, 9/10, 19/20, 99/100, 999/1000
+
+Code checks:
+C1 lam = 0 reproduces R-022's census in every family (local-choice count, parting maps by name): True
+C2 solver = per-face formulas (fit for every map, and mass at s), every policy, grid lam > 0: True
+C3 R-022's local function on the mixed rows = the script's open states and myopic set: True
+C4 every breakpoint is an exact tie; status, self, direction and A's face agree at two interior points: True
+C5 positive mass in the five worlds; all support patterns unichain at every grid lam: True
+Forced-outcome checks (a failure is a finding against the registration's derivations):
+  F1 split never parts: True
+  F2 reversing state 1 never parts: True
+  F2 one-state lemma: True
+  F3 x = 0, other option myopic: never parts: True
+  F3 x = 1, sticky option myopic: no self parting: True
+  F4 A switches face at most once: True
+  F4 strict maps: self partings exactly between the switches: True
+  F4 tied maps: self partings all counter: True
+  F4 never-open, x = 1: self partings all amplifying: True
+  F5 no limit self parting (four worlds): True
+  F5 x = 0 limit partings are restriction (four worlds): True
+  F5 mirror families equal: True
+
+Per family (world, sticky state s, sticky option a). T = maps that part.
+
+split 7/10, s = 0, a = 0 (forced zero): local 384 (at lam = 0: 384); ever part 0; T(1-) = 0
+  T at grid: 0: 0, 1/2: 0, 3/4: 0, 9/10: 0, 19/20: 0, 99/100: 0, 999/1000: 0
+  classes: never 384
+  cases: never-open 128, x1 sticky myopic 128, x0 other myopic 128
+  self partings (maps): none
+  phi_step: case never-open; class never; self none; limit no parting
+  phi_noworse: no local choice
+
+split 7/10, s = 0, a = 1 (forced zero): local 384 (at lam = 0: 384); ever part 0; T(1-) = 0
+  T at grid: 0: 0, 1/2: 0, 3/4: 0, 9/10: 0, 19/20: 0, 99/100: 0, 999/1000: 0
+  classes: never 384
+  cases: strict 256, never-open 128
+  self partings (maps): none
+  phi_step: case never-open; class never; self none; limit no parting
+  phi_noworse: no local choice
+
+split 7/10, s = 1, a = 0 (forced zero): local 384 (at lam = 0: 384); ever part 0; T(1-) = 0
+  T at grid: 0: 0, 1/2: 0, 3/4: 0, 9/10: 0, 19/20: 0, 99/100: 0, 999/1000: 0
+  classes: never 384
+  cases: strict 256, never-open 128
+  self partings (maps): none
+  phi_step: case strict; class never; self none; limit no parting
+  phi_noworse: no local choice
+
+split 7/10, s = 1, a = 1 (forced zero): local 384 (at lam = 0: 384); ever part 0; T(1-) = 0
+  T at grid: 0: 0, 1/2: 0, 3/4: 0, 9/10: 0, 19/20: 0, 99/100: 0, 999/1000: 0
+  classes: never 384
+  cases: never-open 128, x1 sticky myopic 128, x0 other myopic 128
+  self partings (maps): none
+  phi_step: case x0 other myopic; class never; self none; limit no parting
+  phi_noworse: no local choice
+
+split 7/10, s = 2, a = 0 (forced zero): local 480 (at lam = 0: 384); ever part 0; T(1-) = 0
+  T at grid: 0: 0, 1/2: 0, 3/4: 0, 9/10: 0, 19/20: 0, 99/100: 0, 999/1000: 0
+  classes: never 480
+  cases: tied 384, never-open 96
+  self partings (maps): none
+  phi_step: case tied; class never; self none; limit no parting
+  phi_noworse: case tied; class never; self none; limit no parting
+
+split 7/10, s = 2, a = 1 (forced zero): local 480 (at lam = 0: 384); ever part 0; T(1-) = 0
+  T at grid: 0: 0, 1/2: 0, 3/4: 0, 9/10: 0, 19/20: 0, 99/100: 0, 999/1000: 0
+  classes: never 480
+  cases: tied 384, never-open 96
+  self partings (maps): none
+  phi_step: case tied; class never; self none; limit no parting
+  phi_noworse: case tied; class never; self none; limit no parting
+
+sticky-rev 1/2, s = 0, a = 0 (informative): local 448 (at lam = 0: 384); ever part 71; T(1-) = 52
+  T at grid: 0: 0, 1/2: 42, 3/4: 45, 9/10: 52, 19/20: 52, 99/100: 52, 999/1000: 52
+  classes: never 377, onset 47, window 19, other 5; onset k*: min 1.069, median 1.371, max 10.714; at lam* = 0: 0
+  cases: tied 128, never-open 64, x1 sticky myopic 128, x0 other myopic 128
+  self partings (maps): tied: amp 0, counter 24
+  limit types: haven 52  (haven, x = 1, seek: 52); pairs: both 0, split 52 of 224
+  phi_step: case tied; class never; self none; limit no parting
+  phi_noworse: case never-open; class onset; self none; limit haven
+
+sticky-rev 1/2, s = 0, a = 1 (informative): local 448 (at lam = 0: 384); ever part 362; T(1-) = 52
+  T at grid: 0: 0, 1/2: 87, 3/4: 170, 9/10: 133, 19/20: 48, 99/100: 52, 999/1000: 52
+  classes: never 86, onset 35, window 310, other 17; onset k*: min 1.513, median 2.619, max 33.543; at lam* = 0: 0
+  cases: strict 256, tied 128, never-open 64
+  self partings (maps): strict: amp 175, counter 80; tied: amp 0, counter 88
+  limit types: haven 52  (haven, x = 1, seek: 52); pairs: both 0, split 52 of 224
+  phi_step: case tied; class window; self counter; limit no parting
+  phi_noworse: case never-open; class onset; self none; limit haven
+
+sticky-rev 1/2, s = 1, a = 0 (forced zero): local 480 (at lam = 0: 384); ever part 0; T(1-) = 0
+  T at grid: 0: 0, 1/2: 0, 3/4: 0, 9/10: 0, 19/20: 0, 99/100: 0, 999/1000: 0
+  classes: never 480
+  cases: tied 384, never-open 96
+  self partings (maps): none
+  phi_step: case tied; class never; self none; limit no parting
+  phi_noworse: case tied; class never; self none; limit no parting
+
+sticky-rev 1/2, s = 1, a = 1 (forced zero): local 480 (at lam = 0: 384); ever part 0; T(1-) = 0
+  T at grid: 0: 0, 1/2: 0, 3/4: 0, 9/10: 0, 19/20: 0, 99/100: 0, 999/1000: 0
+  classes: never 480
+  cases: tied 384, never-open 96
+  self partings (maps): none
+  phi_step: case tied; class never; self none; limit no parting
+  phi_noworse: case tied; class never; self none; limit no parting
+
+sticky-rev 1/2, s = 2, a = 0 (informative): local 448 (at lam = 0: 384); ever part 71; T(1-) = 52
+  T at grid: 0: 0, 1/2: 42, 3/4: 45, 9/10: 52, 19/20: 52, 99/100: 52, 999/1000: 52
+  classes: never 377, onset 47, window 19, other 5; onset k*: min 1.069, median 1.371, max 10.714; at lam* = 0: 0
+  cases: tied 128, never-open 64, x1 sticky myopic 128, x0 other myopic 128
+  self partings (maps): tied: amp 0, counter 24
+  limit types: haven 52  (haven, x = 1, seek: 52); pairs: both 0, split 52 of 224
+  phi_step: case x1 sticky myopic; class never; self none; limit no parting
+  phi_noworse: case x1 sticky myopic; class never; self none; limit no parting
+
+sticky-rev 1/2, s = 2, a = 1 (informative): local 448 (at lam = 0: 384); ever part 362; T(1-) = 52
+  T at grid: 0: 0, 1/2: 87, 3/4: 170, 9/10: 133, 19/20: 48, 99/100: 52, 999/1000: 52
+  classes: never 86, onset 35, window 310, other 17; onset k*: min 1.513, median 2.619, max 33.543; at lam* = 0: 0
+  cases: strict 256, tied 128, never-open 64
+  self partings (maps): strict: amp 175, counter 80; tied: amp 0, counter 88
+  limit types: haven 52  (haven, x = 1, seek: 52); pairs: both 0, split 52 of 224
+  phi_step: case strict; class window; self amplifying; limit no parting
+  phi_noworse: case strict; class window; self amplifying; limit no parting
+
+R007-rev 3/10, s = 0, a = 0 (informative): local 448 (at lam = 0: 384); ever part 71; T(1-) = 52
+  T at grid: 0: 0, 1/2: 17, 3/4: 42, 9/10: 51, 19/20: 52, 99/100: 52, 999/1000: 52
+  classes: never 377, onset 47, window 19, other 5; onset k*: min 1.194, median 2.458, max 10.333; at lam* = 0: 0
+  cases: tied 128, never-open 64, x1 sticky myopic 128, x0 other myopic 128
+  self partings (maps): tied: amp 0, counter 24
+  limit types: haven 52  (haven, x = 1, seek: 52); pairs: both 0, split 52 of 224
+  phi_step: case tied; class never; self none; limit no parting
+  phi_noworse: case never-open; class onset; self none; limit haven
+
+R007-rev 3/10, s = 0, a = 1 (informative): local 448 (at lam = 0: 384); ever part 351; T(1-) = 52
+  T at grid: 0: 0, 1/2: 72, 3/4: 23, 9/10: 47, 19/20: 52, 99/100: 52, 999/1000: 52
+  classes: never 97, onset 23, window 299, other 29; onset k*: min 1.778, median 3.333, max 12.667; at lam* = 0: 0
+  cases: strict 256, tied 128, never-open 64
+  self partings (maps): strict: amp 178, counter 74; tied: amp 0, counter 80
+  limit types: haven 52  (haven, x = 1, seek: 52); pairs: both 0, split 52 of 224
+  phi_step: case tied; class window; self counter; limit no parting
+  phi_noworse: case never-open; class onset; self none; limit haven
+
+R007-rev 3/10, s = 1, a = 0 (forced zero): local 480 (at lam = 0: 384); ever part 0; T(1-) = 0
+  T at grid: 0: 0, 1/2: 0, 3/4: 0, 9/10: 0, 19/20: 0, 99/100: 0, 999/1000: 0
+  classes: never 480
+  cases: tied 384, never-open 96
+  self partings (maps): none
+  phi_step: case tied; class never; self none; limit no parting
+  phi_noworse: case tied; class never; self none; limit no parting
+
+R007-rev 3/10, s = 1, a = 1 (forced zero): local 480 (at lam = 0: 384); ever part 0; T(1-) = 0
+  T at grid: 0: 0, 1/2: 0, 3/4: 0, 9/10: 0, 19/20: 0, 99/100: 0, 999/1000: 0
+  classes: never 480
+  cases: tied 384, never-open 96
+  self partings (maps): none
+  phi_step: case tied; class never; self none; limit no parting
+  phi_noworse: case tied; class never; self none; limit no parting
+
+R007-rev 3/10, s = 2, a = 0 (informative): local 448 (at lam = 0: 384); ever part 71; T(1-) = 52
+  T at grid: 0: 0, 1/2: 17, 3/4: 42, 9/10: 51, 19/20: 52, 99/100: 52, 999/1000: 52
+  classes: never 377, onset 47, window 19, other 5; onset k*: min 1.194, median 2.458, max 10.333; at lam* = 0: 0
+  cases: tied 128, never-open 64, x1 sticky myopic 128, x0 other myopic 128
+  self partings (maps): tied: amp 0, counter 24
+  limit types: haven 52  (haven, x = 1, seek: 52); pairs: both 0, split 52 of 224
+  phi_step: case x1 sticky myopic; class never; self none; limit no parting
+  phi_noworse: case x1 sticky myopic; class never; self none; limit no parting
+
+R007-rev 3/10, s = 2, a = 1 (informative): local 448 (at lam = 0: 384); ever part 351; T(1-) = 52
+  T at grid: 0: 0, 1/2: 72, 3/4: 23, 9/10: 47, 19/20: 52, 99/100: 52, 999/1000: 52
+  classes: never 97, onset 23, window 299, other 29; onset k*: min 1.778, median 3.333, max 12.667; at lam* = 0: 0
+  cases: strict 256, tied 128, never-open 64
+  self partings (maps): strict: amp 178, counter 74; tied: amp 0, counter 80
+  limit types: haven 52  (haven, x = 1, seek: 52); pairs: both 0, split 52 of 224
+  phi_step: case strict; class window; self amplifying; limit no parting
+  phi_noworse: case strict; class window; self amplifying; limit no parting
+
+R007-rev 1/10, s = 0, a = 0 (informative): local 448 (at lam = 0: 384); ever part 79; T(1-) = 52
+  T at grid: 0: 0, 1/2: 16, 3/4: 42, 9/10: 51, 19/20: 52, 99/100: 52, 999/1000: 52
+  classes: never 369, onset 47, window 27, other 5; onset k*: min 1.194, median 2.458, max 10.333; at lam* = 0: 0
+  cases: tied 128, never-open 64, x1 sticky myopic 128, x0 other myopic 128
+  self partings (maps): tied: amp 0, counter 32
+  limit types: haven 52  (haven, x = 1, seek: 52); pairs: both 0, split 52 of 224
+  phi_step: case tied; class never; self none; limit no parting
+  phi_noworse: case never-open; class onset; self none; limit haven
+
+R007-rev 1/10, s = 0, a = 1 (informative): local 448 (at lam = 0: 384); ever part 345; T(1-) = 52
+  T at grid: 0: 0, 1/2: 9, 3/4: 36, 9/10: 50, 19/20: 52, 99/100: 52, 999/1000: 52
+  classes: never 103, onset 22, window 293, other 30; onset k*: min 1.280, median 2.701, max 10.333; at lam* = 0: 0
+  cases: strict 256, tied 128, never-open 64
+  self partings (maps): strict: amp 176, counter 70; tied: amp 0, counter 80
+  limit types: haven 52  (haven, x = 1, seek: 52); pairs: both 0, split 52 of 224
+  phi_step: case tied; class window; self counter; limit no parting
+  phi_noworse: case never-open; class onset; self none; limit haven
+
+R007-rev 1/10, s = 1, a = 0 (forced zero): local 480 (at lam = 0: 384); ever part 0; T(1-) = 0
+  T at grid: 0: 0, 1/2: 0, 3/4: 0, 9/10: 0, 19/20: 0, 99/100: 0, 999/1000: 0
+  classes: never 480
+  cases: tied 384, never-open 96
+  self partings (maps): none
+  phi_step: case tied; class never; self none; limit no parting
+  phi_noworse: case tied; class never; self none; limit no parting
+
+R007-rev 1/10, s = 1, a = 1 (forced zero): local 480 (at lam = 0: 384); ever part 0; T(1-) = 0
+  T at grid: 0: 0, 1/2: 0, 3/4: 0, 9/10: 0, 19/20: 0, 99/100: 0, 999/1000: 0
+  classes: never 480
+  cases: tied 384, never-open 96
+  self partings (maps): none
+  phi_step: case tied; class never; self none; limit no parting
+  phi_noworse: case tied; class never; self none; limit no parting
+
+R007-rev 1/10, s = 2, a = 0 (informative): local 448 (at lam = 0: 384); ever part 79; T(1-) = 52
+  T at grid: 0: 0, 1/2: 16, 3/4: 42, 9/10: 51, 19/20: 52, 99/100: 52, 999/1000: 52
+  classes: never 369, onset 47, window 27, other 5; onset k*: min 1.194, median 2.458, max 10.333; at lam* = 0: 0
+  cases: tied 128, never-open 64, x1 sticky myopic 128, x0 other myopic 128
+  self partings (maps): tied: amp 0, counter 32
+  limit types: haven 52  (haven, x = 1, seek: 52); pairs: both 0, split 52 of 224
+  phi_step: case x1 sticky myopic; class never; self none; limit no parting
+  phi_noworse: case x1 sticky myopic; class never; self none; limit no parting
+
+R007-rev 1/10, s = 2, a = 1 (informative): local 448 (at lam = 0: 384); ever part 345; T(1-) = 52
+  T at grid: 0: 0, 1/2: 9, 3/4: 36, 9/10: 50, 19/20: 52, 99/100: 52, 999/1000: 52
+  classes: never 103, onset 22, window 293, other 30; onset k*: min 1.280, median 2.701, max 10.333; at lam* = 0: 0
+  cases: strict 256, tied 128, never-open 64
+  self partings (maps): strict: amp 176, counter 70; tied: amp 0, counter 80
+  limit types: haven 52  (haven, x = 1, seek: 52); pairs: both 0, split 52 of 224
+  phi_step: case strict; class window; self amplifying; limit no parting
+  phi_noworse: case strict; class window; self amplifying; limit no parting
+
+near-tie 1/20, s = 0, a = 0 (informative): local 480 (at lam = 0: 448); ever part 79; T(1-) = 52
+  T at grid: 0: 0, 1/2: 14, 3/4: 40, 9/10: 51, 19/20: 52, 99/100: 52, 999/1000: 52
+  classes: never 401, onset 47, window 27, other 5; onset k*: min 1.200, median 2.556, max 10.333; at lam* = 0: 0
+  cases: tied 128, never-open 96, x1 sticky myopic 128, x0 other myopic 128
+  self partings (maps): tied: amp 0, counter 32
+  limit types: haven 52  (haven, x = 1, seek: 52); pairs: both 0, split 52 of 240
+  phi_step: case tied; class never; self none; limit no parting
+  phi_noworse: case never-open; class onset; self none; limit haven
+
+near-tie 1/20, s = 0, a = 1 (informative): local 480 (at lam = 0: 448); ever part 347; T(1-) = 52
+  T at grid: 0: 0, 1/2: 7, 3/4: 33, 9/10: 50, 19/20: 52, 99/100: 52, 999/1000: 52
+  classes: never 133, onset 21, window 295, other 31; onset k*: min 1.288, median 3.083, max 10.333; at lam* = 0: 0
+  cases: strict 256, tied 128, never-open 96
+  self partings (maps): strict: amp 178, counter 70; tied: amp 0, counter 80
+  limit types: haven 52  (haven, x = 1, seek: 52); pairs: both 0, split 52 of 240
+  phi_step: case tied; class window; self counter; limit no parting
+  phi_noworse: case never-open; class onset; self none; limit haven
+
+near-tie 1/20, s = 1, a = 0 (informative): local 480 (at lam = 0: 448); ever part 25; T(1-) = 0
+  T at grid: 0: 0, 1/2: 0, 3/4: 0, 9/10: 0, 19/20: 0, 99/100: 0, 999/1000: 0
+  classes: never 455, window 25
+  cases: tied 128, never-open 96, x1 sticky myopic 128, x0 other myopic 128
+  self partings (maps): tied: amp 0, counter 25
+  phi_step: case x0 other myopic; class never; self none; limit no parting
+  phi_noworse: case tied; class never; self none; limit no parting
+
+near-tie 1/20, s = 1, a = 1 (informative): local 480 (at lam = 0: 448); ever part 327; T(1-) = 0
+  T at grid: 0: 0, 1/2: 0, 3/4: 0, 9/10: 0, 19/20: 0, 99/100: 0, 999/1000: 0
+  classes: never 153, window 327
+  cases: strict 256, tied 128, never-open 96
+  self partings (maps): strict: amp 151, counter 81; tied: amp 0, counter 95
+  phi_step: case strict; class window; self amplifying; limit no parting
+  phi_noworse: case tied; class window; self counter; limit no parting
+
+near-tie 1/20, s = 2, a = 0 (informative): local 480 (at lam = 0: 448); ever part 122; T(1-) = 96
+  T at grid: 0: 0, 1/2: 20, 3/4: 63, 9/10: 92, 19/20: 94, 99/100: 96, 999/1000: 96
+  classes: never 358, onset 90, window 26, other 6; onset k*: min 1.208, median 2.833, max 28.500; at lam* = 0: 0
+  cases: tied 128, never-open 96, x1 sticky myopic 128, x0 other myopic 128
+  self partings (maps): tied: amp 0, counter 32
+  limit types: haven 96  (haven, x = 1, seek: 96); pairs: both 0, split 96 of 240
+  phi_step: case x1 sticky myopic; class never; self none; limit no parting
+  phi_noworse: case x1 sticky myopic; class never; self none; limit no parting
+
+near-tie 1/20, s = 2, a = 1 (informative): local 480 (at lam = 0: 448); ever part 365; T(1-) = 96
+  T at grid: 0: 0, 1/2: 8, 3/4: 51, 9/10: 89, 19/20: 93, 99/100: 96, 999/1000: 96
+  classes: never 115, onset 34, window 269, other 62; onset k*: min 1.294, median 3.386, max 29.000; at lam* = 0: 0
+  cases: strict 256, tied 128, never-open 96
+  self partings (maps): strict: amp 179, counter 73; tied: amp 0, counter 80
+  limit types: haven 96  (haven, x = 1, seek: 96); pairs: both 0, split 96 of 240
+  phi_step: case strict; class window; self amplifying; limit no parting
+  phi_noworse: case strict; class window; self amplifying; limit no parting
+
+O3, for reference only (not in predictions or the decision):
+
+O3, s = 0, a = 0 (reference): local 384 (at lam = 0: 384); ever part 176; T(1-) = 0
+  T at grid: 0: 176, 1/2: 128, 3/4: 32, 9/10: 8, 19/20: 0, 99/100: 0, 999/1000: 0
+  classes: never 208, window 176
+  cases: x1 sticky myopic 192, x0 other myopic 192
+  self partings (maps): x1 sticky myopic: amp 0, counter 88; x0 other myopic: amp 0, counter 88
+  phi_step: case x0 other myopic; class window; self counter; limit no parting
+  phi_noworse: no local choice
+
+O3, s = 0, a = 1 (reference): local 384 (at lam = 0: 384); ever part 352; T(1-) = 96
+  T at grid: 0: 176, 1/2: 176, 3/4: 176, 9/10: 176, 19/20: 176, 99/100: 96, 999/1000: 96
+  classes: never 32, onset 48, window 256, throughout 48; onset k*: min 40.000, median 89.000, max 93.900; at lam* = 0: 0
+  cases: strict 384
+  self partings (maps): strict: amp 224, counter 128
+  limit types: haven 48, trap 48  (haven, x = 1, seek: 48, trap, x = 0, avoid: 48); pairs: both 48, split 0 of 192
+  phi_step: case strict; class throughout; self amplifying; limit trap
+  phi_noworse: no local choice
+
+O3, s = 1, a = 0 (reference): local 448 (at lam = 0: 384); ever part 176; T(1-) = 176
+  T at grid: 0: 176, 1/2: 176, 3/4: 176, 9/10: 176, 19/20: 176, 99/100: 176, 999/1000: 176
+  classes: never 272, throughout 176
+  cases: tied 256, never-open 192
+  self partings (maps): none
+  limit types: haven 88, other 88  (haven, x = 1, seek: 88, other, x = 0, level: 88); pairs: both 88, split 0 of 224
+  phi_step: case tied; class throughout; self none; limit other
+  phi_noworse: no local choice
+
+O3, s = 1, a = 1 (reference): local 448 (at lam = 0: 384); ever part 176; T(1-) = 176
+  T at grid: 0: 176, 1/2: 176, 3/4: 176, 9/10: 176, 19/20: 176, 99/100: 176, 999/1000: 176
+  classes: never 272, throughout 176
+  cases: tied 256, never-open 192
+  self partings (maps): none
+  limit types: haven 88, other 88  (haven, x = 1, seek: 88, other, x = 0, level: 88); pairs: both 88, split 0 of 224
+  phi_step: case tied; class throughout; self none; limit other
+  phi_noworse: no local choice
+
+O3, s = 2, a = 0 (reference): local 448 (at lam = 0: 384); ever part 176; T(1-) = 160
+  T at grid: 0: 176, 1/2: 172, 3/4: 172, 9/10: 164, 19/20: 160, 99/100: 160, 999/1000: 160
+  classes: never 272, window 16, throughout 160
+  cases: tied 256, never-open 192
+  self partings (maps): none
+  limit types: haven 48, restriction 88, other 24  (haven, x = 1, seek: 48, other, x = 1, avoid: 24, restriction, x = 0: 88); pairs: both 72, split 16 of 224
+  phi_step: case tied; class throughout; self none; limit haven
+  phi_noworse: case tied; class never; self none; limit no parting
+
+O3, s = 2, a = 1 (reference): local 448 (at lam = 0: 384); ever part 176; T(1-) = 160
+  T at grid: 0: 176, 1/2: 172, 3/4: 172, 9/10: 164, 19/20: 160, 99/100: 160, 999/1000: 160
+  classes: never 272, window 16, throughout 160
+  cases: tied 256, never-open 192
+  self partings (maps): none
+  limit types: haven 48, restriction 88, other 24  (haven, x = 1, seek: 48, other, x = 1, avoid: 24, restriction, x = 0: 88); pairs: both 72, split 16 of 224
+  phi_step: case tied; class throughout; self none; limit haven
+  phi_noworse: case tied; class never; self none; limit no parting
+
+Pooled over the 18 informative families (8256 local-choice cases):
+  ever part 3823; T(1-) 920; T at grid: 0: 0, 1/2: 535, 3/4: 903, 9/10: 1050, 19/20: 907, 99/100: 920, 999/1000: 920
+  classes: never 4433, onset 634, window 2903, throughout 0, other 286; point-only 0
+  onset k*: min 1.069, median 2.458, max 33.543 (634 onsets)
+  self partings by case (maps): strict: amp 1566, counter 672; tied: amp 0, counter 1000; never-open: amp 0, counter 0; x1 sticky myopic: amp 0, counter 0; x0 other myopic: amp 0, counter 0
+  strict maps: amplifying 1566, counter 672
+    amplifying: median k_loc 2.000, median k_A 1.540 (1566 maps; k_loc defined 1566, k_A defined 1566)
+    counter: median k_loc 1.750, median k_A 1.774 (672 maps; k_loc defined 672, k_A defined 672)
+  limit types: haven 920, trap 0, restriction 0, other 0; haven, x = 1, seek: 920
+  limit partings with x = 1: 920 (havens 920); with x = 0: 0
+  self partings at grid lam: 0: amp 0, counter 0, 1/2: amp 106, counter 220, 3/4: amp 200, counter 110, 9/10: amp 136, counter 82, 19/20: amp 0, counter 16, 99/100: amp 0, counter 0, 999/1000: amp 0, counter 0
+  complement pairs in the limit: both 0, neither 3208, split 920
+  per world: sticky-rev 1/2: ever 866, strict amp 350, strict counter 160, T(1-) 208, local 1792; R007-rev 3/10: ever 844, strict amp 356, strict counter 148, T(1-) 208, local 1792; R007-rev 1/10: ever 848, strict amp 352, strict counter 140, T(1-) 208, local 1792; near-tie 1/20: ever 1265, strict amp 508, strict counter 224, T(1-) 296, local 2880
+
+Predictions: P1 held, P2 held, P3 failed, P4 held
+Decision: row 1
+
+OVERALL code checks: PASS
+Forced outcomes as derived: ALL HOLD

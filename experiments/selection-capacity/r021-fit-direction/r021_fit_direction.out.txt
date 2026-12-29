@@ -1,0 +1,82 @@
+R-021: fit as a direction on the transition repertoire. Exact (Fractions); synthetic worlds only; no data.
+python 3.13.18
+Policy (a0, a1, a2) = prompt used in states 0, 1, 2; F = state 2. Maps: phi_step = ({1},{2},{2}); phi_noworse = ({0,1,2},{1,2},{2}).
+C1 one closed class and balanced f for all 8 policies in all 8 worlds: True
+C2 Phi for the fixed map ({2},{2},{2}) equals T exactly: True
+C3 13048 randomized policies: one closed class, balanced f, no Phi above the deterministic maximum (F, step, noworse): True
+C4 L, U, never and the state-set dimension reproduce the 12-20 check; A_F matches R-020 where known: True
+C5 all-tied null: every map constant; dynamics null: A_F = all 8, no map differs: True
+
+Per world (exact):
+
+split 7/10: T in [3/23 (0.1304), 17/37 (0.4595)], never 51/251 (0.2032); A_F = {100, 101}
+  dimension: transition repertoire 2, state distribution 2
+  phi_step   : A = {100, 101}; differ False; not equal False; C_fit 0 (0.0000); C_F 0 (0.0000); range 140/851 (0.1645)
+               values: 000 0.1016, 001 0.1016, 010 0.0652, 100 0.2297, 011 0.0652, 101 0.2297, 110 0.1016, 111 0.1016
+  phi_noworse: A = {010, 011}; differ True; not equal True; C_fit 280/851 (0.3290); C_F 280/851 (0.3290); range 280/851 (0.3290)
+               values: 000 0.7968, 001 0.7968, 010 0.8696, 100 0.5405, 011 0.8696, 101 0.5405, 110 0.7968, 111 0.7968
+  census: 512 maps, constant 16, nonconstant 496, differ 376 (0.758), A equal to A_F 120
+
+sticky-rev 1/2: T in [65/1071 (0.0607), 565/1071 (0.5275)], never 5/17 (0.2941); A_F = {100, 110}
+  dimension: transition repertoire 2, state distribution 1
+  phi_step   : A = {100, 110}; differ False; not equal False; C_fit 0 (0.0000); C_F 0 (0.0000); range 895/2142 (0.4178)
+               values: 000 0.3059, 001 0.0818, 010 0.3059, 100 0.4996, 011 0.0818, 101 0.1588, 110 0.4996, 111 0.1588
+  phi_noworse: A = {000, 010}; differ True; not equal True; C_fit 25/1071 (0.0233); C_F 250/1071 (0.2334); range 5/34 (0.1471)
+               values: 000 0.9500, 001 0.9430, 010 0.9500, 100 0.9267, 011 0.9430, 101 0.8029, 110 0.9267, 111 0.8029
+  census: 512 maps, constant 32, nonconstant 480, differ 328 (0.683), A equal to A_F 152
+
+R007-rev 3/10: T in [5/28 (0.1786), 11/28 (0.3929)], never 2/7 (0.2857); A_F = {100, 110}
+  dimension: transition repertoire 2, state distribution 1
+  phi_step   : A = {100, 110}; differ False; not equal False; C_fit 0 (0.0000); C_F 0 (0.0000); range 33/280 (0.1179)
+               values: 000 0.3429, 001 0.2571, 010 0.3429, 100 0.3750, 011 0.2571, 101 0.2571, 110 0.3750, 111 0.2571
+  phi_noworse: A = {000, 010}; differ True; not equal True; C_fit 3/70 (0.0429); C_F 3/28 (0.1071); range 3/35 (0.0857)
+               values: 000 0.8000, 001 0.7893, 010 0.8000, 100 0.7571, 011 0.7893, 101 0.7143, 110 0.7571, 111 0.7143
+  census: 512 maps, constant 32, nonconstant 480, differ 328 (0.683), A equal to A_F 144
+
+R007-rev 1/10: T in [5/21 (0.2381), 1/3 (0.3333)], never 2/7 (0.2857); A_F = {100, 110}
+  dimension: transition repertoire 2, state distribution 1
+  phi_step   : A = {100, 110}; differ False; not equal False; C_fit 0 (0.0000); C_F 0 (0.0000); range 11/210 (0.0524)
+               values: 000 0.3429, 001 0.3048, 010 0.3429, 100 0.3571, 011 0.3048, 101 0.3143, 110 0.3571, 111 0.3143
+  phi_noworse: A = {000, 010}; differ True; not equal True; C_fit 2/105 (0.0190); C_F 1/21 (0.0476); range 1/35 (0.0286)
+               values: 000 0.8000, 001 0.7952, 010 0.8000, 100 0.7810, 011 0.7952, 101 0.7714, 110 0.7810, 111 0.7714
+  census: 512 maps, constant 32, nonconstant 480, differ 320 (0.667), A equal to A_F 160
+
+near-tie 1/20: T in [5/21 (0.2381), 11/30 (0.3667)], never 2/7 (0.2857); A_F = {110}
+  dimension: transition repertoire 3, state distribution 2
+  phi_step   : A = {110}; differ False; not equal False; C_fit 0 (0.0000); C_F 0 (0.0000); range 179/2100 (0.0852)
+               values: 000 0.3429, 001 0.3048, 010 0.3760, 100 0.3571, 011 0.3333, 101 0.3143, 110 0.3900, 111 0.3429
+  phi_noworse: A = {000}; differ True; not equal True; C_fit 2/75 (0.0267); C_F 17/210 (0.0810); range 13/350 (0.0371)
+               values: 000 0.8000, 001 0.7952, 010 0.7920, 100 0.7810, 011 0.7867, 101 0.7714, 110 0.7733, 111 0.7629
+  census: 512 maps, constant 2, nonconstant 510, differ 396 (0.776), A equal to A_F 98
+
+O3: T in [2/17 (0.1176), 2/7 (0.2857)], never 2/7 (0.2857); A_F = {000, 001, 010, 011}
+  dimension: transition repertoire 1, state distribution 1
+  phi_step   : A = {000, 001, 010, 011}; differ False; not equal False; C_fit 0 (0.0000); C_F 0 (0.0000); range 1/595 (0.0017)
+               values: 000 0.1429, 001 0.1429, 010 0.1429, 100 0.1412, 011 0.1429, 101 0.1412, 110 0.1412, 111 0.1412
+  phi_noworse: A = {100, 101, 110, 111}; differ True; not equal True; C_fit 10/119 (0.0840); C_F 20/119 (0.1681); range 10/119 (0.0840)
+               values: 000 0.8571, 001 0.8571, 010 0.8571, 100 0.9412, 011 0.8571, 101 0.9412, 110 0.9412, 111 0.9412
+  census: 512 maps, constant 8, nonconstant 504, differ 252 (0.500), A equal to A_F 252
+
+all-tied null: T in [2/7 (0.2857), 2/7 (0.2857)], never 2/7 (0.2857); A_F = {000, 001, 010, 011, 100, 101, 110, 111}
+  dimension: transition repertoire 0, state distribution 0
+  phi_step   : A = {000, 001, 010, 011, 100, 101, 110, 111}; differ False; not equal False; C_fit 0 (0.0000); C_F 0 (0.0000); range 0 (0.0000)
+               values: 000 0.3429, 001 0.3429, 010 0.3429, 100 0.3429, 011 0.3429, 101 0.3429, 110 0.3429, 111 0.3429
+  phi_noworse: A = {000, 001, 010, 011, 100, 101, 110, 111}; differ False; not equal False; C_fit 0 (0.0000); C_F 0 (0.0000); range 0 (0.0000)
+               values: 000 0.8000, 001 0.8000, 010 0.8000, 100 0.8000, 011 0.8000, 101 0.8000, 110 0.8000, 111 0.8000
+  census: 512 maps, constant 512, nonconstant 0, differ 0, A equal to A_F 0
+
+dynamics null: T in [1/3 (0.3333), 1/3 (0.3333)], never 1/3 (0.3333); A_F = {000, 001, 010, 011, 100, 101, 110, 111}
+  dimension: transition repertoire 3, state distribution 1
+  phi_step   : A = {111}; differ False; not equal True; C_fit 0 (0.0000); C_F 0 (0.0000); range 4/35 (0.1143)
+               values: 000 0.3667, 001 0.3729, 010 0.3758, 100 0.4303, 011 0.3803, 101 0.4485, 110 0.4667, 111 0.4810
+  phi_noworse: A = {001}; differ False; not equal True; C_fit 0 (0.0000); C_F 0 (0.0000); range 19/160 (0.1187)
+               values: 000 0.7667, 001 0.7854, 010 0.7212, 100 0.7394, 011 0.7485, 101 0.7530, 110 0.6667, 111 0.6881
+  census: 512 maps, constant 16, nonconstant 496, differ 0 (0.000), A equal to A_F 0
+
+phi_step differs in 0 of 6 non-null worlds: 
+phi_noworse differs in 6 of 6: split 7/10, sticky-rev 1/2, R007-rev 3/10, R007-rev 1/10, near-tie 1/20, O3
+census pooled share of differing maps: 40/59 = 0.6780; per world: split 7/10 0.758, sticky-rev 1/2 0.683, R007-rev 3/10 0.683, R007-rev 1/10 0.667, near-tie 1/20 0.776, O3 0.500
+Predictions: P1 failed, P2 held, P3 held, P4 held, P5 held
+Decision: row 3; census qualifier: robust
+
+OVERALL checks: PASS

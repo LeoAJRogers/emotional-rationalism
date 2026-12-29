@@ -1,0 +1,45 @@
+R-010 directional-error simulation (synthetic only).
+  sha256 estimation_sim.py: f2692f2d5f320ea3bfa4f73092fa2cb557c7ba1e6105c53268d6538259ad5303
+  sha256 target_contrast_sim.py: 94daa29ccf0a5e85ea2d57320a4105746fbc5953867edf45e0a6b250156f1c7d
+  sha256 prereg_approx.py: 8d1c421979a1719139d38f0cb433416ce053d5c4f5a956952ae5b5bd48db4c9b
+R1 exact: every reversing row is a law; c = (d, 0, -d); pi_0 = pi_2 and Delta_F(pi) = 0 in all 9 worlds; lambda signs as registered (R007 d=3/5 is the only lambda < 0).
+R2: simulator frequencies match the R007 d=3/5 and sticky d=1/2 rows (215000 transitions each); largest differences R007 d=3/5 0.0045, sticky d=1/2 0.0022.
+R-008 Y3 rerun: vectorized T_F equals the exact loop on 1200 label sets (largest difference 1.1e-16).
+persons per cell = 20000, redraws = 199, seed = 20261211, Z bar = 0.0546
+  base    d   D |            E1 rate [95%]    lin  12-10 |   elig  ties            E2 rate [95%]    lin | tie rate |    shift      lin | empty
+----------------------------------------------------------------------------------------------------------------------------------------------
+  R007  0.0  40 |  0.0499 [0.0470, 0.0530]  0.050    n/a |  0.506 0.024  0.0517 [0.0476, 0.0562]    n/a |   0.0375 |      n/a      n/a |     0
+  R007  0.0  86 |  0.0486 [0.0457, 0.0516]  0.050    n/a |  0.509 0.017  0.0498 [0.0457, 0.0542]    n/a |   0.0523 |      n/a      n/a |     0
+  R007  0.1  40 |  0.0520 [0.0490, 0.0551]  0.049  0.051 |  0.504 0.027  0.0473 [0.0434, 0.0517]  0.044 |   0.0462 |  +0.0028  +0.0027 |     0
+  R007  0.1  86 |  0.0497 [0.0468, 0.0528]  0.049  0.051 |  0.510 0.020  0.0427 [0.0390, 0.0468]  0.044 |   0.0606 |  +0.0019  +0.0019 |     0
+  R007  0.3  40 |  0.0490 [0.0460, 0.0520]  0.048  0.052 |  0.520 0.032  0.0321 [0.0289, 0.0357]  0.031 |   0.0358 |  +0.0040  +0.0040 |     0
+  R007  0.3  86 |  0.0495 [0.0465, 0.0525]  0.048  0.052 |  0.504 0.021  0.0314 [0.0282, 0.0350]  0.031 |   0.0285 |  +0.0026  +0.0027 |     0
+  R007  0.5  40 |  0.0520 [0.0491, 0.0552]  0.050  0.050 |  0.523 0.038  0.0174 [0.0151, 0.0201]  0.018 |   0.0367 |  +0.0005  +0.0000 |     0
+  R007  0.5  86 |  0.0484 [0.0455, 0.0515]  0.050  0.050 |  0.508 0.025  0.0176 [0.0152, 0.0204]  0.018 |   0.0299 |  -0.0001  +0.0000 |     0
+  R007  0.6  40 |  0.0565 [0.0534, 0.0598]  0.053  0.047 |  0.524 0.040  0.0116 [0.0097, 0.0138]  0.012 |   0.0337 |  -0.0042  -0.0040 |     0
+  R007  0.6  86 |  0.0539 [0.0508, 0.0571]  0.053  0.047 |  0.515 0.028  0.0115 [0.0096, 0.0137]  0.011 |   0.0217 |  -0.0026  -0.0027 |     0
+sticky  0.0  40 |  0.0488 [0.0459, 0.0518]  0.050    n/a |  0.510 0.018  0.0497 [0.0456, 0.0541]    n/a |   0.0585 |      n/a      n/a |     0
+sticky  0.0  86 |  0.0517 [0.0488, 0.0549]  0.050    n/a |  0.503 0.012  0.0508 [0.0467, 0.0553]    n/a |   0.0602 |      n/a      n/a |     0
+sticky  0.1  40 |  0.0476 [0.0447, 0.0506]  0.046  0.054 |  0.506 0.020  0.0422 [0.0384, 0.0463]  0.041 |   0.0274 |  +0.0060  +0.0056 |     0
+sticky  0.1  86 |  0.0437 [0.0409, 0.0466]  0.046  0.054 |  0.510 0.015  0.0394 [0.0358, 0.0434]  0.041 |   0.0273 |  +0.0038  +0.0038 |     0
+sticky  0.3  40 |  0.0352 [0.0327, 0.0378]  0.036  0.064 |  0.511 0.023  0.0221 [0.0194, 0.0252]  0.022 |   0.0322 |  +0.0131  +0.0120 |     0
+sticky  0.3  86 |  0.0348 [0.0323, 0.0374]  0.036  0.064 |  0.508 0.017  0.0211 [0.0185, 0.0241]  0.022 |   0.0344 |  +0.0081  +0.0082 |     0
+sticky  0.5  40 |  0.0358 [0.0334, 0.0385]  0.033  0.067 |  0.513 0.026  0.0117 [0.0098, 0.0140]  0.011 |   0.0208 |  +0.0124  +0.0126 |     0
+sticky  0.5  86 |  0.0305 [0.0282, 0.0330]  0.033  0.067 |  0.511 0.020  0.0089 [0.0073, 0.0109]  0.011 |   0.0148 |  +0.0088  +0.0087 |     0
+E1: unconditional rate (every person has Delta_F(pi) = 0). E2: rate among n_0 <= n_2 (ties included).
+lin: the 12-11 linearization; 12-10: the 12-10 sketch. shift: mean T_F - Delta_F(w_hat) among eligible.
+Checks and predictions (as registered):
+  Z_null_rate_le_0.0546_all: True
+  P1_sticky_d0.3_d0.5_E1_upper_lt_0.05: True
+  P2_R007_d0.6_pooled_E1_gt_0.050: True
+  P2_pooled_rate: 0.05518
+  P2_pooled_wilson95: [0.05298, 0.05746]
+  P3_linearization_closer_in_ge_7_of_8: True
+  P3_closer_count: 8/8
+  P4a_E2_le_0.05_all: True
+  P4b_E2_within_0.01_of_linearization_all: True
+  P5_eligible_share_0.50_to_0.53_all: True
+  P6_no_material_inflation: True
+  materially_inflated_E1: []
+  materially_inflated_E2: []
+  decision: row 1: in this family a one-sided rejection supports 'Delta_F > 0' at error <= about alpha for both estimands; say 'on balance toward F' only with the estimand named; the long-run reading drifts above alpha when the contrast alternates (lambda < 0)

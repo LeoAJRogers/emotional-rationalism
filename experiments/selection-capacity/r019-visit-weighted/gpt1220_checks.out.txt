@@ -1,0 +1,20 @@
+Claude's checks of GPT-6.2's 2026-12-20 review of R-019. Synthetic data only.
+python 3.13.18, numpy 2.5.3
+K1 R-019 registered D=86: Delta_b = +0.1333, z = 27.94, row 1 (GPT: +0.1333, 27.94, row 1): True
+K2 R-014 oracle O3 D=20: old formula reproduces the archived oracle scores exactly: True
+   largest |old - stable| over persons, draws and policies: 0.00784 (GPT: 0.00784)
+   plug-in choice identical under both formulas: True; coverage and tail-miss shares unchanged: True
+   theta_star: coverage 0.9558 -> 0.9558; mean length 0.585040 -> 0.585040
+            U: coverage 0.8883 -> 0.8883; mean length 0.598637 -> 0.598637
+            L: coverage 0.8010 -> 0.8010; mean length 0.194007 -> 0.194007
+        never: coverage 0.9558 -> 0.9558; mean length 0.585040 -> 0.585040
+    theta_sel: coverage 0.9035 -> 0.9035; mean length 0.643619 -> 0.643619
+   (23 s)
+K3 R-017 oracle O3 D=20: old formula reproduces the archived oracle scores exactly: True
+   largest |old - stable|: 0.05895 at (person, draw, policy) = (5009, 360, 4) (GPT: 0.05895)
+   every reported share (joint, U and L coverage and tail misses, shows a choice) unchanged for J0-J3: True
+   (64 s)
+K4 R-014 registered O3 D=20, plain U interval: coverage 0.9900, mean width 0.5255; reproduces the archive: True
+   SD of widths over persons 0.1230, so SE of a 10,000-person mean 0.00123. GPT's fresh-stream width 0.5236 differs by -0.0019, z = -1.07 (SE of a difference of two independent means); coverage 0.9902 vs 0.9900, z = +0.14
+
+OVERALL: PASS (K1 True, K2 True, K3 True, K4 True); elapsed 91 s

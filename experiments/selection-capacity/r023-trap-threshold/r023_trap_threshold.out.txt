@@ -1,0 +1,56 @@
+R-023: the trap threshold in O3. Exact (Fractions); synthetic worlds only; no data.
+python 3.13.18
+State 1's row is (0, 1 - q, q) under both actions; q = 1/20 is the registered O3. Policies 000 (a0 = 0) and 100 (a0 = 1).
+
+Checks:
+C1 q = 1/20 reproduces R-022's O3 census (384 local, 176 part, same maps); q = 1/2 gives 8 of 384: True
+C2 7(30q + 7) D from R-021's solver = alpha q + beta from the hand formula, all maps, 16 q values: True
+C3 D = mu_100(0) A with exact relative values under a0 = 0; h(1) - h(2) = (g(1) - Phi0)/q: True
+C4 every support pattern unichain at every q evaluated: True
+C5 every threshold in (0, 1] is an exact tie and doesn't part: True
+Extra consistency: sign rule = R-022 analyse_map True, same a0 => same Phi True, class = parting at grid True
+
+Local-choice maps: 384. Classes (and how many hold state 1 fitting, x = 1):
+  never                  200 (x = 1: 100)
+  stickiness-dependent   168 (x = 1: 84); q*: min 7/138 (0.0507; stay 19.7), median 7/40 (0.1750; stay 5.7), max 14/31 (0.4516; stay 2.2)
+  rising                   8 (x = 1: 4); q*: min 21/29 (0.7241; stay 1.4), median 21/29 (0.7241; stay 1.4), max 21/29 (0.7241; stay 1.4)
+  always                   8 (x = 1: 4)
+
+T(0+) = 176
+T(q) and types of parting on the grid:
+  q = 1/1000  (stay  1000.0): T = 176; trap 88, haven 88, other 0
+  q = 1/100   (stay   100.0): T = 176; trap 88, haven 88, other 0
+  q = 1/50    (stay    50.0): T = 176; trap 88, haven 88, other 0
+  q = 1/20    (stay    20.0): T = 176; trap 88, haven 88, other 0
+  q = 7/138   (stay    19.7): T = 160; trap 80, haven 80, other 0
+  q = 1/10    (stay    10.0): T = 128; trap 64, haven 64, other 0
+  q = 1/5     (stay     5.0): T =  32; trap 16, haven 16, other 0
+  q = 1/2     (stay     2.0): T =   8; trap 4, haven 4, other 0
+  q = 1       (stay     1.0): T =  16; trap 8, haven 8, other 0
+T(q) is a step function with 8 breakpoints in (0, 1]:
+    on (0, 7/138): 176
+    at 7/138: 160
+    on (7/138, 7/89): 160
+    at 7/89: 128
+    on (7/89, 14/129): 128
+    at 14/129: 104
+    on (14/129, 21/169): 104
+    at 21/169: 96
+    on (21/169, 7/40): 96
+    at 7/40: 32
+    on (7/40, 21/71): 32
+    at 21/71: 24
+    on (21/71, 14/31): 24
+    at 14/31: 8
+    on (14/31, 21/29): 8
+    at 21/29: 8
+    on (21/29, 1): 16
+
+phi_step (kept separate): alpha 138, beta -7; class stickiness-dependent; q* 7/138 (0.0507; stay 19.7); type at q = 1/20: trap
+Stickiness-dependent maps parting at q = 1/20: 168; median q* 7/40 (0.1750; stay 5.7); the two middle values 7/40 and 7/40
+Types at q = 1/20: trap 88 (x = 1: 0), haven 88 (x = 1: 88), other 0 (x = 1: 0)
+
+Predictions: P1 failed, P2 held, P3 held, P4 failed, P5 failed
+Decision: row 2
+
+OVERALL checks: PASS

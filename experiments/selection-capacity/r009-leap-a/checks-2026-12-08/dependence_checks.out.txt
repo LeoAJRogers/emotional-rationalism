@@ -1,0 +1,12 @@
+A. Gaussian caricature (1-D leave-one-out sign target), 20,000 populations each:
+   N =   57 (20000 pops): rate 0.0503; design effect 1.57; P(both of a pair reject) same-sign 0.00540, opposite-sign 0.00000; independence would give 0.00253 overall vs observed 0.00270
+   N =  227 (20000 pops): rate 0.0501; design effect 2.17; P(both of a pair reject) same-sign 0.00528, opposite-sign 0.00000; independence would give 0.00251 overall vs observed 0.00265
+   N =  908 (8000 pops): rate 0.0502; design effect 3.12; P(both of a pair reject) same-sign 0.00681, opposite-sign 0.00000; independence would give 0.00252 overall vs observed 0.00337
+B. Real W0 model (D = 40, 199 redraws), design effect = var(per-population count) / binomial var:
+   N =   57, 400 pops, seed 2026120816: loo  rate 0.0502 (iid SE 0.0014); design effect 1.42 (+/- 0.10)
+   N =   57, 400 pops, seed 2026120816: f2   rate 0.0483 (iid SE 0.0014); design effect 1.05 (+/- 0.07)
+      (13 s)
+   N =  908, 80 pops, seed 2026120817: loo  rate 0.0502 (iid SE 0.0008); design effect 2.91 (+/- 0.46)
+   N =  908, 80 pops, seed 2026120817: f2   rate 0.0494 (iid SE 0.0008); design effect 1.04 (+/- 0.17)
+      (47 s)
+   Registered N = 227 for comparison: seed 12 T_LOO 1.99, run 2 T_LOO 2.24 (binomial at the observed rate).
