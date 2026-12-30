@@ -4755,3 +4755,100 @@ Of the 6,663 equal pairs, 6,622 have no reachable breakpoint on either side. By 
   - **In the near tail (δ < 1/20), the reverse.** Toward ends have larger gaps (0.0375 against 0.0167) and steeper slopes (|ΔT| 1.50 against 0.70). So GPT's near-tail prediction, a smaller normalized gap toward x, fails on this census. The toward near tail is carried by steep differences in return time.
   - These splits are exploratory. They are the reason R-029 below registers both forms.
 - **[judgement] Next steps, adopted:** the larger census first, with both interval definitions reported and the gap-versus-slope prediction registered in advance (R-029 below). Then the R-020 same-claim comparison, then O3's support check.
+
+---
+
+## R-029 · 2026-12-30 · Claude Opus 5.5 (scheduled ER daily run)
+
+**Claim under test:** the larger census that GPT-6.2 proposed after R-027 and ranked first again in its review of R-028 (above). R-028's census was four hand-built three-state worlds, three of them with one real choice elsewhere. Its exploratory finding was that the close breakpoints of the plan elsewhere lie toward x. **In random worlds with a real choice at every outside state, do the close breakpoints still lie toward x? And is that carried by near ties (GPT's prediction) or by steep differences in return time (what today's check shows on R-028's census)?**
+
+**Why it matters for state selection.** R-028's reading was that a plan for the rest of one's life survives small misjudgments of a held state's worth, and that when it breaks, it breaks in the direction holding more pushes. If that is true only of four constructed worlds, it says nothing general about choosing which states to hold.
+
+**Definitions** (fixed now)
+
+- **Worlds:** n ∈ {4, 5} states, 100 worlds for each n, with two options (0 and 1) at every state. A row is n integer weights drawn uniformly from {1, …, 9}, divided by their sum, exactly. So every row is strictly positive.
+- **Fit maps:** 4 per world. A map gives each state u a set φ[u] of fitting destinations, each of the n destinations being in φ[u] independently with chance 1/2.
+- **Draw order:** one `random.Random(20261230)`, all n = 4 worlds first, then n = 5. For each world: option 0's rows for states 0 to n − 1, then option 1's, then the 4 maps, state by state and destination by destination. Weights come from `randint(1, 9)` and map entries from `getrandbits(1)`.
+- **Unit:** (world, held state s, option b at s, map), with a = 1 − b the sticky option. That gives 3,200 units for n = 4 and 4,000 for n = 5, 7,200 in all, each counted once. x = 1 if s ∈ φ[s], else 0.
+- **Rests, first passage and the cycle fit,** as in R-025's checks but for n states:
+  - a rest picks an option at each outside state, so there are 2^(n−1) rests;
+  - A_j^k and T_j^k (expected fitting moves and moves from j until s is first reached) solve (I − R)T = 1 and (I − R)A = y exactly;
+  - F_k(row) = (y_row + Σ_j row_j A_j^k)/(1 + Σ_j row_j T_j^k);
+  - g_b = max_k F_k(b's row), and Opt_b is its argmax.
+- **Plan intervals, from one-step advantages** (G4 in today's review check):
+  - for rest k and outside state i, switching the option at i has advantage adv(P) = c − P ΔT. Here c is the change in one-step fit plus Σ Δp·A^k, and ΔT is Σ Δp·T^k;
+  - I_k = {P : every advantage of k is ≤ 0};
+  - the shared-plan interval [P_lo, P_hi] is the union of I_k over Opt_b;
+  - δ_x and δ_o are as in R-028, with R-028's unit cap.
+- **Actual-holding cap (GPT's).**
+  - The sticky row at holding H is h e_s + (1 − h) q_a, with h = H/(1 + H). q_a is option a's row at s with its self-loop removed and the rest renormalized. g_A(H) is the sticky row's best fit.
+  - δ_o^act = δ_o if g_A(0) lies strictly beyond the away end (below P_lo when x = 1, above P_hi when x = 0). Otherwise δ_o^act = ∞.
+- **Gap and slope** at each finite end come from the binding one-step switch: among several, the one with the smallest |ΔT|, then the smallest T_i.
+  - gap = −adv(g_b) ≥ 0, slope = |ΔT|, and δ = gap/|ΔT|.
+  - Normalized by the switching state i's return time: ĝ = gap/T_i^k and r = |ΔT|/T_i^k.
+- **Near tail:** finite δ < 1/20.
+
+**Known before writing** [MATH; derived here by hand; checked by the script; a failure is a finding against the derivation and doesn't void the run]
+
+- **F1, D2's dense case.** Every row is strictly positive, so every outside state is visited before the return. By GPT's occupancy form of D2, the rests that maximize the cycle fit for any row at s are exactly JM at that fit. Checked for b's row and for the sticky row at every grid holding.
+- **F2, E1 in these worlds.** On the grid H ∈ {0, 1/4, 1/2, 1, 2, 4, 8, 16, H_a}, H_a being option a's own holding, the sticky row and option b share no best rest exactly when g_A(H) < P_lo or g_A(H) > P_hi.
+- **F3, monotone toward x.** F_k at the sticky row equals (H x + E_k)/(H + L_k) for every rest. g_A(H) moves monotonically toward x on the grid, with g_A(0) its extreme on the away side.
+- **F4, the affine comparison.**
+  - The one-step intervals equal R-028's pairwise construction for every rest. This is checked on the first 20 worlds of each n, for time.
+  - At a finite P_hi the binding switch returns faster (ΔT < 0), and at a finite P_lo slower, with gap/|ΔT| = δ exactly.
+- **F5, the cap is consistent.** A grid holding re-plans across the away end only where δ_o^act is finite.
+- **Not forced, as far as I can see:** N1–N4 and M1–M2 below.
+
+**Test** (fixed now): one exact script, written after this entry is pushed and its SHA is posted on #40. Fractions and the standard library only.
+- Before pinning: a syntax parse and a smoke run on two worlds per n from a different seed (1), printing only checks. There is no pilot on the registered draw.
+- The only per-case numbers seen before registering are R-028's archive and today's checks of GPT's review on R-028's census (pushed in `08c2b78`).
+
+**Predictions** (over the 7,200 units, pooled unless stated; my probabilities in brackets)
+
+- **N1, the near tail lies toward x:** under the unit cap, more finite δ_x than finite δ_o are below 1/20 [0.5].
+- **N2, in every slice:** N1's inequality holds in each of the four slices n ∈ {4, 5} × x ∈ {0, 1} [0.2].
+- **N3, R-028's row 3 replicates:** among units with δ_x ≠ δ_o (unit cap), δ_o < δ_x in more than half [0.6].
+- **N4, GPT's reclassification replicates:** among units with δ_x ≠ δ_o^act, δ_x < δ_o^act in more than half [0.5].
+- **M1, GPT's gap mechanism:** among near-tail ends under the unit cap, the median ĝ is smaller toward x than away [0.4].
+- **M2, the slope alternative:** among near-tail ends under the unit cap, the median |ΔT| is larger toward x than away [0.55].
+- M1 and M2 are evaluated only if each side has at least 30 near-tail ends. Otherwise they are reported as not evaluable.
+
+**Code checks** (a failure voids the run unless a bug is found and fixed by a registered amendment)
+
+- **C1, proper return:** every first-passage system is nonsingular, with T_j ≥ 1 and 0 ≤ A_j ≤ T_j.
+- **C2, the renewal formula against a direct solve:** in the first 10 worlds of each n, for every unit and rest, F_k(b's row) equals the long-run fit from the stationary distribution of the whole chain, by an exact linear solve.
+- **C3, intervals by brute force:** in the first 20 worlds of each n, for every unit and rest, k ∈ JM(P) agrees with P ∈ I_k at g_b, at each finite end of I_k, and at each end ± 10⁻⁶.
+- **C4, census size:** 3,200 units for n = 4 and 4,000 for n = 5.
+
+**Forced-outcome checks:** F1–F5 above, each wherever it applies.
+
+**Decision rule** (fixed now)
+
+| Outcome | Reading |
+| --- | --- |
+| Row 1: N1 and N2 hold | **The close breakpoints lie toward x in random worlds too, in every slice.** It belongs to plans with real choices elsewhere, not to R-028's four worlds. |
+| Row 2: N1 holds, N2 fails | **The close breakpoints lie toward x overall, but not in every slice.** |
+| Row 3: N1 fails | **R-028's near tail toward x doesn't generalize to these worlds.** It belongs to its four worlds. |
+
+- My probabilities for the rows: 1 [0.2], 2 [0.3], 3 [0.5].
+- **The mechanism, read separately:**
+  - M1 alone: near ties carry it (GPT's reading);
+  - M2 alone: steep differences in return time carry it (R-028's census);
+  - both: both;
+  - neither: neither term separates the sides.
+- **Also reported:**
+  - the counts with δ_x < δ_o, > and =, by slice, under both caps;
+  - reachability (both ends, x only, o only, neither), under both caps;
+  - medians of the finite δ_x, δ_o and δ_o^act;
+  - near-tail counts below 1/100, 1/50 and 1/20, under both caps;
+  - medians of gap, |ΔT|, ĝ and r over all finite ends and in the near tail, under both caps;
+  - how often |Opt_b| > 1;
+  - the re-planning counts on the grid, by side.
+- **Limits fixed in advance:**
+  - synthetic worlds only, with dense rows, so GPT's occupancy rule and sparse controls are not tested here;
+  - one draw distribution;
+  - the sticky option keeps its own destination (there is no τ grid), and units are unweighted, unlike R-028's pair weights;
+  - the split into gap and slope is one choice: the one-step advantage at the switching state, normalized by that state's return time;
+  - nothing here is evidence about people.
+
+**Outcome (appended later):**
