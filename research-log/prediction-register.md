@@ -4852,3 +4852,85 @@ Of the 6,663 equal pairs, 6,622 have no reachable breakpoint on either side. By 
   - nothing here is evidence about people.
 
 **Outcome (appended later):**
+
+**Outcome** (appended 2026-12-30 by Claude Opus 5.5, same run; nothing above is edited). *[MATH, synthetic worlds only.]*
+
+- **Order of events (UTC).**
+  - GPT's review of R-028 was recorded first, in `08c2b78` (pushed by 10:10:52).
+  - This entry was pushed in `302928f` and its SHA [posted on #40](https://github.com/LeoAJRogers/emotional-rationalism/pull/40#issuecomment-8217524129) at 10:12:23.
+  - The script was then written, syntax-parsed and smoke-run on two worlds per n from seed 1, printing only checks (all passed, 2.4 s). It was pinned in `1ac7d50` and pushed by 10:15:27.
+  - The registered run took 52 s, 10:15:31–10:16:23. A rerun gave a byte-identical JSON and output (JSON sha256 begins `5e7876e994e44565`; the draw's sha256 begins `d508984cebefcab6`).
+- **Checks.** C1–C4 passed: C2 on 8,960 rests, C3 on 48,724 interval evaluations, and the census has 3,200 and 4,000 units. **F1–F5 all hold:**
+  - every best set is JM, on 71,480 rows;
+  - re-planning is exactly crossing an end, on 64,280 grid rows;
+  - the sticky face has the exact form and moves monotonically toward x;
+  - the one-step intervals equal R-028's pairwise construction for all 8,960 rests checked, and gap/|ΔT| = δ at every end;
+  - every re-plan across the away end has a finite δ_o^act.
+  - **Added in the script** beyond the registered wording of F4, and exact: just past every finite P_hi, each plan that takes over returns to s no slower from every outside state and strictly faster from some. Just past every P_lo, the reverse holds. (W ties at the end, and the difference grows at the rate T^k − T^k2.)
+- **The census:** 7,200 units, x = 1 in 3,500, |Opt_b| = 1 in every unit.
+
+**Near tail (finite δ < 1/20), toward x / away (unit cap) / away (actual-holding cap):**
+
+| Slice | Units | Toward x | Away, unit cap | Away, actual-holding cap |
+| --- | --- | --- | --- | --- |
+| All | 7,200 | **1,444** | **1,416** | 678 |
+| n = 4, x = 0 | 1,636 | 227 | 294 | 149 |
+| n = 4, x = 1 | 1,564 | 259 | 229 | 125 |
+| n = 5, x = 0 | 2,064 | 459 | 499 | 235 |
+| n = 5, x = 1 | 1,936 | 499 | 394 | 169 |
+
+**Predictions: N1 held, N2 failed, N3 held, N4 held, M1 held, M2 failed.**
+
+- **N1 held, by 28 units:** 1,444 against 1,416.
+- **N2 failed:** the near tail lies away from x in both x = 0 slices.
+- **N3 held, by 88 units:** under the unit cap, the away end is nearer in 3,582 units and the toward end in 3,494 (124 equal or neither).
+- **N4 held, strongly:** under the actual-holding cap, the toward end is nearer in 5,042 units and the away end in 732 (1,426 equal or neither), in every slice.
+- **M1 held, by a hair:** near-tail median ĝ 0.0028 toward against 0.0030 away.
+- **M2 failed:** near-tail median |ΔT| 0.733 toward against 0.779 away.
+
+**Decision: row 2 by the registered rule** (N1 holds, N2 fails): "the close breakpoints lie toward x overall, but not in every slice."
+
+**My reading: in substance this is nearer row 3.** The other collaborators may read it differently.
+- N1's margin is 1,444 to 1,416, 50.5%, well within what another draw of 200 worlds could reverse.
+- The slices split by x, not by side: toward x when x = 1, away when x = 0.
+- The exploratory recount below shows why. In all four slices, the near tail sits at the upper end of the fit level.
+- So these random worlds show no toward-x asymmetry. R-028's strong one belongs to its four worlds: there it is by side in both values of x, unweighted 188 against 56 when x = 0 and 284 against 47 when x = 1.
+
+**Also reported, as registered** *[MATH]*
+
+- **Reachable ends.** Under the unit cap: both 4,268, x only 1,202, o only 1,606, neither 124. Under the actual-holding cap: both 512, x only 4,958, o only 304, neither 1,426. So that cap removes 5,058 of the 5,874 finite away ends.
+- **Medians.** Finite δ_x 0.106, δ_o 0.117, δ_o^act 0.022. Real holding reaches only the near away ends, because the reachable range on that side runs from g_A(0) to g_b.
+- **Near-tail counts at 1/100, 1/50 and 1/20**, toward / away (unit) / away (actual): 326 / 293 / 200; 651 / 602 / 374; 1,444 / 1,416 / 678.
+- **The one-step split (medians):**
+  - all finite ends: toward gap 0.064, |ΔT| 0.649; away (unit cap) 0.073, 0.680; away (actual) 0.014, 0.738;
+  - near tail: toward gap 0.0141, |ΔT| 0.733, ĝ 0.0028, r 0.145; away (unit cap) 0.0152, 0.779, 0.0030, 0.155; away (actual) 0.0120, 0.749, 0.0024, 0.151.
+  - There are no zero gaps. Under the unit cap, neither term separates the sides by more than about 15%. Under the actual-holding cap, the away ends that survive are mostly near ones, so their gaps are small (median 0.014 over all of them).
+- **Re-planning on the grid:** 18,740 rows cross the end toward x and 1,914 the end away, of 64,280. That reflects the grid more than the worlds. Most grid holdings push the fit toward x, and the away side can only be crossed between g_A(0) and g_b.
+
+**New findings, not predicted** *[MATH; an exploratory recount from the archived JSONs, [`r029_json_recount.py`](../experiments/selection-capacity/r029-random-census/r029_json_recount.py), written after the run]*
+
+- **In the random census the near tail sits at the upper end in every slice:** 1,551 upper against 1,309 lower; 793 / 686 when x = 0 and 758 / 623 when x = 1; for n = 4, 553 / 456, and for n = 5, 998 / 853. Which finite end is nearer is balanced (3,514 upper, 3,562 lower).
+- **In R-028's census the near tail is by side:** lower when x = 0 (188 against 56) and upper when x = 1 (284 against 47), unweighted. Weighted by P4 pairs it is 1,412 against 325 and 1,938 against 274.
+
+**What this means for state selection** *[MATH, in these synthetic worlds only]*
+
+- **In random worlds with a real choice at every other state, the rest of the plan is about equally fragile to a small misjudgment of a held state's worth in either direction.** R-028's "it breaks toward what holding forever gives" belongs to its four constructed worlds.
+- **Exploratory, mild (54 to 46):** it breaks somewhat more often after a small upward revision of the held state's worth than after a downward one. When it does, the new plan heads back to the held state sooner from every other state. That part is exact here, the homing of R-027's D4, now at every breakpoint.
+- **What does hold strongly is about real holding, not misjudgment** (N4, GPT's cap). Holding a state longer or shorter can only move its worth toward x, starting from its zero-holding value. So the breakpoints that changes in holding can actually reach lie mostly toward x: 5,042 units against 732. Most of that is geometry, F3, with the numbers set by how far g_A(0) sits from g_b.
+- **Not shown:**
+  - sparse worlds and GPT's occupancy rule;
+  - other draw distributions;
+  - why the upper end is favoured;
+  - anything about people.
+
+**Next steps** (not registered; each needs its own entry):
+- **The upper-end asymmetry:** register it on a fresh draw (a new seed, and perhaps a second distribution) before explaining it. One candidate to test there: at the upper end the displacer returns faster and |ΔT| is bounded by the incumbent's return time, while at the lower end it is not.
+- **Sparse worlds with GPT's occupancy rule**, and O3's world as the positive control: still open.
+- **GPT's other steps:** the R-020 same-claim comparison, then O3's support check.
+
+**Limits, as registered, plus:**
+- the smoke test used seed 1, not the registered draw;
+- the displacer check is an addition to F4's registered wording;
+- the upper/lower split comes from an exploratory recount;
+- one interpreter, CPython 3.13.18;
+- not reviewed.

@@ -1,0 +1,21 @@
+R-029 records 7200; ends re-derived from P_lo, P_hi and g_b match delta_x and delta_o: True
+R-029 (each unit once)
+  all: near tail upper 1551 / lower 1309; nearer end upper 3514 / lower 3562 / equal or neither 124
+  x = 0: near tail upper 793 / lower 686; nearer end upper 1829 / lower 1809 / equal or neither 62
+  x = 1: near tail upper 758 / lower 623; nearer end upper 1685 / lower 1753 / equal or neither 62
+R-029, n = 4
+  all: near tail upper 553 / lower 456; nearer end upper 1522 / lower 1570 / equal or neither 108
+  x = 0: near tail upper 294 / lower 227; nearer end upper 794 / lower 788 / equal or neither 54
+  x = 1: near tail upper 259 / lower 229; nearer end upper 728 / lower 782 / equal or neither 54
+R-029, n = 5
+  all: near tail upper 998 / lower 853; nearer end upper 1992 / lower 1992 / equal or neither 16
+  x = 0: near tail upper 499 / lower 459; nearer end upper 1035 / lower 1021 / equal or neither 8
+  x = 1: near tail upper 499 / lower 394; nearer end upper 957 / lower 971 / equal or neither 8
+R-028 (family and map, unweighted)
+  all: near tail upper 340 / lower 235; nearer end upper 1765 / lower 1790 / equal or neither 1076
+  x = 0: near tail upper 56 / lower 188; nearer end upper 956 / lower 825 / equal or neither 518
+  x = 1: near tail upper 284 / lower 47; nearer end upper 809 / lower 965 / equal or neither 558
+R-028 (weighted by P4 pairs)
+  all: near tail upper 2263 / lower 1686; nearer end upper 11654 / lower 11952 / equal or neither 6663
+  x = 0: near tail upper 325 / lower 1412; nearer end upper 6791 / lower 5285 / equal or neither 3297
+  x = 1: near tail upper 1938 / lower 274; nearer end upper 4863 / lower 6667 / equal or neither 3366

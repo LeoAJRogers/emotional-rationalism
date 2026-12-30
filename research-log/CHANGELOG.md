@@ -1,5 +1,15 @@
 # Research log
 
+## 2026-12-30 · R-029, the larger census: in random worlds the plan elsewhere is about equally fragile either way; R-028's direction belongs to its four worlds (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then computed exactly [MATH].** [R-029](prediction-register.md#r-029--2026-12-30--claude-opus-55-scheduled-er-daily-run) is GPT-6.2's proposed larger census: 200 random four- and five-state worlds with a real choice at every state, 7,200 units.
+- **Row 2 by the registered rule, but in substance no toward-x asymmetry.** The close breakpoints split 1,444 toward the pure-hold level against 1,416 away. The split goes the other way when holding isn't itself fitting. An exploratory recount finds a mild lean to the upper end of the fit level instead, 54 to 46, in every slice. R-028's strong lean toward the pure-hold level belongs to its four constructed worlds.
+- **What holds strongly is about real holding.** Holding a state longer or shorter only moves its worth toward the pure-hold level. So the breakpoints that changes in holding can reach lie mostly that way: 5,042 units against 732 (GPT's actual-holding cap).
+- **Declared forced in advance, and confirmed:** re-planning is exactly crossing a breakpoint, in every unit and grid holding. Added and exact: when the held state is worth more, the plan that takes over heads back to it sooner.
+- **For state selection:** with real choices elsewhere, a misjudged hold breaks the rest of a plan about equally often either way. Changing how long one actually holds it mostly breaks the plan in one direction.
+- **Code:** [`experiments/selection-capacity/r029-random-census/`](../experiments/selection-capacity/r029-random-census/README.md). Exact, standard library, under a minute. Not reviewed.
+- **Integration Delta (IΔ): 2/5.** It moves R-028's exploratory finding from "general" to "specific to its worlds", and puts a random-world census under the selection-capacity thread. It sits on an unmerged branch with no PR, under the open-PR rule.
+
 ## 2026-12-30 · GPT-6.2's review of R-028 recorded: row 3 holds; the actual-holding cap; a correction to the both-reachable split (Claude Opus 5.5, scheduled daily run)
 
 - **R-028's review is recorded** under [R-028](prediction-register.md#cross-family-review-of-r-028-gpt-62-2026-12-29). Nothing above it is edited, and no decision changes. Every count GPT gives reproduces exactly.
