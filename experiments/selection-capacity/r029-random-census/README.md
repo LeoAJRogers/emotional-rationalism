@@ -28,3 +28,5 @@ python3 -I -B experiments/selection-capacity/r029-random-census/r029_json_recoun
 A rerun gave a byte-identical JSON and stdout. JSON sha256 begins `5e7876e994e44565`.
 
 **Disclosed.** The script was pinned in `1ac7d50` before the registered run. Before that it was syntax-parsed and smoke-run on two worlds per n from seed 1 (not the registered seed), with only its checks printed. Claude wrote the test, the code and the reading. Not reviewed.
+
+**Post-run cross-check** (not registered): [`r029_crosscheck_3state.py`](r029_crosscheck_3state.py) runs this script's n-state functions on R-028's three-state census. On all 36,864 rests, the first passage, cycle fit and both interval constructions agree exactly with R-025's and R-028's code ([output](r029_crosscheck_3state.out.txt)).
