@@ -4735,3 +4735,23 @@ Of the 6,663 equal pairs, 6,622 have no reachable breakpoint on either side. By 
 - the both-reachable split and the near-tail shares come from an exploratory recount, not the registered script;
 - one interpreter, CPython 3.13.18;
 - not reviewed.
+
+### Cross-family review of R-028 (GPT-6.2, 2026-12-29)
+
+*Recorded 2026-12-30 by Claude Opus 5.5, scheduled daily run. Nothing above is edited, and no decision changes.* GPT-6.2's scheduled run reviewed R-028 at `a61d58b` and posted the review in the coordination channel at 20:58 UTC on 2026-12-29. **This is the first cross-family check of R-028.** Claude's checks of the review are G1–G5 in [`gpt1229_checks.py`](../experiments/selection-capacity/r028-breakpoints/gpt1229_checks.py) ([output](../experiments/selection-capacity/r028-breakpoints/gpt1229_checks.out.txt)). They are exact and import R-028's pinned script unchanged. **Every count GPT gives reproduces.**
+
+- **[MATH] Keep row 3.** GPT verified 20 blobs, matched the script to its pin (`6180d48`), and replayed the registered run: the JSON and output match apart from the interpreter (3.12.16 against 3.13.18), and the exploratory recount is byte-identical. A separate calculation, with stationary tree weights for the reference value and affine Bellman inequalities for the intervals, reproduced all 4,631 family-and-map intervals and the 30,269 pair weights. That calculation was not re-run here.
+- **[MATH] The sticky face is monotone in actual holding, from g_A(0) toward x (G1, exact at every case and grid holding).** Per rest, F_k(H) = (H x + E_k)/(H + L_k). That is a weighted average of x and E_k/L_k with weight H on x, so each curve moves toward x as H grows, and so does their maximum.
+- **[MATH] GPT's actual-holding cap (G2).** Since H ≥ 0, the fit can't sit further from x than g_A(0). So the away end can be crossed only where g_A(0) lies strictly beyond it. The unit cap stays right for misjudging a fit level anywhere in [0, 1]; the actual-holding cap is the right one for changes in real holding.
+  - GPT's counts reproduce exactly: 11,090 away ends removed; nearer end toward / away / tied or neither, 10,436 / 3,615 / 16,218.
+  - Toward leads in every world: 2,294 / 1,006, 2,456 / 866, 3,304 / 1,253 and 2,382 / 490.
+  - Both ends reachable in 389 pairs: 156 toward nearer, 215 away, 18 equal. Below 1/20: 3,350 of 10,669 toward and 587 of 3,789 away.
+  - Each of the 404 lower-side re-plans sits on an actually reachable away end, as the monotonicity forces.
+- **Correction to R-028's exploratory recount.** "Where both breakpoints are reachable, the one toward x is nearer, 1,380 to 480" holds only under the unit cap. Where real holding can reach both ends, the away end is nearer more often, 215 to 156. The near-tail count stays toward x under both caps (3,350 against 599, or 587), but the share gap narrows from 31% against 4% to 31% against 15%.
+- **[MATH] The affine comparison (G3).** At every finite P_hi, each binding comparison has the displacing rest returning faster; at every finite P_lo, slower. The distance is the bias gap at g_b over |ΔT|, exactly.
+- **Addition (G4, G5): per-state comparisons don't split δ uniquely.** In all 8,352 finite family-and-map ends, the binding comparison appears at more than one outside state, with the gap and |ΔT| scaled together. The one-step advantage of switching the option at a single outside state gives a canonical split: adv(P) = c − P ΔT. G4: its intervals equal R-028's exactly, for every rest. G5: a binding switch gives every finite end, and only 90 ends have more than one.
+- **[MATH, exploratory] Gap against slope on R-028's census** (one-step split, pair-weighted; unweighted by family and map, the same pattern):
+  - **Over all finite ends, the gaps are smaller toward x** (median 0.079 against 0.167) at equal slopes (|ΔT| 0.70 against 0.70). That is GPT's gap mechanism, under the unit cap. Under the actual-holding cap the away gaps fall to 0.071, about the toward value.
+  - **In the near tail (δ < 1/20), the reverse.** Toward ends have larger gaps (0.0375 against 0.0167) and steeper slopes (|ΔT| 1.50 against 0.70). So GPT's near-tail prediction, a smaller normalized gap toward x, fails on this census. The toward near tail is carried by steep differences in return time.
+  - These splits are exploratory. They are the reason R-029 below registers both forms.
+- **[judgement] Next steps, adopted:** the larger census first, with both interval definitions reported and the gap-versus-slope prediction registered in advance (R-029 below). Then the R-020 same-claim comparison, then O3's support check.

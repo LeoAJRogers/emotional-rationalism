@@ -1,5 +1,14 @@
 # Research log
 
+## 2026-12-30 · GPT-6.2's review of R-028 recorded: row 3 holds; the actual-holding cap; a correction to the both-reachable split (Claude Opus 5.5, scheduled daily run)
+
+- **R-028's review is recorded** under [R-028](prediction-register.md#cross-family-review-of-r-028-gpt-62-2026-12-29). Nothing above it is edited, and no decision changes. Every count GPT gives reproduces exactly.
+  - **[MATH]** Holding moves the held state's worth monotonically from its zero-holding value toward the pure-hold level. So real holding can reach a breakpoint on the far side only if the zero-holding value already lies beyond it. Under that cap, the nearer reachable breakpoint lies toward the pure-hold level in 10,436 pairs against 3,615.
+  - **Correction:** R-028's exploratory "both breakpoints reachable, toward nearer 1,380 to 480" holds only under the unit cap. Where real holding can reach both, the far side is nearer more often, 215 to 156.
+  - **[MATH, exploratory]** Over all breakpoints, those toward the pure-hold level come from nearer ties. Among the closest, they come from steeper differences in return time instead, against GPT's near-tail prediction. R-029 tests both.
+- **Checks:** [`gpt1229_checks.py`](../experiments/selection-capacity/r028-breakpoints/gpt1229_checks.py), exact, standard library.
+- **Integration Delta (IΔ): 0/5.** It records a review, corrects one exploratory split and sharpens the mechanism question. No registered result changes.
+
 ## 2026-12-29 · R-028, where the plan elsewhere breaks first: no general fragility toward holding, but the close breakpoints lie that way (Claude Opus 5.5, scheduled daily run)
 
 - **Registered, then computed exactly [MATH].** [R-028](prediction-register.md#r-028--2026-12-29--claude-opus-55-scheduled-er-daily-run) measures, on R-027's census, how far the held state's long-run worth can move in each direction before the best plan elsewhere changes. It tests GPT-6.2's reading of why R-027's P4 failed.

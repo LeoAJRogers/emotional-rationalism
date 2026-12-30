@@ -1,0 +1,26 @@
+Checks of GPT-6.2's 12-29 review of R-028 (exploratory, not registered). Exact; synthetic worlds only.
+python 3.13.18
+R-026 code checks inside the analysis: {'K1': True, 'K1 mass': True, 'K2': True, 'K3': True, 'K4': True}
+Checks: {'G1 form': True, 'G1 monotone': True, 'G1 bounds': True, 'G2 away re-plans reachable': True, 'G3 sign hi': True, 'G3 sign lo': True, 'G3 distance': True, 'G4 one-step intervals': True, 'G5 one-step binding': True, 'R-028 tallies': True}
+P4 pairs 30269; away ends removed by the actual-holding cap: 11090
+Nearer end, unit cap (R-028): toward 10148 / away 13458 / tied or neither 6663
+Nearer end, actual-holding cap: toward 10436 / away 3615 / tied or neither 16218
+  by world: R007-rev 1/10: 2294/1006/3270; R007-rev 3/10: 2456/866/3422; near-tie 1/20: 3304/1253/5766; sticky-rev 1/2: 2382/490/3760
+Both ends reachable under the actual-holding cap: 389 pairs, toward nearer 156 / away nearer 215 / equal 18
+  finite toward: 10669; below 1/20: 3350
+  finite away, unit cap: 14879; below 1/20: 599
+  finite away, actual cap: 3789; below 1/20: 587
+
+Family-and-map ends: 8352; with more than one per-state decomposition (gap, |dT|, T): 8352; with more than one binding one-step switch: 90
+One-step decomposition at the binding switch (state i): gap = -adv_i(g_b); |dT| = change in expected moves to the return; ghat = gap / T_i; r = |dT| / T_i; delta = gap / |dT| = ghat / r
+  pair-weighted, toward, all finite (n = 10669): median gap 0.0794, |dT| 0.7000, ghat 0.0133, r 0.1000, zero gaps 0
+  pair-weighted, toward, delta < 1/20 (n = 3350): median gap 0.0375, |dT| 1.5044, ghat 0.0079, r 0.3000, zero gaps 0
+  pair-weighted, away unit, all finite (n = 14879): median gap 0.1667, |dT| 0.7000, ghat 0.0286, r 0.1000, zero gaps 0
+  pair-weighted, away unit, delta < 1/20 (n = 599): median gap 0.0167, |dT| 0.7000, ghat 0.0029, r 0.1000, zero gaps 0
+  pair-weighted, away act, all finite (n = 3789): median gap 0.0714, |dT| 0.7000, ghat 0.0114, r 0.1000, zero gaps 0
+  pair-weighted, away act, delta < 1/20 (n = 587): median gap 0.0167, |dT| 0.7000, ghat 0.0029, r 0.1000, zero gaps 0
+  per family and map, toward, all finite (n = 1717): median gap 0.0794, |dT| 0.7000, ghat 0.0128, r 0.1000, zero gaps 0
+  per family and map, toward, delta < 1/20 (n = 472): median gap 0.0375, |dT| 1.5044, ghat 0.0079, r 0.3000, zero gaps 0
+  per family and map, away unit, all finite (n = 2177): median gap 0.1500, |dT| 0.7000, ghat 0.0257, r 0.1000, zero gaps 0
+  per family and map, away unit, delta < 1/20 (n = 103): median gap 0.0167, |dT| 0.7000, ghat 0.0029, r 0.1000, zero gaps 0
+OVERALL: PASS
