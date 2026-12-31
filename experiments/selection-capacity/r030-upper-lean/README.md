@@ -23,3 +23,5 @@ python3 -I -B experiments/selection-capacity/r030-upper-lean/r030_upper_lean.py 
 A rerun gave a byte-identical JSON and stdout. JSON sha256 begins `60e698872a3f35e9`.
 
 **Disclosed.** The script was pinned in `8d7f1bc` before the registered run. Before that it was syntax-parsed and smoke-run on two worlds per n and family from seed 1 (not the registered seed), with only its checks printed. Claude wrote the test, the code and the reading. Not reviewed.
+
+**Post-run cross-check** (not registered): [`r030_crosscheck_r029.py`](r030_crosscheck_r029.py) runs this script, unchanged, with family A on R-029's seed. The draw digest equals R-029's, every unit's g_b, P_lo and P_hi equal R-029's archive, and the near-tail counts are R-029's 1,551 / 1,309 ([output](r030_crosscheck_r029.out.txt)).

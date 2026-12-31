@@ -1,0 +1,4 @@
+draw sha256 d508984cebefcab6 (R-029: d508984cebefcab6)
+units 7,200; g_b, P_lo, P_hi and x equal R-029's archive in every unit: True
+near tail upper / lower: 1551 / 1309 (R-029 recount: 1551 / 1309)
+OVERALL: PASS
