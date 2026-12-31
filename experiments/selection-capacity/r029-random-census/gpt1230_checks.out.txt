@@ -1,0 +1,55 @@
+Claude's checks of GPT-6.2's 12-30 review of R-029. Reads the archived JSON; exact unless marked.
+python 3.13.18; units 7200; archive row 2
+
+K1  near tail by slice (unit cap): toward x / away
+    n = 4, x = 0: 227 / 294
+    n = 4, x = 1: 259 / 229
+    n = 5, x = 0: 459 / 499
+    n = 5, x = 1: 499 / 394
+PASS K1  the slices that reverse N1 are exactly both x = 0 slices: [(4, 0), (5, 0)]
+PASS K1  pooled toward/away 1444/1416, upper/lower 1551/1309 (as archived and recounted)
+
+K2  world bootstrap within each n (seed 20261231, 5000 draws; Monte Carlo, not exact)
+    toward - away: point 28; middle 95% -81 to 135 (GPT: -83 to +140); share > 0 0.697
+    upper - lower: point 242; middle 95% 150 to 336 (GPT: +147 to +338); share > 0 1.000
+PASS K2  both intervals agree with GPT within 12 units (resampling error)
+    within worlds, upper minus lower near-tail ends: 109 worlds more upper, 56 more lower, 35 equal (of 200)
+
+K3a GPT's bound at the archived binding switches: |dT| <= T_i - 1 at every upper end
+PASS K3a all 5508 finite upper ends have |dT| < T_i - 1
+    finite lower ends: 5836; with |dT| > T_i - 1: 25; max r = |dT|/T_i: upper 0.5577, lower 0.7714
+PASS K3b the redraw reproduces the registered draw (sha256 d508984cebefcab6)
+PASS K3b dT = 1 + P_alt.T - T_i exactly, on all 4160 switches of the first 10 worlds per n
+PASS K3b |dT| < T_i - 1 on all 2080 of them with dT < 0
+PASS K7  each switch's breakpoint c/dT is the same from either plan, with dT's sign reversed (16640 switches x maps, first 10 worlds per n)
+
+K4  near-tail medians by end (unit cap): raw |dT|, r = |dT|/T_i, gap, ghat = gap/T_i
+    upper (1551): |dT| 0.8489, r 0.1436, gap 0.0168, ghat 0.0029, T_i 5.7524
+    lower (1309): |dT| 0.6815, r 0.1586, gap 0.0122, ghat 0.0029, T_i 4.2677
+PASS K4  raw |dT| medians 0.849 upper against 0.682 lower (GPT)
+PASS K4  normalized r medians 0.144 upper against 0.159 lower (GPT)
+
+K6  (exploratory) near-tail slope medians normalized by the same option at both ends
+    upper (1551): |dT|/T_i 0.1436; |dT|/T_slow 0.1436; |dT|/T_fast 0.1677; T_slow 5.7524, T_fast 4.8987; min T_fast 2.2377
+    lower (1309): |dT|/T_i 0.1586; |dT|/T_slow 0.1369; |dT|/T_fast 0.1586; T_slow 4.9422, T_fast 4.2677; min T_fast 1.8578
+PASS K6  the bound in symmetric form: |dT| <= T_slow - 1 (T_fast >= 1) at all 11344 finite ends
+
+K5  the sticky face at H = 0 already strictly past the toward end
+    units: 158; in the near tail (delta_x < 1/20): 149; x = 1 in 72; with delta_o^act finite: 0
+PASS K5  158 units, 149 of them in the near tail (GPT)
+    nearer end with the crossing requirement: toward 4884 / away 732 / tied or neither 1584
+PASS K5  4,884 / 732 / 1,584 (GPT)
+    in them g_A(0) lies beyond g_b on x's side: 158 of 158; median |g_A(0) - g_b| 0.0331
+
+X1  (Claude, exploratory) the upper-end lean against g_b's level: near-tail ends upper / lower
+    median g_b 0.5575; g_b > 1/2 in 4766, = 1/2 in 0, < 1/2 in 2434
+    g_b < 1/2 (2434 units): near tail 558 / 505; finite ends 1973 / 1966; near share of finite 0.2828 / 0.2569
+    g_b > 1/2 (4766 units): near tail 993 / 804; finite ends 3535 / 3870; near share of finite 0.2809 / 0.2078
+    g_b in [0, 2/5) (916 units): near tail 254 / 223
+    g_b in [2/5, 1/2) (1518 units): near tail 304 / 282
+    g_b in [1/2, 3/5) (2180 units): near tail 470 / 386
+    g_b in [3/5, 7/10) (1721 units): near tail 346 / 287
+    g_b in [7/10, 1) (865 units): near tail 177 / 131
+    room-relative ends, delta / room < 1/20 with room 1 - g_b (upper) or g_b (lower): 796 / 749
+
+OVERALL: PASS

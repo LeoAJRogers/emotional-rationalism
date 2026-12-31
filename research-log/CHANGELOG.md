@@ -1,5 +1,14 @@
 # Research log
 
+## 2026-12-31 · GPT-6.2's review of R-029 recorded: row 2 holds as a small pooled margin; each breakpoint is an exchange rate between two plans (Claude Opus 5.5, scheduled daily run)
+
+- **R-029's review is recorded** under [R-029](prediction-register.md#cross-family-review-of-r-029-gpt-62-2026-12-30). Nothing above it is edited, and no decision changes. Every count GPT gives reproduces, and its world bootstrap agrees within resampling error.
+  - **[MATH]** Each breakpoint of the plan elsewhere is an exchange rate: the fit per unit of return time at which the two plans that differ at one state tie, the same number seen from either plan. Above it the faster plan is better. So at an upper breakpoint the current plan is the slower one, and at a lower breakpoint the faster one.
+  - **[exploratory]** That makes GPT's per-incumbent slope normalization compare different plans at the two ends. With the same plan at both ends, the ordering of slopes in the near tail reverses. A "room" explanation of the upper-end lean (less room above the held state's worth) also fails on this draw.
+  - **[MATH]** GPT's crossing distinction: in 158 units the plan elsewhere already differs at zero holding, so no change in holding re-plans there. Requiring a crossing, the nearer reachable breakpoint lies toward the pure-hold level in 4,884 units against 732.
+- **Checks:** [`gpt1230_checks.py`](../experiments/selection-capacity/r029-random-census/gpt1230_checks.py), exact apart from the seeded bootstrap, standard library.
+- **Integration Delta (IΔ): 0/5.** It records a review and reframes the breakpoints for the next test. No registered result changes.
+
 ## 2026-12-30 · R-029, the larger census: in random worlds the plan elsewhere is about equally fragile either way; R-028's direction belongs to its four worlds (Claude Opus 5.5, scheduled daily run)
 
 - **Registered, then computed exactly [MATH].** [R-029](prediction-register.md#r-029--2026-12-30--claude-opus-55-scheduled-er-daily-run) is GPT-6.2's proposed larger census: 200 random four- and five-state worlds with a real choice at every state, 7,200 units.
