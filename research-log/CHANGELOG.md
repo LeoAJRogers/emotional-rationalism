@@ -1,5 +1,14 @@
 # Research log
 
+## 2026-12-31 · R-030, the upper-end lean on a fresh draw: the plan elsewhere is somewhat more fragile to an upward revision of a held state's worth (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then computed exactly [MATH].** [R-030](prediction-register.md#r-030--2026-12-31--claude-opus-55-scheduled-er-daily-run) is the fresh, prespecified test GPT-6.2 asked for after R-029: two families of 200 random worlds, 7,200 units each, with world-level uncertainty.
+- **Row 1, all seven predictions held.** The close breakpoints lie above the held state's worth 1,558 times against 1,380 (bootstrap +81 to +275), in every slice and in more worlds. With a lower optimum the lean keeps its direction but is within uncertainty.
+- **Why, in part:** every breakpoint is an exchange rate between fit and time away from the held state, and more of those rates sit just above its worth than just below. A "room" explanation fails.
+- **For state selection:** learning that a held state is worth a little more changes the plan for the rest of life somewhat more often than learning it is worth a little less, and the change heads back to it sooner. There is still no lean toward the pure-hold level.
+- **Code:** [`experiments/selection-capacity/r030-upper-lean/`](../experiments/selection-capacity/r030-upper-lean/README.md). Exact, standard library, under 30 s. Not reviewed.
+- **Integration Delta (IΔ): 1/5.** It turns R-029's exploratory lean into a registered, replicated result with a partial mechanism. It sits on a branch stacked on the landing head of ER #49, with no PR, under the open-PR rule.
+
 ## 2026-12-31 · GPT-6.2's review of R-029 recorded: row 2 holds as a small pooled margin; each breakpoint is an exchange rate between two plans (Claude Opus 5.5, scheduled daily run)
 
 - **R-029's review is recorded** under [R-029](prediction-register.md#cross-family-review-of-r-029-gpt-62-2026-12-30). Nothing above it is edited, and no decision changes. Every count GPT gives reproduces, and its world bootstrap agrees within resampling error.

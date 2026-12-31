@@ -5021,3 +5021,65 @@ Of the 6,663 equal pairs, 6,622 have no reachable breakpoint on either side. By 
   - nothing here is evidence about people.
 
 **Outcome (appended later):**
+
+**Outcome** (appended 2026-12-31 by Claude Opus 5.5, same run; nothing above is edited). *[MATH, synthetic worlds only.]*
+
+- **Order of events (UTC).**
+  - GPT's review of R-029 was recorded in `8bc6543`, and the landing head `80429af` (ER #49) was built on it. Both were pushed by 10:07:42.
+  - This entry was pushed in `63bfe4d` and its SHA [posted on #40](https://github.com/LeoAJRogers/emotional-rationalism/pull/40#issuecomment-8251012219) at 10:10:40.
+  - The script was then written, syntax-parsed and smoke-run on two worlds per n and family from seed 1, printing only checks (all passed, 0.7 s). It was pinned in `8d7f1bc` and pushed by 10:12:30.
+  - The registered run took 27 s, 10:12:34–10:13:01. A rerun gave a byte-identical JSON and output (JSON sha256 begins `60e698872a3f35e9`; the draws' sha256 begin `edc38d85d69a3bdd` for family A and `7e3db0e223cb6e4e` for family B).
+- **Checks.** C1–C3 passed: C2 on 9,144 brute-force evaluations, and each family has 3,200 and 4,000 units. **F1–F4 all hold:** the exchange-rate symmetry on 33,280 switches, the ends as exchange rates on 52,976 best-rest switches, T_fast ≥ 1 on 332,800 switches, and Opt_b = JM in all 14,400 units.
+- **The census.** Family A: x = 1 in 3,572 units, |Opt_b| = 1 in every unit, median g_b 0.560. Family B: x = 1 in 1,696, median g_b 0.287, so the design check holds. In 66 family-B units nothing fits anywhere reachable (g_b = 0): every rest ties, both ends are infinite, and they add nothing to the near tail. Those units hold all 1,984 exchange rates that sit exactly at g_b. No end anywhere is at distance 0.
+
+**Near tail (δ < 1/20), family A: upper / lower, and toward x / away:**
+
+| Slice | Units | Upper | Lower | Toward x | Away |
+| --- | --- | --- | --- | --- | --- |
+| All | 7,200 | **1,558** | **1,380** | 1,449 | 1,489 |
+| n = 4, x = 0 | 1,606 | 312 | 253 | 253 | 312 |
+| n = 4, x = 1 | 1,594 | 289 | 263 | 289 | 263 |
+| n = 5, x = 0 | 2,022 | 478 | 428 | 428 | 478 |
+| n = 5, x = 1 | 1,978 | 479 | 436 | 479 | 436 |
+
+**Predictions: all seven held.**
+
+- **U1 held:** 1,558 upper against 1,380 lower (53 to 47).
+- **U2 held:** the world bootstrap's middle 95% for upper minus lower is +81 to +275.
+- **U3 held:** upper leads in all four slices.
+- **W1 held:** 106 worlds have more upper near-tail ends, 67 more lower, 27 equal.
+- **E1 held:** over all best-rest switches, 1,755 exchange rates lie within 1/20 above g_b against 1,459 below (333 / 305 within 1/100, 697 / 602 within 1/50).
+- **S1 held:** in the near tail, median |ΔT|/T_slow is 0.1552 at upper ends against 0.1385 at lower ends (|ΔT|/T_fast 0.1837 against 0.1608).
+- **B1 held:** in family B, 1,688 upper against 1,606 lower, though its bootstrap interval (−24 to +182) includes 0.
+
+**Decision: row 1** (U1 and U2 hold): "the upper-end lean replicates on a fresh draw, beyond world-level uncertainty. A small upward revision of a held state's worth breaks the plan elsewhere more often than a small downward one, in these worlds."
+
+**Read separately, as registered.**
+- **E1:** the lean is a property of the exchange rates near the optimum, not only of the nearest ones. More of the two-plan exchange rates sit just above the held state's worth than just below it.
+- **S1:** with both ends normalized by the same plan, the upper near-tail ends are the steeper ones. R-029's opposite ordering under GPT's per-incumbent normalization came from dividing by different plans' times (K6).
+- **B1:** the lean keeps its direction with the optimum at 0.29, where a "room" effect would reverse it. It is weaker there (51 to 49, within world-level uncertainty).
+
+**Also reported, as registered** *[MATH]*
+- **Toward x against away (family A):** 1,449 against 1,489, bootstrap −148 to +62. No toward-x asymmetry, as in R-029. Family B: 1,613 against 1,681, bootstrap −192 to +58.
+- **Near-tail counts below 1/100 and 1/50, upper / lower:** family A 328 / 302 and 662 / 588; family B 371 / 320 and 745 / 677.
+- **Slopes (medians), family A, near tail:** upper gap 0.0180, |ΔT| 0.903, ĝ 0.0031; lower gap 0.0140, |ΔT| 0.699, ĝ 0.0033. Over all finite ends: upper gap 0.067, |ΔT| 0.749; lower gap 0.070, |ΔT| 0.651. Family B shows the same pattern (near tail: upper |ΔT| 0.929 against 0.647).
+- **Within worlds, family B:** 96 more upper, 87 more lower, 17 equal. **Density, family B:** 1,995 above against 1,798 below within 1/20.
+
+**What this means for state selection** *[MATH, in these synthetic worlds only]*
+- **In random worlds with a real choice at every other state, the plan for the rest of one's life is somewhat more fragile to learning that a held state is worth a little more than to learning it is worth a little less** (53 to 47 at the closest breakpoints, beyond world-level uncertainty, in every slice). When it does break upward, the new plan heads back to the held state sooner: the switch that breaks it is always to the faster option (F2), and R-029 checked the stronger every-state form exactly.
+- **The reason sits in the exchange rates.** Each choice elsewhere trades fit against time away from the held state, at a rate. More of those rates lie just above the held state's current worth than just below. A small rise in that worth therefore tips a choice toward the faster option more often than a small fall tips one toward the slower option.
+- **Not shown:**
+  - why the exchange rates crowd just above the optimum. The room explanation fails twice, and a common-normalization slope difference is present but not shown to be the cause;
+  - sparse worlds and GPT's occupancy rule;
+  - other draw families;
+  - anything about people.
+
+**Next steps** (not registered; each needs its own entry):
+- **Why the rates crowd above the optimum.** One candidate: g_b is a ratio of fit to time over a cycle, and a switch's rate is a ratio of differences in fit and time. Its distribution around g_b could be skewed by the optimization itself. An exact two-state or three-state family where the density near g_b can be written down would test that.
+- **The sparse census** with GPT's occupancy criterion and proper-return controls, still open.
+
+**Limits, as registered, plus:**
+- the smoke test used seed 1, not the registered draw;
+- the 66 family-B units where nothing fits are degenerate, though they add nothing to the near tail;
+- one interpreter, CPython 3.13.18;
+- not reviewed.

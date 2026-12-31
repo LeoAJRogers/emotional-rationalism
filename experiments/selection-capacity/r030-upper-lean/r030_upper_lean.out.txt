@@ -1,0 +1,56 @@
+R-030: the upper-end lean on a fresh draw. Exact (Fractions); synthetic worlds only; no data.
+python 3.13.18
+Code checks: {'C1': True, 'C2': True, 'C3': True} (C2 on 9144 evaluations)
+Forced-outcome checks: {'F1 symmetric': True, 'F2 ends are rates': True, 'F3 T_fast >= 1': True, 'F4 Opt_b = JM': True} (F1 on 33280 switches, F2 on 52976, F3 on 332800, F4 on 14400 units)
+
+=== Family A: 7200 units; x = 1 in 3572; |Opt_b| > 1 in 0; median g_b 0.5596; draw sha256 edc38d85d69a3bdd
+Near tail (delta < 1/20) by level: upper / lower; and toward x / away
+  all (7200 units): 1558 / 1380;  1449 / 1489
+  n = 4, x = 0 (1606 units): 312 / 253;  253 / 312
+  n = 4, x = 1 (1594 units): 289 / 263;  289 / 263
+  n = 5, x = 0 (2022 units): 478 / 428;  428 / 478
+  n = 5, x = 1 (1978 units): 479 / 436;  479 / 436
+  all, below 1/100: upper 328 / lower 302
+  all, below 1/50: upper 662 / lower 588
+  all, below 1/20: upper 1558 / lower 1380
+World bootstrap (seed 1231, 5000 draws), middle 95%: upper - lower 81 to 275; toward - away -148 to 62
+Within worlds: 106 more upper, 67 more lower, 27 equal
+Exchange rates of all best-rest switches within w of g_b: above / below
+  w = 1/100: 333 / 305
+  w = 1/50: 697 / 602
+  w = 1/20: 1755 / 1459
+  rates exactly at g_b: 0
+Slopes at the binding switch (medians)
+  upper | near tail: n = 1558: gap 0.0180, |dT| 0.9030, ghat 0.0031, |dT|/T_i 0.1552, |dT|/T_slow 0.1552, |dT|/T_fast 0.1837
+  upper | all finite: n = 5426: gap 0.0671, |dT| 0.7490, ghat 0.0123, |dT|/T_i 0.1424, |dT|/T_slow 0.1424, |dT|/T_fast 0.1660
+  lower | near tail: n = 1380: gap 0.0140, |dT| 0.6989, ghat 0.0033, |dT|/T_i 0.1608, |dT|/T_slow 0.1385, |dT|/T_fast 0.1608
+  lower | all finite: n = 5792: gap 0.0697, |dT| 0.6506, ghat 0.0163, |dT|/T_i 0.1523, |dT|/T_slow 0.1322, |dT|/T_fast 0.1523
+
+=== Family B: 7200 units; x = 1 in 1696; |Opt_b| > 1 in 66; median g_b 0.2871; draw sha256 7e3db0e223cb6e4e
+Near tail (delta < 1/20) by level: upper / lower; and toward x / away
+  all (7200 units): 1688 / 1606;  1613 / 1681
+  n = 4, x = 0 (2516 units): 505 / 480;  480 / 505
+  n = 4, x = 1 (684 units): 111 / 114;  111 / 114
+  n = 5, x = 0 (2988 units): 818 / 768;  768 / 818
+  n = 5, x = 1 (1012 units): 254 / 244;  254 / 244
+  all, below 1/100: upper 371 / lower 320
+  all, below 1/50: upper 745 / lower 677
+  all, below 1/20: upper 1688 / lower 1606
+World bootstrap (seed 1231, 5000 draws), middle 95%: upper - lower -24 to 182; toward - away -192 to 58
+Within worlds: 96 more upper, 87 more lower, 17 equal
+Exchange rates of all best-rest switches within w of g_b: above / below
+  w = 1/100: 380 / 325
+  w = 1/50: 806 / 701
+  w = 1/20: 1995 / 1798
+  rates exactly at g_b: 1984
+Slopes at the binding switch (medians)
+  upper | near tail: n = 1688: gap 0.0184, |dT| 0.9293, ghat 0.0031, |dT|/T_i 0.1579, |dT|/T_slow 0.1579, |dT|/T_fast 0.1875
+  upper | all finite: n = 5696: gap 0.0615, |dT| 0.7054, ghat 0.0116, |dT|/T_i 0.1352, |dT|/T_slow 0.1352, |dT|/T_fast 0.1563
+  lower | near tail: n = 1606: gap 0.0135, |dT| 0.6471, ghat 0.0030, |dT|/T_i 0.1577, |dT|/T_slow 0.1363, |dT|/T_fast 0.1577
+  lower | all finite: n = 5166: gap 0.0481, |dT| 0.6164, ghat 0.0110, |dT|/T_i 0.1436, |dT|/T_slow 0.1256, |dT|/T_fast 0.1436
+
+Predictions (family A unless stated): U1 held, U2 held, U3 held, W1 held, E1 held, S1 held, B1 held
+Design check, family B's median g_b below 1/2: yes
+Decision: row 1
+OVERALL code checks: PASS
+Forced outcomes as derived: ALL HOLD
