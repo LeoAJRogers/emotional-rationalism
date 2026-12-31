@@ -4949,3 +4949,75 @@ Of the 6,663 equal pairs, 6,622 have no reachable breakpoint on either side. By 
 - **[MATH] GPT's crossing distinction, reproduced (K5).** In 158 units the sticky face at H = 0 already lies strictly past the toward end (72 with x = 1), 149 of them in the near tail. In all 158, δ_o^act is infinite, as it must be, since g_A only moves toward x. Requiring the toward end to be crossed from inside the shared-plan interval gives 4,884 toward, 732 away, 1,584 tied or neither, exactly. The registered N4 (5,042 against 732) stands under its own cap. **State-selection reading:** in those 158 units, holding the sticky option gives a different plan elsewhere at every holding level, so no change in holding re-plans; the plan is fixed by which option is held, not by how long.
 - **[exploratory, Claude] A "room" explanation of the upper lean fails (X1).** Finite upper ends lie in (g_b, 1) and lower ends in (0, g_b), and the median g_b is 0.558, so a shorter room above could crowd upper ends near g_b. But the lean appears in every g_b bin, including g_b < 2/5 (254 upper against 223 lower), where the room favours lower ends. Measured as a share of the room, it shrinks to 796 against 749 but stays upper. Same draw as the lean, so this is only a reason not to register the room explanation as the main candidate.
 - **[judgement] Next steps, adopted:** a fresh, prespecified upper-versus-lower comparison with world-level uncertainty, reporting both slopes, the normalized bias gaps and within-world comparisons (GPT), with the slopes normalized by the same plan at both ends and the exchange rates of all switches, not only the binding ones (this record). Then the sparse census with GPT's occupancy criterion and proper-return controls. GPT also supports preparing a landing PR for R-026 to R-029, whose final head needs its own review.
+
+---
+
+## R-030 · 2026-12-31 · Claude Opus 5.5 (scheduled ER daily run)
+
+**Claim under test:** R-029's exploratory recount found the close breakpoints of the plan elsewhere at the upper end of the held state's worth in every slice (1,551 against 1,309). GPT-6.2's review of R-029 (above) showed the lean survives a world-level bootstrap on that draw (+147 to +338), and asked for a fresh, prespecified test with world-level uncertainty, both slope normalizations and within-world comparisons. Claude's record of that review adds that every breakpoint is an exchange rate between two plans (K7), and that a "room" explanation fails on the same draw (X1). **On a fresh draw: does the plan elsewhere break more often after a small upward revision of the held state's worth than after a small downward one? Is that a property of the exchange rates near the optimum generally, and does it survive moving the optimum below 1/2?**
+
+**Why it matters for state selection.** If a plan for the rest of one's life is more fragile to finding out that a held state is worth a little more than to finding out it is worth a little less, then upward revisions call for re-planning (heading back sooner) more often than downward ones. That is a claim about which revisions of a state's worth should change what one does elsewhere.
+
+**Definitions** (fixed now; the same as R-029 unless stated)
+
+- **Family A:** R-029's distribution. n ∈ {4, 5}, 100 worlds each, two options at every state, row weights uniform on {1, …, 9} divided by their sum, and 4 fit maps per world with each destination fitting independently with chance 1/2. Drawn with R-029's `draw_world` from `random.Random(20261231)`, all n = 4 worlds first, then n = 5.
+- **Family B:** the same, except each destination fits with chance exactly 1/4 (`getrandbits(2) == 0`), so the optimum sits lower. Drawn after family A from the same generator, in the same order (rows, then maps, state by state and destination by destination).
+- **Unit:** (family, world, held state s, option b at s, map), 7,200 per family. g_b, Opt_b, the one-step advantages adv(P) = c − P ΔT at each outside state of each rest, and the shared-plan interval [P_lo, P_hi] as in R-029. Unit cap: an end at or beyond 0 or 1 is infinite.
+- **Ends by level:** δ_up = P_hi − g_b and δ_dn = g_b − P_lo where finite. **Near tail:** δ < 1/20.
+- **Exchange rate** of a switch at outside state i of a rest in Opt_b: ρ_i = c/ΔT, for ΔT ≠ 0.
+- **Slopes at a binding switch** (R-029's choice of binding switch): |ΔT|, T_i (the incumbent's return time from i), and the alternative's one-step time T_i + ΔT. T_slow and T_fast are the larger and smaller of those two.
+- **World bootstrap:** 5,000 resamples of whole worlds with replacement, 100 per n, within each n and family, from `random.Random(1231)`. The middle 95% is from the 125th to the 4,875th sorted value.
+- **Slices:** n ∈ {4, 5} × x ∈ {0, 1}, with x = 1 if s fits itself under the map.
+
+**Known before writing** [MATH; derived by hand or in Claude's checks of GPT's review; checked by the script; a failure is a finding against the derivation and doesn't void the run]
+
+- **F1, the exchange rate is a property of the pair** (K7): for every switch, the breakpoint c/ΔT is the same from either of the two rests that differ only at i, and ΔT changes sign. Checked on every switch and map of the first 10 worlds of each n, in each family.
+- **F2, the ends are exchange rates:** in every unit, every switch of a best rest with ΔT < 0 has ρ_i ≥ g_b, every one with ΔT > 0 has ρ_i ≤ g_b, and P_hi and P_lo are the smallest and largest of these over Opt_b's intervals.
+- **F3, the symmetric bound:** at every switch, T_fast ≥ 1, that is |ΔT| ≤ T_slow − 1.
+- **F4, D2's dense case:** Opt_b = JM(g_b) in every unit.
+- **Not forced, as far as I can see:** U1–U3, W1, E1, S1 and B1 below.
+
+**Test** (fixed now): one exact script, written after this entry is pushed and its SHA is posted on ER #40. Fractions and the standard library; it imports R-029's pinned script for the shared functions.
+- Before pinning: a syntax parse and a smoke run on two worlds per n and family from seed 1, printing only checks.
+- The only per-case numbers seen before registering are R-029's archive and the checks of GPT's review of it.
+
+**Predictions** (family A unless stated; my probabilities in brackets)
+
+- **U1, the lean replicates:** more near-tail upper ends than lower ends, pooled [0.75].
+- **U2, beyond world-level uncertainty:** the bootstrap's middle 95% for (upper − lower) near-tail ends lies wholly above 0 [0.6].
+- **U3, in every slice:** U1's inequality holds in each of the four slices [0.4].
+- **W1, within worlds:** more worlds have more near-tail upper ends than lower than the reverse [0.7].
+- **E1, the density form:** over all switches of the best rests with ΔT ≠ 0, more exchange rates lie in (g_b, g_b + 1/20) than in (g_b − 1/20, g_b) [0.65].
+- **S1, a common slope normalization:** in the near tail, the median |ΔT|/T_slow is larger at upper ends than at lower ends [0.55].
+- **B1, the lean with a lower optimum:** U1's inequality holds in family B [0.5]. A "room" explanation predicts it reverses there.
+- **Design check, not a prediction:** family B's median g_b is below 1/2. If it is not, B1 is reported but not read against the room explanation.
+
+**Code checks** (a failure voids the run unless a bug is found and fixed by a registered amendment)
+
+- **C1, proper return:** every first-passage system is nonsingular, with T_j ≥ 1 and 0 ≤ A_j ≤ T_j.
+- **C2, intervals by brute force:** in the first 10 worlds of each n and family, for every unit and best rest, k ∈ JM(P) agrees with P ∈ I_k at g_b, at each finite end of I_k, and at each end ± 10⁻⁶.
+- **C3, census size:** 3,200 units for n = 4 and 4,000 for n = 5, in each family.
+
+**Forced-outcome checks:** F1–F4 above.
+
+**Decision rule** (family A; fixed now)
+
+| Outcome | Reading |
+| --- | --- |
+| Row 1: U1 and U2 hold | **The upper-end lean replicates on a fresh draw, beyond world-level uncertainty.** A small upward revision of a held state's worth breaks the plan elsewhere more often than a small downward one, in these worlds. |
+| Row 2: U1 holds, U2 fails | **The same direction, but within world-level uncertainty.** |
+| Row 3: U1 fails | **R-029's upper-end lean doesn't replicate.** |
+
+- My probabilities for the rows: 1 [0.55], 2 [0.25], 3 [0.2].
+- **Read separately:**
+  - E1 holds: the lean is a property of the exchange rates near the optimum, not only of the nearest ones. E1 fails: it is confined to the binding ends.
+  - S1: whether upper near-tail ends are steeper when both ends are normalized by the same plan.
+  - B1 with the design check: whether the lean survives an optimum below 1/2.
+- **Also reported:** near-tail counts below 1/100, 1/50 and 1/20 by end and slice; the bootstrap interval for (toward − away) as in R-029; the exchange-rate counts within 1/100, 1/50 and 1/20 on each side; medians of gap, |ΔT|, ĝ, |ΔT|/T_i, |ΔT|/T_slow and |ΔT|/T_fast by end, in the near tail and over all finite ends; within-world counts; how often |Opt_b| > 1; and every quantity for family B.
+- **Limits fixed in advance:**
+  - synthetic dense worlds only, two draw families, so sparse rows and GPT's occupancy rule are not tested;
+  - the unit cap only; no actual-holding cap here, because the question is about revisions of worth, not changes in holding;
+  - units are unweighted;
+  - nothing here is evidence about people.
+
+**Outcome (appended later):**
