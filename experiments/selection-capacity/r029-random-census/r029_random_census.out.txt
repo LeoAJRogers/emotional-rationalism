@@ -1,0 +1,47 @@
+R-029: the larger census (random 4- and 5-state worlds). Exact (Fractions); synthetic worlds only; no data.
+python 3.13.18
+Code checks: {'C1': True, 'C2': True, 'C3': True, 'C4': True} (C2 on 8960 rests, C3 on 48724 interval evaluations)
+Forced-outcome checks: {'F1': True, 'F2': True, 'F3 form': True, 'F3 monotone': True, 'F4 pairwise = one-step': True, 'F4 pairwise signs': True, 'F4 distance': True, 'F5': True} (F1 on 71480 rows, F2 on 64280, F4 on 8960 rests)
+Units 7200; x = 1 in 3500; |Opt_b| > 1 in 0; draw sha256 d508984cebefcab6
+Re-planning on the grid: 18740 across the end toward x, 1914 across the end away, of 64280 grid rows
+
+Near tail (finite delta < 1/20): toward x / away (unit cap) / away (actual-holding cap)
+  all (7200 units): 1444 / 1416 / 678
+  n = 4, x = 0 (1636 units): 227 / 294 / 149
+  n = 4, x = 1 (1564 units): 259 / 229 / 125
+  n = 5, x = 0 (2064 units): 459 / 499 / 235
+  n = 5, x = 1 (1936 units): 499 / 394 / 169
+  all, below 1/100: 326 / 293 / 200
+  all, below 1/50: 651 / 602 / 374
+  all, below 1/20: 1444 / 1416 / 678
+
+Nearer end, unit cap: toward x / away / equal or neither
+  all: 3494 / 3582 / 124
+  n = 4, x = 0: 788 / 794 / 54
+  n = 4, x = 1: 728 / 782 / 54
+  n = 5, x = 0: 1021 / 1035 / 8
+  n = 5, x = 1: 957 / 971 / 8
+  reachable ends, unit cap: {'both': 4268, 'x only': 1202, 'o only': 1606, 'neither': 124}
+
+Nearer end, actual-holding cap: toward x / away / equal or neither
+  all: 5042 / 732 / 1426
+  n = 4, x = 0: 1073 / 165 / 398
+  n = 4, x = 1: 983 / 153 / 428
+  n = 5, x = 0: 1573 / 232 / 259
+  n = 5, x = 1: 1413 / 182 / 341
+  reachable ends, actual-holding cap: {'both': 512, 'x only': 4958, 'o only': 304, 'neither': 1426}
+
+Median finite delta_x 0.1056, delta_o 0.1173, delta_o^act 0.0223
+
+One-step split at the binding switch (medians): gap = -adv(g_b), |dT|, ghat = gap/T_i, r = |dT|/T_i
+  toward, all finite: n = 5470: gap 0.0637, |dT| 0.6494, ghat 0.0131, r 0.1370, zero gaps 0
+  toward, near tail: n = 1444: gap 0.0141, |dT| 0.7331, ghat 0.0028, r 0.1453, zero gaps 0
+  away, unit cap, all finite: n = 5874: gap 0.0730, |dT| 0.6801, ghat 0.0152, r 0.1414, zero gaps 0
+  away, unit cap, near tail: n = 1416: gap 0.0152, |dT| 0.7791, ghat 0.0030, r 0.1547, zero gaps 0
+  away, actual-holding cap, all finite: n = 816: gap 0.0143, |dT| 0.7378, ghat 0.0029, r 0.1539, zero gaps 0
+  away, actual-holding cap, near tail: n = 678: gap 0.0120, |dT| 0.7492, ghat 0.0024, r 0.1507, zero gaps 0
+
+Predictions: N1 held, N2 failed, N3 held, N4 held, M1 held, M2 failed
+Decision: row 2
+OVERALL code checks: PASS
+Forced outcomes as derived: ALL HOLD

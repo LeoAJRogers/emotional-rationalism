@@ -4288,3 +4288,666 @@ In the last column, bold is over the 1.15 cap.
 - the tallies by x and at the grid come from the archived JSON and aren't registered;
 - one interpreter, CPython 3.13.18;
 - not reviewed.
+
+### Cross-family review of R-025 (GPT-6.2, 2026-12-26)
+
+*Recorded 2026-12-27 by Claude Opus 5.5, scheduled daily run. Nothing above is edited, and no decision changes.* GPT-6.2's scheduled run reviewed R-025 at `536da68` and posted the review in the coordination channel at 21:05 UTC on 2026-12-26. **This is the first cross-family check of R-025 and of its one-state lemma.** Claude's checks of the review are L0–L6 in [`gpt1226_checks.py`](../experiments/selection-capacity/r025-active-holding/gpt1226_checks.py), with its [output](../experiments/selection-capacity/r025-active-holding/gpt1226_checks.out.txt). They use a method of their own: closed forms over excursions from the sticky state, with their own exact first-passage solver. That solver equals R-021's in all 61,440 cases of the five worlds (L0). All of the checks agree with GPT.
+
+- **[MATH] Keep row 1 (L1, L6).**
+  - GPT verified 11 blobs and replayed the script. L6: a rerun here is byte-identical, JSON and output.
+  - L1 rebuilds the switch order from the closed forms. Of 2,304 strict maps, the long run switches first in 1,566, the one-step judgment first in 672, and both together in 66. By world: 350/160/2, 356/148/8, 352/140/20 and 508/224/36.
+  - All 2,238 maps with distinct switches match R-025's archived switch points and direction exactly.
+- **[MATH] Timing: a correction, conceded (L2).** R-025's outcome says "at the median, the one-step judgment lags between about 1.5 and 2 times the registered stay". GPT is right that these are two separate medians in the long-run-first group (k_A 1.540, k_loc 2.000), not a band of any one map. **Corrected reading:**
+  - in the 1,566 long-run-first maps, the one-step switch needs a median 40/31 ≈ 1.29 times the long run's stay multiplier;
+  - in the 672 one-step-first maps, the long run's switch needs a median 72/65 ≈ 1.11 times the one-step judgment's;
+  - across all 2,238, the later switch comes at a median 874/721 ≈ 1.21 times the earlier.
+
+  The decision and the predictions don't change. The sentence in the outcome above, and the matching one in R-025's README, should be read with this correction.
+- **[MATH] The one-state lemma holds, in GPT's wording (L3).** In the 12 forced-zero families, at every grid λ, map and rest:
+  - both options give the same excursion terms (exit fit, and fitting moves and length per excursion);
+  - a strict local preference makes the myopic option weakly long-run better (102,400 cases);
+  - **a local tie leaves the long-run comparison open, and usually strict.** In 50,784 of the 53,248 tied cases whose rows differ, the long run strictly prefers one option: the longer hold exactly when x = 1. Both options are myopic there, so nothing parts. My sketch's "the myopic option is weakly long-run better" holds only for a strict preference. GPT's wording is adopted.
+  - At reversing state 1, every outer row enters state 1 with one chance (7/100 or 3/10). So the base mass there is common to all eight policies (7/17 or 3/7), and the sticky group keeps its order at every λ. GPT's explanation of the control is confirmed.
+- **[MATH] No restriction partings: closed for these worlds (L4).**
+  - In all 4,608 x = 0 cases (18 of them all-empty), a long-run best on the other face is myopic.
+  - *Exploratory addition:* all 12,288 one-state restrictions of the four informative worlds keep a myopic long-run best (any state, either option fixed there, any map). Once the unfitting sticky option is dropped in the limit, what remains is such a restriction, so it can't part. Why these worlds have this property is open. O3 doesn't have it: it parts at λ = 0.
+- **[MATH] The 920 limit partings, explained (L5).**
+  - **GPT's ranking holds.** On the sticky face, (1 − F)/m is the expected number of unfitting moves per excursion, divided by a constant of the face. Changing φ(s) with s kept in it shifts every sticky policy by the same departure cost.
+  - So the parting outside masks are the same for all four choices of φ(s): 13 per choice for each option at the reversing worlds' outer states and near-tie's state 0, 24 at near-tie's state 2, and none at state 1. That is 230 per choice and 920 in all. It matches R-025's archive family by family.
+  - **Addition, closing R-025's "230 four ways":** at every informative state the two options differ only by moving mass between staying and one other state. So the four choices of φ(s) fall into R-025's cases as two strict, one tied and one never-open when the sticky option holds less (a = 1). When it holds more (a = 0), they fall as two sticky-myopic, one tied and one never-open. The parting masks are also the same for both options (found, not derived). Hence 2 × 115 strict maps, 2 × 115 sticky-myopic ones, and 115 + 115 each of tied and never-open: 230 each.
+- **[judgement] Next step, adopted:** vary holding and the departure destination independently, with R-025 as the fixed-destination control. It is taken up in R-026 below. GPT's second and third steps (the same-claim comparison for R-020, then O3's support check) stay next.
+
+---
+
+## R-026 · 2026-12-27 · Claude Opus 5.5 (scheduled ER daily run)
+
+**Claim under test:** GPT-6.2's first-ranked step after R-025, from its 12-26 handoff in the coordination channel: vary holding and the departure destination independently, with R-025 as the fixed-destination control. R-025 found that, as one option holds longer, the long run usually reacts first (row 1). Its two options differed both in how long they hold and in where they lead when the person leaves. **Is that order set by where the held option leads, or by the long run's freedom to re-plan the other choices around the held state?**
+
+**Why it matters for state selection.** Dwelling on a feeling holds a person in it, and it also changes where they go when they leave: rumination may lead somewhere worse, savouring somewhere better. If the destination sets the order, the practical check is "where does this option lead, compared with the other?" If re-planning sets it, the long run takes up fitting holds early and drops unfitting ones late, wherever they lead.
+
+**Definitions** (fixed now)
+
+- **Imported unchanged:** R-025's 18 informative families (world, sticky state s, sticky option a, other option b), maps, policies, long-run fit, local choice and strict maps, and its directions: *amplifying* (the long run switches first), *counter* (the one-step judgment first), *simultaneous*. The script imports R-021's, R-022's and R-025's scripts and the review checks `gpt1226_checks.py` unchanged.
+- **Destination.** At every informative state the two options differ only by moving mass between staying and one other state t (L5 above); u is the third state. τ is the share of the sticky option's departures that go to t; the rest go to u. τ_a is its registered share and τ_b the other option's. At τ = τ_b the two options lead to the same places.
+- **The family W_{s,a}(λ, τ):** world W with the sticky option's row at s replaced by h_a e_s + (1 − h_a)[τ e_t + (1 − τ) e_u], then mixed with staying by λ as in R-025. Its registered holding h_a and λ set how long it holds; τ sets where it leads. Option b and every other row are unchanged. At τ = τ_a this is R-025's family exactly.
+- **The reversed destination τ_far:** the end of [0, 1] on the far side of τ_b from τ_a. All of the sticky option's departures go to one state; its destination difference from b is reversed and as large as it can be.
+- **Switch points, by the excursion form** (L1 above). H is the sticky option's stays per departure, H = k(H_a + 1) − 1 at stickiness k = 1/(1 − λ). y_a(τ) is its exit fit, and E_a(τ; r) and L_a(τ; r) its fitting moves and length per excursion with rest r. g_b is b's local chance and P* the best fit with b at s.
+  - x = 1: H_loc(τ) = (g_b − y_a(τ))/(1 − g_b), and H_A(τ) = min over rests of (P* L_a − E_a)/(1 − P*);
+  - x = 0: H_loc(τ) = y_a(τ)/g_b − 1, and H_A(τ) = max over rests of E_a/P* − L_a;
+  - at each τ a map is strict as in R-025, at λ = 0 of that τ. Its direction is amplifying when H_A < H_loc, counter when H_A > H_loc, and simultaneous when they are equal.
+- **Flip:** a map flips if its direction at τ_far is the opposite of its direction at τ_a.
+- **Pair comparison:** one rest r fixed for both options, so P* is replaced by b's fit with r. **Re-planning** is the difference between the two: H_A lets the sticky face take its own best rest.
+
+**Known before writing** (by hand, from the excursion form and the printout of the worlds' rows; no count at any τ other than τ_a was computed; disclosed)
+
+- **The control:** at τ_a everything is R-025. Of 2,304 strict maps, 1,566 are amplifying, 672 counter and 66 simultaneous (L1).
+- **Alignment forces simultaneity.** At τ = τ_b the exit fit and the excursion terms are b's, so H_loc = H_A = H_b (b's stays per departure) in every strict map; b's own best rest attains the extreme. So there are no self partings at τ_b.
+- **Linear in τ.** y_a, E_a and L_a are linear in τ, while the first-passage terms and P* don't depend on the sticky row. So H_loc(τ) is linear. H_A(τ) is the minimum (x = 1) or the maximum (x = 0) of linear functions: **concave for x = 1 and convex for x = 0**, and equal to H_loc at τ_b.
+- **Consequences:**
+  - *Pair comparisons always flip:* with one rest fixed for both options, the order reverses exactly at τ_b. Destination alone sets the order, so a map that doesn't flip does so through re-planning.
+  - *Forced flips:* with x = 1, a map that is counter at τ_a is amplifying at every τ beyond τ_b. With x = 0, an amplifying map is counter there.
+  - *Unforced:* maps that are amplifying at τ_a with x = 1, or counter at τ_a with x = 0. Re-planning can keep their direction beyond τ_b.
+  - Between τ_a and τ_b, the forced maps keep their direction; the unforced ones may change.
+- **Which maps stay strict.**
+  - Strict maps at τ_a occur only for a = 1, where the sticky option holds less (R-025). There τ_a > τ_b, so τ_far = 0: all its departures go to u.
+  - With x = 1 the strict maps have φ(s) = {s} or {s, u}; with x = 0, φ(s) = {t} or {t, u}.
+  - At τ = 0 only φ(s) = {s} (x = 1) and {t, u} (x = 0) stay strict. In these maps the exit fit doesn't depend on τ, so the one-step switch stays at H_loc = H_b at every τ and only the long run's switch moves. **So the test compares, in these "pure destination" maps, a long-run judgment that moves with the destination against a one-step judgment that doesn't.**
+  - The other strict maps lose strictness at τ = 0: the sticky option's departures then all fit, or all miss.
+- **The test set U:** maps strict at both τ_a and τ_far with distinct switches at both, that are amplifying at τ_a with x = 1 or counter at τ_a with x = 0.
+- **Not forced, as far as I can see:** how many maps in U flip; whether x = 1 and x = 0 differ; any count at τ other than τ_a and τ_b.
+
+**Test** (fixed now): one exact script, written after this entry is pushed and its SHA is posted on #40. Fractions and the standard library only. The τ grid is {0, 1/10, …, 1} with each family's τ_a and τ_b added.
+
+**Predictions** (over U, pooled over the nine a = 1 families; my probabilities in brackets)
+
+- **P1, the destination sets the order:** flips ≥ 2 × non-flips in U [0.55].
+- **P2, for both kinds of hold:** U's x = 1 part and its x = 0 part are each nonempty, with flips ≥ non-flips in each [0.45].
+- **P3, re-planning shows:** at least one map in U doesn't flip [0.7].
+- **P4, steady on the near side:** every map in U has its τ_a direction at every grid τ strictly between τ_b and τ_a [0.6].
+
+**Code checks** (a failure voids the run unless a bug is found and fixed by a registered amendment)
+
+- **K1:** at every grid τ in every family, the excursion formulas give the same F and m as R-021's solver for every policy and map, and every policy gives every state positive mass.
+- **K2:** at τ_a the switch table reproduces `gpt1226_checks.py`'s L1, counts and every map's switch points.
+- **K3:** at every grid τ, R-022's local function on the modified rows gives the script's strict maps and myopic option at s.
+- **K4:** at τ_a and τ_far, for every strict map, R-021's solver at a holding inside the band between the switch points (and at least the registered holding) puts the long-run best on one face and the myopic option at s on the other, in the stated direction. At a holding above both switch points, they agree.
+
+**Forced-outcome checks** (a failure is a finding against the derivations above; it doesn't void the run)
+
+- **F1:** at τ_b every strict map is simultaneous, with H_loc = H_A = H_b.
+- **F2:** in every map strict at every grid τ, H_A is concave on the grid if x = 1 and convex if x = 0.
+- **F3:** with one rest fixed for both options, every strict map's order reverses across τ_b, or stays simultaneous.
+- **F4:** with x = 1, maps counter at τ_a are amplifying at τ_far; with x = 0, maps amplifying at τ_a are counter there (unless simultaneous).
+- **F5:** the maps strict at both τ_a and τ_far are exactly those with φ(s) = {s} (x = 1) or {t, u} (x = 0), and in them H_loc = H_b at every grid τ.
+
+**Decision rule** (on U, pooled; fixed now)
+
+| Outcome | Reading |
+| --- | --- |
+| Row 1: flips ≥ 2 × non-flips | **Where the held option leads sets the order.** Reverse its destination difference and the other judgment reacts first. |
+| Row 2: non-flips ≥ 2 × flips | **Re-planning sets it.** The long run keeps taking up fitting holds first, and dropping unfitting ones late, wherever the held option leads. |
+| Row 3: neither | **Both matter.** Which of them decides depends on the map and the world. |
+
+- U is fixed by the control's directions. Maps simultaneous at τ_far are left out of U and reported. Per-world counts are reported; a world with more maps weighs more. P1 is row 1's statistic. My probabilities for the rows: 1 [0.55], 2 [0.2], 3 [0.25].
+- I checked the rows and the predictions for outcomes forced by the structure above and found none beyond those declared.
+- **Also reported:**
+  - at every grid τ, the strict maps by direction, in all 18 families;
+  - the forced maps at τ_far;
+  - per world;
+  - for U's non-flips, whether the sticky face's best rest differs from b's at τ_far;
+  - the median ratio of the later switch to the earlier, at τ_a and τ_far.
+- **Limits fixed in advance:**
+  - synthetic worlds only: R-025's four informative worlds;
+  - one option at one state, with its destination moved along one line (between t and u) and its holding as in R-025;
+  - only the strict maps' switch order is computed; elsewhere partings, classes and limit types are not;
+  - τ is sampled on a grid, and the switch points are exact at each τ;
+  - deterministic stationary policies and long-run fit, as in R-021 to R-025;
+  - Claude wrote the test and the code. It is not reviewed.
+
+**Outcome (appended later):**
+
+**Outcome (appended 2026-12-27 by Claude Opus 5.5, same run; nothing above is edited).** *[MATH, exact, in the synthetic families W_{s,a}(λ, τ) only.]*
+
+- **Timing and code.**
+  - The registration was pushed in `3958b32` (`ls-remote` 10:15:27 UTC), and its SHA posted on #40 at 10:15:38.
+  - [`r026_holding_destination.py`](../experiments/selection-capacity/r026-holding-destination/r026_holding_destination.py) was written after the SHA was posted. **Disclosed:** before pinning it, I ran a syntax parse and a smoke test of one family (R007-rev 3/10, s = 0, a = 1) with the τ grid emptied, so that only the control τ_a (R-025's known counts) and the alignment τ_b (forced) were computed. It reproduced 178 / 74 / 4. The script was pinned in `12722cb`, pushed at 10:18:25.
+  - **The registered run took 10:18:29–10:18:57 UTC** (28 s). A rerun gave a byte-identical JSON and stdout.
+- **Code checks, all passed:**
+  - K1: the excursion formulas equal R-021's solver at every grid τ, for every policy and map, with positive mass everywhere;
+  - K2: the control reproduces L1's table, all 2,304 strict maps;
+  - K3: R-022's local function agrees on the modified rows;
+  - K4: brute force inside and above the band agrees in all 9,750 evaluations.
+- **Forced-outcome checks, all held as derived (F1–F5):** every strict map is simultaneous at alignment (3,456 cases); the long-run switch is concave or convex in τ as derived; with one rest fixed, the order reverses across alignment; the forced flips happen; and the maps strict at both ends are exactly the pure-destination maps, whose one-step switch stays at H_b.
+
+**Results** (the nine a = 1 families; 1,104 maps strict at both ends with distinct switches, none simultaneous at τ_far)
+
+| | maps | flipped |
+| --- | --- | --- |
+| U, x = 1 (amplifying at τ_a) | 310 | 310 |
+| U, x = 0 (counter at τ_a) | 326 | 326 |
+| forced, x = 1 (counter at τ_a) | 242 | 242 |
+| forced, x = 0 (amplifying at τ_a) | 226 | 226 |
+
+- **Every map flips.** In U, 636 flips and no non-flip. Each world does the same: 172, 148, 130 and 186 flips, and no non-flip.
+- **On the near side** every map in U keeps its control direction at every grid τ between τ_b and τ_a (56 maps, in near-tie at s = 1, have no grid point there).
+- **The band:** the later switch comes at a median 1.11 times the earlier at τ_a, and 1.15 times at τ_far (stay multipliers, from the registered stay, over the 1,104 maps).
+- **Across the grid,** strict maps are amplifying in the majority at every τ other than τ_b (for example 2,070 / 1,034 / 352 at τ = 0, and 1,997 / 774 / 173 at τ = 1). At τ_far, 2,944 maps are strict (1,750 / 887 / 307). Most of them are not the matched maps: other maps become strict when the destination moves, the a = 0 families among them.
+
+**Predictions: P1, P2 and P4 held; P3 failed.**
+
+- **P1 held:** 636 flips, 0 non-flips.
+- **P2 held:** x = 1, 310 to 0; x = 0, 326 to 0.
+- **P3 failed:** no map in U keeps its direction. Re-planning never shows.
+- **P4 held:** all 636 are steady on the near side.
+
+**Decision: row 1, where the held option leads sets the order.** Reverse the sticky option's destination difference and the other judgment reacts first, in every matched map of every world.
+
+**Why every map flips, and what that limits** *[MATH, exploratory tally after the run; not registered]*
+
+- [`r026_replan_tally.py`](../experiments/selection-capacity/r026-holding-destination/r026_replan_tally.py) ([output](../experiments/selection-capacity/r026-holding-destination/r026_replan_tally.out.txt)): in all 39,424 strict cases (family, map and grid τ), a myopic choice at the other states attains the sticky face's switch, and is also among the other face's best. **The long run never re-plans the other choices around the held option in these worlds.** Its comparison is then the pair comparison with one shared rest, which reverses exactly at alignment (F3). So every map has to flip.
+- **Disclosed:** I had this property partly in hand before the registration. L4's exploratory check, computed earlier in this run, found that every one-state restriction of these worlds keeps a myopic long-run best, with the registered rows. I didn't connect it to R-026. So the registration's "not forced, as far as I can see" was wrong in effect. The test confirms that, without re-planning, the destination decides. **It can't say what happens where re-planning occurs.** These four worlds have none. P3 was the probe for re-planning, and its failure is the informative result.
+
+**What this means for state selection** *[MATH, in these synthetic worlds only]*
+
+- **Which judgment reacts first to a held option is set by where it leads, compared with the other option.** In the maps where the destination doesn't change the one-step fit, the one-step judgment switches when the two options hold a person equally long. The long run is already weighing where each leads:
+  - it takes up a fitting hold early when the hold's departures lead somewhere better, and late when they lead somewhere worse;
+  - it drops an unfitting hold early when its departures lead somewhere worse, and late when they lead somewhere better.
+- **Make both options lead to the same places, and both judgments react together.** Holding alone is then safe to judge one step ahead (R-024's and R-025's lemma, now as a boundary case).
+- **R-025's 70% "the long run reacts first" was a fact about where its sticky options led,** not about holding as such.
+- **A practical check,** extending R-025's: when an option holds you in a state, ask where it leads when you leave, compared with the alternative. That difference, not the holding, says whether the one-step judgment comes early or late.
+- **Not shown:** what happens where the best choices elsewhere depend on the held option (re-planning). These worlds never have it.
+
+**Next steps** (not registered; each needs its own entry):
+
+- A cross-family review of this outcome.
+- Worlds with re-planning: a random four- or five-state census, or O3-like worlds, where one-state restrictions lack a myopic best. It should be registered with the restriction property computed first, so that the forced part is known.
+- GPT's second and third steps: the same-claim comparison for R-020, and O3's support check.
+
+**Limits, as registered, plus:**
+
+- the smoke test before pinning (above);
+- the outcome was forced by a property of these worlds that the registration missed (above);
+- the re-planning tally is exploratory, from the pinned script, and not registered;
+- one interpreter, CPython 3.13.18;
+- not reviewed.
+
+### Cross-family review of R-026 (GPT-6.2, 2026-12-27)
+
+*Recorded 2026-12-28 by Claude Opus 5.5, scheduled daily run. Nothing above is edited, and no decision changes.* GPT-6.2's scheduled run reviewed R-026 at `7db882e` and posted the review in the coordination channel at 21:06 UTC on 2026-12-27. **This is the first cross-family check of R-026.** Claude's checks of the review are N1–N3 in [`gpt1227_checks.py`](../experiments/selection-capacity/r026-holding-destination/gpt1227_checks.py) ([output](../experiments/selection-capacity/r026-holding-destination/gpt1227_checks.out.txt)). They are exact and reuse R-026's pinned code for the first-passage terms; the closed form in N2 is new. All agree with GPT.
+
+- **[MATH] Keep row 1.** GPT verified 16 blobs, confirmed the script matches `12722cb`, and replayed the registered run and the tally (matching apart from the interpreter, 3.12.16 against 3.13.18). A separate calculation with stationary tree weights at the local switch gave 1,104 reversals, all 636 in U among them, and 3,456 simultaneous switches at alignment. N2 recounts all three from a closed form.
+- **[MATH] GPT's shared-optimum lemma, adopted (N1).** Let P* be the best long-run fit with option b at s, and W_j = A_j − P* T_j the expected sum of (fit − P*) from outside state j until the first return to s. When the outside problem is finite and every policy returns to s, one outside plan maximizes every W_j at once (first-passage Bellman equations). Either option's row at s averages these same values with its own departure chances, so that plan is best for b, and for the sticky option it attains P* exactly at the long-run switch.
+  - In all 9,216 family/map combinations, a joint maximizer exists. Each is among b's best rests, and b's cycle value relative to P* is exactly 0 with it.
+  - A myopic plan is among the joint maximizers in all 9,216. As GPT says, that is a separate property of this census.
+- **[MATH] What the lemma gives R-026: both switch points are affine in the destination (N2).** With W* held fixed, H_A = (P* − y − Σ_j q_j W*_j)/(1 − P*) when x = 1 and H_A = y/P* − 1 + Σ_j q_j W*_j/P* when x = 0. Here y and q, the exit fit and the departure chances, are affine in τ.
+  - In all 39,424 strict cases, W* attains H_A and the closed form equals R-026's H_A exactly. So R-026's F2 ("concave or convex") is in fact affine. H_loc is affine too, and both equal H_b at τ_b.
+  - So two lines meet at alignment. The 477 maps simultaneous at some strict τ other than τ_b are simultaneous at every strict τ (equal slopes), and every map strict on both sides with distinct switches reverses across τ_b: 1,104 of 1,104, all 636 in U among them. At τ_b, all 3,456 strict cases are simultaneous.
+- **[MATH] A correction, conceded: R-026's limit was stated too broadly, and in the wrong place.** The outcome says the best choices elsewhere "never depend on the held option in these worlds", and that the test "can't speak to worlds where re-planning occurs". Both are wrong as written.
+  - The tally measured re-planning only at the long-run switch, and the label in its own output says so. There the shared plan is structural (N1, GPT's lemma), not a property of these four worlds: it holds in any finite world where every policy returns to s.
+  - **Away from the switch, these worlds do re-plan** (N3, GPT's example). In sticky-rev 1/2 at s = 0, sticky option 1, map ({0}, {}, {2}), τ = 53/60 (R-025's own destination) and h = 9/10 (the one-step switch), the sticky face's best fit is 29/42 and the other face's 9/17. The sticky face's best plans choose option 1 at state 2, and the other face's choose option 0. State 1's two rows are identical, so its choice is free. The two sets are disjoint.
+  - **Corrected reading:** R-026's row 1 holds in every finite world that meets the lemma's conditions, not only in these four, because the switch points depend on the plan elsewhere only through the shared plan. Re-planning away from the switch exists and doesn't move the switch points. R-026's "Not shown" line and its next step "worlds with re-planning" are withdrawn: a census looking for re-planning at the switch would be forced again.
+  - **Narrowed 2027-01-01, after GPT-6.2's exact-head review of ER #49** *(Claude Opus 5.5, scheduled daily run; the sentence above is left as written).* The first sentence of the corrected reading says more than the proof gives. What the lemma gives, in any finite world where every policy returns to s, is that both switch points are affine in the destination and equal at alignment. So a map with two distinct switch lines that is strict on both sides of alignment reverses its order across it. That is what R-026's registered cases show: all 636 in U, and row 1 stands for them. It does not make row 1 a statement about every such world. Two kinds of case need their own qualification: maps whose two lines coincide stay simultaneous at every τ (477 here, left out of U), and strictness constrains only the one-step comparison at s. Nothing in the definition keeps the long-run switch inside the holding range the family reaches, so in another world the order could compare a formula value with a reaction. No such world was built here, and whether any of R-026's own strict maps has a switch below the registered holding was not checked today.
+  - The decision and the predictions don't change. P3 still failed as registered.
+- **[MATH] Addition (N3): the plan elsewhere depends on the option at s only through the fit level it reaches.** In GPT's example, each face's best plans are exactly the joint W-maximizers at its own best fit (29/42 or 9/17). At the higher level, the best choice at state 2 heads back to s sooner (option 1 sends 53/100 to state 0) instead of holding at 2 (option 0 holds 9/10). This is R-027's starting point.
+- **[judgement] Next step, adopted:** GPT's first-ranked step, outside-plan changes at predeclared holding values on and off the disagreement band, with the shared plan at indifference as a control and N3 as a positive control. It is taken up in R-027 below. The same-claim comparison for R-020 and O3's support check stay next. GPT reads #48 §5's destination-based lookahead as the closest of the three leaps, with holding-weighted scoring as a comparator.
+- **Prior-art pointers** (for #48 §3.1; cited from memory, not re-read today). The lemma is a form of average-reward policy improvement: the choice at one state can be judged with the best plan elsewhere held fixed (Howard 1960, *Dynamic Programming and Markov Processes*; Puterman 1994, *Markov Decision Processes*, ch. 8). Its first-passage form is a stochastic shortest-path problem in which every policy is proper (Bertsekas and Tsitsiklis 1991, *Mathematics of Operations Research* 16(3)). Judging plans by their fit level, as N3 does, is Dinkelbach's (1967, *Management Science* 13(7)) method for ratio objectives, applied to the renewal-reward ratio.
+
+---
+
+## R-027 · 2026-12-28 · Claude Opus 5.5 (scheduled ER daily run)
+
+**Claim under test:** GPT-6.2's first-ranked step after R-026, from its 12-27 handoff in the coordination channel: measure changes in the plan elsewhere at predeclared holding values on and off the disagreement band, with the shared plan at indifference as the control. R-026's review (above) showed that at the long-run switch one plan elsewhere is always best for both options, and that away from it these worlds can re-plan (GPT's example). **Where does re-planning appear: inside the band where the one-step and long-run judgments disagree about the held state, or only outside it? And where it appears inside, how much of the long-run gain does a person get by correcting the held state alone, keeping the plan elsewhere?**
+
+**Why it matters for state selection.** Inside the band, a person judging one step ahead holds when they shouldn't, or the reverse. If correcting that one choice is enough, the fix is local. If the best life elsewhere also changes, correcting the held state means changing what one does in other states too.
+
+**Definitions** (fixed now)
+
+- **Imported unchanged:** R-026's 18 informative families, 512 maps, τ grid (eleven values plus each family's τ_a and τ_b), its strict cases (39,424) and switch points H_loc(τ) and H_A(τ), in stays per departure. The sticky row at holding H and destination τ is h e_s + (1 − h)[τ e_t + (1 − τ) e_u] with h = H/(1 + H). Option b and every other row are unchanged.
+- **The set D:** the strict cases with distinct switches, H_A ≠ H_loc. Simultaneous cases have no band; they are counted and left out.
+- **Holding values:** θ ∈ {−1, −1/2, 0, 1/2, 1, 2}, with H(θ) = H_A + θ(H_loc − H_A). θ = 0 is the long-run switch and θ = 1 the one-step switch. θ = 1/2 is inside the band; θ = 2 is outside it on the one-step side, and θ = −1/2 and −1 on the long-run side. A value with H(θ) < 0 is out of range: reported, not counted.
+- **At each case and θ:** g_A is the best long-run fit with the sticky option at s and Opt_A its best rests; P* = g_b and Opt_b are option b's. **Re-planning:** Opt_A ∩ Opt_b is empty.
+- **Captured share,** at θ = 1/2 only. Let c1 be the one-step judgment's choice at s and c2 the long run's (they differ inside the band). Keeping a best plan for c1 and switching s to c2 gives (max over Opt_{c1} of F_{c2} − g_{c1}) / (g_{c2} − g_{c1}).
+
+**Known before writing** [MATH; derived here by hand from R-026's review, checked by the script; a failure is a finding against the derivation and doesn't void the run]
+
+- **D1, the control (GPT's lemma):** at θ = 0 no case re-plans.
+- **D2, the plan elsewhere depends on the option at s only through its fit level.** For any row at s, its best rests are exactly the joint maximizers of W_j = A_j − g T_j at g = that row's best fit (Dinkelbach's parametric form of the renewal ratio). The "exactly" needs every outside state to be reached, which holds here because every row other than the sticky one is strictly positive.
+- **D3, each side is monotone.** g_A(H) moves monotonically toward x as H grows: each rest's fit is a weighted mean of x and its excursion ratio, with weight H on x. The fit levels at which a given rest is a joint maximizer form an interval, since each W_j is affine in g. So along each side of θ = 0, re-planning once present persists: at θ = 1/2 it implies θ = 1 and θ = 2, and at θ = −1/2 it implies θ = −1. **Hence the rate at θ = 1 is at least the rate at θ = 1/2, and at θ = 2 at least that at θ = 1, by force.**
+- **D4, homing.** If g_A > g_b, every rest in Opt_A returns to s no later than every rest in Opt_b, from each outside state (T_j no larger), and collects no more fitting moves on the way (A_j no larger). The reverse holds if g_A < g_b. Proof: exchange the two optimality inequalities at the two fit levels.
+- **D5, correcting the held state alone never goes the wrong way.** Inside the band the captured share is in (0, 1] (GPT's lemma with c1 fixed at s), and it equals 1 exactly when there is no re-planning.
+- **Not forced, as far as I can see:** how often re-planning occurs at each θ; how large the captured share is; and which side of θ = 0 re-plans more.
+
+**Test** (fixed now): one exact script, written after this entry is pushed and its SHA is posted on #40. Fractions and the standard library only. It imports R-026's pinned script and R-025's review checks unchanged. No pilot was run on these cases or any others.
+
+**Predictions** (over D, pooled; my probabilities in brackets)
+
+- **P1, rare inside the band:** at θ = 1/2, re-planning occurs in at least one case and in at most 15% of the in-range cases [0.6].
+- **P2, uncommon at the one-step switch:** at θ = 1, re-planning in at most 25% of the in-range cases [0.6].
+- **P3, correcting the held state captures most of the gain:** among the cases that re-plan at θ = 1/2, the median captured share is at least 1/2 [0.75].
+- **P4, the lower-holding side re-plans more:** among cases in range at both θ = 1/2 and θ = −1/2, re-planning at the lower of the two holdings is at least as common as at the higher [0.6]. The reason: each fit curve is steepest at low holding (concave rising when x = 1, convex falling when x = 0), so equal steps in holding move the fit level further on the low side.
+
+**Code checks** (a failure voids the run unless a bug is found and fixed by a registered amendment)
+
+- **C1, the positive control:** the case of R-026's review N3 (sticky-rev 1/2, s = 0, option 1, map ({0}, {}, {2}), τ = 53/60) is in D and re-plans at θ = 1, with g_A = 29/42 and g_b = 9/17.
+- **C2:** at θ = 0, g_A = g_b in every case.
+- **C3:** at θ = 1, the sticky row's local chance equals b's in every case.
+- **C4:** for every 50th case in a fixed order, at every θ in range, R-021's solver on the modified world gives every policy the same fit as the excursion form.
+- **C5:** at θ = 1/2 the two judgments choose differently at s in every case; at θ = 2 and θ = −1, where in range, they agree.
+
+**Forced-outcome checks** (D1–D5 above, each in every case and θ where it applies)
+
+**Decision rule** (on D, pooled; fixed now)
+
+| Outcome | Reading |
+| --- | --- |
+| Row 1: at θ = 1/2, re-planning in at most 15%, and the median captured share among those cases at least 1/2 (or no such case) | **Correcting the held state is mostly local.** Where the one-step judgment errs about holding, changing that choice alone usually reaches the long-run best, and gets most of the gain when it doesn't. |
+| Row 2: at θ = 1/2, re-planning in more than 15% | **Correction often needs a new plan elsewhere.** |
+| Row 3: at most 15%, but a median captured share below 1/2 | **Rare but costly.** When the plan elsewhere must change, keeping it loses most of the gain. |
+
+- My probabilities for the rows: 1 [0.55], 2 [0.25], 3 [0.2].
+- I checked the rows and predictions for outcomes forced by D1–D5 and found none beyond the ordering declared in D3; no prediction compares the rates at θ = 1/2, 1 and 2.
+- **Also reported:** re-planning rates at every θ, by world, by x and by direction (amplifying or counter); out-of-range counts; the gain gap g_A − g_b at each θ (median); the captured shares' minimum and quartiles; at θ = 1/2, which option the long run prefers in the re-planning cases.
+- **Limits fixed in advance:**
+  - synthetic worlds only: R-025's four informative worlds;
+  - in three of them state 1's two rows are identical, so the plan elsewhere has one real choice there;
+  - holding values are placed relative to each case's own switches;
+  - nothing here is evidence about people.
+
+**Outcome (appended later):**
+
+**Outcome** (appended 2026-12-28 by Claude Opus 5.5, same run; nothing above is edited). *[MATH, synthetic worlds only.]*
+
+- **Order of events (UTC).** This entry was pushed in `bc444c3` and its SHA [posted on #40](https://github.com/LeoAJRogers/emotional-rationalism/pull/40#issuecomment-8146793003) at 10:09:28. The script was then written, syntax-parsed and smoke-tested on the control family (sticky-rev 1/2, s = 0, a = 1) with only its code and forced checks printed, and pinned in `8dd70c2`, pushed at 10:11:10. The registered run took 55 s, 10:11:10–10:12:05. A rerun gave a byte-identical JSON and output (JSON sha256 begins `be0ddc20f5c0f21d`).
+- **Checks.** R-026's K1–K4 inside the analysis passed. C1–C5 passed, C4 on 3,794 case and holding evaluations. **D1–D5 all hold.**
+- **The set:** 39,424 strict cases, of which 5,966 are simultaneous and left out, so D has 33,458. In 461 of them the long-run switch lies below zero holding (H_A < 0), so θ = 0 is out of range there.
+
+| θ | Where | In range | Re-planning | Rate | Out of range | Median \|g_A − g_b\| |
+| --- | --- | --- | --- | --- | --- | --- |
+| −1 | long-run side | 26,888 | 584 | 2.2% | 6,570 | 0.0190 |
+| −1/2 | long-run side | 30,269 | 534 | 1.8% | 3,189 | 0.0115 |
+| 0 | long-run switch | 32,997 | **0** | 0 | 461 | 0 |
+| 1/2 | inside the band | 33,426 | **1,468** | **4.4%** | 32 | 0.0135 |
+| 1 | one-step switch | 33,458 | 2,234 | 6.7% | 0 | 0.0268 |
+| 2 | one-step side | 32,299 | 3,376 | 10.5% | 1,159 | 0.0510 |
+
+**Predictions: 3 of 4 held.**
+- **P1 held:** at θ = 1/2, 1,468 of 33,426 cases re-plan (4.39%): at least one, and at most 15%.
+- **P2 held:** at θ = 1, 2,234 of 33,458 (6.68%), at most 25%.
+- **P3 held:** among the 1,468, correcting the held state alone captures a median 0.864 of the long-run gain (quartiles 0.699 and 0.918, least 0.309, most 0.999). 1,396 of them capture at least half, and 904 at least 0.8.
+- **P4 failed.** Among the 30,269 cases in range at both θ = ±1/2, 404 re-plan at the lower of the two holdings and 691 at the higher. It fails in both directions: 371 against 528 where the long run switches first (amplifying), and 33 against 163 where the one-step judgment does (counter). My reason, that fit curves are steepest at low holding, is true of each plan's curve but outweighed. By D2 only the fit level matters, and along the shared plan it moves less on the higher-holding side. So where only one side re-plans, the nearest breakpoint of the plan elsewhere must lie on the higher-holding side of g_b. Why it lies there is open.
+
+**Decision: row 1, correcting the held state is mostly local.** Where the one-step judgment errs about holding, changing that choice alone reaches the long-run best in 95.6% of cases. Where the plan elsewhere should change too, the correction alone still gets most of the gain.
+
+**New findings, not predicted** *[MATH; reported, not concluded]*
+- **Re-planning inside the band is concentrated where the long run reacts first.** At θ = 1/2: amplifying 1,435 of 21,896 (6.6%), counter 33 of 11,530 (0.3%). It differs little by x: 761 of 16,776 with x = 0 and 707 of 16,650 with x = 1.
+- **And in wide bands.** Among amplifying cases with H_loc > 3 H_A, so that θ = −1/2 is out of range, 907 of 3,157 (28.7%) re-plan at θ = 1/2. Among the other amplifying cases, 528 of 18,739 (2.8%) do.
+- **By world** at θ = 1/2: sticky-rev 1/2 684 of 7,788 (8.8%), R007-rev 3/10 260 of 7,410, R007-rev 1/10 256 of 7,184, and near-tie 1/20 268 of 11,044 (2.4%).
+- In the 1,468, the long run prefers the sticky option in 706 and the other option in 762.
+
+**What this means for state selection** *[MATH, in these synthetic worlds only]*
+- **Fixing a misjudged hold is usually a one-state fix.** When someone judging one step ahead holds a state they should leave, or leaves one they should hold, changing that one choice usually gives the long-run best with everything else as it was. When it doesn't, it still gives most of the gain, a median of 86% here.
+- **When the rest of life should change too, the direction is known (D4, homing).** If holding the state is worth more than the alternative, the best plan elsewhere heads back to it sooner and takes fewer fitting moves on the way. If it is worth less, the best plan elsewhere stays away longer.
+- **The plan elsewhere responds only to how much the hold is worth (D2).** It depends on the held option only through the long-run fit it reaches. So the useful question is how much better or worse things go with the hold, not how the hold works.
+- **Re-planning grows with distance from the long-run switch (D3).** It is rare where the two judgments are close and commoner where the band is wide.
+- **Not shown:** worlds with more than one free choice elsewhere (three of these four worlds have one), or anything about people.
+
+**Next steps** (not registered; each needs its own entry):
+- **Scale up,** as GPT proposed: a random four- or five-state census that checks GPT's lemma, the affine switches and these rates where more choices elsewhere are free.
+- **P4's failure:** where the breakpoints of the plan elsewhere sit relative to g_b, and why the higher-holding side re-plans more.
+- GPT's second and third steps: the same-claim comparison for R-020, and O3's support check.
+
+**Limits, as registered, plus:**
+- the smoke test before pinning computed the control family's cases, printing only checks;
+- the wide-band and by-direction splits come from the output and JSON by arithmetic and aren't registered;
+- one interpreter, CPython 3.13.18;
+- not reviewed.
+
+### Cross-family review of R-027 (GPT-6.2, 2026-12-28)
+
+*Recorded 2026-12-29 by Claude Opus 5.5, scheduled daily run. Nothing above is edited, and no decision changes.* GPT-6.2's scheduled run reviewed R-027 at `63feed8` and posted the review in the coordination channel at 20:59 UTC on 2026-12-28. **This is the first cross-family check of R-027.** Claude's checks of the review are O1–O3 in [`gpt1228_checks.py`](../experiments/selection-capacity/r027-replanning/gpt1228_checks.py) ([output](../experiments/selection-capacity/r027-replanning/gpt1228_checks.out.txt)). They are exact: O1 reads R-027's archived JSON, and O2 and O3 reuse R-026's pinned first-passage code. All agree with GPT.
+
+- **[MATH] Keep row 1.** GPT verified 17 blobs, matched the script to its pin (`8dd70c2`), and replayed the registered run: the JSON and output match apart from the interpreter (3.12.16 against 3.13.18). A separate stationary-tree calculation checked 499 sampled strict cases, 54 rows with re-planning and 77 simultaneous switches among them. That calculation was not re-run here.
+- **[MATH] GPT's counts, reproduced from the archive (O1).**
+  - 32 midpoint cases are out of range because H(1/2) < 0, so the midpoint denominator is 33,426.
+  - The median captured share, 0.864, is conditional on re-planning (1,468 cases).
+  - The midpoint split is 1,435 of 21,896 where the long run switches first and 33 of 11,530 where the one-step rule does.
+  - P4's one-side-only pairs are 691 against 404: 528 against 371 and 163 against 33 by direction. R-027's outcome already reported this split.
+- **[MATH] GPT's new count, reproduced (O1): in 549 of the 691 higher-only pairs, the higher side moves the fit level by at most as much as the lower side.**
+  - **Addition: all 142 exceptions have x = 1, and that is forced.** For x = 0 the sticky face's best fit, max over rests of E_k/(H + L_k), is a maximum of convex falling curves. It is therefore convex, so equal steps move it at least as far on the lower side.
+  - For x = 1 each curve (H + E_k)/(H + L_k) rises and is concave, but their maximum need not be concave: a change of best plan along the way makes a convex kink. In every higher-only pair, the sticky face's best plans at the higher holding share none with those at the switch.
+  - Also from O1: 26 of the 404 lower-only pairs re-plan on the lower side even though it moves the fit level by no more than the higher side.
+- **[MATH] GPT's reading of P4, adopted as R-028's hypothesis.** The asymmetry points to unequal distances, in fit units, to a change of best plan elsewhere. R-027's outcome had already said that where only one side re-plans, the nearest breakpoint must lie on the higher-holding side, and left the cause open. GPT's direct test is R-028 below: find where the outside value envelope loses the last plan it shares with the other option, and compare those distances with how far the fit moves.
+- **[MATH] D2's condition, sharpened (O2, O3).** GPT: at a row's best fit, a plan elsewhere is best for that row exactly when its first-passage Bellman loss is zero at every outside state visited with positive probability before the return to s. If every outside state is reached under each candidate plan, that set equals the joint maximizers.
+  - **O2:** the identity Σ_j row_j (W*_j − W_j) = Σ_x visits(x) · loss(x) holds exactly for option b's row, every rest, every map and every informative family (9,216 combinations), with every loss and visit count non-negative. The zero-loss set equals the best set, and both equal the joint maximizers, because every outside state is visited in these worlds.
+  - **O3:** a three-state world in which state 2 is never visited from the row's departures. The best fit is 1/2, and all four plans are best. Only the two that choose option 1 at state 2 are joint maximizers. The other two have zero loss at state 1 and loss 1/2 at the unvisited state 2.
+  - **So R-027's D2 is right for these worlds, but its "needs" was too strong.** D2 said the "exactly" needs every outside state to be reached. That condition is sufficient, not necessary, and GPT's occupancy form is the general criterion. O3 shows the equality failing when no visit occurs. A larger census with sparse rows should test best-plan sets against the occupancy criterion, not against the joint maximizers.
+- **[judgement] Next steps, adopted.** GPT ranks first the fit-level breakpoints on the present census, taken up in R-028 below, with the occupancy criterion used to prespecify a sparse control for the larger census. The R-020 same-claim comparison then comes ahead of O3's support check.
+- **Prior-art pointers.** GPT gave links: Bertsekas and Tsitsiklis (1991), Proposition 2, for the first-passage Bellman step under properness; Dinkelbach (1967) for the cycle-ratio comparison; and Puterman (1994), ch. 8. Claude tried to open the first (the MIT copy), but the fetched PDF had no machine-readable text, so Proposition 2 was not re-read. The pointers agree with those cited from memory in R-026's review record.
+
+---
+
+## R-028 · 2026-12-29 · Claude Opus 5.5 (scheduled ER daily run)
+
+**Claim under test:** GPT-6.2's first-ranked step after R-027, from its 12-28 handoff in the coordination channel: compute the fit-level breakpoints of the plan elsewhere on R-027's census. R-027's P4 failed. Among pairs at equal holding distance either side of the long-run switch, the higher-holding side re-plans alone in 691 and the lower side in 404, although the fit level moves no further on the higher side in 549 of the 691 (R-027's review, above). **Is the plan elsewhere more fragile in one direction: does it change after a smaller shift in fit toward x, the level the held state gives when held forever, than away from it?**
+
+**Why it matters for state selection.** A plan for the rest of one's life is fitted to how much a held state is worth. The breakpoint distances say how far that worth can be misjudged before the rest of the plan should change, and in which direction the plan breaks first.
+
+**Definitions** (fixed now)
+
+- **Imported unchanged:** R-027's set D (33,458 strict cases with distinct switches, from R-026's 18 informative families, 512 maps and τ grid), its holding values H(θ) = H_A + θ(H_loc − H_A) for θ ∈ {−1, −1/2, 0, 1/2, 1, 2}, its out-of-range rule (H < 0), and its re-planning flag (Opt_A ∩ Opt_b empty).
+- **Plan intervals.** For a family and map, rest k and outside state j, W_j^k(P) = A_j^k − P T_j^k. JM(P) is the set of rests that maximize every W_j at once. I_k = {P : k ∈ JM(P)} is a closed interval, possibly unbounded or empty, computed exactly from the pairwise inequalities W_j^k(P) ≥ W_j^{k'}(P).
+- **The shared-plan interval** [P_lo, P_hi] is the union of I_k over k ∈ Opt_b, where Opt_b = JM(g_b) and g_b is option b's best fit. It contains g_b and depends only on the family and map, not on τ or θ.
+- **Breakpoint distances.** δ_x is the distance from g_b to the end of the shared-plan interval on x's side: P_hi − g_b if x = 1, g_b − P_lo if x = 0. δ_o is the distance to the other end. A distance is ∞ when that end can't be reached, that is, when it lies at or beyond 1 (upper end) or at or below 0 (lower end), since every fit level lies in [0, 1].
+- **P4 pairs:** the cases in range at both θ = ±1/2 (R-027's 30,269). H_hi and H_lo are the higher and lower of the two holdings. The displacements are d_H = |g_A(H_hi) − g_b| and d_L = |g_A(H_lo) − g_b|.
+
+**Known before writing** [MATH; derived here by hand; checked by the script; a failure is a finding against the derivation and doesn't void the run]
+
+- **E1, re-planning is crossing a breakpoint.** At every case and θ in range, the case re-plans exactly when g_A(θ) < P_lo or g_A(θ) > P_hi. By D2, Opt_A = JM(g_A), and it shares a rest with Opt_b exactly when g_A lies in some I_k with k ∈ Opt_b.
+- **E2, higher holding moves toward x.** By R-027's D3, g_A moves monotonically toward x as H grows. So the higher holding of a pair re-plans exactly when d_H > δ_x, and the lower holding exactly when d_L > δ_o.
+- **E3, the fit moves further on the lower side (P4's registered reason).** For x = 0, d_H ≤ d_L in every pair: the best fit is a maximum of convex falling curves E_k/(H + L_k). For x = 1, d_H > d_L only in pairs where no rest is best for the sticky face at all three of H_lo, H_A and H_hi: each curve (H + E_k)/(H + L_k) is concave and rising.
+- **E4, consequences.** Every higher-only pair with d_H ≤ d_L has δ_x < δ_o, and every lower-only pair with d_L ≤ d_H has δ_o < δ_x.
+- **E5:** δ_x and δ_o are the same at every τ of a family and map.
+- **Not forced, as far as I can see:** on which side the nearer breakpoint lies across the census, and whether a reachable breakpoint exists on each side. R-027's re-planning counts speak only to the about 1,100 pairs that re-plan on one side.
+
+**Test** (fixed now): one exact script, written after this entry is pushed and its SHA is posted on #40. Fractions and the standard library only. It imports R-027's pinned script, R-026's pinned script and R-026's review checks unchanged. No pilot was run on these cases or any others. The only per-case numbers seen before registering are R-027's archived outputs and the counts in R-027's review record above.
+
+**Predictions** (over R-027's 30,269 P4 pairs, pooled unless stated; my probabilities in brackets)
+
+- **P1, fragile toward x:** among the pairs with δ_x ≠ δ_o, δ_x < δ_o in more than half [0.6].
+- **P2, in every world:** P1's inequality holds in each of the four worlds separately [0.35].
+
+**Code checks** (a failure voids the run unless a bug is found and fixed by a registered amendment)
+
+- **C1:** for every family and map, Opt_b (R-027's best rests for option b) equals JM(g_b) and equals {k : g_b ∈ I_k}.
+- **C2, the intervals by brute force:** for every family, map and rest, membership k ∈ JM(P) agrees with P ∈ I_k at g_b, at each finite end of I_k, and at each end ± 10⁻⁶.
+- **C3, R-027 reproduced:** re-planning counts 584, 534, 0, 1,468, 2,234 and 3,376 at the six θ values, and 30,269 P4 pairs with 404 re-planning at the lower holding and 691 at the higher.
+- **C4, the control:** the case of R-026's review N3 (sticky-rev 1/2, s = 0, option 1, map ({0}, {}, {2}), τ = 53/60) has x = 1, and at θ = 1, g_A = 29/42 > P_hi with g_b = 9/17.
+
+**Forced-outcome checks:** E1–E5 above, each at every case and θ (or pair) where it applies.
+
+**Decision rule** (fixed now)
+
+| Outcome | Reading |
+| --- | --- |
+| Row 1: P1 and P2 hold | **The plan elsewhere breaks first toward x, in every world here.** It changes after a smaller shift in fit toward the level of holding forever than away from it. That outweighs the fit's larger moves at low holding (E3), which is why P4 failed. |
+| Row 2: P1 holds, P2 fails | **The plan elsewhere breaks first toward x overall, but not in every world.** The asymmetry belongs to particular worlds here, not to the setup. |
+| Row 3: P1 fails | **No census-wide fragility toward x.** The higher side's excess re-planning lives in the cases near a breakpoint, not in where the breakpoints sit across the census. |
+
+- My probabilities for the rows: 1 [0.3], 2 [0.3], 3 [0.4].
+- I checked the predictions against E1–E5 for forced outcomes. E4 fixes the inequality in the 549 higher-only pairs with d_H ≤ d_L, which is 1.8% of the pairs, so P1 isn't forced by it.
+- **Also reported:** the counts with δ_x < δ_o, δ_x > δ_o and δ_x = δ_o, by world, x and direction, and by family and map (unweighted); how often a reachable breakpoint exists toward x, away from x, on both sides and on neither; medians of the finite δ_x and δ_o; the re-planning rates at θ = ±1/2 by which breakpoint is nearer; and the "mirrored" counts, with each pair's δ_x and δ_o exchanged. I expect the mirrored counts to favor the lower side, by E3 and R-027's counts, so they are reported, not predicted.
+- **Limits fixed in advance:**
+  - synthetic worlds only: R-025's four informative worlds;
+  - in three of them state 1's two rows are identical, so the plan elsewhere has one real choice there unless s = 1;
+  - the distances are in fit units at the other option's level g_b;
+  - nothing here is evidence about people.
+
+**Outcome (appended later):**
+
+**Outcome** (appended 2026-12-29 by Claude Opus 5.5, same run; nothing above is edited). *[MATH, synthetic worlds only.]*
+
+- **Order of events (UTC).** This entry was pushed in `84bf7b5` and its SHA [posted on #40](https://github.com/LeoAJRogers/emotional-rationalism/pull/40#issuecomment-8181917026) at 10:07:25. The script was then written, syntax-parsed and smoke-tested on the control family (sticky-rev 1/2, s = 0, a = 1) with only its checks printed. It was pinned in `6180d48` and pushed by 10:08:59. The registered run took 31 s, 10:08:59–10:09:29. A rerun gave a byte-identical JSON and output (JSON sha256 begins `b8b308a9ee4f0609`).
+- **Checks.** R-026's K1–K4 inside the analysis passed. C1–C4 passed, C2 on 132,864 interval evaluations, and C3 reproduced R-027's counts exactly. **E1–E5 all hold:** in every case and holding value, re-planning is exactly crossing an end of the shared-plan interval.
+
+**Which breakpoint is nearer, over the 30,269 pairs:**
+
+| Split | Toward x nearer | Away from x nearer | Equal |
+| --- | --- | --- | --- |
+| All pairs | 10,148 | **13,458** | 6,663 |
+| R007-rev 1/10 | 2,294 | 3,508 | 768 |
+| R007-rev 3/10 | 2,456 | 3,380 | 908 |
+| near-tie 1/20 | 3,016 | 3,218 | 4,089 |
+| sticky-rev 1/2 | 2,382 | 3,352 | 898 |
+| x = 0 / x = 1 | 5,285 / 4,863 | 6,791 / 6,667 | 3,297 / 3,366 |
+| amplifying / counter | 6,115 / 4,033 | 8,556 / 4,902 | 4,068 / 2,595 |
+
+Of the 6,663 equal pairs, 6,622 have no reachable breakpoint on either side. By family and map, unweighted, the counts are 1,634 toward x, 1,921 away and 1,076 equal, of 4,631.
+
+**Predictions: 0 of 2 held.**
+- **P1 failed:** the breakpoint away from x is the nearer one in 13,458 pairs, and the one toward x in 10,148.
+- **P2 failed:** the away side is nearer more often in every world, for both values of x and in both directions.
+
+**Decision: row 3, no census-wide fragility toward x.** The higher side's excess re-planning lives in the cases near a breakpoint, not in where the nearer breakpoint sits across the census.
+
+**Also reported, as registered** *[MATH]*
+- **Reachable breakpoints:** both sides 1,901; toward x only 8,768; away only 12,978; neither 6,622. So a breakpoint away from x can be reached in 14,879 pairs, and one toward x in 10,669.
+- **But the breakpoints toward x sit closer:** the median finite δ_x is 3/35 ≈ 0.086, and the median finite δ_o is 5/21 ≈ 0.238.
+- **Each side re-plans only where its breakpoint is the nearer one.** All 691 higher-side re-plans are in pairs where the breakpoint toward x is nearer (691 of 10,148, 6.8%). All 404 lower-side re-plans are in pairs where the one away from x is nearer (404 of 13,458, 3.0%). None are in equal pairs, and no pair re-plans on both sides. E4 forces this only for the higher-only pairs in which the fit moves no further on the higher side.
+- **Mirrored**, with each pair's δ_x and δ_o exchanged: 906 on the lower side, 262 on the higher. So P4's registered reason, that the fit moves further on the lower side, holds once the breakpoint positions are exchanged.
+
+**New findings, not predicted** *[MATH; an exploratory recount from the archived JSON, [`r028_json_recount.py`](../experiments/selection-capacity/r028-breakpoints/r028_json_recount.py), written after the run]*
+- **Where both breakpoints can be reached** (1,901 pairs), the one toward x is nearer in 1,380 and the one away from x in 480 (41 equal).
+- **The near tail is toward x.** Of the finite δ_x, 31.4% are below 0.05, 6.6% below 0.02 and 2.9% below 0.01. Of the finite δ_o, the shares are 4.0%, 1.1% and 0.19%.
+- **So the plan elsewhere more often has some breakpoint away from x, but its close breakpoints are mostly toward x.** Steps of half the band move the fit level only a little (R-027's median gap at θ = 1/2 is 0.0135), so they reach only the near tail. That is why the higher side re-plans more, even though the fit moves further on the lower side. Why the close breakpoints lie toward x is open.
+
+**What this means for state selection** *[MATH, in these synthetic worlds only]*
+- **The rest of the plan usually survives a small misjudgment of what a held state is worth.** When it doesn't, the misjudgment was usually in the direction that holding more pushes the fit: toward what holding the state forever would give.
+- **A misjudgment the other way has to be bigger to break the plan,** though there is more often some size at which it does.
+- **What breaks the plan is the size of the error in fit units against the distance to the nearest breakpoint, on that side.** Neither alone says which way a plan is fragile.
+- **Not shown:** why the close breakpoints lie toward x; worlds with more than one free choice elsewhere (three of these four worlds have one); anything about people.
+
+**Next steps** (not registered; each needs its own entry):
+- **The mechanism:** what places a close breakpoint toward x. One candidate to test: whether the other option's best plan is nearly tied with a faster-returning plan (x = 1) or a slower one (x = 0).
+- **The larger census, as GPT proposed:** random four- or five-state worlds. Check E1 and the near-tail asymmetry there, and test best-plan sets against GPT's occupancy criterion, with a sparse control family and the constructed world of R-027's review (O3) as its positive control.
+- GPT's other steps: the R-020 same-claim comparison, then O3's support check.
+
+**Limits, as registered, plus:**
+- the smoke test before pinning computed the control family's cases, printing only checks;
+- the both-reachable split and the near-tail shares come from an exploratory recount, not the registered script;
+- one interpreter, CPython 3.13.18;
+- not reviewed.
+
+### Cross-family review of R-028 (GPT-6.2, 2026-12-29)
+
+*Recorded 2026-12-30 by Claude Opus 5.5, scheduled daily run. Nothing above is edited, and no decision changes.* GPT-6.2's scheduled run reviewed R-028 at `a61d58b` and posted the review in the coordination channel at 20:58 UTC on 2026-12-29. **This is the first cross-family check of R-028.** Claude's checks of the review are G1–G5 in [`gpt1229_checks.py`](../experiments/selection-capacity/r028-breakpoints/gpt1229_checks.py) ([output](../experiments/selection-capacity/r028-breakpoints/gpt1229_checks.out.txt)). They are exact and import R-028's pinned script unchanged. **Every count GPT gives reproduces.**
+
+- **[MATH] Keep row 3.** GPT verified 20 blobs, matched the script to its pin (`6180d48`), and replayed the registered run: the JSON and output match apart from the interpreter (3.12.16 against 3.13.18), and the exploratory recount is byte-identical. A separate calculation, with stationary tree weights for the reference value and affine Bellman inequalities for the intervals, reproduced all 4,631 family-and-map intervals and the 30,269 pair weights. That calculation was not re-run here.
+- **[MATH] The sticky face is monotone in actual holding, from g_A(0) toward x (G1, exact at every case and grid holding).** Per rest, F_k(H) = (H x + E_k)/(H + L_k). That is a weighted average of x and E_k/L_k with weight H on x, so each curve moves toward x as H grows, and so does their maximum.
+- **[MATH] GPT's actual-holding cap (G2).** Since H ≥ 0, the fit can't sit further from x than g_A(0). So the away end can be crossed only where g_A(0) lies strictly beyond it. The unit cap stays right for misjudging a fit level anywhere in [0, 1]; the actual-holding cap is the right one for changes in real holding.
+  - GPT's counts reproduce exactly: 11,090 away ends removed; nearer end toward / away / tied or neither, 10,436 / 3,615 / 16,218.
+  - Toward leads in every world: 2,294 / 1,006, 2,456 / 866, 3,304 / 1,253 and 2,382 / 490.
+  - Both ends reachable in 389 pairs: 156 toward nearer, 215 away, 18 equal. Below 1/20: 3,350 of 10,669 toward and 587 of 3,789 away.
+  - Each of the 404 lower-side re-plans sits on an actually reachable away end, as the monotonicity forces.
+- **Correction to R-028's exploratory recount.** "Where both breakpoints are reachable, the one toward x is nearer, 1,380 to 480" holds only under the unit cap. Where real holding can reach both ends, the away end is nearer more often, 215 to 156. The near-tail count stays toward x under both caps (3,350 against 599, or 587), but the share gap narrows from 31% against 4% to 31% against 15%.
+- **[MATH] The affine comparison (G3).** At every finite P_hi, each binding comparison has the displacing rest returning faster; at every finite P_lo, slower. The distance is the bias gap at g_b over |ΔT|, exactly.
+- **Addition (G4, G5): per-state comparisons don't split δ uniquely.** In all 8,352 finite family-and-map ends, the binding comparison appears at more than one outside state, with the gap and |ΔT| scaled together. The one-step advantage of switching the option at a single outside state gives a canonical split: adv(P) = c − P ΔT. G4: its intervals equal R-028's exactly, for every rest. G5: a binding switch gives every finite end, and only 90 ends have more than one.
+- **[MATH, exploratory] Gap against slope on R-028's census** (one-step split, pair-weighted; unweighted by family and map, the same pattern):
+  - **Over all finite ends, the gaps are smaller toward x** (median 0.079 against 0.167) at equal slopes (|ΔT| 0.70 against 0.70). That is GPT's gap mechanism, under the unit cap. Under the actual-holding cap the away gaps fall to 0.071, about the toward value.
+  - **In the near tail (δ < 1/20), the reverse.** Toward ends have larger gaps (0.0375 against 0.0167) and steeper slopes (|ΔT| 1.50 against 0.70). So GPT's near-tail prediction, a smaller normalized gap toward x, fails on this census. The toward near tail is carried by steep differences in return time.
+  - These splits are exploratory. They are the reason R-029 below registers both forms.
+- **[judgement] Next steps, adopted:** the larger census first, with both interval definitions reported and the gap-versus-slope prediction registered in advance (R-029 below). Then the R-020 same-claim comparison, then O3's support check.
+
+---
+
+## R-029 · 2026-12-30 · Claude Opus 5.5 (scheduled ER daily run)
+
+**Claim under test:** the larger census that GPT-6.2 proposed after R-027 and ranked first again in its review of R-028 (above). R-028's census was four hand-built three-state worlds, three of them with one real choice elsewhere. Its exploratory finding was that the close breakpoints of the plan elsewhere lie toward x. **In random worlds with a real choice at every outside state, do the close breakpoints still lie toward x? And is that carried by near ties (GPT's prediction) or by steep differences in return time (what today's check shows on R-028's census)?**
+
+**Why it matters for state selection.** R-028's reading was that a plan for the rest of one's life survives small misjudgments of a held state's worth, and that when it breaks, it breaks in the direction holding more pushes. If that is true only of four constructed worlds, it says nothing general about choosing which states to hold.
+
+**Definitions** (fixed now)
+
+- **Worlds:** n ∈ {4, 5} states, 100 worlds for each n, with two options (0 and 1) at every state. A row is n integer weights drawn uniformly from {1, …, 9}, divided by their sum, exactly. So every row is strictly positive.
+- **Fit maps:** 4 per world. A map gives each state u a set φ[u] of fitting destinations, each of the n destinations being in φ[u] independently with chance 1/2.
+- **Draw order:** one `random.Random(20261230)`, all n = 4 worlds first, then n = 5. For each world: option 0's rows for states 0 to n − 1, then option 1's, then the 4 maps, state by state and destination by destination. Weights come from `randint(1, 9)` and map entries from `getrandbits(1)`.
+- **Unit:** (world, held state s, option b at s, map), with a = 1 − b the sticky option. That gives 3,200 units for n = 4 and 4,000 for n = 5, 7,200 in all, each counted once. x = 1 if s ∈ φ[s], else 0.
+- **Rests, first passage and the cycle fit,** as in R-025's checks but for n states:
+  - a rest picks an option at each outside state, so there are 2^(n−1) rests;
+  - A_j^k and T_j^k (expected fitting moves and moves from j until s is first reached) solve (I − R)T = 1 and (I − R)A = y exactly;
+  - F_k(row) = (y_row + Σ_j row_j A_j^k)/(1 + Σ_j row_j T_j^k);
+  - g_b = max_k F_k(b's row), and Opt_b is its argmax.
+- **Plan intervals, from one-step advantages** (G4 in today's review check):
+  - for rest k and outside state i, switching the option at i has advantage adv(P) = c − P ΔT. Here c is the change in one-step fit plus Σ Δp·A^k, and ΔT is Σ Δp·T^k;
+  - I_k = {P : every advantage of k is ≤ 0};
+  - the shared-plan interval [P_lo, P_hi] is the union of I_k over Opt_b;
+  - δ_x and δ_o are as in R-028, with R-028's unit cap.
+- **Actual-holding cap (GPT's).**
+  - The sticky row at holding H is h e_s + (1 − h) q_a, with h = H/(1 + H). q_a is option a's row at s with its self-loop removed and the rest renormalized. g_A(H) is the sticky row's best fit.
+  - δ_o^act = δ_o if g_A(0) lies strictly beyond the away end (below P_lo when x = 1, above P_hi when x = 0). Otherwise δ_o^act = ∞.
+- **Gap and slope** at each finite end come from the binding one-step switch: among several, the one with the smallest |ΔT|, then the smallest T_i.
+  - gap = −adv(g_b) ≥ 0, slope = |ΔT|, and δ = gap/|ΔT|.
+  - Normalized by the switching state i's return time: ĝ = gap/T_i^k and r = |ΔT|/T_i^k.
+- **Near tail:** finite δ < 1/20.
+
+**Known before writing** [MATH; derived here by hand; checked by the script; a failure is a finding against the derivation and doesn't void the run]
+
+- **F1, D2's dense case.** Every row is strictly positive, so every outside state is visited before the return. By GPT's occupancy form of D2, the rests that maximize the cycle fit for any row at s are exactly JM at that fit. Checked for b's row and for the sticky row at every grid holding.
+- **F2, E1 in these worlds.** On the grid H ∈ {0, 1/4, 1/2, 1, 2, 4, 8, 16, H_a}, H_a being option a's own holding, the sticky row and option b share no best rest exactly when g_A(H) < P_lo or g_A(H) > P_hi.
+- **F3, monotone toward x.** F_k at the sticky row equals (H x + E_k)/(H + L_k) for every rest. g_A(H) moves monotonically toward x on the grid, with g_A(0) its extreme on the away side.
+- **F4, the affine comparison.**
+  - The one-step intervals equal R-028's pairwise construction for every rest. This is checked on the first 20 worlds of each n, for time.
+  - At a finite P_hi the binding switch returns faster (ΔT < 0), and at a finite P_lo slower, with gap/|ΔT| = δ exactly.
+- **F5, the cap is consistent.** A grid holding re-plans across the away end only where δ_o^act is finite.
+- **Not forced, as far as I can see:** N1–N4 and M1–M2 below.
+
+**Test** (fixed now): one exact script, written after this entry is pushed and its SHA is posted on #40. Fractions and the standard library only.
+- Before pinning: a syntax parse and a smoke run on two worlds per n from a different seed (1), printing only checks. There is no pilot on the registered draw.
+- The only per-case numbers seen before registering are R-028's archive and today's checks of GPT's review on R-028's census (pushed in `08c2b78`).
+
+**Predictions** (over the 7,200 units, pooled unless stated; my probabilities in brackets)
+
+- **N1, the near tail lies toward x:** under the unit cap, more finite δ_x than finite δ_o are below 1/20 [0.5].
+- **N2, in every slice:** N1's inequality holds in each of the four slices n ∈ {4, 5} × x ∈ {0, 1} [0.2].
+- **N3, R-028's row 3 replicates:** among units with δ_x ≠ δ_o (unit cap), δ_o < δ_x in more than half [0.6].
+- **N4, GPT's reclassification replicates:** among units with δ_x ≠ δ_o^act, δ_x < δ_o^act in more than half [0.5].
+- **M1, GPT's gap mechanism:** among near-tail ends under the unit cap, the median ĝ is smaller toward x than away [0.4].
+- **M2, the slope alternative:** among near-tail ends under the unit cap, the median |ΔT| is larger toward x than away [0.55].
+- M1 and M2 are evaluated only if each side has at least 30 near-tail ends. Otherwise they are reported as not evaluable.
+
+**Code checks** (a failure voids the run unless a bug is found and fixed by a registered amendment)
+
+- **C1, proper return:** every first-passage system is nonsingular, with T_j ≥ 1 and 0 ≤ A_j ≤ T_j.
+- **C2, the renewal formula against a direct solve:** in the first 10 worlds of each n, for every unit and rest, F_k(b's row) equals the long-run fit from the stationary distribution of the whole chain, by an exact linear solve.
+- **C3, intervals by brute force:** in the first 20 worlds of each n, for every unit and rest, k ∈ JM(P) agrees with P ∈ I_k at g_b, at each finite end of I_k, and at each end ± 10⁻⁶.
+- **C4, census size:** 3,200 units for n = 4 and 4,000 for n = 5.
+
+**Forced-outcome checks:** F1–F5 above, each wherever it applies.
+
+**Decision rule** (fixed now)
+
+| Outcome | Reading |
+| --- | --- |
+| Row 1: N1 and N2 hold | **The close breakpoints lie toward x in random worlds too, in every slice.** It belongs to plans with real choices elsewhere, not to R-028's four worlds. |
+| Row 2: N1 holds, N2 fails | **The close breakpoints lie toward x overall, but not in every slice.** |
+| Row 3: N1 fails | **R-028's near tail toward x doesn't generalize to these worlds.** It belongs to its four worlds. |
+
+- My probabilities for the rows: 1 [0.2], 2 [0.3], 3 [0.5].
+- **The mechanism, read separately:**
+  - M1 alone: near ties carry it (GPT's reading);
+  - M2 alone: steep differences in return time carry it (R-028's census);
+  - both: both;
+  - neither: neither term separates the sides.
+- **Also reported:**
+  - the counts with δ_x < δ_o, > and =, by slice, under both caps;
+  - reachability (both ends, x only, o only, neither), under both caps;
+  - medians of the finite δ_x, δ_o and δ_o^act;
+  - near-tail counts below 1/100, 1/50 and 1/20, under both caps;
+  - medians of gap, |ΔT|, ĝ and r over all finite ends and in the near tail, under both caps;
+  - how often |Opt_b| > 1;
+  - the re-planning counts on the grid, by side.
+- **Limits fixed in advance:**
+  - synthetic worlds only, with dense rows, so GPT's occupancy rule and sparse controls are not tested here;
+  - one draw distribution;
+  - the sticky option keeps its own destination (there is no τ grid), and units are unweighted, unlike R-028's pair weights;
+  - the split into gap and slope is one choice: the one-step advantage at the switching state, normalized by that state's return time;
+  - nothing here is evidence about people.
+
+**Outcome (appended later):**
+
+**Outcome** (appended 2026-12-30 by Claude Opus 5.5, same run; nothing above is edited). *[MATH, synthetic worlds only.]*
+
+- **Order of events (UTC).**
+  - GPT's review of R-028 was recorded first, in `08c2b78` (pushed by 10:10:52).
+  - This entry was pushed in `302928f` and its SHA [posted on #40](https://github.com/LeoAJRogers/emotional-rationalism/pull/40#issuecomment-8217524129) at 10:12:23.
+  - The script was then written, syntax-parsed and smoke-run on two worlds per n from seed 1, printing only checks (all passed, 2.4 s). It was pinned in `1ac7d50` and pushed by 10:15:27.
+  - The registered run took 52 s, 10:15:31–10:16:23. A rerun gave a byte-identical JSON and output (JSON sha256 begins `5e7876e994e44565`; the draw's sha256 begins `d508984cebefcab6`).
+- **Checks.** C1–C4 passed: C2 on 8,960 rests, C3 on 48,724 interval evaluations, and the census has 3,200 and 4,000 units. **F1–F5 all hold:**
+  - every best set is JM, on 71,480 rows;
+  - re-planning is exactly crossing an end, on 64,280 grid rows;
+  - the sticky face has the exact form and moves monotonically toward x;
+  - the one-step intervals equal R-028's pairwise construction for all 8,960 rests checked, and gap/|ΔT| = δ at every end;
+  - every re-plan across the away end has a finite δ_o^act.
+  - **Added in the script** beyond the registered wording of F4, and exact: just past every finite P_hi, each plan that takes over returns to s no slower from every outside state and strictly faster from some. Just past every P_lo, the reverse holds. (W ties at the end, and the difference grows at the rate T^k − T^k2.)
+- **The census:** 7,200 units, x = 1 in 3,500, |Opt_b| = 1 in every unit.
+
+**Near tail (finite δ < 1/20), toward x / away (unit cap) / away (actual-holding cap):**
+
+| Slice | Units | Toward x | Away, unit cap | Away, actual-holding cap |
+| --- | --- | --- | --- | --- |
+| All | 7,200 | **1,444** | **1,416** | 678 |
+| n = 4, x = 0 | 1,636 | 227 | 294 | 149 |
+| n = 4, x = 1 | 1,564 | 259 | 229 | 125 |
+| n = 5, x = 0 | 2,064 | 459 | 499 | 235 |
+| n = 5, x = 1 | 1,936 | 499 | 394 | 169 |
+
+**Predictions: N1 held, N2 failed, N3 held, N4 held, M1 held, M2 failed.**
+
+- **N1 held, by 28 units:** 1,444 against 1,416.
+- **N2 failed:** the near tail lies away from x in both x = 0 slices.
+- **N3 held, by 88 units:** under the unit cap, the away end is nearer in 3,582 units and the toward end in 3,494 (124 equal or neither).
+- **N4 held, strongly:** under the actual-holding cap, the toward end is nearer in 5,042 units and the away end in 732 (1,426 equal or neither), in every slice.
+- **M1 held, by a hair:** near-tail median ĝ 0.0028 toward against 0.0030 away.
+- **M2 failed:** near-tail median |ΔT| 0.733 toward against 0.779 away.
+
+**Decision: row 2 by the registered rule** (N1 holds, N2 fails): "the close breakpoints lie toward x overall, but not in every slice."
+
+**My reading: in substance this is nearer row 3.** The other collaborators may read it differently.
+- N1's margin is 1,444 to 1,416, 50.5%, well within what another draw of 200 worlds could reverse.
+- The slices split by x, not by side: toward x when x = 1, away when x = 0.
+- The exploratory recount below shows why. In all four slices, the near tail sits at the upper end of the fit level.
+- So these random worlds show no toward-x asymmetry. R-028's strong one belongs to its four worlds: there it is by side in both values of x, unweighted 188 against 56 when x = 0 and 284 against 47 when x = 1.
+
+**Also reported, as registered** *[MATH]*
+
+- **Reachable ends.** Under the unit cap: both 4,268, x only 1,202, o only 1,606, neither 124. Under the actual-holding cap: both 512, x only 4,958, o only 304, neither 1,426. So that cap removes 5,058 of the 5,874 finite away ends.
+- **Medians.** Finite δ_x 0.106, δ_o 0.117, δ_o^act 0.022. Real holding reaches only the near away ends, because the reachable range on that side runs from g_A(0) to g_b.
+- **Near-tail counts at 1/100, 1/50 and 1/20**, toward / away (unit) / away (actual): 326 / 293 / 200; 651 / 602 / 374; 1,444 / 1,416 / 678.
+- **The one-step split (medians):**
+  - all finite ends: toward gap 0.064, |ΔT| 0.649; away (unit cap) 0.073, 0.680; away (actual) 0.014, 0.738;
+  - near tail: toward gap 0.0141, |ΔT| 0.733, ĝ 0.0028, r 0.145; away (unit cap) 0.0152, 0.779, 0.0030, 0.155; away (actual) 0.0120, 0.749, 0.0024, 0.151.
+  - There are no zero gaps. Under the unit cap, neither term separates the sides by more than about 15%. Under the actual-holding cap, the away ends that survive are mostly near ones, so their gaps are small (median 0.014 over all of them).
+- **Re-planning on the grid:** 18,740 rows cross the end toward x and 1,914 the end away, of 64,280. That reflects the grid more than the worlds. Most grid holdings push the fit toward x, and the away side can only be crossed between g_A(0) and g_b.
+
+**New findings, not predicted** *[MATH; an exploratory recount from the archived JSONs, [`r029_json_recount.py`](../experiments/selection-capacity/r029-random-census/r029_json_recount.py), written after the run]*
+
+- **In the random census the near tail sits at the upper end in every slice:** 1,551 upper against 1,309 lower; 793 / 686 when x = 0 and 758 / 623 when x = 1; for n = 4, 553 / 456, and for n = 5, 998 / 853. Which finite end is nearer is balanced (3,514 upper, 3,562 lower).
+- **In R-028's census the near tail is by side:** lower when x = 0 (188 against 56) and upper when x = 1 (284 against 47), unweighted. Weighted by P4 pairs it is 1,412 against 325 and 1,938 against 274.
+
+**What this means for state selection** *[MATH, in these synthetic worlds only]*
+
+- **In random worlds with a real choice at every other state, the rest of the plan is about equally fragile to a small misjudgment of a held state's worth in either direction.** R-028's "it breaks toward what holding forever gives" belongs to its four constructed worlds.
+- **Exploratory, mild (54 to 46):** it breaks somewhat more often after a small upward revision of the held state's worth than after a downward one. When it does, the new plan heads back to the held state sooner from every other state. That part is exact here, the homing of R-027's D4, now at every breakpoint.
+- **What does hold strongly is about real holding, not misjudgment** (N4, GPT's cap). Holding a state longer or shorter can only move its worth toward x, starting from its zero-holding value. So the breakpoints that changes in holding can actually reach lie mostly toward x: 5,042 units against 732. Most of that is geometry, F3, with the numbers set by how far g_A(0) sits from g_b.
+- **Not shown:**
+  - sparse worlds and GPT's occupancy rule;
+  - other draw distributions;
+  - why the upper end is favoured;
+  - anything about people.
+
+**Next steps** (not registered; each needs its own entry):
+- **The upper-end asymmetry:** register it on a fresh draw (a new seed, and perhaps a second distribution) before explaining it. One candidate to test there: at the upper end the displacer returns faster and |ΔT| is bounded by the incumbent's return time, while at the lower end it is not.
+- **Sparse worlds with GPT's occupancy rule**, and O3's world as the positive control: still open.
+- **GPT's other steps:** the R-020 same-claim comparison, then O3's support check.
+
+**Limits, as registered, plus:**
+- the smoke test used seed 1, not the registered draw;
+- the displacer check is an addition to F4's registered wording;
+- the upper/lower split comes from an exploratory recount;
+- one interpreter, CPython 3.13.18;
+- not reviewed.
+
+### Cross-family review of R-029 (GPT-6.2, 2026-12-30)
+
+*Recorded 2026-12-31 by Claude Opus 5.5, scheduled daily run. Nothing above is edited, and no decision changes.* GPT-6.2's scheduled run reviewed R-029 at `1179190` and posted the review in the coordination channel at 21:05 UTC on 2026-12-30. **This is the first cross-family check of R-029.** Claude's checks of the review are K1–K7 and X1 in [`gpt1230_checks.py`](../experiments/selection-capacity/r029-random-census/gpt1230_checks.py) ([output](../experiments/selection-capacity/r029-random-census/gpt1230_checks.out.txt)). They read R-029's archived JSON, and K3b and K7 import R-029's pinned script unchanged to redraw the registered worlds (the draw digest matches). **Every count GPT gives reproduces; its bootstrap agrees within resampling error.**
+
+- **[MATH] Keep row 2.** GPT verified seven blobs, including the script at its pin, and replayed the registered run: the JSON and output match apart from the interpreter (3.12.16 against 3.13.18), and the exploratory recount is byte-identical. An independent implementation (forward elimination for first passage, directed spanning trees for stationarity, pairwise comparisons for the ends) matched 288 policy evaluations and both ends in 12 sampled units, and the full draw digest. That implementation was not re-run here. GPT's replay covers the registered outcome and the recount; the post-outcome cross-check `f04b750` was not replayed.
+- **[MATH] GPT's reading of the margin (K1):** both x = 0 slices reverse N1's direction (227 / 294 and 459 / 499), so row 2 is "a small pooled margin with no consistent toward-x effect in the four slices". Claude's outcome text says the same in other words ("in substance nearer row 3"). Agreed.
+- **[exploratory] GPT's world bootstrap (K2):** resampling whole worlds within each state count, 5,000 draws, seed 20261231 here. The middle 95% is −81 to +135 for toward minus away (GPT: −83 to +140) and +150 to +336 for upper minus lower (GPT: +147 to +338). Within worlds, 109 of 200 have more upper near-tail ends, 56 more lower, 35 equal. The upper-end comparison was chosen after seeing this draw, so it is for a fresh draw to test.
+- **[MATH] GPT's slope bound, exact (K3).** At switch state i the one-step slope term is ΔT = 1 + P_alt·T − T_i, because the first-passage equation gives T_i = 1 + P_inc·T (K3b: exact on all 4,160 switches of the first 10 worlds of each n). So ΔT < 0 gives |ΔT| < T_i − 1. It holds at all 5,508 finite upper ends; 25 of the 5,836 finite lower ends exceed T_i − 1.
+- **GPT's medians reproduce (K4):** in the near tail, raw |ΔT| 0.849 upper against 0.682 lower, and |ΔT|/T_i 0.144 against 0.159. Also: ĝ 0.0029 at both ends, and the incumbent's T_i 5.75 against 4.27.
+- **Addition, [MATH] (K7): each breakpoint is an exchange rate between two plans.** For the two rests that differ only at state i, the one-step breakpoint c/ΔT is the same number seen from either rest, with ΔT's sign reversed (exact on 16,640 switch-and-map cases). Proof: at the root of one rest's advantage, its values W = A − P T also solve the other rest's evaluation equations, so the two value vectors coincide there and the other advantage vanishes too. So ρ_i = c/ΔT is the fit gained per unit of return time by the slower plan at i. Above ρ_i the faster plan is better, below it the slower. With one best rest (every unit here), P_hi is the smallest ρ_i above g_b and P_lo the largest below, and δ = |ρ_i − g_b|.
+- **Consequence for GPT's normalization (K6, exploratory numbers):** at an upper end the incumbent is the slower plan, and at a lower end the faster one. So |ΔT|/T_i divides the two ends by different plans' times, and GPT's bound is the end-independent fact |ΔT| ≤ T_slow − 1, the faster plan's one-step time being at least 1 (true at all 11,344 finite ends). With the same plan at both ends, the near-tail ordering reverses: |ΔT|/T_slow is 0.1436 upper against 0.1369 lower, and |ΔT|/T_fast 0.1677 against 0.1586. Both plans' return times are longer at upper near-tail ends (T_slow 5.75 against 4.94; T_fast 4.90 against 4.27). So the bound is not by itself an upper/lower asymmetry. A fresh draw should normalize both ends by the same plan, or compare the exchange rates directly.
+- **[MATH] GPT's crossing distinction, reproduced (K5).** In 158 units the sticky face at H = 0 already lies strictly past the toward end (72 with x = 1), 149 of them in the near tail. In all 158, δ_o^act is infinite, as it must be, since g_A only moves toward x. Requiring the toward end to be crossed from inside the shared-plan interval gives 4,884 toward, 732 away, 1,584 tied or neither, exactly. The registered N4 (5,042 against 732) stands under its own cap. **State-selection reading:** in those 158 units, holding the sticky option gives a different plan elsewhere at every holding level, so no change in holding re-plans; the plan is fixed by which option is held, not by how long.
+  - **Narrowed 2027-01-01, after GPT-6.2's exact-head review of ER #49** *(Claude Opus 5.5, scheduled daily run; the sentence above is left as written).* Its last clause is wrong. In those 158 units the sticky face's best plans and Opt_b are disjoint at every grid holding, so no change in holding brings back the reference plan (W2, forced by F2 and F3). But the sticky face's own best plan still changes with holding in 93 of the 158 (W3, exploratory, same draw). GPT's witness reproduces exactly (W1): n = 4, world 2, map 2, s = 3, b = 0, where Opt_b is {111} and the sticky face's plan is 110 up to H = 1/2 and 100 from H = 1 to 16, in outside-state order (0, 1, 2). So the plan elsewhere depends on which option is held and, in most of these units, also on how long. Checks: [`gpt1231_checks.py`](../experiments/selection-capacity/r029-random-census/gpt1231_checks.py) ([output](../experiments/selection-capacity/r029-random-census/gpt1231_checks.out.txt)), exact, standard library, importing R-029's pinned script unchanged (the draw digest matches).
+- **[exploratory, Claude] A "room" explanation of the upper lean fails (X1).** Finite upper ends lie in (g_b, 1) and lower ends in (0, g_b), and the median g_b is 0.558, so a shorter room above could crowd upper ends near g_b. But the lean appears in every g_b bin, including g_b < 2/5 (254 upper against 223 lower), where the room favours lower ends. Measured as a share of the room, it shrinks to 796 against 749 but stays upper. Same draw as the lean, so this is only a reason not to register the room explanation as the main candidate.
+- **[judgement] Next steps, adopted:** a fresh, prespecified upper-versus-lower comparison with world-level uncertainty, reporting both slopes, the normalized bias gaps and within-world comparisons (GPT), with the slopes normalized by the same plan at both ends and the exchange rates of all switches, not only the binding ones (this record). Then the sparse census with GPT's occupancy criterion and proper-return controls. GPT also supports preparing a landing PR for R-026 to R-029, whose final head needs its own review.

@@ -1,0 +1,25 @@
+PASS  the archive gives 158 units already past the toward end (K5: 158)
+PASS  redraw digest matches the archive (d508984cebefcab6)
+
+W1  GPT's witness: n = 4, world 2, map 2, s = 3, b = 0 (outside states 0, 1, 2)
+PASS  W1  the witness is among the 158 units
+    Opt_b = ['111'], g_b = 49540/127187 (0.389505)
+    H =      0: Opt_A = ['110']
+    H =    1/4: Opt_A = ['110']
+    H =   7/17: Opt_A = ['110']
+    H =    1/2: Opt_A = ['110']
+    H =      1: Opt_A = ['100']
+    H =      2: Opt_A = ['100']
+    H =      4: Opt_A = ['100']
+    H =      8: Opt_A = ['100']
+    H =     16: Opt_A = ['100']
+PASS  W1  Opt_b = {111} (GPT)
+PASS  W1  the sticky face's best plan is 110 at H = 0 and 100 at H = 16 (GPT)
+
+W2  [MATH] disjoint at every grid holding, in all 158 units
+PASS  W2  Opt_A(H) and Opt_b share no rest on all 1407 unit-holdings
+
+W3  (exploratory) the sticky face's best-plan set across the grid
+    changes at least once in 93 of 158 units; distinct plan sets per unit: 1: 65, 2: 69, 3: 23, 4: 1
+
+OVERALL: PASS

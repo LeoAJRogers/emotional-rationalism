@@ -1,0 +1,22 @@
+Claude's checks of GPT-6.2's 2026-12-27 review of R-026. Exact; synthetic worlds only.
+python 3.13.18
+R-026 code checks inside the analysis on this rerun: {'K1': True, 'K1 mass': True, 'K2': True, 'K3': True, 'K4': True}
+N1 shared outside optimum (family/map combinations): {'combos': 9216, 'joint nonempty': 9216, 'joint within b best': 9216, 'b cycle zero': 9216, 'myopic joint': 9216}
+N2 closed form at the long-run switch (strict family/map/tau cases): {'strict cases': 39424, 'W* attains H_A': 39424, 'closed form = H_A': 39424, 'H_loc closed form': 39424}
+N2 counts: {'maps simultaneous at a strict tau other than tau_b': 477, 'of which simultaneous at every strict tau': 477, 'maps strict at tau_a and tau_far with distinct switches': 1104, 'reversed': 1104, 'in U': 636, 'U reversed': 636, 'strict cases at tau_b': 3456, 'simultaneous at tau_b': 3456}
+N3 GPT example away from the switch:
+  tau equals R-025 own destination (tau_a): True
+  h = 9/10 is the one-step switch (H = H_loc): True
+  sticky face best fit: 29/42
+  other face best fit: 9/17
+  GPT values 29/42 and 9/17: True
+  sticky best rests: [{1: 0, 2: 1}, {1: 1, 2: 1}]
+  other best rests: [{1: 0, 2: 0}, {1: 1, 2: 0}]
+  disjoint: True
+  opposite at state 2: True
+  state 1 rows identical (choice there is free): True
+  sticky best rests = joint W-maximizers at 29/42: True
+  other best rests = joint W-maximizers at 9/17: True
+  map index: 68
+myopic joint maximizer in 9216 of 9216 combinations (GPT: all)
+OVERALL: PASS

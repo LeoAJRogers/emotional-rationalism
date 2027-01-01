@@ -1,0 +1,66 @@
+R-026: holding and destination varied independently. Exact (Fractions); synthetic worlds only; no data.
+python 3.13.18
+The sticky option's row at s becomes h_a e_s + (1 - h_a)[tau e_t + (1 - tau) e_u]; tau grid: 0, 1/10, 1/5, 3/10, 2/5, 1/2, 3/5, 7/10, 4/5, 9/10, 1, plus each family's tau_a and tau_b.
+
+Code checks:
+K1 excursion formulas = R-021 solver (F and m), every grid tau, policy and map: True; positive mass everywhere: True
+K2 the control (tau_a) reproduces gpt1226_checks' L1 table (2304 strict maps): True
+K3 R-022's local function on the modified rows agrees, every grid tau: True
+K4 brute force inside and above the band at tau_a and tau_far (9750 evaluations): True
+Forced-outcome checks (a failure is a finding against the registration's derivations):
+  F1 alignment: every strict map simultaneous at H_b: True
+  F2 H_A concave (x = 1) / convex (x = 0) on the grid: True
+  F3 pair comparisons reverse across tau_b: True
+  F4 forced flips at tau_far: True
+  F5 strict at both ends = pure-destination maps, with H_loc = H_b: True
+
+Per family (world, s, a): t, u, tau_a, tau_b, tau_far; strict maps by direction at tau_a / tau_b / tau_far
+  sticky-rev 1/2, s = 0, a = 0: t = 2, u = 1; tau_a 3/10, tau_b 53/60, tau_far 1; amp/counter/simult at tau_a 0/0/0, tau_b 0/0/0, tau_far 0/0/0
+  sticky-rev 1/2, s = 0, a = 1: t = 2, u = 1; tau_a 53/60, tau_b 3/10, tau_far 0; amp/counter/simult at tau_a 175/80/1, tau_b 0/0/384, tau_far 157/82/17
+  sticky-rev 1/2, s = 2, a = 0: t = 0, u = 1; tau_a 3/10, tau_b 53/60, tau_far 1; amp/counter/simult at tau_a 0/0/0, tau_b 0/0/0, tau_far 0/0/0
+  sticky-rev 1/2, s = 2, a = 1: t = 0, u = 1; tau_a 53/60, tau_b 3/10, tau_far 0; amp/counter/simult at tau_a 175/80/1, tau_b 0/0/384, tau_far 157/82/17
+  R007-rev 3/10, s = 0, a = 0: t = 2, u = 1; tau_a 1/4, tau_b 4/7, tau_far 1; amp/counter/simult at tau_a 0/0/0, tau_b 0/0/0, tau_far 0/0/0
+  R007-rev 3/10, s = 0, a = 1: t = 2, u = 1; tau_a 4/7, tau_b 1/4, tau_far 0; amp/counter/simult at tau_a 178/74/4, tau_b 0/0/384, tau_far 143/86/27
+  R007-rev 3/10, s = 2, a = 0: t = 0, u = 1; tau_a 1/4, tau_b 4/7, tau_far 1; amp/counter/simult at tau_a 0/0/0, tau_b 0/0/0, tau_far 0/0/0
+  R007-rev 3/10, s = 2, a = 1: t = 0, u = 1; tau_a 4/7, tau_b 1/4, tau_far 0; amp/counter/simult at tau_a 178/74/4, tau_b 0/0/384, tau_far 143/86/27
+  R007-rev 1/10, s = 0, a = 0: t = 2, u = 1; tau_a 1/4, tau_b 2/5, tau_far 1; amp/counter/simult at tau_a 0/0/0, tau_b 0/0/0, tau_far 80/16/32
+  R007-rev 1/10, s = 0, a = 1: t = 2, u = 1; tau_a 2/5, tau_b 1/4, tau_far 0; amp/counter/simult at tau_a 176/70/10, tau_b 0/0/384, tau_far 141/91/24
+  R007-rev 1/10, s = 2, a = 0: t = 0, u = 1; tau_a 1/4, tau_b 2/5, tau_far 1; amp/counter/simult at tau_a 0/0/0, tau_b 0/0/0, tau_far 80/16/32
+  R007-rev 1/10, s = 2, a = 1: t = 0, u = 1; tau_a 2/5, tau_b 1/4, tau_far 0; amp/counter/simult at tau_a 176/70/10, tau_b 0/0/384, tau_far 141/91/24
+  near-tie 1/20, s = 0, a = 0: t = 2, u = 1; tau_a 1/4, tau_b 2/5, tau_far 1; amp/counter/simult at tau_a 0/0/0, tau_b 0/0/0, tau_far 94/18/16
+  near-tie 1/20, s = 0, a = 1: t = 2, u = 1; tau_a 2/5, tau_b 1/4, tau_far 0; amp/counter/simult at tau_a 178/70/8, tau_b 0/0/384, tau_far 142/92/22
+  near-tie 1/20, s = 1, a = 0: t = 2, u = 0; tau_a 1/2, tau_b 5/9, tau_far 1; amp/counter/simult at tau_a 0/0/0, tau_b 0/0/0, tau_far 89/36/3
+  near-tie 1/20, s = 1, a = 1: t = 2, u = 0; tau_a 5/9, tau_b 1/2, tau_far 0; amp/counter/simult at tau_a 151/81/24, tau_b 0/0/384, tau_far 151/81/24
+  near-tie 1/20, s = 2, a = 0: t = 0, u = 1; tau_a 1/4, tau_b 2/5, tau_far 1; amp/counter/simult at tau_a 0/0/0, tau_b 0/0/0, tau_far 88/16/24
+  near-tie 1/20, s = 2, a = 1: t = 0, u = 1; tau_a 2/5, tau_b 1/4, tau_far 0; amp/counter/simult at tau_a 179/73/4, tau_b 0/0/384, tau_far 144/94/18
+
+Pooled strict maps by direction (amplifying / counter / simultaneous) at each grid tau, all 18 families:
+  tau = 0: 2070 / 1034 / 352 (3456 strict)
+  tau = 1/10: 2092 / 1268 / 352 (3712 strict)
+  tau = 1/5: 2114 / 1500 / 354 (3968 strict)
+  tau = 3/10: 1487 / 1017 / 952 (3456 strict)
+  tau = 2/5: 1757 / 1033 / 154 (2944 strict)
+  tau = 1/2: 1511 / 927 / 506 (2944 strict)
+  tau = 3/5: 1956 / 914 / 202 (3072 strict)
+  tau = 7/10: 2045 / 950 / 205 (3200 strict)
+  tau = 4/5: 2045 / 950 / 205 (3200 strict)
+  tau = 9/10: 1997 / 774 / 173 (2944 strict)
+  tau = 1: 1997 / 774 / 173 (2944 strict)
+  at tau_a (control): 1566 / 672 / 66 (2304 strict)
+  at tau_b (alignment): 0 / 0 / 3456 (3456 strict)
+  at tau_far: 1750 / 887 / 307 (2944 strict)
+
+Strict at both tau_a and tau_far with distinct switches: 1104 maps (simultaneous at tau_far, left out: 0)
+  forced maps (x = 1 counter, or x = 0 amplifying, at tau_a): 468; flipped 468
+  U (x = 1 amplifying, or x = 0 counter, at tau_a): 636; flips 636, non-flips 0
+  U by x: x = 1: flips 310, non-flips 0; x = 0: flips 326, non-flips 0
+  U by world (flips, non-flips): sticky-rev 1/2: 172, 0; R007-rev 3/10: 148, 0; R007-rev 1/10: 130, 0; near-tie 1/20: 186, 0
+  U's non-flips where the sticky face's best rest at tau_far differs from b's: 0 of 0
+  U near side (grid tau strictly between tau_b and tau_a): steady 636 of 636; maps with no near grid point 56
+  median band (later switch over earlier, as stay multipliers, from the registered stay): at tau_a 181121/163540 (1.1075), at tau_far 71/62 (1.1452)
+
+Predictions: P1 held, P2 held, P3 failed, P4 held
+Decision: row 1
+
+OVERALL code checks: PASS
+Forced outcomes as derived: ALL HOLD

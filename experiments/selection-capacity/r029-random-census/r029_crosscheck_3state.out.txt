@@ -1,0 +1,1 @@
+{'A,T': True, 'cycle': True, 'interval': True, 'onestep=pairwise': True} rests compared: 36864

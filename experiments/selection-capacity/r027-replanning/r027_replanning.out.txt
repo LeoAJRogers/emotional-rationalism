@@ -1,0 +1,36 @@
+R-027: re-planning on and off the disagreement band. Exact (Fractions); synthetic worlds only; no data.
+python 3.13.18
+strict cases 39424; simultaneous (left out) 5966; D (distinct switches) 33458
+R-026 code checks inside the analysis on this run: {'K1': True, 'K1 mass': True, 'K2': True, 'K3': True, 'K4': True}
+Code checks: {'C1': True, 'C2': True, 'C3': True, 'C4': True, 'C5': True} (C4 on 3794 cases)
+Forced-outcome checks: {'D1': True, 'D2': True, 'D3': True, 'D4': True, 'D5': True}
+
+Re-planning by theta (H = H_A + theta (H_loc - H_A)): in range / re-planning / rate / out of range; median |g_A - g_b|
+  theta =   -1:  26888 /   584 / 0.0217 / out 6570; median gap 0.01905
+  theta = -1/2:  30269 /   534 / 0.0176 / out 3189; median gap 0.01150
+  theta =    0:  32997 /     0 / 0.0000 / out 461; median gap 0.00000
+  theta =  1/2:  33426 /  1468 / 0.0439 / out 32; median gap 0.01346
+  theta =    1:  33458 /  2234 / 0.0668 / out 0; median gap 0.02680
+  theta =    2:  32299 /  3376 / 0.1045 / out 1159; median gap 0.05095
+
+By world (re-planning / in range at each theta):
+  R007-rev 1/10: -1: 78/5720; -1/2: 120/6570; 0: 0/7136; 1/2: 256/7184; 1: 460/7184; 2: 792/7022
+  R007-rev 3/10: -1: 46/5950; -1/2: 60/6744; 0: 0/7350; 1/2: 260/7410; 1: 404/7412; 2: 672/7228
+  near-tie 1/20: -1: 204/9198; -1/2: 156/10323; 0: 0/10985; 1/2: 268/11044; 1: 518/11044; 2: 936/10877
+  sticky-rev 1/2: -1: 256/6020; -1/2: 198/6632; 0: 0/7526; 1/2: 684/7788; 1: 852/7818; 2: 976/7172
+
+By x (re-planning / in range at each theta):
+  0: -1: 293/13604; -1/2: 257/15373; 0: 0/16582; 1/2: 761/16776; 1: 1139/16778; 2: 1738/16107
+  1: -1: 291/13284; -1/2: 277/14896; 0: 0/16415; 1/2: 707/16650; 1: 1095/16680; 2: 1638/16192
+
+By direction (re-planning / in range at each theta):
+  amplifying: -1: 339/15358; -1/2: 371/18739; 0: 0/21467; 1/2: 1435/21896; 1: 2177/21928; 2: 3159/21928
+  counter: -1: 245/11530; -1/2: 163/11530; 0: 0/11530; 1/2: 33/11530; 1: 57/11530; 2: 217/10371
+
+Captured share at theta = 1/2, re-planning cases: n = 1468; min / q1 / median / q3 / max = ['0.3092', '0.6989', '0.8639', '0.9179', '0.9991']
+  long run prefers (re-planning cases at theta = 1/2): sticky 706, other 762
+P4 pairs in range at theta = +-1/2: 30269; re-planning at the lower holding 404, at the higher 691
+Predictions: P1 held, P2 held, P3 held, P4 failed
+Decision: row 1
+OVERALL code checks: PASS
+Forced outcomes as derived: ALL HOLD

@@ -1,0 +1,8 @@
+pair-weighted nearer: {'x': 10148, 'o': 13458, 'eq': 6663} reach: {'both': 1901, 'x only': 8768, 'o only': 12978, 'neither': 6622}
+both finite, nearer: {'x': 1380, 'o': 480, 'eq': 41}
+median finite delta_x 0.08571428571428572 10669 ; delta_o 0.23809523809523808 14879
+replan higher/lower from maps: 691 404
+matches script: True
+share of finite deltas below 1/100: toward x 314/10669, away 28/14879
+share of finite deltas below 1/50: toward x 704/10669, away 162/14879
+share of finite deltas below 1/20: toward x 3350/10669, away 599/14879

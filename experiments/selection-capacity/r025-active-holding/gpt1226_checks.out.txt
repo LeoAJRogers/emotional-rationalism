@@ -1,0 +1,37 @@
+Claude's checks of GPT-6.2's 2026-12-26 review of R-025. Exact (Fractions); synthetic worlds only; no data.
+python 3.13.18
+
+L0 [code] excursion formulas = R-021 solver (F and m), 61440 cases (world, map, policy, state): True
+
+L1 [MATH] strict maps: 2304; long run first 1566, one-step first 672, simultaneous 66  (GPT: 2,304; 1,566 / 672 / 66)
+   by world (long run first / one-step first / simultaneous): sticky-rev 1/2: 350/160/2; R007-rev 3/10: 356/148/8; R007-rev 1/10: 352/140/20; near-tie 1/20: 508/224/36  (GPT: 350/160, 356/148, 352/140, 508/224)
+   by x: x = 1: 817/307/28; x = 0: 749/365/38
+   smallest long-run switch multiplier k_A: 44/43 (1.0233) (above 1: nothing parts at lam = 0)
+   map by map against R-025's archived lambda_loc, lambda_A and direction (2238 maps; simultaneous maps have no self parting there): True
+
+L2 [MATH] long run first (1566 maps): median k_A 15239/9894 (1.5402), median k_loc 2 (2.0000), median paired k_loc/k_A 40/31 (1.2903)  (GPT: 1.540, 2.000, 40/31)
+   one-step first (672 maps): median k_loc 7/4 (1.7500), median k_A 337/190 (1.7737), median paired k_A/k_loc 72/65 (1.1077)
+   all 2238 maps with distinct switches: median ratio of the later switch to the earlier 874/721 (1.2122)
+
+L3 [MATH] one-state lemma, 12 forced-zero families, grid lam, every map and rest:
+   both options give the same excursion terms (y, E, L): True
+   strict local preference => the myopic option is weakly long-run better: True (102400 cases)
+   local ties with rows that differ: 53248; of them the long run is strict in 50784; there the longer hold wins exactly when x = 1: True
+   reversing worlds: every outer row enters state 1 with one chance: True; base mass at state 1 by world: sticky-rev 1/2 ['7/17'], R007-rev 3/10 ['3/7'], R007-rev 1/10 ['3/7']
+   order within the sticky state-1 group kept at every grid lam: True
+
+L4 [MATH] x = 0 limit: 4608 cases (18 all-empty); a long-run best on the other face is myopic in all: True (failures 0)  (GPT: 4,608; 18; all)
+   exploratory: one-state restrictions of the four worlds (state, fixed option, map): 12288; without a myopic long-run best: 0
+
+L5 [MATH] x = 1 limit:
+   informative states: the two options differ only by moving mass between staying and one other state: True
+   (1 - F)/m = unfitting moves per excursion / (H_a + 1) on the sticky face: True
+   limit partings by the excursion ranking = R-025's archived limit partings, every family: True
+   parting outside masks the same for all four choices of phi(s): True
+   masks per choice: sticky-rev 1/2 s=0 a=0: 13; sticky-rev 1/2 s=0 a=1: 13; sticky-rev 1/2 s=2 a=0: 13; sticky-rev 1/2 s=2 a=1: 13; R007-rev 3/10 s=0 a=0: 13; R007-rev 3/10 s=0 a=1: 13; R007-rev 3/10 s=2 a=0: 13; R007-rev 3/10 s=2 a=1: 13; R007-rev 1/10 s=0 a=0: 13; R007-rev 1/10 s=0 a=1: 13; R007-rev 1/10 s=2 a=0: 13; R007-rev 1/10 s=2 a=1: 13; near-tie 1/20 s=0 a=0: 13; near-tie 1/20 s=0 a=1: 13; near-tie 1/20 s=1 a=0: 0; near-tie 1/20 s=1 a=1: 0; near-tie 1/20 s=2 a=0: 24; near-tie 1/20 s=2 a=1: 24
+   total 920 (GPT: 230 per choice, 920)
+   per family, the four choices of phi(s) fall in R-025's cases as 2 strict + tied + never-open (a = 1) or 2 sticky-myopic + tied + never-open (a = 0): True
+   limit partings by case: never-open 230, strict 230, tied 230, x1 sticky myopic 230
+   same parting masks for both options: sticky-rev 1/2 s=0: True, sticky-rev 1/2 s=2: True, R007-rev 3/10 s=0: True, R007-rev 3/10 s=2: True, R007-rev 1/10 s=0: True, R007-rev 1/10 s=2: True, near-tie 1/20 s=0: True, near-tie 1/20 s=1: True, near-tie 1/20 s=2: True
+
+L6 [code] R-025 rerun: exit 0; JSON byte-identical: True; stdout identical: True
