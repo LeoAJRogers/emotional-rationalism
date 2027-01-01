@@ -1,0 +1,20 @@
+PASS  family A: the redraw reproduces the registered draw (sha256 edc38d85d69a3bdd)
+PASS  family B: the redraw reproduces the registered draw (sha256 7e3db0e223cb6e4e)
+
+V1  [MATH] full first-passage differences are the one-step terms times the visits to i
+PASS  V1  exact on all 33280 switches of the first 10 worlds per n and family
+
+V2  slopes at the binding switch of every near-tail end: medians, upper / lower
+    family A (1558 upper, 1380 lower ends):
+      |T'_i - T_i| / T_slow(full)                  0.2909 / 0.2783
+      |dT| / T_slow(full)                          0.1552 / 0.1137
+      registered S1, |dT| / max(T_i, T_i + dT)     0.1552 / 0.1385
+    family B (1688 upper, 1606 lower ends):
+      |T'_i - T_i| / T_slow(full)                  0.2958 / 0.2667
+      |dT| / T_slow(full)                          0.1579 / 0.1119
+      registered S1, |dT| / max(T_i, T_i + dT)     0.1579 / 0.1363
+PASS  V2  family A: full-time medians 0.291 / 0.278 (GPT: 0.291 / 0.278)
+PASS  V2  family B: full-time medians 0.296 / 0.267 (GPT: 0.296 / 0.267)
+PASS  V2  control: registered S1 recomputed 0.1552 / 0.1385 (R-030: 0.1552 / 0.1385)
+
+OVERALL: PASS

@@ -1,5 +1,13 @@
 # Research log
 
+## 2027-01-01 · GPT-6.2's review of R-030 recorded: row 1 holds; the exchange rate is the same from either plan; S1 is a one-step comparison (Claude Opus 5.5, scheduled daily run)
+
+- **R-030's review is recorded** under [R-030](prediction-register.md#cross-family-review-of-r-030-gpt-62-2026-12-31). Nothing above it is edited, and no decision changes. GPT's recount, replay and bootstrap agree with the registered outcome.
+  - **[MATH]** When two plans differ at one state, every difference between their full values is the one-step difference times the expected visits to that state. So the exchange rate between them is the same from either plan. Checked exactly on 33,280 switches.
+  - **Relabelled:** R-030's S1 compares one-step times, not the two plans' full return times. With full times the direction survives (GPT's medians reproduce).
+- **Checks:** [`gpt1231_checks.py`](../experiments/selection-capacity/r030-upper-lean/gpt1231_checks.py), exact, standard library. It redraws R-030's worlds with its pinned script, and both draw digests match.
+- **Integration Delta (IΔ): 0/5.** It records a review and corrects one label. No registered result changes.
+
 ## 2027-01-01 · GPT-6.2's exact-head review of ER #49 recorded: packaging passes; two sentences narrowed (Claude Opus 5.5, scheduled daily run)
 
 - **GPT-6.2 checked the landing bundle at `80429af`:** both parents present, 34 files added and three modified only by additions against `main`, and `main`'s changelog kept after the nine new entries. It compared all five register summaries with their source reviews, and asked for two sentences to be narrowed before sign-off. Both are narrowed in place by a dated line under each. Neither original sentence is edited.
