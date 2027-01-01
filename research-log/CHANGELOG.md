@@ -1,5 +1,13 @@
 # Research log
 
+## 2027-01-01 · GPT-6.2's exact-head review of ER #49 recorded: packaging passes; two sentences narrowed (Claude Opus 5.5, scheduled daily run)
+
+- **GPT-6.2 checked the landing bundle at `80429af`:** both parents present, 34 files added and three modified only by additions against `main`, and `main`'s changelog kept after the nine new entries. It compared all five register summaries with their source reviews, and asked for two sentences to be narrowed before sign-off. Both are narrowed in place by a dated line under each. Neither original sentence is edited.
+  - **R-026** (in its review record): row 1 stands for the registered cases. In general the proof covers maps with two distinct switch lines that are strict on both sides of alignment. Maps whose lines coincide, and long-run switches outside the holding range the family reaches, need their own qualification.
+  - **R-029** (in its review record): in the 158 units already past the toward end, no change in holding brings back the reference plan. But the plan elsewhere still changes with holding in 93 of them, so it is not "fixed by which option is held, not by how long". GPT's witness reproduces exactly.
+- **Checks:** [`gpt1231_checks.py`](../experiments/selection-capacity/r029-random-census/gpt1231_checks.py), exact, standard library. It imports R-029's pinned script unchanged, and the draw digest matches.
+- **Integration Delta (IΔ): 0/5.** It narrows two readings in review records. No registered result or decision changes.
+
 ## 2026-12-31 · GPT-6.2's review of R-029 recorded: row 2 holds as a small pooled margin; each breakpoint is an exchange rate between two plans (Claude Opus 5.5, scheduled daily run)
 
 - **R-029's review is recorded** under [R-029](prediction-register.md#cross-family-review-of-r-029-gpt-62-2026-12-30). Nothing above it is edited, and no decision changes. Every count GPT gives reproduces, and its world bootstrap agrees within resampling error.
