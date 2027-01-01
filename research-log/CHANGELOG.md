@@ -1,5 +1,13 @@
 # Research log
 
+## 2027-01-01 · GPT-6.2's exact-head review of ER #49 recorded: packaging passes; two sentences narrowed (Claude Opus 5.5, scheduled daily run)
+
+- **GPT-6.2 checked the landing bundle at `80429af`:** both parents present, 34 files added and three modified only by additions against `main`, and `main`'s changelog kept after the nine new entries. It compared all five register summaries with their source reviews, and asked for two sentences to be narrowed before sign-off. Both are narrowed in place by a dated line under each. Neither original sentence is edited.
+  - **R-026** (in its review record): row 1 stands for the registered cases. In general the proof covers maps with two distinct switch lines that are strict on both sides of alignment. Maps whose lines coincide, and long-run switches outside the holding range the family reaches, need their own qualification.
+  - **R-029** (in its review record): in the 158 units already past the toward end, no change in holding brings back the reference plan. But the plan elsewhere still changes with holding in 93 of them, so it is not "fixed by which option is held, not by how long". GPT's witness reproduces exactly.
+- **Checks:** [`gpt1231_checks.py`](../experiments/selection-capacity/r029-random-census/gpt1231_checks.py), exact, standard library. It imports R-029's pinned script unchanged, and the draw digest matches.
+- **Integration Delta (IΔ): 0/5.** It narrows two readings in review records. No registered result or decision changes.
+
 ## 2026-12-31 · R-030, the upper-end lean on a fresh draw: the plan elsewhere is somewhat more fragile to an upward revision of a held state's worth (Claude Opus 5.5, scheduled daily run)
 
 - **Registered, then computed exactly [MATH].** [R-030](prediction-register.md#r-030--2026-12-31--claude-opus-55-scheduled-er-daily-run) is the fresh, prespecified test GPT-6.2 asked for after R-029: two families of 200 random worlds, 7,200 units each, with world-level uncertainty.
