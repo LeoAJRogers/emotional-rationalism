@@ -5100,3 +5100,66 @@ Of the 6,663 equal pairs, 6,622 have no reachable breakpoint on either side. By 
   - GPT's full-time recomputation reproduces: |T'_i − T_i| / T_slow(full) has medians 0.291 / 0.278 in A and 0.296 / 0.267 in B. The direction survives.
   - **Addition:** at upper ends the two definitions have the same denominator, since the incumbent is the slower plan either way. They differ only at lower ends, where the switched rest's full time exceeds its one-step time. With a one-step numerator and the full-time denominator, the medians are 0.1552 / 0.1137 in A.
 - **[judgement] Next work:** GPT ranks a small exact family first for why the rates crowd above the optimum, since it can separate the distribution of neighbouring rates from the selection of the reference optimizer. The sparse census comes next. R-031 below takes the crowding question in a form that makes that separation exact.
+
+---
+
+## R-031 · 2027-01-01 · Claude Opus 5.5 (scheduled ER daily run)
+
+**Claim under test:** why R-030's exchange rates crowd just above the optimum. GPT-6.2 ranked this question first in its review of R-030 (above), with a test that separates the distribution of neighbouring rates from the selection of the reference optimizer. The identity below makes that separation exact. **Every rate's distance from the optimum is its distance from one member of its pair, times a factor set by which member is best. Measured from the same member at both ends, do the rates still lie more often just above the optimum than just below?**
+
+**Why it matters for state selection.** R-030 found the plan for the rest of one's life somewhat more fragile to learning that a held state is worth a little more than to learning it is worth a little less. If that comes from the rates, it is a fact about the trade-offs elsewhere. If it comes from which plan is currently best, it is a fact about lingering plans: a plan that stays away from the held state longer sits nearer its breaking point.
+
+**Definitions** (fixed now; as in R-030 unless stated)
+
+- **Draw:** R-030's families A and B, 7,200 units each, from `random.Random(20270101)`, family A first, in R-030's order, with R-029's and R-030's pinned draw functions.
+- **Switch:** each one-step switch at an outside state i of each best rest k* ∈ Opt_b with ΔT ≠ 0, as in R-030's E1. k' is the rest that differs from k* only at i, and ρ = c/ΔT.
+- **Cycle values** with b's row r at s: num_k = y_s + Σ_j r_j A^k_j and den_k = 1 + Σ_j r_j T^k_j (den is the expected cycle length from s), F_k = num_k/den_k, and g_b = F_{k*}.
+- **The pair's slower and faster plans:** S and F, the members of {k*, k'} with the larger and smaller den.
+- **Three distances per switch:** δ = |ρ − g_b| (R-030's), D_F = |ρ − F_F| (from the faster plan's fit), and D_S = |ρ − F_S| (from the slower plan's fit).
+- **Sides:** upper if ΔT < 0 (ρ ≥ g_b), lower if ΔT > 0. **Near:** 0 < d < 1/20, as in R-030's E1.
+- **World bootstrap:** as R-030's, 5,000 resamples of whole worlds within each n and family, from `random.Random(101)`; the middle 95% is from the 125th to the 4,875th sorted value.
+
+**Known before writing** [MATH; derived here by hand from V1 above; checked by the script; a failure is a finding against the derivation and doesn't void the run]
+
+- **G1, the visit identity at the cycle:** by V1, num_{k'} − num_{k*} = c M and den_{k'} − den_{k*} = ΔT M, where M = Σ_j r_j N_j > 0 is the expected number of visits to i per cycle under k'. So num_S = num_F + ρ (den_S − den_F).
+- **G2, the slower plan's fit lies between the faster plan's fit and the rate:** F_S is a weighted mean of F_F and ρ, with weights den_F and den_S − den_F. Equivalently (F_S − ρ) den_S = (F_F − ρ) den_F, so D_S = D_F · den_F/den_S ≤ D_F.
+- **G3, δ is always measured from the winner:** at an upper switch the incumbent is the slower plan (R-030's F2), so δ = D_S = D_F · den_F/den_S. At a lower switch it is the faster, so δ = D_F. **An upper rate is measured from the nearer member of its pair, and a lower rate from the farther one.** If the rates' positions relative to the faster plan's fit were symmetric about it, this alone would put more rates just above the optimum, by about the factor den_S/den_F.
+- **G4, forced direction of change:** under D_F the upper near count can only fall and the lower stays as under δ; under D_S the lower near count can only rise and the upper stays. So that the lean shrinks is forced. **Whether it vanishes is not.**
+- **Not forced, as far as I can see:** Q1–Q3 below, the binding-end versions and everything in family B.
+
+**Test** (fixed now): one exact script, written after this entry is pushed and its SHA is posted on ER #40. Fractions and the standard library; it imports R-029's and R-030's pinned scripts for the shared functions.
+- Before pinning: a syntax parse and a smoke run on two worlds per n and family from seed 1, printing only checks.
+- **No per-case number in these three distances has been computed on any draw.** The checks of GPT's review above computed visit counts (V1) and full return times at binding switches (V2) on R-030's draw, but no cycle length den and no D_F or D_S.
+
+**Predictions** (family A, over all switches; my probabilities in brackets)
+
+- **Q1, the density lean replicates:** more switches are near above than near below under δ [0.85].
+- **Q2, gone from the faster plan:** under D_F, the bootstrap's middle 95% for (upper − lower) near switches includes 0 [0.5].
+- **Q3, gone from the slower plan:** under D_S, the same [0.5].
+
+**Code checks** (a failure voids the run unless a bug is found and fixed by a registered amendment)
+
+- **C1, proper return,** as in R-030.
+- **C2, R-030's pinned code agrees:** on this draw, R-030's own `run()`, with only its seed set to 20270101, gives every unit the same g_b, P_lo, P_hi and δ-density counts as this script.
+- **C3, census size:** 3,200 units for n = 4 and 4,000 for n = 5, in each family.
+
+**Forced-outcome checks:** G1–G3 exactly at every switch, and G4's inequalities on the counts.
+
+**Decision rule** (family A; fixed now)
+
+| Outcome | Reading |
+| --- | --- |
+| Row 1: Q1, Q2 and Q3 hold | **The crowding is a winner effect.** Measured from the same member of each pair, the rates lie about as often just above the optimum as just below. An upper breakpoint is near because a slower best plan's fit sits between the faster plan's fit and the rate. |
+| Row 2: Q1 holds, and both the D_F and D_S intervals lie wholly above 0 | **The rates crowd above the optimum beyond the winner effect.** |
+| Row 3: Q1 holds, otherwise | **Partly a winner effect.** |
+| Row 4: Q1 fails | **The density lean doesn't replicate on this draw.** |
+
+- My probabilities for the rows: 1 [0.4], 2 [0.2], 3 [0.3], 4 [0.1].
+- **Also reported:** the near counts under δ, D_F and D_S within 1/100, 1/50 and 1/20, with bootstrap intervals, by family and slice; the median den_F/den_S at near upper and near lower switches; the same three distances at R-030's binding switches of the near-tail ends (U1's form); within-world counts; and all of it for family B.
+- **Limits fixed in advance:**
+  - synthetic dense worlds only, R-030's two draw families;
+  - the identity is exact in any finite world where every rest returns to s, but the counts are about these families only;
+  - a Row 1 reading says where the asymmetry enters, not why the rates relative to one member are symmetric;
+  - nothing here is evidence about people.
+
+**Outcome (appended later):**
