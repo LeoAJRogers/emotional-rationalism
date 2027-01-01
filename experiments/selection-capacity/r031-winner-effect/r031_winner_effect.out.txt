@@ -1,0 +1,48 @@
+R-031: is the upper crowding of exchange rates a winner effect?
+draws sha256: A bf87dfb9aaf0f7bc, B c97b98e668c08f9c; switches 51704, G1 solves 5288
+PASS  C1
+PASS  C2
+PASS  C3
+PASS  G1 cycle visit identity
+PASS  G1 M = sum r N
+PASS  G2 mediant
+PASS  G2 between
+PASS  G3 delta from the winner
+PASS  G4 count inequalities
+PASS  cycle = R.cycle
+
+=== Family A: median g_b 0.548; |Opt_b| > 1 in 0 units
+  near switches, upper / lower [bootstrap middle 95% of upper - lower]:
+    within 1/100: delta 344 / 315 [-14, +72];  D_F 278 / 315 [-76, +3];  D_S 344 / 368 [-68, +21]
+    within  1/50: delta 712 / 594 [+57, +182];  D_F 584 / 594 [-67, +48];  D_S 712 / 721 [-73, +57]
+    within  1/20: delta 1800 / 1456 [+232, +463];  D_F 1469 / 1456 [-90, +120];  D_S 1800 / 1744 [-60, +176]
+  slices at 1/20 (upper / lower):
+    n=4, x=0: delta 314 / 260;  D_F 239 / 260;  D_S 314 / 319
+    n=4, x=1: delta 287 / 236;  D_F 236 / 236;  D_S 287 / 295
+    n=5, x=0: delta 604 / 480;  D_F 485 / 480;  D_S 604 / 572
+    n=5, x=1: delta 595 / 480;  D_F 509 / 480;  D_S 595 / 558
+  within worlds at 1/20 (more upper / more lower / equal): delta 110 / 65 / 25;  D_F 86 / 95 / 19;  D_S 89 / 96 / 15
+  median den_F/den_S at near switches (delta < 1/20): upper 0.8408, lower 0.8612
+  R-030's binding ends (U1 form), upper / lower: delta 1573 / 1367;  D_F 1323 / 1367;  D_S 1573 / 1616
+    of the delta near-tail binding ends, still near under: delta 1573 / 1367;  D_F 1323 / 1367;  D_S 1573 / 1367
+
+=== Family B: median g_b 0.294; |Opt_b| > 1 in 24 units
+  near switches, upper / lower [bootstrap middle 95% of upper - lower]:
+    within 1/100: delta 429 / 397 [-14, +79];  D_F 341 / 397 [-102, -10];  D_S 429 / 482 [-104, -3]
+    within  1/50: delta 916 / 804 [+42, +184];  D_F 753 / 804 [-117, +15];  D_S 916 / 961 [-115, +29]
+    within  1/20: delta 2234 / 1970 [+132, +392];  D_F 1854 / 1970 [-240, +7];  D_S 2234 / 2340 [-245, +29]
+  slices at 1/20 (upper / lower):
+    n=4, x=0: delta 609 / 514;  D_F 465 / 514;  D_S 609 / 624
+    n=4, x=1: delta 147 / 162;  D_F 121 / 162;  D_S 147 / 199
+    n=5, x=0: delta 1149 / 992;  D_F 980 / 992;  D_S 1149 / 1157
+    n=5, x=1: delta 329 / 302;  D_F 288 / 302;  D_S 329 / 360
+  within worlds at 1/20 (more upper / more lower / equal): delta 115 / 68 / 17;  D_F 81 / 100 / 19;  D_S 81 / 104 / 15
+  median den_F/den_S at near switches (delta < 1/20): upper 0.8378, lower 0.8582
+  R-030's binding ends (U1 form), upper / lower: delta 1858 / 1751;  D_F 1596 / 1751;  D_S 1858 / 2031
+    of the delta near-tail binding ends, still near under: delta 1858 / 1751;  D_F 1596 / 1751;  D_S 1858 / 1751
+
+Predictions (family A, all switches, within 1/20):
+  Q1: held
+  Q2: held
+  Q3: held
+Decision: row 1

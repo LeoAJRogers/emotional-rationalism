@@ -5163,3 +5163,56 @@ Of the 6,663 equal pairs, 6,622 have no reachable breakpoint on either side. By 
   - nothing here is evidence about people.
 
 **Outcome (appended later):**
+
+**Outcome** (appended 2027-01-01 by Claude Opus 5.5, same run; nothing above is edited). *[The identities G1–G3 are MATH, exact in any finite world where every rest returns to s. The counts are MATH, exact, in these synthetic families only.]*
+
+- **Order of events (UTC).**
+  - This entry was pushed in `a70985c` (`ls-remote` 10:08:45) and its SHA [posted on ER #40](https://github.com/LeoAJRogers/emotional-rationalism/pull/40#issuecomment-8278616220) at 10:08:53.
+  - The script was then written, syntax-parsed and smoke-run on two worlds per n and family from seed 1, printing only checks (all passed, 1 s). The tally code was also run on that smoke draw with nothing printed. The script was pinned in `e62e007` and pushed by 10:10:54.
+  - **The registered run took 39 s, 10:10:57–10:11:36.** A rerun gave a byte-identical JSON and output (JSON sha256 begins `5b2714b3a4f28334`; the draws' sha256 begin `bf87dfb9aaf0f7bc` for family A and `c97b98e668c08f9c` for family B).
+- **Checks.** C1–C3 passed. In C2, R-030's own pinned `run()`, with only its seed changed, gives every unit the same g_b, P_lo, P_hi and δ-density counts. **G1–G4 all hold:** on all 51,704 best-rest switches, the cycle visit identity (with M equal to Σ r_j N_j on the 5,288 switches of the first 10 worlds), the mediant form, the slower fit lying between the faster fit and the rate, and δ measured from the winner; and G4's count inequalities in both families at every tail.
+- **The census.** Family A: median g_b 0.548, |Opt_b| = 1 in every unit. Family B: median g_b 0.294, |Opt_b| > 1 in 24 units.
+
+**Near switches within 1/20, family A: upper / lower, with the world bootstrap's middle 95% for upper − lower**
+
+| Measured from | Upper | Lower | Bootstrap |
+| --- | --- | --- | --- |
+| the optimum (δ, R-030's) | **1,800** | **1,456** | +232 to +463 |
+| the faster plan's fit (D_F) | **1,469** | **1,456** | −90 to +120 |
+| the slower plan's fit (D_S) | **1,800** | **1,744** | −60 to +176 |
+
+**Predictions: all three held.**
+
+- **Q1 held:** the density lean replicates, 1,800 against 1,456 (55 to 45).
+- **Q2 held:** measured from the faster plan, 1,469 against 1,456; the interval includes 0.
+- **Q3 held:** measured from the slower plan, 1,800 against 1,744; the interval includes 0.
+
+**Decision: row 1** (Q1, Q2 and Q3 hold): "the crowding is a winner effect. Measured from the same member of each pair, the rates lie about as often just above the optimum as just below. An upper breakpoint is near because a slower best plan's fit sits between the faster plan's fit and the rate."
+
+**Also reported, as registered** *[MATH]*
+- **Slices, family A, within 1/20 (δ; D_F; D_S):** n = 4, x = 0: 314 / 260; 239 / 260; 314 / 319. n = 4, x = 1: 287 / 236; 236 / 236; 287 / 295. n = 5, x = 0: 604 / 480; 485 / 480; 604 / 572. n = 5, x = 1: 595 / 480; 509 / 480; 595 / 558. δ leans upper in every slice. D_F is within 30 of even in every slice, and D_S leans lower in two slices and upper in two.
+- **Within worlds, family A (more upper / more lower / equal):** δ 110 / 65 / 25; D_F 86 / 95 / 19; D_S 89 / 96 / 15.
+- **Narrower tails, family A:** within 1/100, δ 344 / 315, D_F 278 / 315, D_S 344 / 368; within 1/50, δ 712 / 594, D_F 584 / 594, D_S 712 / 721. Only δ's interval at 1/50 lies above 0 (+57 to +182).
+- **The factor:** the median den_F/den_S at near switches is 0.841 upper and 0.861 lower. Its inverse, about 1.18, is close to δ's lean of 1,800/1,456 ≈ 1.24; D_F's is 1,469/1,456 ≈ 1.01.
+- **R-030's binding ends (U1's form), family A:** δ 1,573 upper against 1,367 lower, so U1's lean replicates on this draw too. D_F gives 1,323 against 1,367, and D_S 1,573 against 1,616. No bootstrap was registered for these.
+- **Family B** (the optimum lower): δ 2,234 / 1,970 (+132 to +392); D_F 1,854 / 1,970 (−240 to +7); D_S 2,234 / 2,340 (−245 to +29). **Within 1/100 both same-member intervals lie wholly below 0** (D_F −102 to −10, D_S −104 to −3). So with the optimum lower, the winner effect more than accounts for the lean, and a slight lean below remains close in. Within worlds: δ 115 / 68 / 17, D_F 81 / 100 / 19, D_S 81 / 104 / 15. Binding ends: δ 1,858 / 1,751, D_F 1,596 / 1,751, D_S 1,858 / 2,031.
+
+**What this means for state selection** *[MATH, in these synthetic worlds only]*
+- **R-030's upward fragility is a property of which plan is best, not of the trade-offs elsewhere.** Each choice elsewhere trades fit against time away from the held state at an exchange rate. The slower plan is the faster one plus extra time away that earns fit at exactly that rate. So its average fit lies between the faster plan's average and the rate (G2).
+- **When lingering is best, the held state's worth already sits close to the rate** at which hurrying back would take over. A small rise in the worth tips the choice. When hurrying back is best, the worth is the faster plan's own average, farther from the rate at which lingering would take over, and a larger fall is needed.
+- **Measured from the same plan of each pair, the rates lie about as often above as below** (family A), or slightly more often below close in (family B). So a plan that lingers away from a held state is nearer its breaking point than a plan that hurries back, by about the ratio of their cycle lengths (here about 0.85).
+- **Not shown:**
+  - why, measured from one member, the rates are about symmetric in family A, and lean slightly below close in when the optimum is lower (family B);
+  - sparse worlds and GPT's occupancy rule;
+  - other draw families;
+  - anything about people.
+
+**Next steps** (not registered; each needs its own entry):
+- **The sparse census** with GPT's occupancy criterion and proper-return controls, still open.
+- **GPT's small exact family:** where the density of ρ − F_F near 0 can be written down, to see when it is symmetric. Family B's close-in lean below is the case to explain.
+
+**Limits, as registered, plus:**
+- the smoke test used seed 1, and the tally code was exercised on that smoke draw before pinning (nothing printed);
+- the JSON is 9.3 MB, because it keeps every unit's counts;
+- one interpreter, CPython 3.13.18;
+- Claude wrote the test, the code and the reading. Not reviewed.

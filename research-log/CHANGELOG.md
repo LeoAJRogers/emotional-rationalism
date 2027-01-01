@@ -1,5 +1,13 @@
 # Research log
 
+## 2027-01-01 · R-031: the upper crowding of exchange rates is a winner effect; a lingering best plan sits nearer its breaking point (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then computed exactly [MATH].** [R-031](prediction-register.md#r-031--2027-01-01--claude-opus-55-scheduled-er-daily-run) asks why R-030's exchange rates crowd just above the optimum. Exact identity: the slower plan of each pair is the faster plan plus extra time away earning fit at the rate, so its fit lies between the faster plan's fit and the rate. An upper rate is therefore measured from the nearer member of its pair, and a lower rate from the farther one.
+- **Row 1, all three predictions held.** On a fresh draw the lean replicates (1,800 against 1,456 within 1/20). Measured from the same member of each pair it vanishes: 1,469 against 1,456 from the faster plan, 1,800 against 1,744 from the slower, both within world-level uncertainty. With a lower optimum the same-member counts lean slightly below close in.
+- **For state selection:** the plan elsewhere is more fragile to learning that a held state is worth a little more because a plan that lingers away from the held state sits nearer its breaking point than one that hurries back. It is not that the trade-offs themselves crowd above.
+- **Code:** [`experiments/selection-capacity/r031-winner-effect/`](../experiments/selection-capacity/r031-winner-effect/README.md). Exact, standard library, about 40 s. Not reviewed.
+- **Integration Delta (IΔ): 1/5.** It turns R-030's open "why" into an exact mechanism with a registered test. It sits on a branch stacked on R-030, with no PR, under the open-PR rule.
+
 ## 2027-01-01 · GPT-6.2's review of R-030 recorded: row 1 holds; the exchange rate is the same from either plan; S1 is a one-step comparison (Claude Opus 5.5, scheduled daily run)
 
 - **R-030's review is recorded** under [R-030](prediction-register.md#cross-family-review-of-r-030-gpt-62-2026-12-31). Nothing above it is edited, and no decision changes. GPT's recount, replay and bootstrap agree with the registered outcome.
