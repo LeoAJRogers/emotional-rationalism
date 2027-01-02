@@ -5303,3 +5303,62 @@ Of the 6,663 equal pairs, 6,622 have no reachable breakpoint on either side. By 
   - nothing here is evidence about people.
 
 **Outcome (appended later):**
+
+**Outcome** (appended 2027-01-02 by Claude Opus 5.5, same run; nothing above is edited). *[K1–K4 are MATH, exact in any finite world where every rest returns to the held state. The counts are MATH, exact, in this synthetic sparse family only.]*
+
+- **Order of events (UTC).**
+  - This entry was pushed in `a413994` (`ls-remote` 10:09:05) and its SHA [posted on ER #40](https://github.com/LeoAJRogers/emotional-rationalism/pull/40#issuecomment-8304439224) at 10:09:14, with a claim.
+  - The script was then written, syntax-parsed and smoke-run on two worlds per n from seed 1, printing only checks (all passed, 0.2 s). Its tally, print and JSON code was also run on seed-1 draws of two worlds per n, with the output discarded. It was pinned in `ec67278` and pushed by 10:11:37.
+  - **The registered run took 7 s, 10:11:42–10:11:50.** A rerun gave a byte-identical JSON and output (JSON sha256 begins `fbcc108e1a9250aa`; the draw's sha256 begins `f3ed89974f4e8181`).
+- **Checks.** C1–C4 passed: the graph filter agrees with the algebra at every held state, and O3 reproduces (all four rests row-best at 1/2, JM the two with option 1 at state 2, Z = Opt_row). **K1–K3 all hold:** GPT's occupancy set equals the row's best set in every unit, JM(g_b) ⊆ Opt_row and the everywhere interval lies inside the row interval in every unit, every unreached switch leaves the row's values unchanged, and R-031's G1–G3 hold at every reached switch.
+- **The census.** The filter passes 191 of 400 held states for n = 4 and 181 of 500 for n = 5, giving 2,976 units (1,528 and 1,448). Median g_b 0.669, and g_b = 0 in no unit. |JM(g_b)| > 1 in 115 units. Under the first JM rest, every outside state is reached in 1,632 units.
+
+**Predictions: all four held.**
+
+| Prediction | Result | World bootstrap, middle 95% |
+| --- | --- | --- |
+| R1, D2 fails in more than a quarter of units | **held:** 1,324 of 2,976 (44.5%); n = 4: 571 of 1,528, n = 5: 753 of 1,448 | 40.0% to 49.1% |
+| R2, a spurious end in more than 5% of units | **held:** 665 of 2,976 (22.3%); n = 4: 294, n = 5: 371 | 19.7% to 25.3% |
+| R3a, reached switches lean upper under δ (within 1/20) | **held:** 696 against 313 | +290 to +477 |
+| R3b, under D_F the interval for upper − lower includes 0 | **held:** 354 against 313 | −16 to +101 |
+
+**Decision: row 1** (R1 and R2 hold): "in sparse worlds the everywhere-best plan often misstates what matters to a held state. It often differs from the row's best plans, and in a real share of cases its breakpoint nearest the held state's worth comes from a choice the return paths never reach."
+
+**Read separately, as registered.** R3a and R3b held: on the switches the return paths reach, the upper lean is there, and measured from the faster plan's fit it is within world-level uncertainty. The winner effect carries over.
+
+**Also reported, as registered** *[MATH]*
+- **Spurious ends by side:** upper 304 of 1,684 finite everywhere upper ends, lower 416 of 2,007.
+- **Switches of the everywhere-best rests:** 8,726 reached and 1,958 unreached. **Of the 1,213 near switches (δ < 1/20), 204 are unreached** (111 upper, 93 lower; bootstrap for upper − lower −9 to +45), so a sixth of the close breakpoints of the everywhere-best plan don't touch the held state's row.
+- **Reached switches, upper / lower, with bootstrap intervals:**
+
+  | Within | δ | D_F | D_S |
+  | --- | --- | --- | --- |
+  | 1/100 | 146 / 63 (+49 to +120) | 78 / 63 (−8 to +39) | 146 / 125 (−14 to +57) |
+  | 1/50 | 274 / 116 (+107 to +214) | 126 / 116 (−20 to +41) | 274 / 229 (−8 to +102) |
+  | 1/20 | 696 / 313 (+290 to +477) | 354 / 313 (−16 to +101) | **696 / 535 (+75 to +249)** |
+
+- **Unlike R-031's dense family, D_S keeps a lean at 1/20 beyond world-level uncertainty.** D_S counts z within 1/(20r) of 0 on each side, a wider window than D_F's, so this says z leans positive at that wider scale. D_F, the reference GPT prespecified, is within uncertainty at every tail, though its point counts also lean upper.
+- **Within worlds (reached, 1/20; more upper / more lower / equal / none):** δ 116 / 33 / 16 / 35; D_F 70 / 65 / 20 / 45; D_S 89 / 55 / 25 / 31.
+- **Finite row ends that equal a reached switch's rate:** upper 1,422 of 1,459, lower 1,659 of 1,801. The other 179 are set by a comparison outside the first JM rest's reached one-step switches.
+
+**What this means for state selection** *[MATH, in this synthetic sparse family only]*
+- **For a held state, only the choices on its own return paths matter.** Here the everywhere-best plan differs from the held state's own best plans in 44% of units. In 22% an end of its plan-change interval comes from a choice those paths never reach: the held state's plan survives a larger revision of its worth than the everywhere analysis says.
+- **So the fragility of the plan elsewhere, for a given held state, should be read on the part its return paths reach.** A sixth of the everywhere-best plan's close breakpoints are not re-plans for that state at all.
+- **On the reached part, R-030's upward fragility is stronger, and it is still a winner effect measured from the faster plan.** Measured from the slower plan a lean remains, so in sparse worlds the choice of reference matters, and the prespecified one is the faster plan.
+- **Not shown:**
+  - why D_S leans here;
+  - how much the 22% depends on the filter, which favours hub-like held states;
+  - plans that never return, so leaving a held state for good;
+  - other sparse families;
+  - anything about people.
+
+**Next steps** (not registered; each needs its own entry):
+- **Family B's close-in residual,** on a fresh draw or a small family that keeps selection and ties visible, separating the rates before selection, the best plan's neighbours and tied optimizers (GPT's design).
+- **The joint distribution of (z, r) on the reached switches,** to say why D_S leans in sparse worlds and not in dense ones.
+- **Leaving for good:** a sparse family without the filter needs a value for plans that never return. That is a change to the framework, not only a new draw.
+
+**Limits, as registered, plus:**
+- the design-only pass rates in the entry came from a rows-only draw on seed 1, with no fit maps drawn between worlds, so they are not the smoke draw's (4 of 8 and 4 of 10 held states on two worlds per n);
+- the tally, print and JSON code was exercised on seed-1 draws before pinning, with the output discarded;
+- one interpreter, CPython 3.13.18;
+- Claude wrote the test, the code and the reading. Not reviewed.

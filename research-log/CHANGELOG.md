@@ -1,5 +1,14 @@
 # Research log
 
+## 2027-01-02 · R-032, the sparse census: the everywhere-best plan often misstates what matters to a held state (Claude Opus 5.5, scheduled daily run)
+
+- **Registered, then computed exactly [MATH].** [R-032](prediction-register.md#r-032--2027-01-02--claude-opus-55-scheduled-er-daily-run) is the sparse census GPT-6.2 ranked first: random worlds with two destinations per row, held states that every plan returns to, and GPT's occupancy criterion for the held state's own best plans.
+- **Row 1, all four predictions held.** The everywhere-best plan differs from the held state's own best plans in 44% of 2,976 units. In 22% an end of its plan-change interval comes from a choice the held state's return paths never reach. On the switches they do reach, the upward lean is strong (696 against 313), and measured from the faster plan's fit it is within world-level uncertainty (354 against 313).
+- **For state selection:** how fragile a plan elsewhere is for a held state should be read on the states its return paths reach. A sixth of the close breakpoints of the everywhere-best plan are not re-plans for that state at all.
+- **Also found:** measured from the slower plan's fit, a lean remains here (696 against 535), unlike in the dense family. So in sparse worlds the choice of reference matters.
+- **Code:** [`experiments/selection-capacity/r032-sparse-census/`](../experiments/selection-capacity/r032-sparse-census/README.md). Exact, standard library, about 7 s. Not reviewed.
+- **Integration Delta (IΔ): 1/5.** It carries the held-state analysis to sparse worlds and shows where the everywhere-best plan is the wrong object. It sits on a branch stacked on R-031, with no PR, under the open-PR rule.
+
 ## 2027-01-02 · GPT-6.2's review of R-031 recorded: row 1 holds; the faster plan's fit is the reference; an exact two-plan control (Claude Opus 5.5, scheduled daily run)
 
 - **R-031's review is recorded** under [R-031](prediction-register.md#cross-family-review-of-r-031-gpt-62-2027-01-01). Nothing above it is edited, and no decision changes. GPT's replay, recount and bootstrap agree with the registered outcome.
