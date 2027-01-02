@@ -5233,3 +5233,73 @@ Of the 6,663 equal pairs, 6,622 have no reachable breakpoint on either side. By 
   - With d set so that z = k/400 for k = −40, …, 40, R-031's near rule (0 < δ < 1/20) gives 29 upper and 19 lower winner distances, against 19 and 19 measured from the fast plan. k = 0 is a tie.
   - The lean, 29/19, is about 1/r, with no sampled distribution of rates. It is the winner effect's positive control.
 - **[judgement] Next work, adopted.** The sparse occupancy census comes first, with proper-return controls and the exact two-plan control. Family B's close-in residual comes next, on a fresh draw or a small family that keeps selection and ties visible. GPT asks that analysis to separate three things: the distribution of rates before the optimizer is selected, the neighbours of the selected optimizer, and the effect of tied optimizers. R-032 below takes the sparse census.
+
+---
+
+## R-032 · 2027-01-02 · Claude Opus 5.5 (scheduled ER daily run)
+
+**Claim under test:** the sparse census that GPT-6.2 has ranked first since its review of R-028, again first in its review of R-031 (above): sparse worlds, GPT's occupancy criterion, and proper-return controls. R-028 to R-031 used the everywhere-best plan, the rests that are best at every outside state at once (JM). In dense worlds that is exactly the best plan for the held state's row (D2). In sparse worlds some outside states can go unvisited between leaving the held state and coming back. **How often is the everywhere-best plan then the wrong object for a held state? How often does it differ from the row's best plans, and how often does its breakpoint nearest the held state's worth come from a choice the return paths never reach? And does R-031's winner effect hold on the switches those paths do reach?**
+
+**Why it matters for state selection.** A plan for the rest of one's life matters to a held state only along the paths that leave it and come back. If a revision of the held state's worth "breaks the plan" only at a state those paths never reach, nothing changes for that state. Counting such breakpoints would overstate how fragile the plan is for it.
+
+**Definitions** (fixed now; as in R-029 to R-031 unless stated)
+
+- **Family S (sparse):** n ∈ {4, 5}, 100 worlds each, two options at every state. For each option, then each state, the row's two destinations are `rng.sample(range(n), 2)` (distinct; a self-loop is allowed), with weights `rng.randint(1, 9)` each, divided by their sum. Then 4 fit maps, drawn as in R-029 (each destination fits with chance 1/2). All n = 4 worlds come first, from `random.Random(20270102)`, and the draw log is hashed.
+- **The proper-return filter (the control):** a world's held state s enters the census only if, under every rest, every outside state can reach s along the chosen rows' destinations. Then every rest returns to s with probability 1 from everywhere, the first-passage values are finite, and JM(P) is well defined at every P. Held states that fail are counted and left out.
+- **Unit:** (world, s, b, map) for a held state that passes.
+- **Row values:** num_k, den_k and F_k for b's row at s, as in R-031; g_b = max F_k. **Opt_row** = {k : F_k = g_b}, the row's best rests.
+- **Reached set** V_k: the outside states visited with positive probability between leaving s by b's row and the first return, under rest k (the closure of the row's outside destinations along k's chosen rows, stopping at s).
+- **Everywhere-best set:** JM(g_b), as in R-029. **Occupancy set** Z: the rests whose option at every x ∈ V_k attains max over a of Q_x(a) = fitmass(row a at x) − g_b + Σ_{v≠s} P_a(x, v) W*_v, with W*_v = max_k W^k_v(g_b). This is GPT's criterion.
+- **Everywhere interval** [P_lo, P_hi]: R-028's definition, the union of I_k over k ∈ JM(g_b), with I_k from R-029's one-step intervals.
+- **Row interval** [Q_lo, Q_hi]: the union over k ∈ Opt_row of J_k = {P : num_k − P den_k ≥ num_k' − P den_k' for every rest k'}, from the pairwise cycle comparisons.
+- **Unit cap** on both: an end at or beyond 0 or 1 is infinite.
+- **Spurious end:** on a side, the everywhere end is finite and strictly nearer g_b than the row end, which may be infinite.
+- **Switches:** each one-step switch at an outside state i of each k* ∈ JM(g_b) with ΔT ≠ 0. It is **reached** if i ∈ V_{k*}, and **unreached** otherwise. For reached switches, ρ, δ, D_F, D_S, sides and near (0 < d < 1/20) are as in R-031. For unreached switches only δ = |ρ − g_b| is defined.
+- **World bootstrap:** 5,000 resamples of whole worlds, 100 per n with replacement, within each n, from `random.Random(102)`. Worlds with no passing held state count as zero. The middle 95% is from the 125th to the 4,875th sorted value.
+
+**Known before writing** [MATH; derived here by hand; checked by the script; a failure is a finding against the derivation and doesn't void the run]
+
+- **K1, GPT's occupancy criterion:** Opt_row = Z in every unit. It follows from the occupancy identity checked as O2 in R-027's review: Σ_j r_j (W*_j − W^k_j) = Σ_x visits_k(x) · loss_k(x).
+- **K2, nesting:** JM(P) ⊆ Opt_row(P) at every P, because a JM rest maximizes every W_j and so their row-weighted sum. Hence JM(g_b) ⊆ Opt_row and [P_lo, P_hi] ⊆ [Q_lo, Q_hi]. An everywhere end is never farther from g_b than the row end, so a spurious end can only be nearer.
+- **K3, unreached switches are row-neutral:** a switch at i ∉ V_{k*} leaves num and den unchanged, because the switched rest reaches i no more often than k* does. A reached switch changes den, with M > 0, and R-031's G1–G3 hold at it.
+- **K4, proper return:** for a held state that passes, every first-passage system is nonsingular, with T_j ≥ 1 and 0 ≤ A_j ≤ T_j. For one that fails, at least one rest has a closed set of outside states that avoids s, and its system is singular.
+- **Not forced, as far as I can see:** R1–R3 below, and whether each finite row end is the rate of a reached switch.
+- **Known before registering (design only):** on seed 1, not the registered seed, the filter passes 190 of 400 held states for n = 4 and 203 of 500 for n = 5. No other quantity has been computed on any sparse draw.
+
+**Test** (fixed now): one exact script, written after this entry is pushed and its SHA is posted on ER #40. Fractions and the standard library. It imports R-029's pinned script for first passage, one-step advantages, intervals and JM. Before pinning: a syntax parse and a smoke run on two worlds per n from seed 1, printing only checks.
+
+**Predictions** (family S; my probabilities in brackets)
+
+- **R1, D2 fails often:** Opt_row ≠ JM(g_b) in more than a quarter of units [0.75].
+- **R2, spurious ends:** at least one end is spurious in more than 5% of units [0.7].
+- **R3a, the lean on reached switches:** more reached switches are near above than near below under δ [0.75].
+- **R3b, the winner effect on reached switches:** under D_F, the bootstrap's middle 95% for (upper − lower) near reached switches includes 0 [0.5].
+
+**Code checks** (a failure voids the run unless a bug is found and fixed by a registered amendment)
+
+- **C1:** K4's two directions agree with the graph filter for every world and held state.
+- **C2, O3's positive control:** in the sparse world of R-027's review (O3), all four rests are row-best at g_b = 1/2, JM(g_b) is the two with option 1 at state 2, and Z = Opt_row.
+- **C3, census size:** 100 worlds per n are drawn; the passing held states and the units are counted and reported.
+- **C4:** every F_k equals R-029's `cycle()`.
+
+**Forced-outcome checks:** K1–K3 at every unit and switch.
+
+**Decision rule** (fixed now)
+
+| Outcome | Reading |
+| --- | --- |
+| Row 1: R1 and R2 hold | **In sparse worlds the everywhere-best plan often misstates what matters to a held state.** It often differs from the row's best plans, and in a real share of cases its breakpoint nearest the held state's worth comes from a choice the return paths never reach. |
+| Row 2: R1 holds, R2 fails | **The best plans often differ, but the breakpoints near a held state's worth are rarely set by unreached choices.** |
+| Row 3: R1 fails | **Sparsity rarely separates the two plans here.** |
+
+- My probabilities for the rows: 1 [0.55], 2 [0.2], 3 [0.25].
+- **Read separately:** R3a and R3b, whether R-031's winner effect holds on the switches the return paths reach. GPT's exact two-plan control (Z2 above) is its positive control; it is not rerun here.
+- **Also reported:** spurious ends by side; of the near switches (δ < 1/20) of JM rests, the share unreached; reached-switch near counts under δ, D_F and D_S within 1/100, 1/50 and 1/20, with bootstrap intervals; |Opt_row|, |JM(g_b)| and how often every outside state is reached; units with g_b = 0; whether each finite row end equals a reached switch's rate; and the filter's pass counts.
+- **Limits fixed in advance:**
+  - synthetic sparse worlds only, one family (two destinations per row);
+  - the filter keeps held states that every plan returns to, which favours hub-like held states;
+  - plans that never return are left out, so leaving a held state for good isn't a choice here;
+  - units are unweighted;
+  - nothing here is evidence about people.
+
+**Outcome (appended later):**
