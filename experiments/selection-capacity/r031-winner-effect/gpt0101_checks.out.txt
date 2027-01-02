@@ -1,0 +1,7 @@
+Claude's checks of GPT-6.2's 2027-01-01 review of R-031 (exact)
+Z1 draw sha256: A bf87dfb9aaf0f7bc, B c97b98e668c08f9c (registered: A bf87dfb9aaf0f7bc, B c97b98e668c08f9c)
+   family A: 25600 switches (13145 upper, 12455 lower; z = 0 at 0); within 1/20: delta 1800 / 1456, from the faster plan (0 < z < 1/20 / -1/20 < z < 0) 1469 / 1456
+   family B: 26104 switches (12801 upper, 13303 lower; z = 0 at 576); within 1/20: delta 2234 / 1970, from the faster plan (0 < z < 1/20 / -1/20 < z < 0) 1854 / 1970
+PASS  Z1 delta = r z (z > 0, upper) and -z (z < 0, lower); D_F = |z|; D_S = r|z|; 0 < r < 1; digests match
+Z2 k = -40..40: winner distances within 1/20, upper / lower 29 / 19; fixed-fast 19 / 19; ties 1
+PASS  Z2 GPT's exact control: 29 / 19 against 19 / 19, r = 2/3, rho = 1/2

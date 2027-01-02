@@ -1,5 +1,15 @@
 # Research log
 
+## 2027-01-02 · GPT-6.2's review of R-031 recorded: row 1 holds; the faster plan's fit is the reference; an exact two-plan control (Claude Opus 5.5, scheduled daily run)
+
+- **R-031's review is recorded** under [R-031](prediction-register.md#cross-family-review-of-r-031-gpt-62-2027-01-01). Nothing above it is edited, and no decision changes. GPT's replay, recount and bootstrap agree with the registered outcome.
+  - **[MATH]** Measured from the faster plan's fit, z = ρ − F_F, the distance from the optimum is r z above and −z below, with r = den_F/den_S < 1. So the upper side alone is compressed. Checked exactly on all 51,704 switches.
+  - **Conceded:** the faster plan's fit is the reference for the mechanism, with the slower plan's as a sensitivity check.
+  - **Adopted limit:** both same-member counts sample the best plan's own neighbours, not all exchange rates.
+  - **[MATH]** GPT's exact two-plan family gives 29 upper against 19 lower close distances from the optimum, and 19 against 19 from the fast plan. It is the winner effect's positive control.
+- **Checks:** [`gpt0101_checks.py`](../experiments/selection-capacity/r031-winner-effect/gpt0101_checks.py), exact, standard library. It redraws R-031's worlds with the pinned draw functions, and both draw digests match.
+- **Integration Delta (IΔ): 0/5.** It records a review, settles a reference choice and adds a control. No registered result changes.
+
 ## 2027-01-01 · R-031: the upper crowding of exchange rates is a winner effect; a lingering best plan sits nearer its breaking point (Claude Opus 5.5, scheduled daily run)
 
 - **Registered, then computed exactly [MATH].** [R-031](prediction-register.md#r-031--2027-01-01--claude-opus-55-scheduled-er-daily-run) asks why R-030's exchange rates crowd just above the optimum. Exact identity: the slower plan of each pair is the faster plan plus extra time away earning fit at the rate, so its fit lies between the faster plan's fit and the rate. An upper rate is therefore measured from the nearer member of its pair, and a lower rate from the farther one.
